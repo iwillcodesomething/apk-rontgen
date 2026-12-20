@@ -44,6 +44,21 @@ android {
         }
     }
 
+    // Dağıtım çeşitleri (Ekrem'in kararı, 2026-12-20; bkz. docs/KARARLAR.md):
+    //  - github: tam izolasyon, yalıtılmış alana tek dokunuşla kurma (REQUEST_INSTALL_PACKAGES).
+    //  - play:   aynı analiz + yalıtılmış alan, kurulum adım adım yönlendirmeyle (kısıtlı izin yok).
+    flavorDimensions += "dagitim"
+    productFlavors {
+        create("github") {
+            dimension = "dagitim"
+            buildConfigField("boolean", "FULL_ISOLATION", "true")
+        }
+        create("play") {
+            dimension = "dagitim"
+            buildConfigField("boolean", "FULL_ISOLATION", "false")
+        }
+    }
+
     buildTypes {
         release {
             // V10'a kadar küçültme kapalı (hata ayıklaması kolay olsun diye).

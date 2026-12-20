@@ -12,7 +12,8 @@ import kotlin.math.roundToInt
  *    (aynı türden çok bulgu puanı şişirmesin), toplam kategori tavanıyla sınırlanır.
  * 2) Tehlikeli birleşimler (combo) ek puan verir.
  * 3) Ham toplam T doygunluk eğrisiyle 0–100'e çevrilir: 100·(1−e^(−T/k)).
- * 4) Taban kuralları (ör. imzası doğrulanamayan dosya en az 75) uygulanır.
+ * 4) Önem sınırı: genel seviye, en ağır bulgunun ötesine yalnızca yeterli sayıda bulgu birikirse çıkar.
+ * 5) Taban kuralları (ör. imzası doğrulanamayan dosya en az 75) uygulanır.
  */
 @Serializable
 data class ScoreModelFile(
@@ -23,7 +24,13 @@ data class ScoreModelFile(
     val categoryCaps: Map<String, Double>,
     val floors: List<Floor> = emptyList(),
     val combos: List<Combo> = emptyList(),
+    val severityCaps: List<SeverityCap> = emptyList(),
 ) {
+    /** En ağır bulgu [maxSeverity] ise (ve birleşim/alt sınır yoksa) puan [capScore]'u aşamaz;
+     *  [maxSeverity] veya üstü önemde en az [exceedWhenAtLeast] bulgu varsa sınır uygulanmaz. */
+    @Serializable
+    data class SeverityCap(val maxSeverity: Severity, val exceedWhenAtLeast: Int, val capScore: Int)
+
     @Serializable
     data class Floor(val anyOf: List<String> = emptyList(), val minWeight: Int? = null, val minScore: Int, val reason: String)
 
@@ -80,6 +87,13 @@ class ScoreModel(private val m: ScoreModelFile) {
         total += combos.sumOf { it.points }
 
         var score = (100 * (1 - exp(-total / m.saturationK))).roundToInt().coerceIn(0, 100)
+        if (combos.isEmpty() && findings.isNotEmpty()) {
+            val maxSev = findings.maxOf { it.severity }
+            m.severityCaps.firstOrNull { it.maxSeverity == maxSev || (maxSev < Severity.LOW && it.maxSeverity == Severity.LOW) }?.let { cap ->
+                val atLeast = findings.count { it.severity >= cap.maxSeverity }
+                if (atLeast < cap.exceedWhenAtLeast) score = score.coerceAtMost(cap.capScore)
+            }
+        }
         var floorReason: String? = null
         for (fl in m.floors) {
             val hit = (fl.anyOf.isNotEmpty() && fl.anyOf.any { it in ids }) ||

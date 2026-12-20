@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Yalnızca APK Röntgen'in kurduğu yalıtılmış iş profilinde profil sahibi olarak çalışır.
+     Kişisel (ana) profilde hiçbir yönetici yetkisi istenmez. -->
+<device-admin>
+    <uses-policies />
+</device-admin>

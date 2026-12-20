@@ -69,6 +69,17 @@ class RuleEngine(
             .filter { it.kind.matches(c.kinds) && it.permission == c.permission }
             .map { Evidence(EvidenceType.COMPONENT, it.name, "${it.kind.tr()}, korunma izni: ${c.permission}") }
 
+        is Condition.DeviceAdmin -> f.deviceAdmins.filter { a ->
+            val managedOnly = a.managedProfileProvisioning && a.policies.isEmpty()
+            if (c.mode == "managed_profile") managedOnly else !managedOnly
+        }.map { a ->
+            Evidence(
+                EvidenceType.COMPONENT, a.receiver,
+                if (a.policies.isEmpty()) (if (a.managedProfileProvisioning) "yalnızca iş profili kurulumu" else "cihaz yöneticisi alıcısı")
+                else "istenen yetkiler: " + a.policies.joinToString(),
+            )
+        }
+
         is Condition.ExportedUnprotected -> f.manifest.components
             .filter { it.kind.matches(c.kinds) && it.exported && it.permission == null && !it.isLauncher() && it.enabled != false }
             .map { Evidence(EvidenceType.COMPONENT, it.name, "${it.kind.tr()}, dışa açık, izin yok" + it.authorities.orEmpty().let { a -> if (a.isNotEmpty()) " ($a)" else "" }) }

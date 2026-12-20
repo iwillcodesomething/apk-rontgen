@@ -71,6 +71,11 @@ sealed class Condition {
     @Serializable @SerialName("component_with_permission")
     data class ComponentWithPermission(val kinds: List<String>, val permission: String) : Condition()
 
+    /** Cihaz yöneticisi: mode = "legacy" (kişisel alanda yönetici; yetki istiyor ya da iş profili kurulumu değil)
+     *  veya "managed_profile" (yalnızca kendi kurduğu iş profilini yöneten, yetki istemeyen yönetici). */
+    @Serializable @SerialName("device_admin")
+    data class DeviceAdmin(val mode: String) : Condition()
+
     /** İzinsiz dışa açık bileşenler (başlatıcı ekran hariç). */
     @Serializable @SerialName("exported_unprotected")
     data class ExportedUnprotected(val kinds: List<String>) : Condition()

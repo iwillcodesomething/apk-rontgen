@@ -35,7 +35,7 @@ import com.apkrontgen.app.analysis.ItemStatus
 import com.apkrontgen.rules.Report
 
 @Composable
-fun BatchScreen(vm: BatchViewModel, onOpenReport: (Report) -> Unit, onChangeFolder: () -> Unit, onBack: () -> Unit) {
+fun BatchScreen(vm: BatchViewModel, onOpenReport: (Report, android.net.Uri?) -> Unit, onChangeFolder: () -> Unit, onBack: () -> Unit) {
     val s by vm.state.collectAsStateWithLifecycle()
     val done = s.items.count { it.status is ItemStatus.Done }
     Scaffold(topBar = { BackTopBar(s.title, onBack) }) { pad ->
@@ -76,7 +76,7 @@ fun BatchScreen(vm: BatchViewModel, onOpenReport: (Report) -> Unit, onChangeFold
             items(s.items, key = { it.id }) { item ->
                 BatchRow(item, onClick = {
                     when (item.status) {
-                        is ItemStatus.Done -> vm.report(item.id)?.let(onOpenReport)
+                        is ItemStatus.Done -> vm.report(item.id)?.let { onOpenReport(it, (item.source as? com.apkrontgen.app.analysis.ItemSource.Document)?.uri) }
                         is ItemStatus.Waiting, is ItemStatus.Failed -> if (!s.running) vm.scan(listOf(item.id))
                         ItemStatus.Running -> Unit
                     }

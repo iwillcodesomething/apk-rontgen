@@ -37,7 +37,13 @@ import com.apkrontgen.rules.Severity
 import java.util.Locale
 
 @Composable
-fun ReportScreen(report: Report, onBack: () -> Unit, onPickAnother: () -> Unit) {
+fun ReportScreen(
+    report: Report,
+    onBack: () -> Unit,
+    onPickAnother: () -> Unit,
+    onIsolate: (() -> Unit)? = null,
+    isolateMessage: String? = null,
+) {
     val f = report.facts
     Scaffold(topBar = { BackTopBar("İnceleme raporu", onBack) }) { pad ->
         LazyColumn(
@@ -66,6 +72,21 @@ fun ReportScreen(report: Report, onBack: () -> Unit, onPickAnother: () -> Unit) 
             item { SignatureCard(report) }
             report.facts.code?.let { code -> item { CodeCard(code) } }
             item { PermissionsCard(report) }
+            if (onIsolate != null) item {
+                Card(Modifier.fillMaxWidth()) {
+                    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Text("Yalıtılmış alanda dene", style = MaterialTheme.typography.titleSmall)
+                        Text(
+                            "Kişisel alanınıza kurmak yerine bu APK'yi yalıtılmış alana gönderebilirsiniz. Oradaki uygulama kişisel verilerinizi göremez.",
+                            style = MaterialTheme.typography.bodySmall,
+                        )
+                        androidx.compose.material3.OutlinedButton(onClick = onIsolate, modifier = Modifier.fillMaxWidth()) {
+                            Text("Yalıtılmış alana gönder")
+                        }
+                        isolateMessage?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary) }
+                    }
+                }
+            }
             item {
                 Button(onClick = onPickAnother, modifier = Modifier.fillMaxWidth().padding(vertical = 16.dp)) {
                     Text("Başka bir APK incele")

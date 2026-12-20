@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Yalnızca GitHub sürümü: yalıtılmış alana (iş profili) tek dokunuşla APK kurmak için.
+     Play sürümünde bu izin yoktur (Play politikası; bkz. docs/KARARLAR.md). -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+</manifest>

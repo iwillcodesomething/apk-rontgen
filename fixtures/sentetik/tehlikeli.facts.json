@@ -1,5 +1,5 @@
 {
-    "schemaVersion": 2,
+    "schemaVersion": 3,
     "source": {
         "fileName": "tehlikeli.apk",
         "sizeBytes": 5547,
@@ -221,5 +221,10 @@
                 "sourceCount": 1
             }
         ]
-    }
+    },
+    "deviceAdmins": [
+        {
+            "receiver": "com.example.tehlikeli.YoneticiAlici"
+        }
+    ]
 }

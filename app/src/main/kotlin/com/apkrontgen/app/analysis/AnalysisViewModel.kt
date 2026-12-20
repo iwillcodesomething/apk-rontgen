@@ -17,7 +17,8 @@ import kotlinx.coroutines.withContext
 sealed interface AnalysisState {
     data object Idle : AnalysisState
     data class Running(val step: String) : AnalysisState
-    data class Done(val report: Report) : AnalysisState
+    /** [source]: yalıtılmış alana göndermek için asıl dosyanın adresi (kurulu uygulamalarda yok). */
+    data class Done(val report: Report, val source: Uri? = null) : AnalysisState
     data class Failed(val message: String) : AnalysisState
 }
 
@@ -48,15 +49,38 @@ class AnalysisViewModel(app: Application) : AndroidViewModel(app) {
                 }
             }
             _state.value = result.fold(
-                onSuccess = { AnalysisState.Done(it) },
+                onSuccess = { AnalysisState.Done(it, uri) },
                 onFailure = { AnalysisState.Failed(ApkFiles.friendlyError(it)) },
             )
         }
     }
 
     /** Toplu taramadan açılan hazır rapor. */
-    fun show(report: Report) {
-        _state.value = AnalysisState.Done(report)
+    fun show(report: Report, source: Uri? = null) {
+        _state.value = AnalysisState.Done(report, source)
+    }
+
+    /** Raporu gösterilen APK'yi yalıtılmış alana aktarır. Sonuç mesajı döner. */
+    fun sendToIsolation(onResult: (String) -> Unit) {
+        val done = _state.value as? AnalysisState.Done ?: return
+        val uri = done.source ?: return onResult("Bu kaynak yalıtılmış alana gönderilemez.")
+        val ctx = getApplication<Application>()
+        viewModelScope.launch {
+            val r = withContext(Dispatchers.IO) {
+                runCatching {
+                    ApkFiles.withCopy(ctx, uri) { f ->
+                        com.apkrontgen.app.isolation.Isolation.sendApkToProfile(ctx, f, done.report.facts.source.fileName ?: "uygulama.apk")
+                    }
+                }
+            }
+            onResult(
+                when {
+                    r.isFailure -> ApkFiles.friendlyError(r.exceptionOrNull()!!)
+                    r.getOrNull() == true -> "APK yalıtılmış alana aktarıldı; açılan ekrandaki adımları izleyin."
+                    else -> "Yalıtılmış alan bulunamadı. Önce ana ekrandan yalıtılmış alanı kurun."
+                },
+            )
+        }
     }
 
     fun reset() {

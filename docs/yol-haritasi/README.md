@@ -8,7 +8,7 @@
 | V3 | 0.3.x | Takipçi/SDK tespiti (çevrimdışı imza listesi) | tamam |
 | V4 | 0.4.x | Risk puanı modeli, sade Türkçe rapor, öneriler | tamam |
 | V5 | 0.5.x | Paylaş menüsü, indirilenler (SAF), kurulu uygulamalar | tamam |
-| V6 | 0.6.x | İzolasyon: iş profili, dondur/sil, Güvenli Klasör | planlandı |
+| V6 | 0.6.x | İzolasyon: iş profili, dondur/sil, Güvenli Klasör | tamam (telefonda deneme bekleniyor) |
 | V7 | 0.7.x | Güncelleme farkı, tarama geçmişi | planlandı |
 | V8 | 0.8.x | Arayüz cilası, PDF/görsel paylaşım, İngilizce | planlandı |
 | V9 | 0.9.x | Yanlış pozitif ölçümü ve ayarı | planlandı |

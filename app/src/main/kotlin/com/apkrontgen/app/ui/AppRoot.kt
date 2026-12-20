@@ -6,6 +6,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -14,7 +15,7 @@ import com.apkrontgen.app.analysis.AnalysisState
 import com.apkrontgen.app.analysis.AnalysisViewModel
 import com.apkrontgen.app.analysis.BatchViewModel
 
-enum class Screen { Home, Batch, Licenses, About }
+enum class Screen { Home, Batch, Isolation, Licenses, About }
 
 /** APK olarak açılabilecek MIME türleri (bazı dosya yöneticileri APK'yi genel ikili dosya olarak bildirir). */
 private val APK_MIME_TYPES = arrayOf(
@@ -38,10 +39,17 @@ fun AppRoot(vm: AnalysisViewModel = viewModel(), batch: BatchViewModel = viewMod
         if (tree != null) { batch.openFolder(tree); screen = Screen.Batch }
     }
 
+    var isolateMessage by remember { mutableStateOf<String?>(null) }
     val done = state as? AnalysisState.Done
     if (done != null) {
-        BackHandler { vm.reset() }
-        ReportScreen(done.report, onBack = vm::reset, onPickAnother = { vm.reset(); picker.launch(APK_MIME_TYPES) })
+        BackHandler { isolateMessage = null; vm.reset() }
+        ReportScreen(
+            done.report,
+            onBack = { isolateMessage = null; vm.reset() },
+            onPickAnother = { isolateMessage = null; vm.reset(); picker.launch(APK_MIME_TYPES) },
+            onIsolate = if (done.source != null) ({ vm.sendToIsolation { isolateMessage = it } }) else null,
+            isolateMessage = isolateMessage,
+        )
         return
     }
 
@@ -59,16 +67,18 @@ fun AppRoot(vm: AnalysisViewModel = viewModel(), batch: BatchViewModel = viewMod
                 if (saved != null) { batch.openFolder(saved); screen = Screen.Batch } else folderPicker.launch(null)
             },
             onInstalled = { batch.openInstalled(); screen = Screen.Batch },
+            onIsolation = { screen = Screen.Isolation },
             onDismissError = vm::reset,
             onLicenses = { screen = Screen.Licenses },
             onAbout = { screen = Screen.About },
         )
         Screen.Batch -> BatchScreen(
             vm = batch,
-            onOpenReport = { vm.show(it) },
+            onOpenReport = { report, source -> vm.show(report, source) },
             onChangeFolder = { folderPicker.launch(null) },
             onBack = { batch.close(); screen = Screen.Home },
         )
+        Screen.Isolation -> IsolationScreen(onBack = { screen = Screen.Home })
         Screen.Licenses -> LicensesScreen(onBack = { screen = Screen.Home })
         Screen.About -> AboutScreen(onBack = { screen = Screen.Home })
     }

@@ -50,6 +50,20 @@ class ScoreModelTest {
     }
 
     @Test
+    fun onlyLowFindingsStayLow() {
+        val lows = listOf(f("A", 8, Category.PRIVACY), f("B", 8, Category.INSTALL), f("C", 6, Category.CONTROL), f("D", 2, Category.BLIND_SPOT))
+        assertEquals(RiskLevel.LOW, ReportBuilder.levelOf(model.score(lows).score))
+        val manyLows = lows + f("E", 8, Category.NETWORK) + f("F", 8, Category.TRACKING)
+        assertTrue(ReportBuilder.levelOf(model.score(manyLows).score) >= RiskLevel.MEDIUM, "Çok sayıda düşük bulgu birikince orta olabilmeli")
+    }
+
+    @Test
+    fun singleMediumCannotBeHigh() {
+        val r = model.score(listOf(f("A", 18, Category.INSTALL), f("B", 8, Category.PRIVACY), f("C", 8, Category.INSTALL), f("D", 6, Category.CONTROL)))
+        assertTrue(r.score <= 49, "puan ${r.score}")
+    }
+
+    @Test
     fun monotonic() {
         val base = listOf(f("A", 10, Category.PRIVACY))
         val more = base + f("B", 10, Category.NETWORK)

@@ -36,6 +36,7 @@ fun HomeScreen(
     onPickMany: () -> Unit,
     onFolder: () -> Unit,
     onInstalled: () -> Unit,
+    onIsolation: () -> Unit,
     onDismissError: () -> Unit,
     onLicenses: () -> Unit,
     onAbout: () -> Unit,
@@ -74,6 +75,10 @@ fun HomeScreen(
             }
             OutlinedButton(onClick = onInstalled, enabled = running == null, modifier = Modifier.fillMaxWidth()) {
                 Text("Kurulu uygulamaları tara")
+            }
+            Text("Yalıtım", style = MaterialTheme.typography.titleSmall)
+            OutlinedButton(onClick = onIsolation, modifier = Modifier.fillMaxWidth()) {
+                Text("Yalıtılmış alan (iş profili)")
             }
             Text(
                 "İpucu: Dosya yöneticisinde veya tarayıcıda bir APK'ye uzun basıp Paylaş > \"APK Röntgen ile incele\" diyebilirsiniz.",

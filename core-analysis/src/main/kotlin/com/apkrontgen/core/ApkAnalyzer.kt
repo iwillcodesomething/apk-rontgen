@@ -8,6 +8,8 @@ import com.apkrontgen.core.manifest.ManifestExtractor
 import com.apkrontgen.core.manifest.NetworkSecurityExtractor
 import com.apkrontgen.core.model.ApkFacts
 import com.apkrontgen.core.model.ArchiveFacts
+import com.apkrontgen.core.model.ComponentKind
+import com.apkrontgen.core.model.DeviceAdminFacts
 import com.apkrontgen.core.model.ManifestFacts
 import com.apkrontgen.core.model.NetworkSecurityFacts
 import com.apkrontgen.core.model.SourceInfo
@@ -46,6 +48,7 @@ object ApkAnalyzer {
             val nsc = networkSecurity(zip, entries, manifest.application.networkSecurityConfig, warnings)
 
             val signing = SigningExtractor.extract(apk, manifest.minSdk)
+            val deviceAdmins = deviceAdmins(zip, manifest)
 
             val code = CodeExtractor().apply {
                 entries.filter { it.name.matches(DEX_NAME) }.sortedBy { it.name }.forEach { e ->
@@ -72,11 +75,27 @@ object ApkAnalyzer {
                     signing = signing,
                     archive = archive,
                     code = code,
+                    deviceAdmins = deviceAdmins,
                     extractionWarnings = warnings,
                 ),
                 manifestXml,
             )
         }
+    }
+
+    private fun deviceAdmins(zip: ZipFile, m: ManifestFacts): List<DeviceAdminFacts> {
+        val profileDpcActivity = m.components.any { c -> c.intentFilters.any { "android.app.action.GET_PROVISIONING_MODE" in it.actions } }
+        return m.components
+            .filter { it.kind == ComponentKind.RECEIVER && it.permission == "android.permission.BIND_DEVICE_ADMIN" }
+            .map { r ->
+                val path = r.metaData["android.app.device_admin"]
+                val policies = path?.let { p -> zip.getEntry(p) }?.let { e ->
+                    runCatching { AxmlParser.parse(read(zip, e)) }.getOrNull()
+                }?.walk()?.filter { it.name == "uses-policies" }?.flatMap { it.children.asSequence() }?.map { it.name }?.toList().orEmpty()
+                val provisioning = profileDpcActivity ||
+                    r.intentFilters.any { "android.app.action.PROFILE_PROVISIONING_COMPLETE" in it.actions }
+                DeviceAdminFacts(r.name, policies.distinct(), provisioning)
+            }
     }
 
     private fun networkSecurity(

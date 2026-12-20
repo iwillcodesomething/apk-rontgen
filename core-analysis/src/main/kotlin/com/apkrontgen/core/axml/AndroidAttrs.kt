@@ -12,6 +12,8 @@ object AndroidAttrs {
     const val NAME = 0x01010003
     const val PERMISSION = 0x01010006
     const val PROTECTION_LEVEL = 0x01010009
+    const val VALUE = 0x01010024
+    const val RESOURCE = 0x01010025
     const val ENABLED = 0x0101000e
     const val DEBUGGABLE = 0x0101000f
     const val EXPORTED = 0x01010010
@@ -32,7 +34,7 @@ object AndroidAttrs {
     const val REQUEST_LEGACY_EXTERNAL_STORAGE = 0x01010603
 
     val names: Map<Int, String> = mapOf(
-        LABEL to "label", NAME to "name", PERMISSION to "permission", PROTECTION_LEVEL to "protectionLevel",
+        LABEL to "label", NAME to "name", VALUE to "value", RESOURCE to "resource", PERMISSION to "permission", PROTECTION_LEVEL to "protectionLevel",
         ENABLED to "enabled", DEBUGGABLE to "debuggable", EXPORTED to "exported", AUTHORITIES to "authorities",
         GRANT_URI_PERMISSIONS to "grantUriPermissions", MIME_TYPE to "mimeType", SCHEME to "scheme", HOST to "host",
         MIN_SDK_VERSION to "minSdkVersion", VERSION_CODE to "versionCode", VERSION_NAME to "versionName",

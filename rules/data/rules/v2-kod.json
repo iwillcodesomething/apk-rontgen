@@ -19,6 +19,12 @@
             ]
           },
           {
+            "type": "permission_any",
+            "permissions": [
+              "android.permission.INTERNET"
+            ]
+          },
+          {
             "type": "any_of",
             "conditions": [
               {
@@ -170,18 +176,27 @@
     {
       "id": "CODE_DEVICE_LOCK_WIPE",
       "title": "Ekranı kilitleyebilir veya telefonu sıfırlayabilir",
-      "description": "Kodda cihaz yöneticisi komutları (ekranı kilitle, şifre değiştir, verileri sil) var. Fidye yazılımları bu yolla telefonu kilitler.",
+      "description": "Kodda cihaz yöneticisi komutları (ekranı kilitle, şifre değiştir, verileri sil) var ve uygulama kişisel alanda cihaz yöneticisi olmak istiyor. Fidye yazılımları bu yolla telefonu kilitler.",
       "advice": "Cihaz yöneticisi olma isteğini kesinlikle reddedin.",
       "weight": 25,
       "evidenceType": "API",
       "category": "CONTROL",
       "condition": {
-        "type": "api_any",
-        "apis": [
-          "android.app.admin.DevicePolicyManager.lockNow",
-          "android.app.admin.DevicePolicyManager.wipeData",
-          "android.app.admin.DevicePolicyManager.resetPassword",
-          "android.app.admin.DevicePolicyManager.resetPasswordWithToken"
+        "type": "all_of",
+        "conditions": [
+          {
+            "type": "api_any",
+            "apis": [
+              "android.app.admin.DevicePolicyManager.lockNow",
+              "android.app.admin.DevicePolicyManager.wipeData",
+              "android.app.admin.DevicePolicyManager.resetPassword",
+              "android.app.admin.DevicePolicyManager.resetPasswordWithToken"
+            ]
+          },
+          {
+            "type": "device_admin",
+            "mode": "legacy"
+          }
         ]
       }
     },

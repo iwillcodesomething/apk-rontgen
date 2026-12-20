@@ -15,6 +15,7 @@ data class ApkFacts(
     val signing: SigningFacts,
     val archive: ArchiveFacts,
     val code: CodeFacts? = null,
+    val deviceAdmins: List<DeviceAdminFacts> = emptyList(),
     /** Çıkarım sırasında karşılaşılan, analizi kısıtlayan sorunlar (ör. bozuk manifest). */
     val extractionWarnings: List<String> = emptyList(),
 )
@@ -72,6 +73,18 @@ data class Component(
     val enabled: Boolean? = null,
     val authorities: String? = null,
     val intentFilters: List<IntentFilterFacts> = emptyList(),
+    /** <meta-data> girdileri: ad → değer veya kaynak dosya yolu. */
+    val metaData: Map<String, String> = emptyMap(),
+)
+
+/** Cihaz yöneticisi alıcısı ve device_admin XML'inde istenen yetkiler. */
+@Serializable
+data class DeviceAdminFacts(
+    val receiver: String,
+    /** <uses-policies> altındaki yetkiler (force-lock, wipe-data, reset-password…). */
+    val policies: List<String> = emptyList(),
+    /** Yalnızca iş profili kuran/yöneten (managed provisioning) bir yönetici mi. */
+    val managedProfileProvisioning: Boolean = false,
 )
 
 @Serializable

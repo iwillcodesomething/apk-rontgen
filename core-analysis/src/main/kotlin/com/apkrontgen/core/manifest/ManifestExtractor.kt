@@ -104,6 +104,12 @@ object ManifestExtractor {
             enabled = el.androidAttr(AndroidAttrs.ENABLED, "enabled")?.let { bool(it, arsc) },
             authorities = el.androidAttr(AndroidAttrs.AUTHORITIES, "authorities")?.let { resolveString(it, arsc) },
             intentFilters = filters,
+            metaData = el.childrenNamed("meta-data").mapNotNull { md ->
+                val key = md.androidAttr(AndroidAttrs.NAME, "name")?.let { resolveString(it, arsc) } ?: return@mapNotNull null
+                val v = (md.androidAttr(AndroidAttrs.RESOURCE, "resource") ?: md.androidAttr(AndroidAttrs.VALUE, "value"))
+                    ?.let { resolveString(it, arsc) } ?: return@mapNotNull null
+                key to v
+            }.toMap(),
         )
     }
 

@@ -6,160 +6,285 @@
       "title": "Erişilebilirlik servisi var: ekranı okuyup sizin yerinize dokunabilir",
       "description": "Erişilebilirlik izni verilirse ekrandaki her şeyi (şifreler, mesajlar, banka bakiyesi) okuyabilir ve sizin yerinize tıklayabilir. Banka truva atlarının ana aracıdır.",
       "advice": "Engelli kullanıcılara yardım amacı açık değilse kurmayın. Kurduysanız Ayarlar > Erişilebilirlik bölümünde bu uygulamayı açmayın.",
-      "weight": 40, "evidenceType": "COMPONENT", "category": "CONTROL",
-      "condition": {"type": "component_with_permission", "kinds": ["SERVICE"], "permission": "android.permission.BIND_ACCESSIBILITY_SERVICE"}
+      "weight": 40,
+      "evidenceType": "COMPONENT",
+      "category": "CONTROL",
+      "condition": {
+        "type": "component_with_permission",
+        "kinds": [
+          "SERVICE"
+        ],
+        "permission": "android.permission.BIND_ACCESSIBILITY_SERVICE"
+      }
     },
     {
       "id": "COMP_DEVICE_ADMIN",
       "title": "Cihaz yöneticisi olmak istiyor",
-      "description": "Cihaz yöneticisi olan uygulama ekranı kilitleyebilir, şifre kurallarını değiştirebilir, bazı durumlarda telefonu sıfırlayabilir ve kendini kaldırmayı zorlaştırabilir.",
+      "description": "Kişisel alanınızda cihaz yöneticisi olmak istiyor. Cihaz yöneticisi olan uygulama ekranı kilitleyebilir, şifre kurallarını değiştirebilir, bazı durumlarda telefonu sıfırlayabilir ve kendini kaldırmayı zorlaştırabilir.",
       "advice": "Şirket telefonu yönetimi gibi açık bir amacı yoksa yönetici yapma isteğini reddedin.",
-      "weight": 35, "evidenceType": "COMPONENT", "category": "CONTROL",
-      "condition": {"type": "component_with_permission", "kinds": ["RECEIVER"], "permission": "android.permission.BIND_DEVICE_ADMIN"}
+      "weight": 35,
+      "evidenceType": "COMPONENT",
+      "category": "CONTROL",
+      "condition": {
+        "type": "device_admin",
+        "mode": "legacy"
+      }
+    },
+    {
+      "id": "COMP_PROFILE_OWNER",
+      "title": "Ayrı bir iş profili (yalıtılmış alan) kurup yönetebilir",
+      "description": "Uygulama, Android'in iş profili altyapısıyla ayrı bir bölme kurup yalnızca o bölmeyi yönetebiliyor. Kişisel alanınızda yönetici olmaz; profil kurulurken Android sizden açıkça onay ister.",
+      "advice": "Bilmediğiniz bir uygulama iş profili kurmak isterse reddedin.",
+      "weight": 6,
+      "evidenceType": "COMPONENT",
+      "category": "CONTROL",
+      "condition": {
+        "type": "device_admin",
+        "mode": "managed_profile"
+      }
     },
     {
       "id": "COMP_NOTIFICATION_LISTENER",
       "title": "Tüm bildirimlerinizi okuyabilir",
       "description": "Bildirim erişimi verilirse gelen mesajları, doğrulama kodlarını ve diğer uygulamaların bildirimlerini okuyabilir.",
       "advice": "Akıllı saat eşleştirme gibi açık bir amacı yoksa bildirim erişimi vermeyin.",
-      "weight": 30, "evidenceType": "COMPONENT", "category": "PRIVACY",
-      "condition": {"type": "component_with_permission", "kinds": ["SERVICE"], "permission": "android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"}
+      "weight": 30,
+      "evidenceType": "COMPONENT",
+      "category": "PRIVACY",
+      "condition": {
+        "type": "component_with_permission",
+        "kinds": [
+          "SERVICE"
+        ],
+        "permission": "android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"
+      }
     },
     {
       "id": "COMP_VPN",
       "title": "VPN olarak tüm internet trafiğinizden geçebilir",
       "description": "VPN servisi olan bir uygulama, açtığınızda telefonunuzun tüm internet trafiğini kendi üzerinden geçirebilir.",
       "advice": "Bilinen ve güvendiğiniz bir VPN değilse VPN bağlantı isteğini onaylamayın.",
-      "weight": 20, "evidenceType": "COMPONENT", "category": "NETWORK",
-      "condition": {"type": "component_with_permission", "kinds": ["SERVICE"], "permission": "android.permission.BIND_VPN_SERVICE"}
+      "weight": 20,
+      "evidenceType": "COMPONENT",
+      "category": "NETWORK",
+      "condition": {
+        "type": "component_with_permission",
+        "kinds": [
+          "SERVICE"
+        ],
+        "permission": "android.permission.BIND_VPN_SERVICE"
+      }
     },
     {
       "id": "MAN_DEBUGGABLE",
       "title": "Hata ayıklama modunda derlenmiş (debuggable)",
       "description": "Mağazaya giden uygulamalarda bu ayar kapalıdır. Açık olması uygulamanın geliştirici/test sürümü olduğunu veya resmi kanaldan gelmediğini gösterir; ayrıca uygulamanın verileri bilgisayara bağlanınca kolayca okunabilir.",
       "advice": "Resmi mağazadan gelmeyen bir test sürümüdür. Kaynağına güvenmiyorsanız kurmayın.",
-      "weight": 25, "evidenceType": "MANIFEST", "category": "INTEGRITY",
-      "condition": {"type": "manifest_flag", "flag": "debuggable"}
+      "weight": 25,
+      "evidenceType": "MANIFEST",
+      "category": "INTEGRITY",
+      "condition": {
+        "type": "manifest_flag",
+        "flag": "debuggable"
+      }
     },
     {
       "id": "MAN_TEST_ONLY",
       "title": "Yalnızca test için işaretlenmiş",
       "description": "Uygulama kendini \"sadece test\" olarak işaretlemiş; normal kullanıcıya dağıtılmak için hazırlanmamış.",
       "advice": "Resmi kaynaktan alınmış bir sürüm değildir; dikkatli olun.",
-      "weight": 10, "evidenceType": "MANIFEST", "category": "INTEGRITY",
-      "condition": {"type": "manifest_flag", "flag": "testOnly"}
+      "weight": 10,
+      "evidenceType": "MANIFEST",
+      "category": "INTEGRITY",
+      "condition": {
+        "type": "manifest_flag",
+        "flag": "testOnly"
+      }
     },
     {
       "id": "MAN_ALLOW_BACKUP",
       "title": "Uygulama verileri yedeklenip başka cihaza aktarılabilir",
       "description": "Yedekleme açık olduğunda uygulamanın sakladığı veriler (oturum bilgileri dahil) yedekle birlikte dışarı çıkabilir.",
       "advice": "Tek başına düşük risktir; hassas veri tutan bir uygulamaysa dikkate alın.",
-      "weight": 4, "evidenceType": "MANIFEST", "category": "PRIVACY",
-      "condition": {"type": "manifest_flag", "flag": "allowBackup"}
+      "weight": 4,
+      "evidenceType": "MANIFEST",
+      "category": "PRIVACY",
+      "condition": {
+        "type": "manifest_flag",
+        "flag": "allowBackup"
+      }
     },
     {
       "id": "MAN_LEGACY_STORAGE",
       "title": "Eski tip geniş depolama erişimi istiyor",
       "description": "Android 10'da yeni depolama kısıtlamalarını devre dışı bırakmayı istiyor.",
       "advice": "Düşük risk; bilgi amaçlıdır.",
-      "weight": 2, "evidenceType": "MANIFEST", "category": "PRIVACY",
-      "condition": {"type": "manifest_flag", "flag": "requestLegacyExternalStorage"}
+      "weight": 2,
+      "evidenceType": "MANIFEST",
+      "category": "PRIVACY",
+      "condition": {
+        "type": "manifest_flag",
+        "flag": "requestLegacyExternalStorage"
+      }
     },
     {
       "id": "NET_CLEARTEXT",
       "title": "Şifresiz (http) bağlantı kullanabilir",
       "description": "Şifresiz bağlantıda gönderilen ve alınan veriler aynı ağdaki biri tarafından (ör. ortak Wi-Fi) okunabilir veya değiştirilebilir. Uygulama bu yolla sahte güncelleme dosyası bile alabilir.",
       "advice": "Ortak Wi-Fi ağlarında kullanmayın; hesap bilgisi girmeyin.",
-      "weight": 15, "evidenceType": "NETWORK_CONFIG", "category": "NETWORK",
-      "condition": {"type": "cleartext_allowed"}
+      "weight": 15,
+      "evidenceType": "NETWORK_CONFIG",
+      "category": "NETWORK",
+      "condition": {
+        "type": "cleartext_allowed"
+      }
     },
     {
       "id": "NET_USER_CERTS",
       "title": "Kullanıcının yüklediği sertifikalara güveniyor",
       "description": "Telefona sonradan yüklenen sertifikalara güvenmek, şifreli trafiğin araya girilerek okunmasını kolaylaştırır.",
       "advice": "Bilmediğiniz sertifika yükleme isteklerini kabul etmeyin.",
-      "weight": 6, "evidenceType": "NETWORK_CONFIG", "category": "NETWORK",
-      "condition": {"type": "nsc_trusts_user_certs"}
+      "weight": 6,
+      "evidenceType": "NETWORK_CONFIG",
+      "category": "NETWORK",
+      "condition": {
+        "type": "nsc_trusts_user_certs"
+      }
     },
     {
       "id": "SIG_DEBUG_CERT",
       "title": "Geliştirici (debug) sertifikasıyla imzalanmış",
       "description": "Her geliştiricinin bilgisayarında otomatik oluşan test sertifikasıyla imzalanmış. Bu imza kimin yaptığını kanıtlamaz; başkası aynı adla farklı bir uygulama yayınlayabilir.",
       "advice": "Resmi bir yayın değildir. Uygulamayı geliştiricinin resmi kanalından (mağaza veya resmi site) edinin.",
-      "weight": 25, "evidenceType": "SIGNATURE", "category": "INTEGRITY",
-      "condition": {"type": "signature", "check": "debug_cert"}
+      "weight": 25,
+      "evidenceType": "SIGNATURE",
+      "category": "INTEGRITY",
+      "condition": {
+        "type": "signature",
+        "check": "debug_cert"
+      }
     },
     {
       "id": "SIG_PUBLIC_TEST_KEY",
       "title": "Herkese açık test anahtarıyla imzalanmış",
       "description": "Android'in kaynak kodunda yayınlanan, herkesin elinde olan test anahtarıyla imzalanmış. Kimliği hiçbir şekilde kanıtlamaz.",
       "advice": "Kurmayın; resmi kaynaktan edinin.",
-      "weight": 30, "evidenceType": "SIGNATURE", "category": "INTEGRITY",
-      "condition": {"type": "signature", "check": "public_test_key"}
+      "weight": 30,
+      "evidenceType": "SIGNATURE",
+      "category": "INTEGRITY",
+      "condition": {
+        "type": "signature",
+        "check": "public_test_key"
+      }
     },
     {
       "id": "SIG_NOT_VERIFIED",
       "title": "İmza doğrulanamadı",
       "description": "Dosyanın imzası bozuk veya dosya imzalandıktan sonra değiştirilmiş olabilir. Android böyle bir dosyayı genellikle kurmaz.",
       "advice": "Dosyayı kurmayın; yeniden ve resmi kaynaktan indirin.",
-      "weight": 40, "evidenceType": "SIGNATURE", "category": "INTEGRITY",
-      "condition": {"type": "signature", "check": "not_verified"}
+      "weight": 40,
+      "evidenceType": "SIGNATURE",
+      "category": "INTEGRITY",
+      "condition": {
+        "type": "signature",
+        "check": "not_verified"
+      }
     },
     {
       "id": "SIG_NONE",
       "title": "İmzasız dosya",
       "description": "Dosyada geçerli bir imza/sertifika bulunamadı. Kim tarafından hazırlandığı bilinemez.",
       "advice": "Kurmayın.",
-      "weight": 40, "evidenceType": "SIGNATURE", "category": "INTEGRITY",
-      "condition": {"type": "signature", "check": "no_certificate"}
+      "weight": 40,
+      "evidenceType": "SIGNATURE",
+      "category": "INTEGRITY",
+      "condition": {
+        "type": "signature",
+        "check": "no_certificate"
+      }
     },
     {
       "id": "SIG_V1_ONLY",
       "title": "Yalnızca eski tip (v1) imza kullanıyor",
       "description": "Eski imza şeması, bazı eski Android sürümlerinde dosyanın fark edilmeden değiştirilmesine açık olabilir. Güncel uygulamalar yeni şemaları da kullanır.",
       "advice": "Uygulama uzun süredir güncellenmemiş olabilir; güncel sürümünü arayın.",
-      "weight": 8, "evidenceType": "SIGNATURE", "category": "INTEGRITY",
-      "condition": {"type": "signature", "check": "v1_only"}
+      "weight": 8,
+      "evidenceType": "SIGNATURE",
+      "category": "INTEGRITY",
+      "condition": {
+        "type": "signature",
+        "check": "v1_only"
+      }
     },
     {
       "id": "SIG_WEAK_KEY",
       "title": "Zayıf imza anahtarı",
       "description": "İmza anahtarı günümüz ölçülerine göre kısa; taklit edilmesi teorik olarak kolaylaşır.",
       "advice": "Bilgi amaçlıdır; diğer bulgularla değerlendirin.",
-      "weight": 6, "evidenceType": "SIGNATURE", "category": "INTEGRITY",
-      "condition": {"type": "signature", "check": "weak_key"}
+      "weight": 6,
+      "evidenceType": "SIGNATURE",
+      "category": "INTEGRITY",
+      "condition": {
+        "type": "signature",
+        "check": "weak_key"
+      }
     },
     {
       "id": "SDK_TARGET_VERY_OLD",
       "title": "Çok eski Android sürümünü hedefliyor (izinleri sormadan alır)",
       "description": "Android 6 öncesini hedefleyen uygulamalar kurulumda tüm izinleri baştan alır; izinleri tek tek reddetmeniz zorlaşır.",
       "advice": "Güncel bir alternatif arayın.",
-      "weight": 15, "evidenceType": "MANIFEST", "category": "INTEGRITY",
-      "condition": {"type": "target_sdk_range", "min": 0, "max": 23}
+      "weight": 15,
+      "evidenceType": "MANIFEST",
+      "category": "INTEGRITY",
+      "condition": {
+        "type": "target_sdk_range",
+        "min": 0,
+        "max": 23
+      }
     },
     {
       "id": "SDK_TARGET_OLD",
       "title": "Eski Android sürümünü hedefliyor",
       "description": "Eski sürümü hedefleyen uygulamalar Android'in yeni güvenlik kısıtlamalarından kaçınabilir. Mağaza dışı dağıtılan uygulamalarda sık görülür.",
       "advice": "Uygulamanın güncel bir sürümü olup olmadığını kontrol edin.",
-      "weight": 6, "evidenceType": "MANIFEST", "category": "INTEGRITY",
-      "condition": {"type": "target_sdk_range", "min": 23, "max": 30}
+      "weight": 6,
+      "evidenceType": "MANIFEST",
+      "category": "INTEGRITY",
+      "condition": {
+        "type": "target_sdk_range",
+        "min": 23,
+        "max": 30
+      }
     },
     {
       "id": "EXP_UNPROTECTED",
       "title": "Diğer uygulamaların erişebildiği korumasız bileşenler var",
       "description": "Bazı servisler, alıcılar veya veri sağlayıcılar telefondaki her uygulamaya açık ve izinle korunmuyor. Başka bir uygulama bunları tetikleyebilir veya veriye ulaşabilir.",
       "advice": "Tek başına düşük-orta risktir; geliştiricinin özensizliğine işaret edebilir.",
-      "weight": 6, "evidenceType": "COMPONENT", "category": "EXPOSURE",
-      "condition": {"type": "exported_unprotected", "kinds": ["SERVICE", "RECEIVER", "PROVIDER"]}
+      "weight": 6,
+      "evidenceType": "COMPONENT",
+      "category": "EXPOSURE",
+      "condition": {
+        "type": "exported_unprotected",
+        "kinds": [
+          "SERVICE",
+          "RECEIVER",
+          "PROVIDER"
+        ]
+      }
     },
     {
       "id": "BLIND_EMBEDDED",
       "title": "İçinde gömülü başka uygulama veya kod dosyası var",
       "description": "APK'nin içinde ayrı bir APK, DEX veya JAR dosyası taşınıyor. Bunlar sonradan çalıştırılabilir; içerikleri bu raporda ayrıca incelenmez.",
       "advice": "Statik analizin göremediği bir alan; uygulamaya ekstra dikkatle yaklaşın.",
-      "weight": 12, "evidenceType": "STRING", "category": "BLIND_SPOT",
-      "condition": {"type": "embedded_packages"}
+      "weight": 12,
+      "evidenceType": "STRING",
+      "category": "BLIND_SPOT",
+      "condition": {
+        "type": "embedded_packages"
+      }
     }
   ]
 }

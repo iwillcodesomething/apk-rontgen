@@ -11,12 +11,17 @@
     <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"
         tools:ignore="QueryAllPackagesPermission" />
 
+    <!-- V6: yalıtılmış alandaki bir uygulamayı kaldırma onay ekranını açmak için (normal izin). -->
+    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
+
     <!-- QUERY_ALL_PACKAGES olmadan da (Play çeşidi için) başlatıcıda görünen uygulamalar listelenebilsin. -->
     <queries>
         <intent>
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LAUNCHER" />
         </intent>
+        <!-- Samsung Güvenli Klasör varsa alternatif olarak göstermek için. -->
+        <package android:name="com.samsung.knox.securefolder" />
     </queries>
 
     <application
@@ -62,5 +67,57 @@
                 <data android:mimeType="application/vnd.android.package-archive" />
             </intent-filter>
         </activity-alias>
+
+        <!-- V6: yalıtılmış alan (iş profili). Yönetici yetkisi yalnızca APK Röntgen'in kurduğu profilin içinde geçerlidir. -->
+        <receiver
+            android:name=".isolation.AdminReceiver"
+            android:exported="true"
+            android:permission="android.permission.BIND_DEVICE_ADMIN">
+            <meta-data android:name="android.app.device_admin" android:resource="@xml/device_admin" />
+            <intent-filter>
+                <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
+                <action android:name="android.app.action.PROFILE_PROVISIONING_COMPLETE" />
+            </intent-filter>
+        </receiver>
+        <activity
+            android:name=".isolation.GetProvisioningModeActivity"
+            android:exported="true"
+            android:permission="android.permission.BIND_DEVICE_ADMIN"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.app.action.GET_PROVISIONING_MODE" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".isolation.PolicyComplianceActivity"
+            android:exported="true"
+            android:permission="android.permission.BIND_DEVICE_ADMIN"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.app.action.ADMIN_POLICY_COMPLIANCE" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+        <!-- Kişisel profilden yalıtılmış alana APK aktarımı (yalnızca profil içindeki kopya tarafından işlenir). -->
+        <activity
+            android:name=".isolation.ReceiveApkActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.apkrontgen.app.action.YALITIM_APK_AL" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="application/vnd.android.package-archive" />
+            </intent-filter>
+        </activity>
+        <receiver
+            android:name=".isolation.InstallResultReceiver"
+            android:exported="false" />
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.yalitim"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/file_paths" />
+        </provider>
     </application>
 </manifest>

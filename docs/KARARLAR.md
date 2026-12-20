@@ -124,6 +124,42 @@ Tarihli kararlar ve gerekçeleri. Lisans/yayın etkili veya geri alınamaz karar
 - Toplu tarama uygulama açıkken sırayla (coroutine) yapılır, "Durdur" ile kesilebilir. Arka planda (WorkManager) tarama ve
   bildirim V7'deki güncelleme takibiyle birlikte ele alınacak. Raporlar yalnızca bellekte tutulur (tarama geçmişi V7).
 
+## 2026-12-20 — V6: izolasyon ve dağıtım çeşitleri (Ekrem'in kararı: seçenek 1)
+- Play politikası REQUEST_INSTALL_PACKAGES iznini yalnızca asıl işi uygulama kurmak olan uygulamalara veriyor (tarayıcı, ek destekli
+  iletişim, dosya yönetimi/aktarımı, kurumsal cihaz yönetimi, yedekleme, telefon taşıma). Güvenlik tarayıcısı bu listede değil.
+- **Karar (Ekrem, 2026-12-20): iki çeşit.** `github`: tam izolasyon, yalıtılmış alana tek dokunuşla kurma (REQUEST_INSTALL_PACKAGES,
+  `app/src/github/AndroidManifest.xml`). `play`: aynı analiz ve yalıtılmış alan; APK yalıtılmış alanın İndirilenler'ine aktarılır,
+  kurulum oradaki Dosyalar uygulamasıyla adım adım yapılır. CI, Play APK'sinde bu iznin olmadığını denetler.
+- Sabit indirme linki (`releases/latest/download/apk-rontgen.apk`) GitHub çeşidini verir; Play çeşidi aynı sürümün
+  `apk-rontgen-<sürüm>-play-test.apk` dosyasıdır. İki çeşit aynı paket adını kullanır (aynı anda kurulamaz).
+- Yalıtılmış alan = Android iş profili; APK Röntgen yalnızca o profilin profil sahibi olur. Shelter (GPL-3.0) kodu kullanılmadı;
+  her şey Android belgelerine göre yazıldı (GPL kararı gerekmedi).
+  - Kurulum: `ACTION_PROVISION_MANAGED_PROFILE` + Android 12+ için `GET_PROVISIONING_MODE` / `ADMIN_POLICY_COMPLIANCE` ekranları.
+    Sistem uygulamaları (Dosyalar, tarayıcı) profilde açık bırakılır.
+  - Aktarım: kişisel taraftaki kopya APK'yi geçici olarak FileProvider ile paylaşır; profilin içindeki kopya çapraz profil niyet
+    filtresiyle alır (yalnızca bu eylem, yalnızca ana profilden profile).
+  - Yönetim profil içinden: dondur/çöz (`setApplicationHidden`), kaldır (sistem onay ekranı; REQUEST_DELETE_PACKAGES, normal izin),
+    tamamen sil (profil sahibi `wipeData`: yalnızca profili siler).
+  - Samsung Güvenli Klasör varsa alternatif olarak açma ve adım adım yönlendirme.
+- Sınır (kullanıcıya da yazılıyor): yalıtılmış alan aynı telefonu ve internet bağlantısını kullanır; içindeki uygulama o alanda izin
+  isteyebilir. Sanal makine kadar kapalı değildir.
+- Bu ortamda emülatör yok; akış Galaxy S25+ üzerinde `docs/S25-DENEME.md` ile denenecek.
+
+## 2026-12-20 — V6: kural ve model düzeltmeleri (kendi taramamızdan çıkan yanlış alarmlar)
+APK Röntgen kendini tarayınca GitHub çeşidi 89, Play 77 ("çok yüksek") çıkıyordu. Kendimizi paket adıyla dışlamadık; kuralları
+genel olarak doğru hale getirdik:
+- **Cihaz yöneticisi ayrımı:** device_admin XML'i okunuyor (`deviceAdmins`, fikstür şeması 3). Kişisel alanda yetki isteyen klasik
+  yönetici (`COMP_DEVICE_ADMIN`, 35) ile yalnızca kendi iş profilini kuran ve yetki istemeyen yönetici (`COMP_PROFILE_OWNER`, 6)
+  ayrıldı. Profil sahibinin kilitleme/silme komutları yalnızca o profili etkiler; `CODE_DEVICE_LOCK_WIPE` artık klasik yönetici şartı arar.
+- **Uzaktan kurdurma:** `CODE_REMOTE_INSTALL` artık INTERNET iznini de şart koşar (internetsiz uygulama bir şey indiremez).
+- **REQUEST_INSTALL_PACKAGES tek başına 25 → 18:** izin tek başına yalnızca sistemin onay ekranını açtırır; asıl tehlike indirme +
+  kurma zincirindedir ve o zincir ayrı kuralla (35) + birleşimlerle puanlanır.
+- **Puan modeli 1.1 — önem sınırı:** birleşim/alt sınır yoksa, genel seviye en ağır bulgunun seviyesini ancak yeterli birikimle aşar
+  (en ağır bulgu düşükse 4+, ortaysa 3+, yüksekse 2+ bulgu gerekir; aksi halde puan 19 / 49 / 74 ile sınırlanır).
+  Gerekçe: yalnızca "düşük" bulgular gösterilen bir raporun "orta risk" demesi kullanıcıya çelişkili geliyordu.
+- Sonuç: GitHub çeşidi 49 (orta: kurma izni, kaldırma izni, tüm uygulamaları görme, iş profili), Play çeşidi 19 (düşük).
+  Sentetik riskli/tehlikeli örnekler değişmedi (95 / 98).
+
 ## Lisans envanteri
 | Bileşen | Sürüm | Lisans | Nerede | Not |
 |---|---|---|---|---|

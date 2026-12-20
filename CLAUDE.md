@@ -25,8 +25,9 @@ Asıl görev tanımı: `docs/GOREV.md` (Ekrem'in istemi).
 VN → `0.N.k` (`gradle.properties` → `apkRontgen.versionName`). versionCode = ana*10000 + N*100 + k.
 
 ## Komutlar
-- `./gradlew test assembleRelease` — testler + test imzalı APK (`app/build/outputs/apk/release/`).
-- `tools/izin-kontrol.sh <apk>` — yasak izin denetimi.
+- `./gradlew test assembleGithubRelease assemblePlayRelease` — testler + test imzalı APK'ler (`app/build/outputs/apk/<çeşit>/release/`).
+  Çeşitler: `github` (tam izolasyon) ve `play` (kısıtlı izin yok). Bkz. KARARLAR.md.
+- `tools/izin-kontrol.sh <apk> [play]` — yasak izin denetimi (play: kurma izni de yasak).
 
 ## Dil
 Kod tanımlayıcıları İngilizce, kullanıcıya görünen metinler ve belgeler Türkçe.
