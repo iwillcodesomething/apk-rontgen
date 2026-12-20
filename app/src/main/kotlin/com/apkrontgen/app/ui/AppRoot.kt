@@ -14,6 +14,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.apkrontgen.app.analysis.AnalysisState
 import com.apkrontgen.app.analysis.AnalysisViewModel
 import com.apkrontgen.app.analysis.BatchViewModel
+import com.apkrontgen.app.flavor.Flavor
 
 enum class Screen { Home, Batch, Isolation, Licenses, About }
 
@@ -40,18 +41,28 @@ fun AppRoot(vm: AnalysisViewModel = viewModel(), batch: BatchViewModel = viewMod
     }
 
     var isolateMessage by remember { mutableStateOf<String?>(null) }
+    var safeCopy by rememberSaveable { mutableStateOf(false) }
     val done = state as? AnalysisState.Done
     if (done != null) {
+        val source = done.source
+        if (safeCopy && source != null && Flavor.SAFE_COPY_AVAILABLE) {
+            BackHandler { safeCopy = false }
+            Flavor.SafeCopyScreen(done.report, source, onBack = { safeCopy = false })
+            return
+        }
         BackHandler { isolateMessage = null; vm.reset() }
         ReportScreen(
             done.report,
             onBack = { isolateMessage = null; vm.reset() },
             onPickAnother = { isolateMessage = null; vm.reset(); picker.launch(APK_MIME_TYPES) },
-            onIsolate = if (done.source != null) ({ vm.sendToIsolation { isolateMessage = it } }) else null,
+            onIsolate = if (source != null) ({ deny -> vm.sendToIsolation(deny) { isolateMessage = it } }) else null,
             isolateMessage = isolateMessage,
+            onSafeCopy = if (source != null && Flavor.SAFE_COPY_AVAILABLE) ({ safeCopy = true }) else null,
+            showSafeCopy = source != null,
         )
         return
     }
+    safeCopy = false
 
     BackHandler(enabled = screen != Screen.Home) {
         if (screen == Screen.Batch) batch.close()

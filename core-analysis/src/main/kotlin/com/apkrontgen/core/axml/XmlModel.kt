@@ -21,6 +21,8 @@ data class XmlAttr(
     val rawValue: String?,
     val dataType: Int,
     val data: Int,
+    /** String havuzundaki özgün ad (yeniden yazarken korunur; çözülmüş addan farklı olabilir). */
+    val poolName: String? = null,
 ) {
     val isAndroid: Boolean get() = resourceId ushr 24 == 0x01 || namespace == AndroidAttrs.NS
 
@@ -51,11 +53,14 @@ data class XmlAttr(
 data class XmlElement(
     val namespace: String?,
     val name: String,
-    val attributes: List<XmlAttr>,
+    var attributes: List<XmlAttr>,
     val children: MutableList<XmlElement> = mutableListOf(),
 ) {
     /** Eleman içindeki metin (AXML CDATA chunk'ı), ör. <domain>ornek.com</domain>. */
     var text: String? = null
+
+    /** Kaynak satır numarası (yeniden yazarken korunur). */
+    var line: Int = 0
 
     /** android: özniteliği, önce kaynak kimliğiyle, bulunamazsa adla. */
     fun androidAttr(id: Int, name: String): XmlAttr? =
@@ -87,3 +92,6 @@ data class XmlElement(
 
     private fun escape(s: String) = s.replace("&", "&amp;").replace("\"", "&quot;").replace("<", "&lt;").replace(">", "&gt;")
 }
+
+/** Ayrıştırılmış AXML belgesi: kök + ad alanı bildirimleri (önek → URI). */
+data class AxmlDocument(val root: XmlElement, val namespaces: List<Pair<String, String>>)

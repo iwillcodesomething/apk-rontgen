@@ -97,6 +97,8 @@ base.archivesName.set("apk-rontgen-$appVersionName")
 
 dependencies {
     implementation(project(":rules"))
+    // Temizlenmiş kopya (V7 Katman 2) yalnızca GitHub sürümünde: Play sürümü bu kodu hiç içermez.
+    "githubImplementation"(project(":cleaner"))
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)

@@ -13,4 +13,4 @@ dependencyResolutionManagement {
     }
 }
 rootProject.name = "apk-rontgen"
-include(":core-analysis", ":rules", ":app")
+include(":core-analysis", ":rules", ":cleaner", ":app")

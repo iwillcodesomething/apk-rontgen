@@ -15,8 +15,12 @@ object AxmlParser {
     private const val RES_XML_START_ELEMENT = 0x0102
     private const val RES_XML_END_ELEMENT = 0x0103
     private const val RES_XML_CDATA = 0x0104
+    private const val RES_XML_START_NAMESPACE = 0x0100
 
-    fun parse(bytes: ByteArray): XmlElement {
+    fun parse(bytes: ByteArray): XmlElement = parseDocument(bytes).root
+
+    /** Kök eleman + ad alanı bildirimleri (yeniden yazmak için gerekir). */
+    fun parseDocument(bytes: ByteArray): AxmlDocument {
         val r = LeReader(bytes)
         if (r.size < 8) throw MalformedDataException("AXML çok kısa")
         val type = r.u16(0)
@@ -27,6 +31,7 @@ object AxmlParser {
         var resMap = IntArray(0)
         val stack = ArrayDeque<XmlElement>()
         var root: XmlElement? = null
+        val namespaces = mutableListOf<Pair<String, String>>()
 
         while (off + 8 <= r.size) {
             val chunkType = r.u16(off)
@@ -43,8 +48,14 @@ object AxmlParser {
                     val n = (chunkSize - headerSize) / 4
                     resMap = IntArray(n.coerceAtLeast(0)) { r.i32(off + headerSize + it * 4) }
                 }
+                RES_XML_START_NAMESPACE -> {
+                    val prefix = str(pool, r.i32(off + headerSize)) ?: ""
+                    val uri = str(pool, r.i32(off + headerSize + 4)) ?: ""
+                    if (uri.isNotEmpty() && namespaces.none { it.second == uri }) namespaces += prefix to uri
+                }
                 RES_XML_START_ELEMENT -> {
                     val el = readStartElement(r, off, headerSize, pool, resMap)
+                    el.line = r.i32(off + 8)
                     if (stack.isEmpty()) {
                         if (root == null) root = el
                     } else stack.last().children.add(el)
@@ -59,7 +70,7 @@ object AxmlParser {
             }
             off += chunkSize
         }
-        return root ?: throw MalformedDataException("AXML'de kök eleman yok")
+        return AxmlDocument(root ?: throw MalformedDataException("AXML'de kök eleman yok"), namespaces)
     }
 
     private fun readStartElement(r: LeReader, off: Int, headerSize: Int, pool: StringPool?, resMap: IntArray): XmlElement {
@@ -76,12 +87,13 @@ object AxmlParser {
             val aNs = str(pool, r.i32(a))
             val nameIdx = r.i32(a + 4)
             val resId = if (nameIdx in resMap.indices) resMap[nameIdx] else 0
-            val aName = AndroidAttrs.names[resId] ?: str(pool, nameIdx) ?: (if (resId != 0) "attr_0x%08x".format(resId) else "?")
+            val poolName = str(pool, nameIdx)
+            val aName = AndroidAttrs.names[resId] ?: poolName ?: (if (resId != 0) "attr_0x%08x".format(resId) else "?")
             val raw = str(pool, r.i32(a + 8))
             val dataType = r.u8(a + 15)
             val data = r.i32(a + 16)
             val rawValue = raw ?: if (dataType == ResType.STRING) str(pool, data) else null
-            attrs += XmlAttr(aNs, aName, resId, rawValue, dataType, data)
+            attrs += XmlAttr(aNs, aName, resId, rawValue, dataType, data, poolName)
         }
         return XmlElement(ns, name, attrs)
     }

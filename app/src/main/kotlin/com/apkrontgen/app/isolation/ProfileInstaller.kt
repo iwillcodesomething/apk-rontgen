@@ -8,6 +8,7 @@ import android.content.pm.PackageInstaller
 import android.net.Uri
 import android.os.Build
 import android.widget.Toast
+import com.apkrontgen.app.BuildConfig
 
 /**
  * Yalnızca GitHub sürümü (REQUEST_INSTALL_PACKAGES izni olan) ve yalnızca yalıtılmış alanın içinde kullanılır:
@@ -44,6 +45,10 @@ object ProfileInstaller {
 }
 
 class InstallResultReceiver : BroadcastReceiver() {
+    private fun restoreInstallBlock(ctx: Context) {
+        if (PermissionPolicy.installBlockWanted(ctx, BuildConfig.FULL_ISOLATION)) PermissionPolicy.setInstallBlocked(ctx, true, remember = false)
+    }
+
     override fun onReceive(context: Context, intent: Intent) {
         val title = intent.getStringExtra(Intent.EXTRA_TITLE) ?: "Uygulama"
         when (intent.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE)) {
@@ -53,9 +58,14 @@ class InstallResultReceiver : BroadcastReceiver() {
                 else @Suppress("DEPRECATION") intent.getParcelableExtra(Intent.EXTRA_INTENT)
                 confirm?.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)?.let { runCatching { context.startActivity(it) } }
             }
-            PackageInstaller.STATUS_SUCCESS ->
-                Toast.makeText(context, "$title yalıtılmış alana kuruldu.", Toast.LENGTH_LONG).show()
+            PackageInstaller.STATUS_SUCCESS -> {
+                val denied = PermissionPolicy.applyAll(context)
+                restoreInstallBlock(context)
+                val extra = if (denied > 0) " $denied izin bu alanda engellendi." else ""
+                Toast.makeText(context, "$title yalıtılmış alana kuruldu.$extra", Toast.LENGTH_LONG).show()
+            }
             else -> {
+                restoreInstallBlock(context)
                 val msg = intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE) ?: "bilinmeyen hata"
                 Toast.makeText(context, "$title kurulamadı: $msg", Toast.LENGTH_LONG).show()
             }

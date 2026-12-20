@@ -1,5 +1,6 @@
 package com.apkrontgen.app.isolation
 
+import com.apkrontgen.app.BuildConfig
 import android.app.admin.DevicePolicyManager
 import android.content.ActivityNotFoundException
 import android.content.ComponentName
@@ -67,6 +68,9 @@ object Isolation {
                 DevicePolicyManager.FLAG_PARENT_CAN_ACCESS_MANAGED,
             )
         }
+        // V7: GitHub sürümünde bu alandaki uygulamaların başka APK kurması varsayılan olarak kapalı
+        // (APK Röntgen kendi kurulumları sırasında geçici olarak açar).
+        if (PermissionPolicy.installBlockWanted(ctx, BuildConfig.FULL_ISOLATION)) PermissionPolicy.setInstallBlocked(ctx, true, remember = false)
         runCatching { dpm.setProfileEnabled(admin) }
     }
 
@@ -81,7 +85,13 @@ object Isolation {
      * APK'yi yalıtılmış alana aktarır: dosya geçici olarak paylaşılır, profil içindeki APK Röntgen onu alır.
      * Kurulum kullanıcının onayıyla profil içinde yapılır.
      */
-    fun sendApkToProfile(ctx: Context, source: File, displayName: String): Boolean {
+    fun sendApkToProfile(
+        ctx: Context,
+        source: File,
+        displayName: String,
+        packageName: String? = null,
+        denyPermissions: List<String> = emptyList(),
+    ): Boolean {
         val dir = File(ctx.cacheDir, "yalitim").apply { mkdirs() }
         dir.listFiles()?.forEach { it.delete() }
         val safeName = displayName.replace(Regex("[^A-Za-z0-9._-]"), "_").let { if (it.endsWith(".apk", true)) it else "$it.apk" }
@@ -92,6 +102,8 @@ object Isolation {
             .addCategory(Intent.CATEGORY_DEFAULT)
             .setDataAndType(uri, "application/vnd.android.package-archive")
             .putExtra(Intent.EXTRA_TITLE, displayName)
+            .putExtra(PermissionPolicy.EXTRA_PACKAGE, packageName)
+            .putExtra(PermissionPolicy.EXTRA_DENY, denyPermissions.toTypedArray())
             .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
         return try {
             ctx.startActivity(intent)

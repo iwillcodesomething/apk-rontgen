@@ -41,8 +41,11 @@ fun ReportScreen(
     report: Report,
     onBack: () -> Unit,
     onPickAnother: () -> Unit,
-    onIsolate: (() -> Unit)? = null,
+    onIsolate: ((List<String>) -> Unit)? = null,
     isolateMessage: String? = null,
+    /** Yalnızca GitHub sürümünde dolu; Play sürümünde kart bilgi notu olarak gösterilir. */
+    onSafeCopy: (() -> Unit)? = null,
+    showSafeCopy: Boolean = false,
 ) {
     val f = report.facts
     Scaffold(topBar = { BackTopBar("İnceleme raporu", onBack) }) { pad ->
@@ -72,21 +75,8 @@ fun ReportScreen(
             item { SignatureCard(report) }
             report.facts.code?.let { code -> item { CodeCard(code) } }
             item { PermissionsCard(report) }
-            if (onIsolate != null) item {
-                Card(Modifier.fillMaxWidth()) {
-                    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Text("Yalıtılmış alanda dene", style = MaterialTheme.typography.titleSmall)
-                        Text(
-                            "Kişisel alanınıza kurmak yerine bu APK'yi yalıtılmış alana gönderebilirsiniz. Oradaki uygulama kişisel verilerinizi göremez.",
-                            style = MaterialTheme.typography.bodySmall,
-                        )
-                        androidx.compose.material3.OutlinedButton(onClick = onIsolate, modifier = Modifier.fillMaxWidth()) {
-                            Text("Yalıtılmış alana gönder")
-                        }
-                        isolateMessage?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary) }
-                    }
-                }
-            }
+            if (onIsolate != null) item { IsolationCard(report, onIsolate, isolateMessage) }
+            if (showSafeCopy) item { SafeCopyEntryCard(onSafeCopy) }
             item {
                 Button(onClick = onPickAnother, modifier = Modifier.fillMaxWidth().padding(vertical = 16.dp)) {
                     Text("Başka bir APK incele")

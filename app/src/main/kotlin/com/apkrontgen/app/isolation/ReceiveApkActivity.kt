@@ -49,12 +49,18 @@ class ReceiveApkActivity : ComponentActivity() {
     private var apkUri: Uri? = null
     private var apkTitle: String = "uygulama.apk"
     private var inside = false
+    private var denyList: List<String> = emptyList()
+    private var liftedInstallBlock = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         inside = Isolation.isInsideIsolatedProfile(this)
         apkUri = intent?.data
         apkTitle = intent?.getStringExtra(Intent.EXTRA_TITLE) ?: "uygulama.apk"
+        val pkg = intent?.getStringExtra(PermissionPolicy.EXTRA_PACKAGE)
+        denyList = intent?.getStringArrayExtra(PermissionPolicy.EXTRA_DENY)?.toList().orEmpty()
+        // Katman 1: kurulunca uygulanacak izin engellerini bu alanda sakla (APK değişmez).
+        if (inside && pkg != null && denyList.isNotEmpty()) PermissionPolicy.savePending(this, pkg, denyList)
         when {
             !inside || apkUri == null -> status = "Bu ekran yalnızca APK Röntgen'in yalıtılmış alanında çalışır."
             BuildConfig.FULL_ISOLATION -> status =
@@ -70,6 +76,11 @@ class ReceiveApkActivity : ComponentActivity() {
                     ) {
                         Text("Yalıtılmış alana kurulum", style = MaterialTheme.typography.headlineSmall)
                         Text(status ?: "Dosya alınıyor…", style = MaterialTheme.typography.bodyLarge)
+                        if (inside && denyList.isNotEmpty()) Text(
+                            "Kurulunca bu alanda engellenecek izinler: " + denyList.joinToString { PermissionPolicy.label(it) } +
+                                ". Uygulama ilk açılışta bu izinleri isterse vermeyin; APK Röntgen bunları kalıcı olarak kapatır.",
+                            style = MaterialTheme.typography.bodyMedium,
+                        )
                         if (BuildConfig.FULL_ISOLATION && inside && apkUri != null && !saved) {
                             Button(onClick = { installNow() }, enabled = !installing, modifier = Modifier.fillMaxWidth()) {
                                 Text("Yalıtılmış alana kur")
@@ -84,6 +95,7 @@ class ReceiveApkActivity : ComponentActivity() {
                             Text("1. Aşağıdaki düğmeyle bu alanın İndirilenler klasörünü açın (simgesinde çanta işareti olan Dosyalar).")
                             Text("2. \"APK Röntgen\" klasöründeki APK'ye dokunun. Android ilk seferde \"bilinmeyen uygulamaları yükle\" izni isteyebilir; bu izin yalnızca yalıtılmış alandaki Dosyalar uygulaması içindir.")
                             Text("3. Android'in onay ekranında \"Yükle\"ye dokunun.")
+                            if (liftedInstallBlock) Text("4. Kurulum bitince bu ekrana dönüp \"Kapat\"a dokunun; başka uygulama kurma engeli yeniden açılır.")
                             Text(SCOPE_NOTE, style = MaterialTheme.typography.bodySmall)
                             Button(onClick = { openDownloads() }, modifier = Modifier.fillMaxWidth()) { Text("İndirilenler'i aç") }
                         }
@@ -94,8 +106,23 @@ class ReceiveApkActivity : ComponentActivity() {
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+        if (inside) PermissionPolicy.applyAll(this)
+    }
+
+    override fun onDestroy() {
+        // Elle kurulum için kaldırılan "başka uygulama kurma" engelini geri koy.
+        if (isFinishing && liftedInstallBlock && !installing) PermissionPolicy.setInstallBlocked(this, true, remember = false)
+        super.onDestroy()
+    }
+
     private fun saveForManualInstall() {
         val uri = apkUri ?: return
+        if (inside && PermissionPolicy.isInstallBlocked(this)) {
+            // Dosyalar uygulamasının kurabilmesi için engeli bu ekran açıkken geçici olarak kaldır.
+            liftedInstallBlock = PermissionPolicy.setInstallBlocked(this, false, remember = false)
+        }
         lifecycleScope.launch {
             val r = withContext(Dispatchers.IO) { runCatching { saveToDownloads(this@ReceiveApkActivity, uri, apkTitle) } }
             saved = r.isSuccess
@@ -108,6 +135,9 @@ class ReceiveApkActivity : ComponentActivity() {
 
     private fun installNow() {
         val uri = apkUri ?: return
+        // Alan genelindeki "başka uygulama kurma" engeli kurulum süresince kalkar; kurulum sonucu gelince
+        // (InstallResultReceiver) veya bu ekran kapanınca geri konur.
+        if (PermissionPolicy.isInstallBlocked(this)) liftedInstallBlock = PermissionPolicy.setInstallBlocked(this, false, remember = false)
         if (!ProfileInstaller.canInstall(this)) {
             status = "İlk kurulum için yalıtılmış alandaki APK Röntgen'e \"bilinmeyen uygulamaları yükle\" izni verin, " +
                 "sonra bu ekrana dönüp yeniden dokunun."

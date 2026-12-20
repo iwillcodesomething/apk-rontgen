@@ -15,6 +15,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -24,11 +25,13 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.apkrontgen.app.BuildConfig
 import com.apkrontgen.app.isolation.Isolation
+import com.apkrontgen.app.isolation.PermissionPolicy
 
 /** Yalıtılmış alan ekranı: kişisel profilde kurulum/açma, profilin içinde yönetim. */
 @Composable
@@ -128,7 +131,18 @@ private fun InsideProfile(modifier: Modifier) {
     var refresh by remember { mutableIntStateOf(0) }
     var apps by remember { mutableStateOf(emptyList<Isolation.IsolatedApp>()) }
     var confirmWipe by remember { mutableStateOf(false) }
-    LaunchedEffect(refresh) { apps = Isolation.listIsolatedApps(ctx) }
+    var installBlocked by remember { mutableStateOf(false) }
+    var autoDeny by remember { mutableStateOf(false) }
+    var expanded by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(refresh) {
+        // Bekleyen izin engellerini kurulu uygulamalara uygula; kurulum engeli tercihini geri koy.
+        PermissionPolicy.applyAll(ctx)
+        if (PermissionPolicy.installBlockWanted(ctx, BuildConfig.FULL_ISOLATION) && !PermissionPolicy.isInstallBlocked(ctx))
+            PermissionPolicy.setInstallBlocked(ctx, true, remember = false)
+        installBlocked = PermissionPolicy.isInstallBlocked(ctx)
+        autoDeny = PermissionPolicy.isAutoDeny(ctx)
+        apps = Isolation.listIsolatedApps(ctx)
+    }
     LazyColumn(modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         item {
             Text(
@@ -136,6 +150,24 @@ private fun InsideProfile(modifier: Modifier) {
                     "verileri silinmez, istediğiniz zaman çözebilirsiniz.",
                 style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 8.dp),
             )
+        }
+        item {
+            Card(Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text("Alan geneli koruma", style = MaterialTheme.typography.titleSmall)
+                    SwitchRow(
+                        "Başka uygulama kurmayı engelle",
+                        "Buradaki uygulamalar internetten indirdikleri APK'leri kurduramaz. APK Röntgen kendi kurulumlarında geçici olarak açar." +
+                            if (!BuildConfig.FULL_ISOLATION) " Açıkken İndirilenler'den elle kurulum için APK Röntgen'in aktarma ekranını kullanın." else "",
+                        installBlocked,
+                    ) { on -> if (PermissionPolicy.setInstallBlocked(ctx, on)) installBlocked = on }
+                    SwitchRow(
+                        "Yeni izin isteklerini otomatik reddet",
+                        "Buradaki hiçbir uygulamaya soru sorulmadan yeni izin verilmez. Kamera, konum gibi izinleri isteyen özellikler çalışmaz.",
+                        autoDeny,
+                    ) { on -> if (PermissionPolicy.setAutoDeny(ctx, on)) autoDeny = on }
+                }
+            }
         }
         if (apps.isEmpty()) item { Text("Yalıtılmış alanda henüz uygulama yok.", style = MaterialTheme.typography.bodyMedium) }
         items(apps, key = { it.packageName }) { app ->
@@ -152,7 +184,9 @@ private fun InsideProfile(modifier: Modifier) {
                             runCatching { ctx.startActivity(Isolation.uninstallIntent(app.packageName)) }
                             refresh++
                         }) { Text("Kaldır") }
+                        OutlinedButton(onClick = { expanded = if (expanded == app.packageName) null else app.packageName }) { Text("İzinler") }
                     }
+                    if (expanded == app.packageName) AppPermissions(app.packageName)
                 }
             }
         }
@@ -171,5 +205,36 @@ private fun InsideProfile(modifier: Modifier) {
             confirmButton = { TextButton(onClick = { confirmWipe = false; Isolation.removeIsolatedProfile(ctx) }) { Text("Sil") } },
             dismissButton = { TextButton(onClick = { confirmWipe = false }) { Text("Vazgeç") } },
         )
+    }
+}
+
+@Composable
+private fun AppPermissions(pkg: String) {
+    val ctx = LocalContext.current
+    val perms = remember(pkg) { PermissionPolicy.requestedRuntimePermissions(ctx, pkg) }
+    var tick by remember { mutableIntStateOf(0) }
+    Column(Modifier.padding(top = 8.dp)) {
+        if (perms.isEmpty()) Text("Bu uygulama engellenebilecek bir izin istemiyor.", style = MaterialTheme.typography.bodySmall)
+        perms.forEach { perm ->
+            val denied = remember(tick, perm) { PermissionPolicy.isDenied(ctx, pkg, perm) }
+            SwitchRow("Engelle: " + PermissionPolicy.label(perm), null, denied) { on ->
+                PermissionPolicy.toggle(ctx, pkg, perm, on); tick++
+            }
+        }
+        Text(
+            "Engellenen izin bu uygulamaya burada verilemez. Reklam kimliği ve internet gibi normal izinler bu yolla engellenemez.",
+            style = MaterialTheme.typography.labelSmall,
+        )
+    }
+}
+
+@Composable
+private fun SwitchRow(title: String, detail: String?, checked: Boolean, onChange: (Boolean) -> Unit) {
+    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+        Column(Modifier.weight(1f)) {
+            Text(title, style = MaterialTheme.typography.bodyMedium)
+            detail?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+        }
+        Switch(checked = checked, onCheckedChange = onChange)
     }
 }
