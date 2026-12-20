@@ -48,7 +48,13 @@ jobs:
         env:
           APK_RONTGEN_KEYSTORE_PASSWORD: ${{ secrets.APK_RONTGEN_KEYSTORE_PASSWORD }}
           APK_RONTGEN_KEY_ALIAS: ${{ secrets.APK_RONTGEN_KEY_ALIAS }}
-        run: ./gradlew --no-daemon test assembleGithubRelease assemblePlayRelease
+        # Maven Central zaman zaman "429 Too Many Requests" döndürüyor; geçici hatada iki kez daha dene.
+        run: |
+          for i in 1 2 3; do
+            ./gradlew --no-daemon test assembleGithubRelease assemblePlayRelease && exit 0
+            echo "Derleme başarısız (deneme $i); 60 sn sonra yeniden denenecek."; sleep 60
+          done
+          exit 1
 
       - name: İzin kontrolü (internet yok; Play sürümünde kurma izni yok)
         run: |
