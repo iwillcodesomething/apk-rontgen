@@ -1,0 +1,36 @@
+# Yanlış pozitif ölçümü (V10)
+
+**Son ölçüm:** 2026-12-20 · araç: `./gradlew :rules:measure --args="fixtures/sentetik fixtures/olcum --labels fixtures/olcum/etiketler.json"`
+
+## Küme ve sınırları
+- **Temiz küme (şu an 5 örnek):** sentetik temiz örnek + APK Röntgen'in kendi GitHub/Play derlemeleri (0.6.0, 0.9.0).
+  Popüler mağaza uygulamaları henüz yok: bu ortamdan F-Droid ve üçüncü taraf GitHub depolarına erişim kapalı.
+  Asıl temiz küme Ekrem'in telefonundan gelecek (aşağıda "Cihazdan ölçüm").
+- **Zararlı küme (şu an 1 örnek):** sentetik tehlikeli örnek. Pulsar TV fikstürü gelince "riskli" kümeye eklenecek.
+  Gerçek zararlı örnek kümeleri (AndroZoo, MalwareBazaar vb.) hesap/izin gerektiriyor ve ikili dosyaları repoya giremez;
+  kullanılıp kullanılmayacağı Ekrem'in kararı (KARARLAR.md).
+- Bu küme kabul ölçütlerini sağlıyor ama **istatistiksel olarak anlamlı değil**; ağırlık değişikliği yapılmadı.
+
+## Cihazdan ölçüm (Ekrem)
+1. APK Röntgen > "Kurulu uygulamaları tara" > "Hepsini tara".
+2. Aynı ekranda "Ölçüm için dışa aktar" > dosyayı bu kanala gönderin.
+3. Dosyada uygulama adları, sürümleri, izinleri ve bulgular var; kişisel veri yok. Play Store'dan veya sistemle gelen
+   uygulamalar "temiz" kabul edilir. Dosya repoya girmez; yalnızca bu tablodaki özet satırlar ve oranlar yazılır.
+4. Ölçüm: `./gradlew :rules:measure --args="<dosya.jsonl> fixtures/sentetik fixtures/olcum --labels fixtures/olcum/etiketler.json"`;
+   aday bir puan modeli `--model aday.json` ile aynı küme üzerinde karşılaştırılır.
+
+## Mevcut model (1.1, kurallar 0.7.0)
+
+| Örnek | Kaynak | Beklenen | Puan | Seviye | En çok katkı |
+|---|---|---|---|---|---|
+| apk-rontgen-0.6.0-github | fikstür | CLEAN | 49 | MEDIUM | PERM_INSTALL_PACKAGES (18), PERM_QUERY_ALL_PACKAGES (8), COMP_PROFILE_OWNER (6) |
+| apk-rontgen-0.9.0-github | fikstür | CLEAN | 49 | MEDIUM | PERM_INSTALL_PACKAGES (18), PERM_QUERY_ALL_PACKAGES (8), COMP_PROFILE_OWNER (6) |
+| apk-rontgen-0.9.0-play | fikstür | CLEAN | 41 | MEDIUM | PERM_DELETE_PACKAGES (8), PERM_QUERY_ALL_PACKAGES (8), COMP_PROFILE_OWNER (6) |
+| apk-rontgen-0.6.0-play | fikstür | CLEAN | 19 | LOW | PERM_DELETE_PACKAGES (8), PERM_QUERY_ALL_PACKAGES (8), COMP_PROFILE_OWNER (6) |
+| temiz | fikstür | CLEAN | 0 | LOW |  |
+| riskli | fikstür | RISKY | 95 | VERY_HIGH | CODE_REMOTE_INSTALL (35), MAN_DEBUGGABLE (25), WEB_JS_BRIDGE (18) |
+| tehlikeli | fikstür | MALICIOUS | 98 | VERY_HIGH | COMP_ACCESSIBILITY (40), PERM_SMS (35), CODE_DYNAMIC_LOADING (25) |
+
+- Temiz küme: 5 örnek, yüksek/çok yüksek oranı **%0.0** (hedef < %5)
+- Zararlı küme: 1 örnek, orta altı oranı **%0.0** (hedef < %10)
+- Temiz kümede en çok puan getiren kurallar: PERM_INSTALL_PACKAGES (36), PERM_QUERY_ALL_PACKAGES (32), PERM_DELETE_PACKAGES (24), COMP_PROFILE_OWNER (24), COMP_VPN_LOCAL (10), BLIND_NATIVE (8)

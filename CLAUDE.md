@@ -32,6 +32,7 @@ VN → `0.N.k` (`gradle.properties` → `apkRontgen.versionName`). versionCode =
 
 ## Dil
 Kod tanımlayıcıları İngilizce, kullanıcıya görünen metinler ve belgeler Türkçe.
+- `./gradlew :rules:measure --args="fixtures/sentetik fixtures/olcum --labels fixtures/olcum/etiketler.json"` — V10 yanlış pozitif ölçümü (cihaz dışa aktarımı .jsonl de alır).
 - `./gradlew :core-analysis:extractFixture --args="<apk> <klasör> <ad>"` — APK'den fikstür (ApkFacts JSON + manifest XML).
 - `./gradlew :rules:report --args="<apk|facts.json>"` — konsol raporu.
 - `tools/fixtures/olustur.sh` — sentetik test APK'lerini yeniden üretir (ANDROID_HOME gerekir).

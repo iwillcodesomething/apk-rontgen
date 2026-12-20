@@ -83,6 +83,18 @@ fun BatchScreen(vm: BatchViewModel, onOpenReport: (Report, android.net.Uri?) -> 
                                 Text(if (done == 0) t("Hepsini tara", "Scan all") else t("Kalanları tara", "Scan the rest"))
                             }
                         }
+                        // V10: yanlış alarm ölçümüne katkı (yalnızca kullanıcı paylaşırsa telefondan çıkar).
+                        if (!s.running && done > 0 && s.kind == BatchKind.INSTALLED) {
+                            val ctx = androidx.compose.ui.platform.LocalContext.current
+                            OutlinedButton(onClick = { vm.measurementShareIntent()?.let { runCatching { ctx.startActivity(it) } } }, modifier = Modifier.fillMaxWidth()) {
+                                Text(t("Ölçüm için dışa aktar", "Export for measurement"))
+                            }
+                            Text(
+                                t("Taranan uygulamaların adlarını, sürümlerini, izinlerini ve bulgularını içeren bir dosya hazırlar. Yalnızca siz paylaşırsanız telefondan çıkar; yanlış alarmları ölçmek ve puanı ayarlamak için kullanılır.",
+                                    "Prepares a file with the scanned apps' names, versions, permissions and findings. It only leaves the phone if you share it; it's used to measure false alarms and tune the score."),
+                                style = MaterialTheme.typography.bodySmall,
+                            )
+                        }
                     }
                 }
             }

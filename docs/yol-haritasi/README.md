@@ -12,7 +12,7 @@
 | V7 | 0.7.x | Ayıkla ve koru: alanda izin/internet engeli, temizlenmiş kopya (manifest + DEX), tablet | tamam (telefonda deneme bekleniyor) |
 | V8 | 0.8.x | Güncelleme farkı, tarama geçmişi | tamam (telefonda deneme bekleniyor) |
 | V9 | 0.9.x | Arayüz cilası, PDF/metin paylaşım, İngilizce | tamam (telefonda deneme bekleniyor) |
-| V10 | 0.10.x | Yanlış pozitif ölçümü ve ayarı | planlandı |
+| V10 | 0.10.x | Yanlış pozitif ölçümü ve ayarı | ölçüm aracı tamam; ayar cihaz verisini bekliyor |
 | V11 | 1.0.0 | Play Store hazırlığı, kalıcı yayın imzası | planlandı |
 
 ## Ortak kurallar (her sürüm)

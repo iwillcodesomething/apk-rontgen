@@ -33,3 +33,12 @@ tasks.register<JavaExec>("report") {
     mainClass.set("com.apkrontgen.rules.tools.ReportCliKt")
     jvmArgs("-Dfile.encoding=UTF-8", "-Dstdout.encoding=UTF-8")
 }
+
+tasks.register<JavaExec>("measure") {
+    group = "apk-rontgen"
+    description = "V10: fikstür ve cihaz dışa aktarımları üzerinde puan dağılımı / yanlış pozitif ölçümü."
+    classpath = sourceSets["main"].runtimeClasspath
+    mainClass.set("com.apkrontgen.rules.tools.MeasureCliKt")
+    jvmArgs("-Dfile.encoding=UTF-8", "-Dstdout.encoding=UTF-8")
+    workingDir = rootProject.projectDir
+}

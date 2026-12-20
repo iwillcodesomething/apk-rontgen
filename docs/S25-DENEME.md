@@ -1,18 +1,18 @@
-# Galaxy S25+ ve Tab S10+ deneme listesi (V9 / 0.9.0)
+# Galaxy S25+ ve Tab S10+ deneme listesi (V10 / 0.10.0)
 
 Bu liste, bu ortamda emülatör olmadığı için telefonda yapılacak denemeler içindir. Her adımın yanına ✓ / ✗ ve kısa not yazmanız yeterli.
 Sorun çıkan adımda ekran görüntüsü çok yardımcı olur.
 
 **Hangi APK?**
 - GitHub sürümü (tam izolasyon): https://github.com/iwillcodesomething/apk-rontgen/releases/latest/download/apk-rontgen.apk
-- Play sürümü (yönlendirmeli izolasyon): aynı sürümün sayfasındaki `apk-rontgen-0.9.0-play-test.apk`
+- Play sürümü (yönlendirmeli izolasyon): aynı sürümün sayfasındaki `apk-rontgen-0.10.0-play-test.apk`
 - İkisi aynı paket adını kullanır; birini denedikten sonra diğerine geçerken önce kaldırın.
 
 **Ön not:** Telefonda zaten bir iş profili (şirket hesabı, Shelter, Island vb.) varsa ikinci bir iş profili kurulamaz. Güvenli Klasör iş profili sayılmaz.
 
 ## A. Kurulum ve temel analiz (her iki sürüm)
 1. APK'yi indirip kurun (tarayıcıya bir kez "bilinmeyen uygulama yükleme" izni gerekir). Uygulama açılıyor mu?
-2. Ana ekranın altındaki sürüm "0.9.0" mı? Hakkında ve Lisanslar ekranları açılıyor mu?
+2. Ana ekranın altındaki sürüm "0.10.0" mı? Hakkında ve Lisanslar ekranları açılıyor mu?
 3. "APK dosyası seç ve incele" ile İndirilenler'den bir APK seçin. Rapor açılıyor mu? Üstte puan, altında "Ne yapmalısın?" var mı?
 4. Raporda "Puan nasıl hesaplandı?", takipçi bölümü, kod ve adresler, imza ve izin kartları açılıp kapanıyor mu?
 5. Dosyalarım'da bir APK'ye uzun basın > Paylaş > "APK Röntgen ile incele". Rapor doğrudan açılıyor mu?
@@ -86,6 +86,9 @@ Sorun çıkan adımda ekran görüntüsü çok yardımcı olur.
 48. Bir raporun üstündeki "PDF paylaş": paylaşım menüsü açılıyor mu? PDF'i WhatsApp'a veya Dosyalar'a kaydedip açın; bulgular, kanıtlar ve "Bu raporun sınırları" bölümü tam mı, sayfalar düzgün mü?
 49. "Metin paylaş" aynı içeriği düz metin olarak veriyor mu?
 50. Telefonun dilini geçici olarak İngilizce yapın (Ayarlar > Genel yönetim > Dil). APK Röntgen'i açıp bir APK inceleyin: ekranlar ve rapor İngilizce mi? Türkçe kalan bir yazı görürseniz ekran görüntüsü atın. Sonra dili Türkçe'ye geri alın.
+
+## L. V10: ölçüm katkısı (isteğe bağlı, 2 dakika)
+51. "Kurulu uygulamaları tara" > "Hepsini tara" bitince "Ölçüm için dışa aktar" > dosyayı kanala gönderin. Bu, puanın gerçek uygulamalarda yanlış alarm verip vermediğini ölçmek ve ayarlamak için kullanılır. Dosyada uygulama adları, sürümleri, izinleri ve bulgular var; kişisel veri yok, repoya girmez.
 
 ## Geri bildirim
 Sonuçları kanala yazmanız yeterli (ör. "10 ✗: kurulum ekranında 'kuruluş yöneticisi' hatası"). Kanala eklenen Pulsar TV APK'si repoya girmez; yalnızca zararsız fikstür çıkarılır.

@@ -230,6 +230,18 @@ genel olarak doğru hale getirdik:
   sürümleri Kotlin 2.4+ istiyor; bu, AGP 9 ve Gradle 9 geçişi gerektiriyor (DSL değişiklikleri). Geçiş V11'in ilk adımı;
   her sürüm kendi ara APK'siyle denenir.
 
+## 2026-12-20 — V10: ölçüm yöntemi
+- Bu ortamdan F-Droid ve üçüncü taraf GitHub depoları kapalı; popüler uygulama APK'leri indirilemedi. Temiz küme bu yüzden
+  şimdilik sentetik + APK Röntgen'in kendi derlemeleri; asıl veri Ekrem'in telefonundan "Ölçüm için dışa aktar" ile gelecek.
+- Cihaz dışa aktarımı: JSON Lines, satır başına tarama özeti + yükleyici paket + sistem uygulaması mı. Yalnızca kullanıcı
+  paylaşırsa telefondan çıkar. Play Store / Galaxy Store / sistem uygulamaları "temiz" kabul edilir (yaklaşık bir etiket;
+  mağazada zararlı uygulama da olabilir, bu ölçümde yanlış alarm oranını biraz kötümser gösterir).
+- Puan yeniden hesaplama: bulgu kimliklerinden; kural ağırlığı/kategorisi/önemi kural dosyasından. Böylece ağırlık değişikliği
+  APK'ler yeniden taranmadan karşılaştırılır. Sınır: değişen ağırlık yeni kural koşullarını (yeni bulguları) göstermez.
+- Ağırlık ayarı yapılmadı: 5 temiz + 1 zararlı örnekle ayar yapmak aşırı uydurma olur. Gerçek zararlı küme (AndroZoo,
+  MalwareBazaar gibi) hesap ve kullanım şartı gerektiriyor; kullanılırsa ikili dosyalar yalnızca yerel/geçici işlenir,
+  repoya yalnızca hash ve fikstür girer — **Ekrem'in kararı.**
+
 ## Lisans envanteri
 | Bileşen | Sürüm | Lisans | Nerede | Not |
 |---|---|---|---|---|

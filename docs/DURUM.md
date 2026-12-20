@@ -13,12 +13,13 @@
 - V7 (0.7.0): ayıkla ve koru — alanda izin/internet engeli ve alan politikaları, temizlenmiş kopya (manifest + derin DEX, yalnızca GitHub), uygulama içinden alan, tablet düzeni — dal `v7-temizleme`, taslak PR (taban: v6-izolasyon). Eski V7–V10 → V8–V11.
 - V8 (0.8.0): tarama geçmişi, sürüm farkı (imza değişimi en üstte), güncellenen kurulu uygulamalar, Geçmiş ekranı — dal `v8-gecmis`, taslak PR (taban: v7-temizleme).
 - V9 (0.9.0): İngilizce (sistem diline göre), raporu PDF/metin paylaşma — dal `v9-arayuz`, taslak PR (taban: v8-gecmis).
+- V10 (0.10.0): ölçüm aracı (`:rules:measure`), cihazdan "Ölçüm için dışa aktar", docs/olcum.md — dal `v10-olcum`, taslak PR (taban: v9-arayuz). Ağırlık ayarı Ekrem'in cihaz verisini bekliyor.
 - Ekrem: V6'ya kadar durmadan devam (2026-12-20). Durma noktaları: GPL kod kopyalama, V6 başı Play/REQUEST_INSTALL_PACKAGES kararı.
 
 ## Sıradaki adım
 - Ekrem'in Galaxy S25+ ve Tab S10+ denemesi: docs/S25-DENEME.md (alan, VPN ve temiz kopya yalnızca cihazda denenebilir).
 - V7 cihaz sonuçları gelince düzeltmeler ara sürüm olarak (0.7.x / 0.8.x).
-- V10: yanlış pozitif ölçümü. V11 (Play hazırlığı) öncesinde durulacak.
+- V11 (Play hazırlığı, 1.0.0) öncesinde duruldu: Ekrem'in onayı bekleniyor (araç zinciri geçişi, Play beyanları, kalıcı imza).
 
 ## Bekleyenler
 - Pulsar TV APK'si: Ekrem kanala ekleyecek. Gelince fikstür çıkarılacak (`fixtures/pulsartv/`), ikili repoya girmez.

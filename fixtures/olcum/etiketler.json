@@ -1,0 +1,9 @@
+{
+  "temiz": "CLEAN",
+  "riskli": "RISKY",
+  "tehlikeli": "MALICIOUS",
+  "apk-rontgen-0.6.0-github": "CLEAN",
+  "apk-rontgen-0.6.0-play": "CLEAN",
+  "apk-rontgen-0.9.0-github": "CLEAN",
+  "apk-rontgen-0.9.0-play": "CLEAN"
+}

@@ -97,6 +97,35 @@ class BatchViewModel(app: Application) : AndroidViewModel(app) {
         load(BatchKind.INSTALLED, t("Güncellenen uygulamalar", "Updated apps")) { listInstalled(true).filter { it.id.removePrefix("pkg:") in packages } }
     }
 
+    /**
+     * V10: tamamlanan taramaların özetini ölçüm için JSON Lines dosyası olarak hazırlar ve paylaşım menüsünü döndürür.
+     * Dosyada uygulama adları, sürümleri, izinleri ve bulgular vardır; kullanıcı paylaşmadıkça telefondan çıkmaz.
+     */
+    fun measurementShareIntent(): Intent? {
+        val ctx = getApplication<Application>()
+        val pm = ctx.packageManager
+        val lines = _state.value.items.mapNotNull { item ->
+            val r = reports[item.id] ?: return@mapNotNull null
+            val pkg = (item.source as? ItemSource.Installed)?.packageName
+            val installer = pkg?.let { p ->
+                runCatching {
+                    if (android.os.Build.VERSION.SDK_INT >= 30) pm.getInstallSourceInfo(p).installingPackageName
+                    else @Suppress("DEPRECATION") pm.getInstallerPackageName(p)
+                }.getOrNull()
+            }
+            val system = pkg?.let { p -> runCatching { pm.getApplicationInfo(p, 0).flags and ApplicationInfo.FLAG_SYSTEM != 0 }.getOrDefault(false) } ?: false
+            val rec = com.apkrontgen.rules.Measurement.DeviceRecord(com.apkrontgen.rules.ScanSummary.of(r, System.currentTimeMillis(), pkg != null), installer, system)
+            com.apkrontgen.rules.RuleJson.json.encodeToString(com.apkrontgen.rules.Measurement.DeviceRecord.serializer(), rec)
+        }
+        if (lines.isEmpty()) return null
+        val dir = File(ctx.cacheDir, "paylas").apply { mkdirs() }
+        val f = File(dir, "apk-rontgen-olcum-${System.currentTimeMillis()}.jsonl").apply { writeText(lines.joinToString("\n") + "\n") }
+        val uri = androidx.core.content.FileProvider.getUriForFile(ctx, "${ctx.packageName}.yalitim", f)
+        val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_STREAM, uri)
+            .putExtra(Intent.EXTRA_SUBJECT, f.nameWithoutExtension).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        return Intent.createChooser(send, t("Ölçüm dosyasını paylaş", "Share measurement file")).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+    }
+
     fun close() {
         job?.cancel()
         reports.clear()
