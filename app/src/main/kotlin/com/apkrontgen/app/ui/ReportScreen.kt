@@ -60,6 +60,7 @@ fun ReportScreen(report: Report, onBack: () -> Unit, onPickAnother: () -> Unit) 
                 )
             }
             items(report.findings, key = { it.ruleId }) { FindingCard(it) }
+            item { TrackersCard(report) }
             item { SignatureCard(report) }
             report.facts.code?.let { code -> item { CodeCard(code) } }
             item { PermissionsCard(report) }
@@ -177,6 +178,35 @@ private fun SignatureCard(report: Report) {
                         Text("SHA-256: ${c.sha256}", style = MaterialTheme.typography.labelSmall, fontFamily = FontFamily.Monospace)
                     }
                     s.errors.take(5).forEach { Text("Hata: $it", style = MaterialTheme.typography.labelSmall) }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun TrackersCard(report: Report) {
+    val list = report.trackers
+    var open by rememberSaveable { mutableStateOf(true) }
+    Card(Modifier.fillMaxWidth().clickable { open = !open }) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(
+                if (list.isEmpty()) "Bilinen takipçi bulunamadı" else "Bu uygulamada ${list.size} takipçi var",
+                style = MaterialTheme.typography.titleSmall,
+            )
+            if (list.isEmpty()) Text(
+                "Listemizdeki takip ve reklam bileşenlerinden hiçbiri görülmedi. Gizlenmiş kodda bulunamamış olabilir.",
+                style = MaterialTheme.typography.bodySmall,
+            )
+            AnimatedVisibility(open && list.isNotEmpty()) {
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    list.groupBy { it.category }.forEach { (cat, items) ->
+                        Text(com.apkrontgen.rules.TrackerCategories.labels[cat] ?: cat, style = MaterialTheme.typography.labelLarge)
+                        items.forEach { t ->
+                            Text("• ${t.name}", style = MaterialTheme.typography.bodyMedium)
+                            Text(t.matches.joinToString(), style = MaterialTheme.typography.labelSmall, fontFamily = FontFamily.Monospace)
+                        }
+                    }
                 }
             }
         }

@@ -78,6 +78,17 @@ Tarihli kararlar ve gerekçeleri. Lisans/yayın etkili veya geri alınamaz karar
   xmltv.php, stalker portal) kullanılır. `rules/data/rules/domains/kacak-yayin.json` listesi kaynak notuyla, incelenen örneklerden doldurulur.
 - Karartma (kısa sınıf adları) tek başına zararlı sayılmaz (ağırlık 3); bilinen paketleyiciler kör nokta uyarısıdır (ağırlık 15).
 
+## 2026-12-20 — V3: takipçi listesi
+- Exodus Privacy takipçi veritabanının lisansı ikincil kaynaklara göre ODbL 1.0 (içerik DbCL 1.0): atıf + türetilmiş veritabanını
+  ODbL ile paylaşma şartı var; uygulamaya gömmek bu şartlarla mümkün görünüyor.
+- Ancak exodus-privacy.eu.org ve reports.exodus-privacy.eu.org bu geliştirme ortamının ağ ayarlarında kapalı; birincil kaynaktan
+  lisans metni doğrulanamadı ve veri indirilemedi. Üçüncü taraf kopyaları kullanmadık.
+- Karar: kendi takipçi listemizi yazdık (`rules/data/rules/trackers/takipciler.json`, 60 SDK; paket önekleri + ağ alan adları,
+  SDK'ların herkese açık belgelerinden). Çevrimdışı, uygulama güncellemesiyle güncellenir.
+- İleride (V9 ölçümüyle birlikte): Exodus listesi ODbL atfıyla eklenebilir. Bunun için ya ağ izni ya da Ekrem'in dosyayı
+  sağlaması gerekir; o zaman Lisanslar ekranına ODbL atfı eklenir.
+- Reklam kimliği istemcisi paketi (`com.google.android.gms.ads.identifier`) AdMob sayılmaz; reklam kimliği ayrı kuralla raporlanır.
+
 ## Lisans envanteri
 | Bileşen | Sürüm | Lisans | Nerede | Not |
 |---|---|---|---|---|

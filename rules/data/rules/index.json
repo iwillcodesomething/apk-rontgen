@@ -1,12 +1,14 @@
 {
   "schemaVersion": 1,
-  "rulesVersion": "0.2.0",
+  "rulesVersion": "0.3.0",
   "files": [
     "v1-izinler.json",
     "v1-manifest-imza.json",
-    "v2-kod.json"
+    "v2-kod.json",
+    "v3-takipci.json"
   ],
   "domainLists": [
     "domains/kacak-yayin.json"
-  ]
+  ],
+  "trackers": "trackers/takipciler.json"
 }

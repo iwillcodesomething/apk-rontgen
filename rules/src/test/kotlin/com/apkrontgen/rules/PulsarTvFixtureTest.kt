@@ -36,6 +36,14 @@ class PulsarTvFixtureTest {
     }
 
     @Test
+    fun v3Trackers() {
+        assumeTrue("Pulsar TV fikstürü henüz yok", Fixtures.file(path).exists())
+        val trackers = Fixtures.ruleSet.engine.detectTrackers(Fixtures.load(path)).map { it.id }.toSet()
+        assertTrue("firebase_analytics" in trackers && "mixpanel" in trackers, "Pulsar TV takipçileri: $trackers")
+        assertTrue("PERM_AD_ID" in ids())
+    }
+
+    @Test
     fun v1MustNotFind() {
         val ids = ids()
         for (id in listOf("PERM_SMS", "PERM_CONTACTS", "PERM_LOCATION", "PERM_BACKGROUND_LOCATION", "COMP_ACCESSIBILITY", "CODE_DYNAMIC_LOADING", "CODE_SMS_SEND"))

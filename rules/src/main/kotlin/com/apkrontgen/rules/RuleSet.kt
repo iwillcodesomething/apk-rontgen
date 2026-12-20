@@ -15,8 +15,13 @@ data class DomainListFile(
 data class DomainEntry(val domain: String, val note: String? = null)
 
 /** index.json'daki tüm kural dosyalarını ve alan adı listelerini yükler. */
-class RuleSet(val version: String, val rules: List<Rule>, val domainLists: Map<String, DomainListFile> = emptyMap()) {
-    val engine: RuleEngine by lazy { RuleEngine(rules, domainLists) }
+class RuleSet(
+    val version: String,
+    val rules: List<Rule>,
+    val domainLists: Map<String, DomainListFile> = emptyMap(),
+    val trackerList: TrackerListFile? = null,
+) {
+    val engine: RuleEngine by lazy { RuleEngine(rules, domainLists, trackerList) }
 
     companion object {
         fun load(source: RuleSource): RuleSet {
@@ -30,7 +35,8 @@ class RuleSet(val version: String, val rules: List<Rule>, val domainLists: Map<S
                 val l = RuleJson.json.decodeFromString(DomainListFile.serializer(), source.open(name))
                 l.id to l
             }
-            return RuleSet(index.rulesVersion, rules, lists)
+            val trackers = index.trackers?.let { RuleJson.json.decodeFromString(TrackerListFile.serializer(), source.open(it)) }
+            return RuleSet(index.rulesVersion, rules, lists, trackers)
         }
     }
 }

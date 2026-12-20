@@ -5,7 +5,7 @@
 | V0 | 0.0.x | İskelet, modüller, CI, proje hafızası | tamam (PR #1) |
 | V1 | 0.1.x | Manifest + imza + izin analizi, ilk rapor ekranı | tamam |
 | V2 | 0.2.x | DEX taraması, tehlikeli API kalıpları, gömülü adresler | tamam |
-| V3 | 0.3.x | Takipçi/SDK tespiti (çevrimdışı imza listesi) | planlandı |
+| V3 | 0.3.x | Takipçi/SDK tespiti (çevrimdışı imza listesi) | tamam |
 | V4 | 0.4.x | Risk puanı modeli, sade Türkçe rapor, öneriler | planlandı |
 | V5 | 0.5.x | Paylaş menüsü, indirilenler (SAF), kurulu uygulamalar | planlandı |
 | V6 | 0.6.x | İzolasyon: iş profili, dondur/sil, Güvenli Klasör | planlandı |

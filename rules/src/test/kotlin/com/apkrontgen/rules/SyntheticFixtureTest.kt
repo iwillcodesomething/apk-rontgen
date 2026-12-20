@@ -38,6 +38,17 @@ class SyntheticFixtureTest {
     }
 
     @Test
+    fun riskliTrackers() {
+        val facts = Fixtures.load("sentetik/riskli.facts.json")
+        val trackers = Fixtures.ruleSet.engine.detectTrackers(facts).map { it.id }.toSet()
+        assertEquals(setOf("firebase_analytics", "mixpanel"), trackers)
+        // Reklam kimliği istemcisi (gms.ads.identifier) AdMob sayılmamalı.
+        assertTrue("admob" !in trackers)
+        val ids = Fixtures.findingIds(facts)
+        assertTrue("TRK_ANALYTICS" in ids && "TRK_AD_ID_CODE" in ids && "TRK_ADS" !in ids)
+    }
+
+    @Test
     fun tehlikeli() {
         val ids = Fixtures.findingIds(Fixtures.load("sentetik/tehlikeli.facts.json"))
         for (id in listOf(

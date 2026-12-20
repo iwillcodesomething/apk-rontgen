@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "rules": [
+    {
+      "id": "TRK_LOCATION_DATA",
+      "title": "Konum verisi toplayan bir şirketin bileşeni var",
+      "description": "Uygulamada, konum bilgisini toplayıp başka şirketlere satan veya pazarlama için işleyen firmaların yazılım bileşenleri bulundu.",
+      "advice": "Konum iznini vermeyin; zorunlu değilse uygulamayı kurmayın.",
+      "weight": 20, "evidenceType": "TRACKER", "category": "TRACKING",
+      "condition": {"type": "tracker_category", "categories": ["location"]}
+    },
+    {
+      "id": "TRK_ADS",
+      "title": "Reklam ağlarına bağlı",
+      "description": "Uygulama reklam şirketlerinin bileşenlerini içeriyor. Bu bileşenler cihaz bilgisi, reklam kimliği ve kullanım alışkanlıkları gibi verileri reklam şirketlerine gönderir.",
+      "advice": "Ayarlar > Gizlilik > Reklamlar bölümünden reklam kimliğinizi silin.",
+      "weight": 8, "evidenceType": "TRACKER", "category": "TRACKING",
+      "condition": {"type": "tracker_category", "categories": ["ads"]}
+    },
+    {
+      "id": "TRK_ATTRIBUTION",
+      "title": "Hangi reklamdan geldiğinizi ölçen takip bileşeni var",
+      "description": "Kurulum ve reklam ölçüm bileşenleri, uygulamayı hangi reklamdan kurduğunuzu ve uygulama içindeki hareketlerinizi pazarlama şirketlerine bildirir.",
+      "advice": "Reklam kimliğinizi silmek bu takibi azaltır.",
+      "weight": 6, "evidenceType": "TRACKER", "category": "TRACKING",
+      "condition": {"type": "tracker_category", "categories": ["attribution"]}
+    },
+    {
+      "id": "TRK_ANALYTICS",
+      "title": "Kullanım istatistiği toplayan bileşenler var",
+      "description": "Uygulama hangi ekranları açtığınızı, ne kadar kaldığınızı ve cihaz bilgilerini analiz şirketlerine gönderen bileşenler içeriyor. Bazıları ekranı kaydeden oturum izleme araçlarıdır.",
+      "advice": "Uygulama ayarlarında veri paylaşımını kapatma seçeneği varsa kullanın.",
+      "weight": 5, "evidenceType": "TRACKER", "category": "TRACKING",
+      "condition": {"type": "tracker_category", "categories": ["analytics"]}
+    },
+    {
+      "id": "TRK_CRASH",
+      "title": "Hata raporlama bileşeni var",
+      "description": "Uygulama çöktüğünde teknik bilgileri geliştiriciye gönderen bir bileşen var. Genellikle zararsızdır.",
+      "advice": "Bilgi amaçlıdır.",
+      "weight": 1, "evidenceType": "TRACKER", "category": "TRACKING",
+      "condition": {"type": "tracker_category", "categories": ["crash"]}
+    },
+    {
+      "id": "TRK_MANY",
+      "title": "Çok sayıda takip bileşeni var",
+      "description": "Uygulamada beş veya daha fazla farklı takip/reklam şirketinin bileşeni bulundu. Verileriniz birçok şirketle paylaşılıyor olabilir.",
+      "advice": "Aynı işi daha az takipçiyle yapan bir alternatif arayın.",
+      "weight": 8, "evidenceType": "TRACKER", "category": "TRACKING",
+      "condition": {"type": "tracker_count", "min": 5}
+    },
+    {
+      "id": "TRK_AD_ID_CODE",
+      "title": "Reklam kimliğinizi okuyan kod var",
+      "description": "Kod, cihazınızın reklam kimliğini okuyor. Bu kimlik sizi farklı uygulamalar arasında tanımaya yarar.",
+      "advice": "Ayarlar > Gizlilik > Reklamlar bölümünden reklam kimliğinizi silin.",
+      "weight": 5, "evidenceType": "API", "category": "TRACKING",
+      "condition": {"type": "api_any", "apis": ["com.google.android.gms.ads.identifier.AdvertisingIdClient.getAdvertisingIdInfo", "androidx.ads.identifier.AdvertisingIdClient.getAdvertisingIdInfo"]}
+    }
+  ]
+}

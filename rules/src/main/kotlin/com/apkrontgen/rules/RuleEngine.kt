@@ -5,10 +5,18 @@ import com.apkrontgen.core.model.Component
 import com.apkrontgen.core.model.ComponentKind
 
 /** [ApkFacts] üzerinde kuralları çalıştırır; her bulgu kanıtıyla döner. Saf, yan etkisiz. */
-class RuleEngine(private val rules: List<Rule>, private val domainLists: Map<String, DomainListFile> = emptyMap()) {
+class RuleEngine(
+    private val rules: List<Rule>,
+    private val domainLists: Map<String, DomainListFile> = emptyMap(),
+    private val trackerList: TrackerListFile? = null,
+) {
+    private val trackerDetector = TrackerDetector(trackerList)
 
-    fun evaluate(facts: ApkFacts): List<Finding> = rules.mapNotNull { rule ->
-        val evidence = evidenceFor(rule.condition, facts).distinct()
+    fun detectTrackers(facts: ApkFacts): List<DetectedTracker> = trackerDetector.detect(facts)
+
+
+    fun evaluate(facts: ApkFacts, trackers: List<DetectedTracker> = detectTrackers(facts)): List<Finding> = rules.mapNotNull { rule ->
+        val evidence = evidenceFor(rule.condition, facts, trackers).distinct()
         if (evidence.isEmpty()) null else Finding(
             ruleId = rule.id,
             title = rule.title,
@@ -21,7 +29,7 @@ class RuleEngine(private val rules: List<Rule>, private val domainLists: Map<Str
         )
     }.sortedWith(compareByDescending<Finding> { it.weight }.thenBy { it.ruleId })
 
-    private fun evidenceFor(cond: Condition, f: ApkFacts): List<Evidence> = when (val c = cond) {
+    private fun evidenceFor(cond: Condition, f: ApkFacts, trackers: List<DetectedTracker>): List<Evidence> = when (val c = cond) {
         is Condition.PermissionAny -> {
             val requested = f.manifest.usesPermissions.associateBy { it.name }
             c.permissions.mapNotNull { p ->
@@ -131,11 +139,17 @@ class RuleEngine(private val rules: List<Rule>, private val domainLists: Map<Str
         }
 
         is Condition.AllOf -> {
-            val parts = c.conditions.map { evidenceFor(it, f) }
+            val parts = c.conditions.map { evidenceFor(it, f, trackers) }
             if (parts.any { it.isEmpty() }) emptyList() else parts.flatten()
         }
 
-        is Condition.AnyOf -> c.conditions.flatMap { evidenceFor(it, f) }
+        is Condition.AnyOf -> c.conditions.flatMap { evidenceFor(it, f, trackers) }
+
+        is Condition.TrackerCategory -> trackers.filter { it.category in c.categories }
+            .map { Evidence(EvidenceType.TRACKER, it.name, it.matches.joinToString()) }
+
+        is Condition.TrackerCount -> if (trackers.size >= c.min)
+            listOf(Evidence(EvidenceType.TRACKER, "${trackers.size} takipçi", trackers.joinToString { it.name })) else emptyList()
 
         Condition.EmbeddedPackages -> f.archive.embeddedPackages.take(20).map { Evidence(EvidenceType.STRING, it, "APK içinde gömülü paket/kod dosyası") }
     }

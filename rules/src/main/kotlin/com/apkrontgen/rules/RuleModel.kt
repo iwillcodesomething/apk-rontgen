@@ -112,6 +112,14 @@ sealed class Condition {
     @Serializable @SerialName("obfuscation")
     data class Obfuscation(val minClasses: Int, val minShortRatio: Double) : Condition()
 
+    /** Belirtilen kategorilerdeki takipçiler (rules/data/rules/trackers). */
+    @Serializable @SerialName("tracker_category")
+    data class TrackerCategory(val categories: List<String>) : Condition()
+
+    /** En az [min] farklı takipçi. */
+    @Serializable @SerialName("tracker_count")
+    data class TrackerCount(val min: Int) : Condition()
+
     /** Tüm alt koşullar sağlanırsa; kanıtlar birleşir. */
     @Serializable @SerialName("all_of")
     data class AllOf(val conditions: List<Condition>) : Condition()

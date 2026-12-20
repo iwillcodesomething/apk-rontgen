@@ -1,9 +1,19 @@
 package com.apkrontgen.rules
 
 import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 
 class RuleSetTest {
+    @Test
+    fun trackerListIsWellFormed() {
+        val list = assertNotNull(Fixtures.ruleSet.trackerList)
+        assertEquals(list.trackers.size, list.trackers.map { it.id }.toSet().size, "Yinelenen takipçi kimliği")
+        val cats = TrackerCategories.labels.keys
+        list.trackers.forEach { assertTrue(it.category in cats && it.packages.isNotEmpty(), "Takipçi: ${it.id}") }
+    }
+
     @Test
     fun allRulesLoadAndAreWellFormed() {
         val rs = Fixtures.ruleSet

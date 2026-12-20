@@ -10,6 +10,7 @@ enum class RiskLevel(val label: String) { LOW("Düşük"), MEDIUM("Orta"), HIGH(
 data class Report(
     val facts: ApkFacts,
     val findings: List<Finding>,
+    val trackers: List<DetectedTracker> = emptyList(),
     /** 0–100. V1'de geçici model (bkz. [ReportBuilder.provisionalScore]); V4'te gerçek model. */
     val score: Int,
     val level: RiskLevel,
@@ -29,11 +30,13 @@ object ReportBuilder {
     )
 
     fun build(facts: ApkFacts, ruleSet: RuleSet): Report {
-        val findings = ruleSet.engine.evaluate(facts)
+        val trackers = ruleSet.engine.detectTrackers(facts)
+        val findings = ruleSet.engine.evaluate(facts, trackers)
         val score = provisionalScore(findings)
         return Report(
             facts = facts,
             findings = findings,
+            trackers = trackers,
             score = score,
             level = levelOf(score),
             scoreIsProvisional = true,
