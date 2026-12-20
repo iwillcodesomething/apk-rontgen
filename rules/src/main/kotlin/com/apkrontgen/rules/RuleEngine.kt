@@ -19,9 +19,9 @@ class RuleEngine(
         val evidence = evidenceFor(rule.condition, facts, trackers).distinct()
         if (evidence.isEmpty()) null else Finding(
             ruleId = rule.id,
-            title = rule.title,
-            description = rule.description,
-            advice = rule.advice,
+            title = rule.localTitle,
+            description = rule.localDescription,
+            advice = rule.localAdvice,
             weight = rule.weight,
             severity = Severity.fromWeight(rule.weight),
             category = rule.category,

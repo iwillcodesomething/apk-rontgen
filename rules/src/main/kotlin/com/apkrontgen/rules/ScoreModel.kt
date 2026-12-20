@@ -32,7 +32,9 @@ data class ScoreModelFile(
     data class SeverityCap(val maxSeverity: Severity, val exceedWhenAtLeast: Int, val capScore: Int)
 
     @Serializable
-    data class Floor(val anyOf: List<String> = emptyList(), val minWeight: Int? = null, val minScore: Int, val reason: String)
+    data class Floor(val anyOf: List<String> = emptyList(), val minWeight: Int? = null, val minScore: Int, val reason: String, val reasonEn: String? = null) {
+        val localReason: String get() = if (com.apkrontgen.core.i18n.Tr.isEnglish) reasonEn ?: reason else reason
+    }
 
     @Serializable
     data class Combo(
@@ -42,7 +44,12 @@ data class ScoreModelFile(
         val points: Double,
         val title: String,
         val description: String,
-    )
+        val titleEn: String? = null,
+        val descriptionEn: String? = null,
+    ) {
+        val localTitle: String get() = if (com.apkrontgen.core.i18n.Tr.isEnglish) titleEn ?: title else title
+        val localDescription: String get() = if (com.apkrontgen.core.i18n.Tr.isEnglish) descriptionEn ?: description else description
+    }
 }
 
 /** Puana katkı: hangi bulgu kaç puanlık ham katkı yaptı. */
@@ -82,7 +89,7 @@ class ScoreModel(private val m: ScoreModelFile) {
             if (!ids.containsAll(c.requires)) return@mapNotNull null
             val extra = c.anyOf.filter { it in ids }
             if (c.anyOf.isNotEmpty() && extra.isEmpty()) return@mapNotNull null
-            ComboHit(c.id, c.title, c.description, c.points, c.requires + extra)
+            ComboHit(c.id, c.localTitle, c.localDescription, c.points, c.requires + extra)
         }
         total += combos.sumOf { it.points }
 
@@ -100,7 +107,7 @@ class ScoreModel(private val m: ScoreModelFile) {
                 (fl.minWeight != null && findings.any { it.weight >= fl.minWeight })
             if (hit && score < fl.minScore) {
                 score = fl.minScore
-                floorReason = fl.reason
+                floorReason = fl.localReason
             }
         }
         return ScoreResult(score, total, contributions.sortedByDescending { it.points }, combos, floorReason)

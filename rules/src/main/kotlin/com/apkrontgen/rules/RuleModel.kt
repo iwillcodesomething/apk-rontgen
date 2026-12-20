@@ -1,5 +1,6 @@
 package com.apkrontgen.rules
 
+import com.apkrontgen.core.i18n.Tr
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
@@ -27,21 +28,33 @@ data class Rule(
     val evidenceType: EvidenceType,
     val category: Category,
     val condition: Condition,
-)
+    /** V9: İngilizce metinler (yoksa Türkçe gösterilir). */
+    val en: RuleText? = null,
+) {
+    val localTitle: String get() = if (Tr.isEnglish) en?.title ?: title else title
+    val localDescription: String get() = if (Tr.isEnglish) en?.description ?: description else description
+    val localAdvice: String get() = if (Tr.isEnglish) en?.advice ?: advice else advice
+}
+
+@Serializable
+data class RuleText(val title: String, val description: String, val advice: String)
 
 @Serializable
 enum class EvidenceType { PERMISSION, MANIFEST, SIGNATURE, COMPONENT, NETWORK_CONFIG, API, STRING, URL, TRACKER }
 
 @Serializable
-enum class Category(val label: String) {
-    PRIVACY("Kişisel veriler"),
-    CONTROL("Cihaz kontrolü"),
-    INSTALL("Uygulama kurma"),
-    NETWORK("Ağ güvenliği"),
-    INTEGRITY("Kimlik ve bütünlük"),
-    EXPOSURE("Dışa açık bileşenler"),
-    TRACKING("Takip ve reklam"),
-    BLIND_SPOT("Statik analiz kör noktası"),
+enum class Category(private val tr: String, private val en: String) {
+    PRIVACY("Kişisel veriler", "Personal data"),
+    CONTROL("Cihaz kontrolü", "Device control"),
+    INSTALL("Uygulama kurma", "Installing apps"),
+    NETWORK("Ağ güvenliği", "Network security"),
+    INTEGRITY("Kimlik ve bütünlük", "Identity and integrity"),
+    EXPOSURE("Dışa açık bileşenler", "Exposed components"),
+    TRACKING("Takip ve reklam", "Tracking and ads"),
+    BLIND_SPOT("Statik analiz kör noktası", "Static analysis blind spot"),
+    ;
+
+    val label: String get() = Tr.t(tr, en)
 }
 
 /** Kural koşulları. JSON'da "type" alanı ile ayırt edilir. */
