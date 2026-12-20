@@ -11,7 +11,7 @@
 | V6 | 0.6.x | İzolasyon: iş profili, dondur/sil, Güvenli Klasör | tamam (telefonda deneme bekleniyor) |
 | V7 | 0.7.x | Ayıkla ve koru: alanda izin/internet engeli, temizlenmiş kopya (manifest + DEX), tablet | tamam (telefonda deneme bekleniyor) |
 | V8 | 0.8.x | Güncelleme farkı, tarama geçmişi | tamam (telefonda deneme bekleniyor) |
-| V9 | 0.9.x | Arayüz cilası, PDF/görsel paylaşım, İngilizce | planlandı |
+| V9 | 0.9.x | Arayüz cilası, PDF/metin paylaşım, İngilizce | tamam (telefonda deneme bekleniyor) |
 | V10 | 0.10.x | Yanlış pozitif ölçümü ve ayarı | planlandı |
 | V11 | 1.0.0 | Play Store hazırlığı, kalıcı yayın imzası | planlandı |
 

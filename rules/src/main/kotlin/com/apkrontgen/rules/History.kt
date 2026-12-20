@@ -2,6 +2,7 @@ package com.apkrontgen.rules
 
 import kotlinx.serialization.Serializable
 import java.net.URI
+import com.apkrontgen.core.i18n.t
 
 /**
  * V8: bir taramanın cihazda saklanan özeti. Yalnızca karşılaştırma için gereken alanlar tutulur;
@@ -98,7 +99,7 @@ data class VersionDiff(
 
     companion object {
         fun compare(old: ScanSummary, new: ScanSummary): VersionDiff {
-            require(old.packageName == new.packageName) { "Farklı paketler karşılaştırılamaz" }
+            require(old.packageName == new.packageName) { t("Farklı paketler karşılaştırılamaz", "Different packages can't be compared") }
             fun added(a: List<String>, b: List<String>) = (b.toSet() - a.toSet()).sorted()
             val sigChanged = old.certificates.isNotEmpty() && new.certificates.isNotEmpty() &&
                 old.certificates.toSet().intersect(new.certificates.toSet()).isEmpty()
@@ -111,17 +112,21 @@ data class VersionDiff(
 
             val warnings = buildList {
                 if (sigChanged) add(
-                    "İmzalayan değişti: bu sürüm önceki sürümü imzalayan geliştiriciden gelmiyor olabilir. " +
-                        "Resmi bir anahtar değişikliği duyurusu yoksa bunu sahte veya değiştirilmiş sürüm işareti sayın.",
+                    t(
+                        "İmzalayan değişti: bu sürüm önceki sürümü imzalayan geliştiriciden gelmiyor olabilir. " +
+                            "Resmi bir anahtar değişikliği duyurusu yoksa bunu sahte veya değiştirilmiş sürüm işareti sayın.",
+                        "Signer changed: this version may not come from the developer who signed the previous version. " +
+                            "Unless there is an official key change announcement, treat this as a sign of a fake or modified version.",
+                    ),
                 )
-                if (!new.signatureVerified && old.signatureVerified) add("Yeni sürümün imzası doğrulanamadı; önceki sürümünki doğrulanmıştı.")
-                if (downgrade) add("Sürüm numarası düşmüş (${oldV} → ${newV}): eski sürüme geri dönüş, bilinen açıkları geri getirebilir.")
-                if (addedPerms.isNotEmpty()) add("Yeni izin istiyor: " + addedPerms.joinToString { it.substringAfterLast('.') })
+                if (!new.signatureVerified && old.signatureVerified) add(t("Yeni sürümün imzası doğrulanamadı; önceki sürümünki doğrulanmıştı.", "The new version's signature couldn't be verified; the previous version's was verified."))
+                if (downgrade) add(t("Sürüm numarası düşmüş (${oldV} → ${newV}): eski sürüme geri dönüş, bilinen açıkları geri getirebilir.", "Version number went down (${oldV} → ${newV}): going back to an older version can bring back known security holes."))
+                if (addedPerms.isNotEmpty()) add(t("Yeni izin istiyor: ", "Asks for new permissions: ") + addedPerms.joinToString { it.substringAfterLast('.') })
                 val newTrackers = added(old.trackers, new.trackers)
-                if (newTrackers.isNotEmpty()) add("Yeni takipçi eklenmiş: " + newTrackers.joinToString())
+                if (newTrackers.isNotEmpty()) add(t("Yeni takipçi eklenmiş: ", "New trackers added: ") + newTrackers.joinToString())
                 val newHosts = added(old.hosts, new.hosts)
-                if (newHosts.isNotEmpty()) add("Yeni sunucu adresleri: " + newHosts.take(8).joinToString() + if (newHosts.size > 8) " (+${newHosts.size - 8})" else "")
-                if (new.score - old.score >= 10) add("Risk puanı arttı: ${old.score} → ${new.score}.")
+                if (newHosts.isNotEmpty()) add(t("Yeni sunucu adresleri: ", "New server addresses: ") + newHosts.take(8).joinToString() + if (newHosts.size > 8) " (+${newHosts.size - 8})" else "")
+                if (new.score - old.score >= 10) add(t("Risk puanı arttı: ${old.score} → ${new.score}.", "Risk score went up: ${old.score} → ${new.score}."))
             }
             return VersionDiff(
                 old, new, warnings,

@@ -2,6 +2,7 @@ package com.apkrontgen.core.dex
 
 import com.apkrontgen.core.io.LeReader
 import com.apkrontgen.core.io.MalformedDataException
+import com.apkrontgen.core.i18n.t
 
 /**
  * Asgari DEX okuyucusu: string, tür ve metot tabloları ile sınıf tanımları; ayrıca her metodun bayt kodunu
@@ -22,7 +23,7 @@ class DexFile private constructor(private val r: LeReader) {
 
     init {
         if (stringCount !in 0..5_000_000 || typeCount !in 0..1_000_000 || methodCount !in 0..1_000_000 || classDefCount !in 0..1_000_000)
-            throw MalformedDataException("DEX tablo boyutları geçersiz")
+            throw MalformedDataException(t("DEX tablo boyutları geçersiz", "Invalid DEX table sizes"))
     }
 
     fun string(idx: Int): String? {
@@ -138,7 +139,7 @@ class DexFile private constructor(private val r: LeReader) {
     companion object {
         fun parse(bytes: ByteArray): DexFile {
             if (bytes.size < 112 || bytes[0] != 'd'.code.toByte() || bytes[1] != 'e'.code.toByte() || bytes[2] != 'x'.code.toByte())
-                throw MalformedDataException("DEX değil")
+                throw MalformedDataException(t("DEX değil", "Not a DEX file"))
             return DexFile(LeReader(bytes))
         }
 

@@ -29,6 +29,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.ui.unit.dp
 import com.apkrontgen.app.BuildConfig
 import com.apkrontgen.app.analysis.AnalysisState
+import com.apkrontgen.core.i18n.t
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -53,17 +54,17 @@ fun HomeScreen(
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             Text(
-                "Bir APK'yi kurmadan önce telefonun içinde inceleyin.",
+                t("Bir APK'yi kurmadan önce telefonun içinde inceleyin.", "Check an APK on your phone before you install it."),
                 style = MaterialTheme.typography.titleMedium,
             )
             Text(
-                "Analiz tamamen cihazınızda yapılır. Uygulamanın internet izni yoktur; " +
-                    "hiçbir dosya veya bilgi dışarı gönderilmez.",
+                t("Analiz tamamen cihazınızda yapılır. Uygulamanın internet izni yoktur; " +
+                    "hiçbir dosya veya bilgi dışarı gönderilmez.", "The analysis runs entirely on your device. The app has no internet permission; no file or data is sent anywhere."),
                 style = MaterialTheme.typography.bodyMedium,
             )
             Spacer(Modifier.height(8.dp))
             Button(onClick = onPick, enabled = running == null, modifier = Modifier.fillMaxWidth()) {
-                Text("APK dosyası seç ve incele")
+                Text(t("APK dosyası seç ve incele", "Choose an APK file and check it"))
             }
             if (running != null) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -71,46 +72,46 @@ fun HomeScreen(
                     Text(running.step, style = MaterialTheme.typography.bodyMedium)
                 }
             }
-            Text("Toplu tarama", style = MaterialTheme.typography.titleSmall)
+            Text(t("Toplu tarama", "Batch scan"), style = MaterialTheme.typography.titleSmall)
             OutlinedButton(onClick = onPickMany, enabled = running == null, modifier = Modifier.fillMaxWidth()) {
-                Text("Birden çok APK seç (ör. İndirilenler)")
+                Text(t("Birden çok APK seç (ör. İndirilenler)", "Choose several APKs (e.g. Downloads)"))
             }
             OutlinedButton(onClick = onFolder, enabled = running == null, modifier = Modifier.fillMaxWidth()) {
-                Text("Bir klasördeki APK'leri tara")
+                Text(t("Bir klasördeki APK'leri tara", "Scan the APKs in a folder"))
             }
             OutlinedButton(onClick = onInstalled, enabled = running == null, modifier = Modifier.fillMaxWidth()) {
-                Text("Kurulu uygulamaları tara")
+                Text(t("Kurulu uygulamaları tara", "Scan installed apps"))
             }
-            Text("Geçmiş", style = MaterialTheme.typography.titleSmall)
+            Text(t("Geçmiş", "History"), style = MaterialTheme.typography.titleSmall)
             // V8: son taramadan sonra güncellenen kurulu uygulamalar (açılışta kontrol edilir).
             val ctx = androidx.compose.ui.platform.LocalContext.current
             val updated = androidx.compose.runtime.remember { com.apkrontgen.app.history.HistoryStore.updatedSinceLastScan(ctx).size }
             if (updated > 0) Text(
-                "$updated uygulama son taramadan sonra güncellendi. Geçmiş ekranından yeni sürümleri tarayıp farkı görebilirsiniz.",
+                t("$updated uygulama son taramadan sonra güncellendi. Geçmiş ekranından yeni sürümleri tarayıp farkı görebilirsiniz.", "$updated app(s) updated since the last scan. Scan the new versions from the History screen to see what changed."),
                 style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error,
             )
             OutlinedButton(onClick = onHistory, modifier = Modifier.fillMaxWidth()) {
-                Text(if (updated > 0) "Tarama geçmişi ($updated güncelleme)" else "Tarama geçmişi ve sürüm farkları")
+                Text(if (updated > 0) t("Tarama geçmişi ($updated güncelleme)", "Scan history ($updated updates)") else t("Tarama geçmişi ve sürüm farkları", "Scan history and version changes"))
             }
-            Text("Yalıtım", style = MaterialTheme.typography.titleSmall)
+            Text(t("Yalıtım", "Isolation"), style = MaterialTheme.typography.titleSmall)
             OutlinedButton(onClick = onIsolation, modifier = Modifier.fillMaxWidth()) {
-                Text("APK Röntgen alanı (yalıtılmış alan)")
+                Text(t("APK Röntgen alanı (yalıtılmış alan)", "APK Röntgen space (isolated space)"))
             }
             Text(
-                "İpucu: Dosya yöneticisinde veya tarayıcıda bir APK'ye uzun basıp Paylaş > \"APK Röntgen ile incele\" diyebilirsiniz.",
+                t("İpucu: Dosya yöneticisinde veya tarayıcıda bir APK'ye uzun basıp Paylaş > \"APK Röntgen ile incele\" diyebilirsiniz.", "Tip: In a file manager or browser, long-press an APK and choose Share > \"Check with APK Röntgen\"."),
                 style = MaterialTheme.typography.bodySmall,
             )
-            OutlinedButton(onClick = onAbout, modifier = Modifier.fillMaxWidth()) { Text("Hakkında ve gizlilik") }
-            OutlinedButton(onClick = onLicenses, modifier = Modifier.fillMaxWidth()) { Text("Lisanslar") }
+            OutlinedButton(onClick = onAbout, modifier = Modifier.fillMaxWidth()) { Text(t("Hakkında ve gizlilik", "About and privacy")) }
+            OutlinedButton(onClick = onLicenses, modifier = Modifier.fillMaxWidth()) { Text(t("Lisanslar", "Licenses")) }
             Spacer(Modifier.height(16.dp))
-            Text("Sürüm ${BuildConfig.VERSION_NAME}", style = MaterialTheme.typography.labelSmall)
+            Text(t("Sürüm ${BuildConfig.VERSION_NAME}", "Version ${BuildConfig.VERSION_NAME}"), style = MaterialTheme.typography.labelSmall)
         }
     }
     if (state is AnalysisState.Failed) {
         AlertDialog(
             onDismissRequest = onDismissError,
-            confirmButton = { TextButton(onClick = onDismissError) { Text("Tamam") } },
-            title = { Text("İncelenemedi") },
+            confirmButton = { TextButton(onClick = onDismissError) { Text(t("Tamam", "OK")) } },
+            title = { Text(t("İncelenemedi", "Could not check")) },
             text = { Text(state.message) },
         )
     }

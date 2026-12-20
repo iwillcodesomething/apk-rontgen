@@ -9,6 +9,7 @@ import android.net.Uri
 import android.os.Build
 import android.widget.Toast
 import com.apkrontgen.app.BuildConfig
+import com.apkrontgen.core.i18n.t
 
 /**
  * Yalnızca GitHub sürümü (REQUEST_INSTALL_PACKAGES izni olan) ve yalnızca yalıtılmış alanın içinde kullanılır:
@@ -27,7 +28,7 @@ object ProfileInstaller {
         val id = installer.createSession(params)
         installer.openSession(id).use { session ->
             ctx.contentResolver.openInputStream(apk).use { input ->
-                requireNotNull(input) { "dosya açılamadı" }
+                requireNotNull(input) { t("dosya açılamadı", "couldn't open the file") }
                 session.openWrite("base.apk", 0, -1).use { out ->
                     input.copyTo(out)
                     session.fsync(out)
@@ -50,7 +51,7 @@ class InstallResultReceiver : BroadcastReceiver() {
     }
 
     override fun onReceive(context: Context, intent: Intent) {
-        val title = intent.getStringExtra(Intent.EXTRA_TITLE) ?: "Uygulama"
+        val title = intent.getStringExtra(Intent.EXTRA_TITLE) ?: t("Uygulama", "App")
         when (intent.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE)) {
             PackageInstaller.STATUS_PENDING_USER_ACTION -> {
                 // Android'in kendi onay ekranı: kullanıcı "Yükle" demeden hiçbir şey kurulmaz.
@@ -62,13 +63,13 @@ class InstallResultReceiver : BroadcastReceiver() {
                 val denied = PermissionPolicy.applyAll(context)
                 NetBlock.refresh(context)
                 restoreInstallBlock(context)
-                val extra = if (denied > 0) " $denied izin bu alanda engellendi." else ""
-                Toast.makeText(context, "$title yalıtılmış alana kuruldu.$extra", Toast.LENGTH_LONG).show()
+                val extra = if (denied > 0) t(" $denied izin bu alanda engellendi.", " $denied permission(s) blocked in this space.") else ""
+                Toast.makeText(context, t("$title yalıtılmış alana kuruldu.$extra", "$title was installed in the isolated space.$extra"), Toast.LENGTH_LONG).show()
             }
             else -> {
                 restoreInstallBlock(context)
-                val msg = intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE) ?: "bilinmeyen hata"
-                Toast.makeText(context, "$title kurulamadı: $msg", Toast.LENGTH_LONG).show()
+                val msg = intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE) ?: t("bilinmeyen hata", "unknown error")
+                Toast.makeText(context, t("$title kurulamadı: $msg", "$title couldn't be installed: $msg"), Toast.LENGTH_LONG).show()
             }
         }
     }

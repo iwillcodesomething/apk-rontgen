@@ -3,6 +3,7 @@ package com.apkrontgen.rules
 import com.apkrontgen.core.model.ApkFacts
 import com.apkrontgen.core.model.Component
 import com.apkrontgen.core.model.ComponentKind
+import com.apkrontgen.core.i18n.t
 
 /** [ApkFacts] üzerinde kuralları çalıştırır; her bulgu kanıtıyla döner. Saf, yan etkisiz. */
 class RuleEngine(
@@ -33,7 +34,7 @@ class RuleEngine(
         is Condition.PermissionAny -> {
             val requested = f.manifest.usesPermissions.associateBy { it.name }
             c.permissions.mapNotNull { p ->
-                requested[p]?.let { Evidence(EvidenceType.PERMISSION, p, it.maxSdk?.let { m -> "yalnızca Android API $m ve altı" }) }
+                requested[p]?.let { Evidence(EvidenceType.PERMISSION, p, it.maxSdk?.let { m -> t("yalnızca Android API $m ve altı", "only Android API $m and below") }) }
             }
         }
 
@@ -49,7 +50,7 @@ class RuleEngine(
             }
             if (actual == c.equals) {
                 val stated = when (c.flag) { "allowBackup" -> a.allowBackup; else -> actual }
-                val detail = if (stated == null) "manifestte yazmıyor; Android varsayılanı" else null
+                val detail = if (stated == null) t("manifestte yazmıyor; Android varsayılanı", "not set in the manifest; Android default") else null
                 listOf(Evidence(EvidenceType.MANIFEST, "android:${c.flag}=$actual", detail))
             } else emptyList()
         }
@@ -67,7 +68,7 @@ class RuleEngine(
 
         is Condition.ComponentWithPermission -> f.manifest.components
             .filter { it.kind.matches(c.kinds) && it.permission == c.permission }
-            .map { Evidence(EvidenceType.COMPONENT, it.name, "${it.kind.tr()}, korunma izni: ${c.permission}") }
+            .map { Evidence(EvidenceType.COMPONENT, it.name, t("${it.kind.tr()}, korunma izni: ${c.permission}", "${it.kind.tr()}, protected by permission: ${c.permission}")) }
 
         is Condition.DeviceAdmin -> f.deviceAdmins.filter { a ->
             val managedOnly = a.managedProfileProvisioning && a.policies.isEmpty()
@@ -75,14 +76,14 @@ class RuleEngine(
         }.map { a ->
             Evidence(
                 EvidenceType.COMPONENT, a.receiver,
-                if (a.policies.isEmpty()) (if (a.managedProfileProvisioning) "yalnızca iş profili kurulumu" else "cihaz yöneticisi alıcısı")
-                else "istenen yetkiler: " + a.policies.joinToString(),
+                if (a.policies.isEmpty()) (if (a.managedProfileProvisioning) t("yalnızca iş profili kurulumu", "work profile setup only") else t("cihaz yöneticisi alıcısı", "device admin receiver"))
+                else t("istenen yetkiler: ", "requested powers: ") + a.policies.joinToString(),
             )
         }
 
         is Condition.ExportedUnprotected -> f.manifest.components
             .filter { it.kind.matches(c.kinds) && it.exported && it.permission == null && !it.isLauncher() && it.enabled != false }
-            .map { Evidence(EvidenceType.COMPONENT, it.name, "${it.kind.tr()}, dışa açık, izin yok" + it.authorities.orEmpty().let { a -> if (a.isNotEmpty()) " ($a)" else "" }) }
+            .map { Evidence(EvidenceType.COMPONENT, it.name, t("${it.kind.tr()}, dışa açık, izin yok", "${it.kind.tr()}, open to other apps, no permission") + it.authorities.orEmpty().let { a -> if (a.isNotEmpty()) " ($a)" else "" }) }
 
         is Condition.TargetSdkRange -> {
             val t = f.manifest.targetSdk
@@ -94,14 +95,14 @@ class RuleEngine(
             val src = call.sources.filter { s -> c.excludeSources.none { s.startsWith(it) } }
             // Kaynakların hepsi dışlanan kütüphanelerdense say(ma); kaynak listesi kesilmişse (5'ten fazla) temkinli davran.
             if (src.isEmpty() && call.sourceCount <= call.sources.size) null
-            else Evidence(EvidenceType.API, call.value, "çağıran: " + src.ifEmpty { call.sources }.joinToString())
+            else Evidence(EvidenceType.API, call.value, t("çağıran: ", "called by: ") + src.ifEmpty { call.sources }.joinToString())
         }
 
         is Condition.StringAny -> {
             val re = c.regex?.let { Regex(it) }
             f.code?.notableStrings.orEmpty()
                 .filter { it.value in c.values || (re != null && re.containsMatchIn(it.value)) }
-                .map { Evidence(EvidenceType.STRING, it.value, "kullanan: " + it.sources.joinToString()) }
+                .map { Evidence(EvidenceType.STRING, it.value, t("kullanan: ", "used by: ") + it.sources.joinToString()) }
         }
 
         is Condition.StringWithApi -> {
@@ -115,7 +116,7 @@ class RuleEngine(
                     .filter { it.value in c.values || (re != null && re.containsMatchIn(it.value)) }
                     .flatMap { str ->
                         str.sources.mapNotNull { src ->
-                            apiByClass[src]?.let { apis -> Evidence(EvidenceType.STRING, str.value, "$src içinde, birlikte: ${apis.distinct().joinToString()}") }
+                            apiByClass[src]?.let { apis -> Evidence(EvidenceType.STRING, str.value, t("$src içinde, birlikte: ${apis.distinct().joinToString()}", "in $src, together with: ${apis.distinct().joinToString()}")) }
                         }
                     }
             }
@@ -127,7 +128,7 @@ class RuleEngine(
             f.code?.urls.orEmpty()
                 .filter { re.containsMatchIn(it.value) && (ex == null || !ex.containsMatchIn(it.value)) }
                 .take(c.max)
-                .map { Evidence(EvidenceType.URL, it.value, "geçtiği yer: " + it.sources.joinToString()) }
+                .map { Evidence(EvidenceType.URL, it.value, t("geçtiği yer: ", "found in: ") + it.sources.joinToString()) }
         }
 
         is Condition.DomainList -> {
@@ -135,33 +136,33 @@ class RuleEngine(
             if (list == null) emptyList() else f.code?.urls.orEmpty().mapNotNull { u ->
                 val host = hostOf(u.value) ?: return@mapNotNull null
                 val hit = list.domains.firstOrNull { d -> host == d.domain || host.endsWith("." + d.domain) } ?: return@mapNotNull null
-                Evidence(EvidenceType.URL, u.value, "listede: ${hit.domain} (${list.title})")
+                Evidence(EvidenceType.URL, u.value, t("listede: ${hit.domain} (${list.title})", "on list: ${hit.domain} (${list.title})"))
             }.take(10)
         }
 
         is Condition.AppMethod -> {
             val re = Regex(c.regex)
             f.code?.appMethods.orEmpty().filter { re.containsMatchIn(it.substringAfterLast('.')) }
-                .take(10).map { Evidence(EvidenceType.API, it, "uygulamanın kendi metodu") }
+                .take(10).map { Evidence(EvidenceType.API, it, t("uygulamanın kendi metodu", "the app's own method")) }
         }
 
         is Condition.NativeLibs -> {
             val re = c.regex?.let { Regex(it) }
             val libs = f.archive.nativeLibraries.filter { re == null || re.containsMatchIn(it) }
-            if (re == null) libs.map { it.substringAfterLast('/') }.distinct().take(10).map { Evidence(EvidenceType.STRING, it, "yerel kütüphane") }
-            else libs.take(10).map { Evidence(EvidenceType.STRING, it, "bilinen paketleyici/koruyucu kütüphanesi") }
+            if (re == null) libs.map { it.substringAfterLast('/') }.distinct().take(10).map { Evidence(EvidenceType.STRING, it, t("yerel kütüphane", "native library")) }
+            else libs.take(10).map { Evidence(EvidenceType.STRING, it, t("bilinen paketleyici/koruyucu kütüphanesi", "known packer/protector library")) }
         }
 
         is Condition.PackageAny -> f.code?.packages.orEmpty().keys
             .filter { p -> c.prefixes.any { pre -> p == pre.trimEnd('.') || p.startsWith(pre.trimEnd('.') + ".") } }
-            .take(10).map { Evidence(EvidenceType.STRING, it, "paket (${f.code?.packages?.get(it)} sınıf)") }
+            .take(10).map { Evidence(EvidenceType.STRING, it, t("paket (${f.code?.packages?.get(it)} sınıf)", "package (${f.code?.packages?.get(it)} classes)")) }
 
         is Condition.Obfuscation -> {
             val code = f.code
             if (code == null || code.classCount < c.minClasses) emptyList() else {
                 val ratio = code.shortNamedClasses.toDouble() / code.classCount
                 if (ratio >= c.minShortRatio) listOf(
-                    Evidence(EvidenceType.STRING, "%${"%.0f".format(ratio * 100)} sınıfın adı 1–2 harf", "${code.shortNamedClasses}/${code.classCount} sınıf"),
+                    Evidence(EvidenceType.STRING, t("%${"%.0f".format(ratio * 100)} sınıfın adı 1–2 harf", "%${"%.0f".format(ratio * 100)} of class names are 1–2 letters"), t("${code.shortNamedClasses}/${code.classCount} sınıf", "${code.shortNamedClasses}/${code.classCount} classes")),
                 ) else emptyList()
             }
         }
@@ -175,16 +176,16 @@ class RuleEngine(
 
         is Condition.PermissionNone -> {
             val declared = f.manifest.usesPermissions.map { it.name }.toSet()
-            if (c.permissions.none { it in declared }) c.permissions.map { Evidence(EvidenceType.PERMISSION, it, "bu izin istenmiyor") } else emptyList()
+            if (c.permissions.none { it in declared }) c.permissions.map { Evidence(EvidenceType.PERMISSION, it, t("bu izin istenmiyor", "this permission isn't requested")) } else emptyList()
         }
 
         is Condition.TrackerCategory -> trackers.filter { it.category in c.categories }
             .map { Evidence(EvidenceType.TRACKER, it.name, it.matches.joinToString()) }
 
         is Condition.TrackerCount -> if (trackers.size >= c.min)
-            listOf(Evidence(EvidenceType.TRACKER, "${trackers.size} takipçi", trackers.joinToString { it.name })) else emptyList()
+            listOf(Evidence(EvidenceType.TRACKER, t("${trackers.size} takipçi", "${trackers.size} trackers"), trackers.joinToString { it.name })) else emptyList()
 
-        Condition.EmbeddedPackages -> f.archive.embeddedPackages.take(20).map { Evidence(EvidenceType.STRING, it, "APK içinde gömülü paket/kod dosyası") }
+        Condition.EmbeddedPackages -> f.archive.embeddedPackages.take(20).map { Evidence(EvidenceType.STRING, it, t("APK içinde gömülü paket/kod dosyası", "package/code file embedded in the APK")) }
     }
 
     private fun cleartextEvidence(f: ApkFacts): List<Evidence> {
@@ -195,13 +196,13 @@ class RuleEngine(
             // NSC varsa Android 7+ cihazlarda usesCleartextTraffic yok sayılır; NSC belirleyicidir.
             val base = nsc.baseCleartextPermitted ?: (target < 28)
             if (base) out += Evidence(EvidenceType.NETWORK_CONFIG, "base-config cleartextTrafficPermitted=true", nsc.path)
-            nsc.cleartextDomains.forEach { out += Evidence(EvidenceType.NETWORK_CONFIG, it, "bu alan adına şifresiz bağlantıya izin var") }
+            nsc.cleartextDomains.forEach { out += Evidence(EvidenceType.NETWORK_CONFIG, it, t("bu alan adına şifresiz bağlantıya izin var", "unencrypted connections allowed to this domain")) }
             if (f.manifest.application.usesCleartextTraffic == true)
                 out += Evidence(EvidenceType.MANIFEST, "android:usesCleartextTraffic=true")
         } else {
             when (f.manifest.application.usesCleartextTraffic) {
                 true -> out += Evidence(EvidenceType.MANIFEST, "android:usesCleartextTraffic=true")
-                null -> if (target < 28) out += Evidence(EvidenceType.MANIFEST, "targetSdkVersion=$target", "Android 9 öncesini hedeflediği için varsayılan olarak şifresiz trafiğe izin var")
+                null -> if (target < 28) out += Evidence(EvidenceType.MANIFEST, "targetSdkVersion=$target", t("Android 9 öncesini hedeflediği için varsayılan olarak şifresiz trafiğe izin var", "targets versions before Android 9, so unencrypted traffic is allowed by default"))
                 false -> Unit
             }
         }
@@ -216,10 +217,10 @@ class RuleEngine(
                 .map { Evidence(EvidenceType.SIGNATURE, it.subject, "SHA-256: ${it.sha256}") }
             "public_test_key" -> certs.filter { isAospTestSubject(it.subject) }
                 .map { Evidence(EvidenceType.SIGNATURE, it.subject, "SHA-256: ${it.sha256}") }
-            "v1_only" -> if (s.verified && s.schemes == listOf(1)) listOf(Evidence(EvidenceType.SIGNATURE, "Yalnızca v1 (JAR) imza şeması")) else emptyList()
+            "v1_only" -> if (s.verified && s.schemes == listOf(1)) listOf(Evidence(EvidenceType.SIGNATURE, t("Yalnızca v1 (JAR) imza şeması", "Only the v1 (JAR) signature scheme"))) else emptyList()
             "not_verified" -> if (!s.verified && certs.isNotEmpty())
-                listOf(Evidence(EvidenceType.SIGNATURE, "İmza doğrulanamadı", s.errors.firstOrNull())) else emptyList()
-            "no_certificate" -> if (certs.isEmpty()) listOf(Evidence(EvidenceType.SIGNATURE, "İmza/sertifika yok", s.errors.firstOrNull())) else emptyList()
+                listOf(Evidence(EvidenceType.SIGNATURE, t("İmza doğrulanamadı", "Signature couldn't be verified"), s.errors.firstOrNull())) else emptyList()
+            "no_certificate" -> if (certs.isEmpty()) listOf(Evidence(EvidenceType.SIGNATURE, t("İmza/sertifika yok", "No signature/certificate"), s.errors.firstOrNull())) else emptyList()
             "weak_key" -> certs.filter { it.publicKeyAlgorithm == "RSA" && (it.publicKeyBits ?: 4096) < 2048 }
                 .map { Evidence(EvidenceType.SIGNATURE, it.subject, "RSA ${it.publicKeyBits} bit") }
             else -> emptyList()
@@ -248,10 +249,10 @@ class RuleEngine(
         }
 
         private fun ComponentKind.tr() = when (this) {
-            ComponentKind.ACTIVITY, ComponentKind.ACTIVITY_ALIAS -> "ekran"
-            ComponentKind.SERVICE -> "servis"
-            ComponentKind.RECEIVER -> "yayın alıcısı"
-            ComponentKind.PROVIDER -> "içerik sağlayıcı"
+            ComponentKind.ACTIVITY, ComponentKind.ACTIVITY_ALIAS -> t("ekran", "screen")
+            ComponentKind.SERVICE -> t("servis", "service")
+            ComponentKind.RECEIVER -> t("yayın alıcısı", "broadcast receiver")
+            ComponentKind.PROVIDER -> t("içerik sağlayıcı", "content provider")
         }
     }
 }

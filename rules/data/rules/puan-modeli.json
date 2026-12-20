@@ -20,12 +20,14 @@
         "SIG_NONE"
       ],
       "minScore": 75,
-      "reason": "İmzası doğrulanamayan dosya"
+      "reason": "İmzası doğrulanamayan dosya",
+      "reasonEn": "File whose signature could not be verified"
     },
     {
       "minWeight": 40,
       "minScore": 50,
-      "reason": "Çok yüksek önemde en az bir bulgu"
+      "reason": "Çok yüksek önemde en az bir bulgu",
+      "reasonEn": "At least one finding of very high importance"
     }
   ],
   "combos": [
@@ -40,7 +42,9 @@
       ],
       "points": 15,
       "title": "Güncellemeyi şifresiz bağlantıdan alıp kurdurabilir",
-      "description": "Uygulama kendi kendine APK kurdurabiliyor ve şifresiz (http) bağlantı kullanıyor. Aynı ağdaki biri (ör. ortak Wi-Fi) indirilen \"güncellemeyi\" zararlı bir dosyayla değiştirebilir."
+      "description": "Uygulama kendi kendine APK kurdurabiliyor ve şifresiz (http) bağlantı kullanıyor. Aynı ağdaki biri (ör. ortak Wi-Fi) indirilen \"güncellemeyi\" zararlı bir dosyayla değiştirebilir.",
+      "titleEn": "Can download an update over an unencrypted connection and get it installed",
+      "descriptionEn": "The app can get APKs installed on its own and uses unencrypted (http) connections. Someone on the same network (for example, public Wi-Fi) could replace the downloaded \"update\" with a harmful file."
     },
     {
       "id": "COMBO_UNOFFICIAL_SELF_UPDATE",
@@ -54,7 +58,9 @@
       ],
       "points": 10,
       "title": "Resmi olmayan sürüm, kendini mağaza dışından güncelliyor",
-      "description": "Geliştirici/test imzalı bir sürüm kendi güncellemelerini doğrudan kurdurabiliyor. Gelecek \"güncellemelerin\" kimden geldiği doğrulanamaz."
+      "description": "Geliştirici/test imzalı bir sürüm kendi güncellemelerini doğrudan kurdurabiliyor. Gelecek \"güncellemelerin\" kimden geldiği doğrulanamaz.",
+      "titleEn": "Unofficial version that updates itself from outside the app store",
+      "descriptionEn": "A version signed by a developer/test key can install its own updates directly. There is no way to verify who future \"updates\" come from."
     },
     {
       "id": "COMBO_BANKER",
@@ -68,7 +74,9 @@
       ],
       "points": 20,
       "title": "Banka truva atlarına benzer izin birleşimi",
-      "description": "Ekranı okuma/dokunma (erişilebilirlik) ile sahte pencere açma, SMS veya bildirim okuma birlikte isteniyor. Bu birleşim banka şifresi ve doğrulama kodu çalan zararlılarda tipiktir."
+      "description": "Ekranı okuma/dokunma (erişilebilirlik) ile sahte pencere açma, SMS veya bildirim okuma birlikte isteniyor. Bu birleşim banka şifresi ve doğrulama kodu çalan zararlılarda tipiktir.",
+      "titleEn": "Permission combination similar to banking trojans",
+      "descriptionEn": "It asks for reading/tapping the screen (accessibility) together with opening fake windows, reading SMS or reading notifications. This combination is typical of malware that steals bank passwords and verification codes."
     },
     {
       "id": "COMBO_RANSOM",
@@ -81,7 +89,9 @@
       ],
       "points": 15,
       "title": "Telefonu kilitleyip kontrolü ele geçirebilir",
-      "description": "Cihaz yöneticisi isteği, kilitleme/silme kodu veya ekranı kaplayan pencere ile birlikte görülüyor. Fidye yazılımlarında görülen bir birleşimdir."
+      "description": "Cihaz yöneticisi isteği, kilitleme/silme kodu veya ekranı kaplayan pencere ile birlikte görülüyor. Fidye yazılımlarında görülen bir birleşimdir.",
+      "titleEn": "Can lock the phone and take control",
+      "descriptionEn": "A device admin request appears together with lock/erase code or a window that covers the screen. This combination is seen in ransomware."
     },
     {
       "id": "COMBO_HIDDEN_CODE",
@@ -95,7 +105,9 @@
       ],
       "points": 10,
       "title": "Görünmeyen kodu sonradan çalıştırabilir",
-      "description": "Uygulama gizlenmiş veya uzaktan gelen kodu çalışırken yükleyebiliyor. Asıl davranışı bu rapordan görülemez."
+      "description": "Uygulama gizlenmiş veya uzaktan gelen kodu çalışırken yükleyebiliyor. Asıl davranışı bu rapordan görülemez.",
+      "titleEn": "Can run hidden code later",
+      "descriptionEn": "The app can load hidden or remotely delivered code while it is running. Its real behavior can't be seen from this report."
     }
   ],
   "severityCaps": [

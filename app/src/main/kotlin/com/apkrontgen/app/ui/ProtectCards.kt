@@ -23,6 +23,7 @@ import androidx.compose.ui.unit.dp
 import com.apkrontgen.app.isolation.PermissionPolicy
 import com.apkrontgen.rules.Report
 import com.apkrontgen.rules.RiskLevel
+import com.apkrontgen.core.i18n.t
 
 /**
  * Katman 1: yalıtılmış alana gönderirken, bulgulardaki izinleri orada kalıcı olarak engelleme seçimi.
@@ -37,13 +38,13 @@ fun IsolationCard(report: Report, onIsolate: (List<String>, Boolean) -> Unit, me
     var noInternet by remember(report) { mutableStateOf(report.level == RiskLevel.HIGH || report.level == RiskLevel.VERY_HIGH) }
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text("Yalıtılmış alanda dene", style = MaterialTheme.typography.titleSmall)
+            Text(t("Yalıtılmış alanda dene", "Try it in the isolated space"), style = MaterialTheme.typography.titleSmall)
             Text(
-                "Kişisel alanınıza kurmak yerine bu APK'yi yalıtılmış alana gönderebilirsiniz. Oradaki uygulama kişisel verilerinizi göremez.",
+                t("Kişisel alanınıza kurmak yerine bu APK'yi yalıtılmış alana gönderebilirsiniz. Oradaki uygulama kişisel verilerinizi göremez.", "Instead of installing it in your personal space, you can send this APK to the isolated space. An app there can't see your personal data."),
                 style = MaterialTheme.typography.bodySmall,
             )
             if (suggestions.isNotEmpty()) {
-                Text("Orada şu izinleri engelle (APK değişmez):", style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(top = 4.dp))
+                Text(t("Orada şu izinleri engelle (APK değişmez):", "Block these permissions there (the APK is not changed):"), style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(top = 4.dp))
                 suggestions.forEach { (perm, why) ->
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Checkbox(checked = checked[perm] == true, onCheckedChange = { checked[perm] = it })
@@ -54,28 +55,28 @@ fun IsolationCard(report: Report, onIsolate: (List<String>, Boolean) -> Unit, me
                     }
                 }
                 Text(
-                    "Engellenen izin o uygulamaya orada hiç verilemez; uygulama isterse Android reddeder. Bu izne dayanan özellikler çalışmaz.",
+                    t("Engellenen izin o uygulamaya orada hiç verilemez; uygulama isterse Android reddeder. Bu izne dayanan özellikler çalışmaz.", "A blocked permission can never be granted to that app there; if the app asks, Android refuses. Features that need it won't work."),
                     style = MaterialTheme.typography.bodySmall,
                 )
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Checkbox(checked = noInternet, onCheckedChange = { noInternet = it })
                 Column {
-                    Text("İnternetsiz çalıştır", style = MaterialTheme.typography.bodyMedium)
+                    Text(t("İnternetsiz çalıştır", "Run without internet"), style = MaterialTheme.typography.bodyMedium)
                     Text(
-                        "Uygulama yalıtılmış alanda internete hiç çıkamaz (reklam, takip, uzaktan güncelleme, sunucu bağlantıları kesilir). " +
-                            "İnternet isteyen özellikleri çalışmaz; istediğinizde alandan açabilirsiniz.",
+                        t("Uygulama yalıtılmış alanda internete hiç çıkamaz (reklam, takip, uzaktan güncelleme, sunucu bağlantıları kesilir). " +
+                            "İnternet isteyen özellikleri çalışmaz; istediğinizde alandan açabilirsiniz.", "The app can't reach the internet at all in the isolated space (ads, tracking, remote updates and server connections are cut off). Features that need the internet won't work; you can turn it back on in the space whenever you like."),
                         style = MaterialTheme.typography.bodySmall,
                     )
                 }
             }
             if (notBlockable.isNotEmpty()) Text(
-                "Bu yolla engellenemeyenler: " + notBlockable.joinToString { it.substringAfterLast('.') } +
-                    ". Başka uygulama kurma yetkisi yalıtılmış alanda ayrıca kapatılabilir.",
+                t("Bu yolla engellenemeyenler: ", "Can't be blocked this way: ") + notBlockable.joinToString { it.substringAfterLast('.') } +
+                    t(". Başka uygulama kurma yetkisi yalıtılmış alanda ayrıca kapatılabilir.", ". Permission to install other apps can be turned off separately in the isolated space."),
                 style = MaterialTheme.typography.bodySmall,
             )
             OutlinedButton(onClick = { onIsolate(checked.filterValues { it }.keys.toList(), noInternet) }, modifier = Modifier.fillMaxWidth()) {
-                Text("Yalıtılmış alana gönder")
+                Text(t("Yalıtılmış alana gönder", "Send to isolated space"))
             }
             message?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary) }
         }
@@ -87,17 +88,17 @@ fun IsolationCard(report: Report, onIsolate: (List<String>, Boolean) -> Unit, me
 fun SafeCopyEntryCard(onSafeCopy: (() -> Unit)?) {
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text("Daha güvenli bir kopya", style = MaterialTheme.typography.titleSmall)
+            Text(t("Daha güvenli bir kopya", "A safer copy"), style = MaterialTheme.typography.titleSmall)
             if (onSafeCopy != null) {
                 Text(
-                    "Bulunan riskli izinleri ve takipçi bileşenlerini ayıklayıp yeniden imzalanmış bir kopya üretir, sonra kopyayı yeniden tarar. " +
-                        "Uygulamanın kodu değişmez; tamamen güvenli hâle gelmez.",
+                    t("Bulunan riskli izinleri ve takipçi bileşenlerini ayıklayıp yeniden imzalanmış bir kopya üretir, sonra kopyayı yeniden tarar. " +
+                        "Uygulamanın kodu değişmez; tamamen güvenli hâle gelmez.", "Removes the risky permissions and tracker components it found, makes a re-signed copy, then scans the copy again. The app's code is not changed; it does not become completely safe."),
                     style = MaterialTheme.typography.bodySmall,
                 )
-                Button(onClick = onSafeCopy, modifier = Modifier.fillMaxWidth()) { Text("Temizlenmiş kopya hazırla") }
+                Button(onClick = onSafeCopy, modifier = Modifier.fillMaxWidth()) { Text(t("Temizlenmiş kopya hazırla", "Make a cleaned copy")) }
             } else Text(
-                "Temizlenmiş kopya yalnızca APK Röntgen'in GitHub sürümünde var (Google Play, uygulamaların başka uygulamaları değiştirmesine izin vermiyor). " +
-                    "Bu sürümde izinleri yalıtılmış alanda engelleyebilirsiniz.",
+                t("Temizlenmiş kopya yalnızca APK Röntgen'in GitHub sürümünde var (Google Play, uygulamaların başka uygulamaları değiştirmesine izin vermiyor). " +
+                    "Bu sürümde izinleri yalıtılmış alanda engelleyebilirsiniz.", "The cleaned copy is only in the GitHub version of APK Röntgen (Google Play doesn't allow apps to modify other apps). In this version you can block permissions in the isolated space."),
                 style = MaterialTheme.typography.bodySmall,
             )
         }

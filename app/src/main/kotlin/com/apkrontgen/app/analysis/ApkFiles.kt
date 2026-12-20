@@ -7,6 +7,7 @@ import com.apkrontgen.rules.RuleSet
 import com.apkrontgen.rules.RuleSource
 import java.io.File
 import java.util.zip.ZipException
+import com.apkrontgen.core.i18n.t
 
 /** Kural seti tek sefer yüklenir (assets/rules). */
 object RuleSets {
@@ -30,7 +31,7 @@ object ApkFiles {
         val tmp = File.createTempFile("apk", ".apk", dir)
         try {
             ctx.contentResolver.openInputStream(uri).use { input ->
-                requireNotNull(input) { "Dosya açılamadı" }
+                requireNotNull(input) { t("Dosya açılamadı", "Couldn't open the file") }
                 tmp.outputStream().use { out ->
                     val buf = ByteArray(256 * 1024)
                     var total = 0L
@@ -60,11 +61,11 @@ object ApkFiles {
         }
     }.getOrNull()
 
-    fun friendlyError(t: Throwable): String = when (t) {
-        is TooLargeException -> "Dosya çok büyük (1,5 GB üstü). Bu sürüm bu boyuttaki dosyaları incelemiyor."
-        is ZipException -> "Bu dosya geçerli bir APK değil veya bozuk (ZIP olarak açılamadı)."
-        is SecurityException -> "Dosyaya erişim izni alınamadı. Dosyayı yeniden seçin."
-        is java.io.FileNotFoundException -> "Dosya bulunamadı veya okunamadı."
-        else -> "Dosya incelenemedi: ${t.message ?: t.javaClass.simpleName}"
+    fun friendlyError(err: Throwable): String = when (err) {
+        is TooLargeException -> t("Dosya çok büyük (1,5 GB üstü). Bu sürüm bu boyuttaki dosyaları incelemiyor.", "The file is too large (over 1.5 GB). This version doesn't check files this big.")
+        is ZipException -> t("Bu dosya geçerli bir APK değil veya bozuk (ZIP olarak açılamadı).", "This file isn't a valid APK or is damaged (it couldn't be opened as a ZIP).")
+        is SecurityException -> t("Dosyaya erişim izni alınamadı. Dosyayı yeniden seçin.", "Couldn't get permission to access the file. Choose the file again.")
+        is java.io.FileNotFoundException -> t("Dosya bulunamadı veya okunamadı.", "The file wasn't found or couldn't be read.")
+        else -> t("Dosya incelenemedi: ${err.message ?: err.javaClass.simpleName}", "Couldn't check the file: ${err.message ?: err.javaClass.simpleName}")
     }
 }

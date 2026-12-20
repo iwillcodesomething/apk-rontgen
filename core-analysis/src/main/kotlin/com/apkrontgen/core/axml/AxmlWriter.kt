@@ -1,6 +1,7 @@
 package com.apkrontgen.core.axml
 
 import java.io.ByteArrayOutputStream
+import com.apkrontgen.core.i18n.t
 
 /**
  * [AxmlDocument] → Android ikili XML (AXML).
@@ -115,8 +116,8 @@ object AxmlWriter {
             if (s !in index) { index[s] = strings.size; strings += s }
         }
 
-        fun idx(s: String): Int = index[s] ?: error("Havuzda yok: $s")
-        fun resAttrIdx(id: Int): Int = resIndex[id] ?: error("Kaynak kimliği havuzda yok: $id")
+        fun idx(s: String): Int = index[s] ?: error(t("Havuzda yok: $s", "Not in string pool: $s"))
+        fun resAttrIdx(id: Int): Int = resIndex[id] ?: error(t("Kaynak kimliği havuzda yok: $id", "Resource ID not in pool: $id"))
 
         fun toChunk(): ByteArray {
             val data = ByteArrayOutputStream()

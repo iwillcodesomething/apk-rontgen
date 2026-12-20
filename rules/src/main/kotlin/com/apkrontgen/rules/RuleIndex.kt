@@ -2,6 +2,7 @@ package com.apkrontgen.rules
 
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+import com.apkrontgen.core.i18n.t
 
 /** assets/rules/index.json: hangi kural dosyalarının hangi sürümle yükleneceği. */
 @Serializable
@@ -32,7 +33,7 @@ object RuleJson {
 object ClasspathRuleSource : RuleSource {
     override fun open(name: String): String {
         val stream = ClasspathRuleSource::class.java.classLoader.getResourceAsStream("rules/$name")
-            ?: error("Kural dosyası bulunamadı: rules/$name")
+            ?: error(t("Kural dosyası bulunamadı: rules/$name", "Rule file not found: rules/$name"))
         return stream.bufferedReader(Charsets.UTF_8).use { it.readText() }
     }
 }

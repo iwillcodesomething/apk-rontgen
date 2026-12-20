@@ -218,6 +218,18 @@ genel olarak doğru hale getirdik:
 - Güncelleme algılama: Android 8+ `PACKAGE_REPLACED` yayınını başka uygulamalara manifestten iletmediği için açılışta
   `lastUpdateTime` > son tarama kontrolü. Arka planda çalışan bir izleyici yok (pil ve izin gerektirmemesi için).
 
+## 2026-12-20 — V9: dil, paylaşım, bağımlılıklar
+- Dil: Android `strings.xml` yerine kaynakta yan yana metin (`t("Türkçe", "English")`, core-analysis `i18n/Tr.kt`).
+  Gerekçe: metinlerin çoğu saf JVM modüllerinde (kurallar, rapor, temiz kopya) üretiliyor ve testlerde de çalışması gerekiyor;
+  Android kaynakları bu modüllerde yok. Seçim: sistem dili Türkçe → Türkçe, diğer tüm diller → İngilizce. Yalnızca paylaşım menüsü
+  etiketi `values-en/strings.xml`'de (sistem menüsünde gösterildiği için).
+- Rapor dili tarama anında belirlenir; geçmişte saklanan eski özetler kaydedildikleri dilde kalır.
+- Paylaşım: PDF ve düz metin, `cache/paylas/` altında, FileProvider ile; görsel (ekran görüntüsü) paylaşım eklenmedi,
+  PDF aynı içeriği eksiksiz ve aranabilir verdiği için.
+- Bağımlılıklar: AGP 8.13.2 / Kotlin 2.2.21 / Compose BOM 2025.10.01 korunuyor. Güncel AndroidX ve kotlinx.serialization
+  sürümleri Kotlin 2.4+ istiyor; bu, AGP 9 ve Gradle 9 geçişi gerektiriyor (DSL değişiklikleri). Geçiş V11'in ilk adımı;
+  her sürüm kendi ara APK'siyle denenir.
+
 ## Lisans envanteri
 | Bileşen | Sürüm | Lisans | Nerede | Not |
 |---|---|---|---|---|

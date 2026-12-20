@@ -15,6 +15,11 @@
           "SERVICE"
         ],
         "permission": "android.permission.BIND_ACCESSIBILITY_SERVICE"
+      },
+      "en": {
+        "title": "Has an accessibility service: can read the screen and tap for you",
+        "description": "If given accessibility permission, it can read everything on the screen (passwords, messages, bank balance) and tap on your behalf. This is the main tool of banking trojans.",
+        "advice": "Don't install it unless its purpose of helping users with disabilities is clear. If you already installed it, don't turn this app on in Settings > Accessibility."
       }
     },
     {
@@ -28,6 +33,11 @@
       "condition": {
         "type": "device_admin",
         "mode": "legacy"
+      },
+      "en": {
+        "title": "Wants to become a device admin",
+        "description": "It wants to become a device admin in your personal space. An app that is a device admin can lock the screen, change password rules, in some cases reset the phone, and make itself harder to uninstall.",
+        "advice": "Deny the request to make it an admin unless it has a clear purpose, such as managing a company phone."
       }
     },
     {
@@ -41,6 +51,11 @@
       "condition": {
         "type": "device_admin",
         "mode": "managed_profile"
+      },
+      "en": {
+        "title": "Can set up and manage a separate work profile (isolated space)",
+        "description": "The app can use Android's work profile system to set up a separate compartment and manage only that compartment. It does not become an admin in your personal space; Android asks for your clear approval when the profile is set up.",
+        "advice": "If an app you don't know wants to set up a work profile, decline."
       }
     },
     {
@@ -57,6 +72,11 @@
           "SERVICE"
         ],
         "permission": "android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"
+      },
+      "en": {
+        "title": "Can read all your notifications",
+        "description": "If given notification access, it can read incoming messages, verification codes and other apps' notifications.",
+        "advice": "Don't grant notification access unless it has a clear purpose, such as pairing a smartwatch."
       }
     },
     {
@@ -84,6 +104,11 @@
             ]
           }
         ]
+      },
+      "en": {
+        "title": "Can route all your internet traffic through itself as a VPN",
+        "description": "An app with a VPN service can, when you turn it on, send all of your phone's internet traffic through itself.",
+        "advice": "Don't approve the VPN connection request unless it is a known VPN you trust."
       }
     },
     {
@@ -111,6 +136,11 @@
             ]
           }
         ]
+      },
+      "en": {
+        "title": "Has a local VPN service (no internet permission)",
+        "description": "The app has a VPN service but no internet permission, so it cannot send traffic to the internet. Local VPNs like this are usually used to cut off the connection of selected apps (as a firewall). Still, it can see the traffic sent to the VPN inside the device.",
+        "advice": "Only approve the VPN request if you know why this app sets up a VPN."
       }
     },
     {
@@ -124,6 +154,11 @@
       "condition": {
         "type": "manifest_flag",
         "flag": "debuggable"
+      },
+      "en": {
+        "title": "Built in debug mode (debuggable)",
+        "description": "This setting is off in apps that go to the app store. If it is on, the app is a developer/test version or did not come from an official channel. Also, the app's data can be read easily when the phone is connected to a computer.",
+        "advice": "This is a test version that did not come from the official store. Don't install it if you don't trust its source."
       }
     },
     {
@@ -137,6 +172,11 @@
       "condition": {
         "type": "manifest_flag",
         "flag": "testOnly"
+      },
+      "en": {
+        "title": "Marked as test-only",
+        "description": "The app has marked itself as \"test only\"; it was not prepared for distribution to regular users.",
+        "advice": "This is not a version from an official source; be careful."
       }
     },
     {
@@ -150,6 +190,11 @@
       "condition": {
         "type": "manifest_flag",
         "flag": "allowBackup"
+      },
+      "en": {
+        "title": "App data can be backed up and moved to another device",
+        "description": "When backup is on, the data the app stores (including sign-in session data) can leave the phone along with the backup.",
+        "advice": "Low risk on its own; keep it in mind if the app holds sensitive data."
       }
     },
     {
@@ -163,6 +208,11 @@
       "condition": {
         "type": "manifest_flag",
         "flag": "requestLegacyExternalStorage"
+      },
+      "en": {
+        "title": "Asks for old-style broad storage access",
+        "description": "On Android 10, it asks to turn off the new storage restrictions.",
+        "advice": "Low risk; for your information."
       }
     },
     {
@@ -175,6 +225,11 @@
       "category": "NETWORK",
       "condition": {
         "type": "cleartext_allowed"
+      },
+      "en": {
+        "title": "Can use unencrypted (http) connections",
+        "description": "Data sent and received over an unencrypted connection can be read or changed by someone on the same network (for example, public Wi-Fi). The app could even receive a fake update file this way.",
+        "advice": "Don't use it on public Wi-Fi networks; don't enter account details."
       }
     },
     {
@@ -187,6 +242,11 @@
       "category": "NETWORK",
       "condition": {
         "type": "nsc_trusts_user_certs"
+      },
+      "en": {
+        "title": "Trusts certificates installed by the user",
+        "description": "Trusting certificates added to the phone later makes it easier for someone to intercept and read encrypted traffic.",
+        "advice": "Don't accept requests to install certificates you don't know."
       }
     },
     {
@@ -200,6 +260,11 @@
       "condition": {
         "type": "signature",
         "check": "debug_cert"
+      },
+      "en": {
+        "title": "Signed with a developer (debug) certificate",
+        "description": "It is signed with the test certificate that is created automatically on every developer's computer. This signature doesn't prove who made it; someone else could publish a different app under the same name.",
+        "advice": "This is not an official release. Get the app from the developer's official channel (the app store or official website)."
       }
     },
     {
@@ -213,6 +278,11 @@
       "condition": {
         "type": "signature",
         "check": "public_test_key"
+      },
+      "en": {
+        "title": "Signed with a public test key",
+        "description": "It is signed with the test key published in Android's source code, which anyone can have. It proves nothing about who made it.",
+        "advice": "Don't install it; get it from an official source."
       }
     },
     {
@@ -226,6 +296,11 @@
       "condition": {
         "type": "signature",
         "check": "not_verified"
+      },
+      "en": {
+        "title": "Signature could not be verified",
+        "description": "The file's signature may be broken, or the file may have been changed after it was signed. Android usually won't install a file like this.",
+        "advice": "Don't install the file; download it again from an official source."
       }
     },
     {
@@ -239,6 +314,11 @@
       "condition": {
         "type": "signature",
         "check": "no_certificate"
+      },
+      "en": {
+        "title": "Unsigned file",
+        "description": "No valid signature or certificate was found in the file. There is no way to know who prepared it.",
+        "advice": "Don't install it."
       }
     },
     {
@@ -252,6 +332,11 @@
       "condition": {
         "type": "signature",
         "check": "v1_only"
+      },
+      "en": {
+        "title": "Uses only the old (v1) signature",
+        "description": "The old signature scheme may allow the file to be changed without anyone noticing on some older Android versions. Current apps also use the newer schemes.",
+        "advice": "The app may not have been updated for a long time; look for its current version."
       }
     },
     {
@@ -265,6 +350,11 @@
       "condition": {
         "type": "signature",
         "check": "weak_key"
+      },
+      "en": {
+        "title": "Weak signing key",
+        "description": "The signing key is short by today's standards; in theory, this makes it easier to fake.",
+        "advice": "For your information; consider it together with the other findings."
       }
     },
     {
@@ -279,6 +369,11 @@
         "type": "target_sdk_range",
         "min": 0,
         "max": 23
+      },
+      "en": {
+        "title": "Targets a very old Android version (gets permissions without asking)",
+        "description": "Apps that target versions before Android 6 get all permissions up front at install time; this makes it harder for you to deny permissions one by one.",
+        "advice": "Look for an up-to-date alternative."
       }
     },
     {
@@ -293,6 +388,11 @@
         "type": "target_sdk_range",
         "min": 23,
         "max": 30
+      },
+      "en": {
+        "title": "Targets an old Android version",
+        "description": "Apps that target an old version can avoid Android's newer security restrictions. This is common in apps distributed outside the app store.",
+        "advice": "Check whether there is an up-to-date version of the app."
       }
     },
     {
@@ -310,6 +410,11 @@
           "RECEIVER",
           "PROVIDER"
         ]
+      },
+      "en": {
+        "title": "Has unprotected parts that other apps can access",
+        "description": "Some services, receivers or data providers are open to every app on the phone and are not protected by a permission. Another app could trigger them or reach the data.",
+        "advice": "Low to medium risk on its own; it may point to carelessness by the developer."
       }
     },
     {
@@ -322,6 +427,11 @@
       "category": "BLIND_SPOT",
       "condition": {
         "type": "embedded_packages"
+      },
+      "en": {
+        "title": "Contains another app or code file inside it",
+        "description": "The APK carries a separate APK, DEX or JAR file inside it. These could be run later; their contents are not examined separately in this report.",
+        "advice": "This is an area static analysis can't see; approach the app with extra care."
       }
     }
   ]

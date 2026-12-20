@@ -5,6 +5,7 @@ import com.apkrontgen.core.axml.AxmlDocument
 import com.apkrontgen.core.axml.ResType
 import com.apkrontgen.core.axml.XmlAttr
 import com.apkrontgen.core.axml.XmlElement
+import com.apkrontgen.core.i18n.t
 
 /** Manifest üzerinde seçilen değişiklikleri uygular; yapılan her değişikliği düz Türkçe listeler. */
 object ManifestCleaner {
@@ -21,7 +22,7 @@ object ManifestCleaner {
         if (removePerms.isNotEmpty()) {
             val removed = root.children.filter { it.name in PERMISSION_TAGS && nameOf(it) in removePerms }
             root.children.removeAll(removed)
-            removed.mapNotNull(::nameOf).distinct().forEach { changes += "İzin kaldırıldı: $it" }
+            removed.mapNotNull(::nameOf).distinct().forEach { changes += t("İzin kaldırıldı: $it", "Permission removed: $it") }
         }
 
         val disable = options.filter { it.kind == CleanOption.Kind.DISABLE_COMPONENT }.map { it.target }.toSet()
@@ -30,7 +31,7 @@ object ManifestCleaner {
                 val full = qualify(pkg, nameOf(c)) ?: return@forEach
                 if (full in disable) {
                     setBool(c, AndroidAttrs.ENABLED, "enabled", false)
-                    changes += "Bileşen kapatıldı: $full"
+                    changes += t("Bileşen kapatıldı: $full", "Component disabled: $full")
                 }
             }
         }
@@ -41,7 +42,7 @@ object ManifestCleaner {
                 val full = qualify(pkg, nameOf(c)) ?: return@forEach
                 if (full in unexport) {
                     setBool(c, AndroidAttrs.EXPORTED, "exported", false)
-                    changes += "Bileşen dışa kapatıldı: $full"
+                    changes += t("Bileşen dışa kapatıldı: $full", "Component closed to other apps: $full")
                 }
             }
         }
@@ -49,18 +50,18 @@ object ManifestCleaner {
         if (app != null) {
             if (options.any { it.kind == CleanOption.Kind.DEBUGGABLE_OFF }) {
                 setBool(app, AndroidAttrs.DEBUGGABLE, "debuggable", false)
-                changes += "Hata ayıklama modu kapatıldı (android:debuggable=\"false\")"
+                changes += t("Hata ayıklama modu kapatıldı (android:debuggable=\"false\")", "Debug mode turned off (android:debuggable=\"false\")")
             }
             if (options.any { it.kind == CleanOption.Kind.ALLOW_BACKUP_OFF }) {
                 setBool(app, AndroidAttrs.ALLOW_BACKUP, "allowBackup", false)
-                changes += "Yedekten veri çıkarma kapatıldı (android:allowBackup=\"false\")"
+                changes += t("Yedekten veri çıkarma kapatıldı (android:allowBackup=\"false\")", "Data extraction via backup turned off (android:allowBackup=\"false\")")
             }
             if (options.any { it.kind == CleanOption.Kind.CLEARTEXT_OFF }) {
                 setBool(app, AndroidAttrs.USES_CLEARTEXT_TRAFFIC, "usesCleartextTraffic", false)
-                changes += "Şifresiz (http) bağlantı izni kapatıldı (android:usesCleartextTraffic=\"false\")"
+                changes += t("Şifresiz (http) bağlantı izni kapatıldı (android:usesCleartextTraffic=\"false\")", "Unencrypted (http) connections turned off (android:usesCleartextTraffic=\"false\")")
                 if (app.attributes.any { it.resourceId == AndroidAttrs.NETWORK_SECURITY_CONFIG }) {
                     app.attributes = app.attributes.filterNot { it.resourceId == AndroidAttrs.NETWORK_SECURITY_CONFIG }
-                    changes += "Gevşek ağ güvenliği yapılandırması devreden çıkarıldı (Android'in güvenli varsayılanı kullanılır)"
+                    changes += t("Gevşek ağ güvenliği yapılandırması devreden çıkarıldı (Android'in güvenli varsayılanı kullanılır)", "Loose network security config removed (Android's secure default is used)")
                 }
             }
             options.filter { it.kind == CleanOption.Kind.TRACKER_OPT_OUT }.flatMap { o ->
@@ -76,7 +77,7 @@ object ManifestCleaner {
                         md.line = app.line
                         app.children.add(0, md)
                     }
-                    changes += "Takipçi kapatma ayarı eklendi: $key=$value"
+                    changes += t("Takipçi kapatma ayarı eklendi: $key=$value", "Tracker opt-out setting added: $key=$value")
                 }
             }
         }

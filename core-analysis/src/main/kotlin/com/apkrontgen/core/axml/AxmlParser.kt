@@ -2,6 +2,7 @@ package com.apkrontgen.core.axml
 
 import com.apkrontgen.core.io.LeReader
 import com.apkrontgen.core.io.MalformedDataException
+import com.apkrontgen.core.i18n.t
 
 /**
  * Android ikili XML (AXML) ayrıştırıcısı: AndroidManifest.xml ve res/xml altındaki XML dosyaları.
@@ -22,9 +23,9 @@ object AxmlParser {
     /** Kök eleman + ad alanı bildirimleri (yeniden yazmak için gerekir). */
     fun parseDocument(bytes: ByteArray): AxmlDocument {
         val r = LeReader(bytes)
-        if (r.size < 8) throw MalformedDataException("AXML çok kısa")
+        if (r.size < 8) throw MalformedDataException(t("AXML çok kısa", "AXML too short"))
         val type = r.u16(0)
-        if (type != RES_XML_TYPE && type != 0x0000) throw MalformedDataException("AXML değil (tür 0x%04x)".format(type))
+        if (type != RES_XML_TYPE && type != 0x0000) throw MalformedDataException(t("AXML değil (tür 0x%04x)", "Not AXML (type 0x%04x)").format(type))
         // Android de dosya başlığının boyutuna değil, chunk'lara bakar; ilk chunk 8. bayttan başlar.
         var off = r.u16(2).coerceIn(8, 64)
         var pool: StringPool? = null
@@ -40,7 +41,7 @@ object AxmlParser {
             if (chunkSize < 8 || off.toLong() + chunkSize > r.size) {
                 // Son chunk'ın boyutu taşabilir; elimizdekini kullanıp dur.
                 if (root != null) break
-                throw MalformedDataException("Geçersiz chunk boyutu $chunkSize @ $off")
+                throw MalformedDataException(t("Geçersiz chunk boyutu $chunkSize @ $off", "Invalid chunk size $chunkSize @ $off"))
             }
             when (chunkType) {
                 StringPool.TYPE -> if (pool == null) pool = StringPool.parse(r, off)
@@ -70,7 +71,7 @@ object AxmlParser {
             }
             off += chunkSize
         }
-        return AxmlDocument(root ?: throw MalformedDataException("AXML'de kök eleman yok"), namespaces)
+        return AxmlDocument(root ?: throw MalformedDataException(t("AXML'de kök eleman yok", "No root element in AXML")), namespaces)
     }
 
     private fun readStartElement(r: LeReader, off: Int, headerSize: Int, pool: StringPool?, resMap: IntArray): XmlElement {

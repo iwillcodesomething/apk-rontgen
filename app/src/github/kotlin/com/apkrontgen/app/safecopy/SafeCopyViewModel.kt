@@ -25,6 +25,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
+import com.apkrontgen.core.i18n.t
 
 sealed interface SafeCopyState {
     data object Choosing : SafeCopyState
@@ -47,7 +48,7 @@ class SafeCopyViewModel(app: Application) : AndroidViewModel(app) {
         if (_state.value is SafeCopyState.Working) return
         val ctx = getApplication<Application>()
         viewModelScope.launch {
-            _state.value = SafeCopyState.Working("Kopya hazırlanıyor…")
+            _state.value = SafeCopyState.Working(t("Kopya hazırlanıyor…", "Preparing the copy…"))
             val r = withContext(Dispatchers.IO) {
                 runCatching {
                     val dir = File(ctx.filesDir, "temiz-kopya").apply { mkdirs(); listFiles()?.forEach { it.delete() } }
@@ -59,7 +60,7 @@ class SafeCopyViewModel(app: Application) : AndroidViewModel(app) {
                 }
             }
             _state.value = r.getOrElse { e ->
-                SafeCopyState.Failed(if (e is CleanException) e.message ?: "Kopya üretilemedi." else ApkFiles.friendlyError(e))
+                SafeCopyState.Failed(if (e is CleanException) e.message ?: t("Kopya üretilemedi.", "Couldn't make the copy.") else ApkFiles.friendlyError(e))
             }
         }
     }
@@ -78,9 +79,9 @@ class SafeCopyViewModel(app: Application) : AndroidViewModel(app) {
                     )
                 }.getOrDefault(false)
             }
-            _message.value = if (ok) "Kopya yalıtılmış alana aktarıldı; açılan ekrandaki adımları izleyin." +
-                (if (ready.before.level == RiskLevel.HIGH || ready.before.level == RiskLevel.VERY_HIGH) " Orada internetsiz çalışacak." else "")
-            else "Yalıtılmış alan bulunamadı. Önce ana ekrandan yalıtılmış alanı kurun."
+            _message.value = if (ok) t("Kopya yalıtılmış alana aktarıldı; açılan ekrandaki adımları izleyin.", "The copy was sent to the isolated space; follow the steps on the screen that opens.") +
+                (if (ready.before.level == RiskLevel.HIGH || ready.before.level == RiskLevel.VERY_HIGH) t(" Orada internetsiz çalışacak.", " It will run without internet there.") else "")
+            else t("Yalıtılmış alan bulunamadı. Önce ana ekrandan yalıtılmış alanı kurun.", "Isolated space not found. Set it up from the home screen first.")
         }
     }
 
@@ -89,7 +90,7 @@ class SafeCopyViewModel(app: Application) : AndroidViewModel(app) {
         val ctx = getApplication<Application>()
         viewModelScope.launch {
             val r = withContext(Dispatchers.IO) { runCatching { ReceiveApkActivity.saveToDownloads(ctx, Uri.fromFile(ready.file), ready.name) } }
-            _message.value = r.fold({ "\"$it\" İndirilenler/APK Röntgen klasörüne kaydedildi." }, { "Kaydedilemedi: ${it.message}" })
+            _message.value = r.fold({ t("\"$it\" İndirilenler/APK Röntgen klasörüne kaydedildi.", "\"$it\" was saved to the Downloads/APK Röntgen folder.") }, { t("Kaydedilemedi: ${it.message}", "Couldn't save: ${it.message}") })
         }
     }
 

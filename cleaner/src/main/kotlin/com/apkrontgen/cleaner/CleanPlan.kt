@@ -4,6 +4,7 @@ import com.apkrontgen.core.model.ComponentKind
 import com.apkrontgen.rules.EvidenceType
 import com.apkrontgen.rules.Report
 import com.apkrontgen.rules.TrackerListFile
+import com.apkrontgen.core.i18n.t
 
 /** Temizlenmiş kopyada yapılabilecek tek bir değişiklik. Kullanıcı tek tek açıp kapatabilir. */
 data class CleanOption(
@@ -42,11 +43,15 @@ object CleanPlanner {
     )
 
     /** Kötüye kullanılınca cihazın denetimini veren bileşen türleri (bağlama izni). */
-    private val CONTROL_BIND_PERMISSIONS = mapOf(
-        "android.permission.BIND_ACCESSIBILITY_SERVICE" to "erişilebilirlik hizmeti (ekranı okuyup sizin yerinize dokunabilir)",
-        "android.permission.BIND_DEVICE_ADMIN" to "cihaz yöneticisi (kilitleme, silme gibi yetkiler isteyebilir)",
-        "android.permission.BIND_NOTIFICATION_LISTENER_SERVICE" to "bildirim dinleyici (tüm bildirimlerinizi okuyabilir)",
-    )
+    private val CONTROL_BIND_PERMISSIONS: Map<String, String>
+        get() = mapOf(
+            "android.permission.BIND_ACCESSIBILITY_SERVICE" to t("erişilebilirlik hizmeti (ekranı okuyup sizin yerinize dokunabilir)",
+                "an accessibility service (can read the screen and tap for you)"),
+            "android.permission.BIND_DEVICE_ADMIN" to t("cihaz yöneticisi (kilitleme, silme gibi yetkiler isteyebilir)",
+                "a device admin (can ask for powers like locking or wiping)"),
+            "android.permission.BIND_NOTIFICATION_LISTENER_SERVICE" to t("bildirim dinleyici (tüm bildirimlerinizi okuyabilir)",
+                "a notification listener (can read all your notifications)"),
+        )
 
     /** Takipçi SDK'larının desteklediği, belgelenmiş kapatma anahtarları (manifest meta-data), takipçi kimliğine göre. */
     private val OPT_OUT_BY_TRACKER: Map<String, List<Pair<String, Boolean>>> = mapOf(
@@ -76,9 +81,9 @@ object CleanPlanner {
         permReasons.forEach { (perm, title) ->
             out += CleanOption(
                 id = "perm:$perm", kind = CleanOption.Kind.REMOVE_PERMISSION, target = perm,
-                title = "${shortPerm(perm)} iznini kaldır",
-                reason = "Bulgu: $title",
-                sideEffect = "Uygulama bu izne dayanan bir özelliği kullanıyorsa o özellik çalışmaz veya uygulama kapanabilir.",
+                title = t("${shortPerm(perm)} iznini kaldır", "Remove the ${shortPerm(perm)} permission"),
+                reason = t("Bulgu: $title", "Finding: $title"),
+                sideEffect = t("Uygulama bu izne dayanan bir özelliği kullanıyorsa o özellik çalışmaz veya uygulama kapanabilir.", "If the app uses a feature that relies on this permission, that feature won't work or the app may close."),
             )
         }
 
@@ -93,10 +98,10 @@ object CleanPlanner {
             val isProvider = c.kind == ComponentKind.PROVIDER
             out += CleanOption(
                 id = "comp:${c.name}", kind = CleanOption.Kind.DISABLE_COMPONENT, target = c.name,
-                title = "${hit.second}: ${simpleName(c.name)} (${kindLabel(c.kind)}) kapat",
-                reason = "Takipçi SDK'sına ait bileşen: ${c.name}",
-                sideEffect = if (isProvider) "Sağlayıcılar uygulama açılırken yüklenir; kapatmak açılışta çökmeye yol açabilir."
-                else "Takipçinin arka planda veri göndermesi azalır; uygulama koduna gömülü çağrılar sürebilir.",
+                title = t("${hit.second}: ${simpleName(c.name)} (${kindLabel(c.kind)}) kapat", "${hit.second}: disable ${simpleName(c.name)} (${kindLabel(c.kind)})"),
+                reason = t("Takipçi SDK'sına ait bileşen: ${c.name}", "Component belonging to a tracker SDK: ${c.name}"),
+                sideEffect = if (isProvider) t("Sağlayıcılar uygulama açılırken yüklenir; kapatmak açılışta çökmeye yol açabilir.", "Providers load when the app starts; disabling one may make the app crash on start.")
+                else t("Takipçinin arka planda veri göndermesi azalır; uygulama koduna gömülü çağrılar sürebilir.", "The tracker sends less data in the background; calls built into the app's code may continue."),
                 // Sağlayıcı kapatmak bazı uygulamaları açılışta çökertebilir: varsayılan kapalı.
                 defaultOn = !isProvider,
             )
@@ -106,9 +111,9 @@ object CleanPlanner {
             val names = report.trackers.filter { it.id in OPT_OUT_BY_TRACKER }.joinToString { it.name }
             out += CleanOption(
                 id = "optout", kind = CleanOption.Kind.TRACKER_OPT_OUT, target = optOut.joinToString(",") { "${it.first}=${it.second}" },
-                title = "Takipçilerin kendi kapatma ayarlarını aç",
-                reason = "Kapatma ayarı olan takipçiler: $names",
-                sideEffect = "SDK'nın belgelenmiş ayarıdır; kodda bu ayarı yok sayan özel çağrılar varsa etkisiz kalabilir.",
+                title = t("Takipçilerin kendi kapatma ayarlarını aç", "Turn on the trackers' own opt-out settings"),
+                reason = t("Kapatma ayarı olan takipçiler: $names", "Trackers with an opt-out setting: $names"),
+                sideEffect = t("SDK'nın belgelenmiş ayarıdır; kodda bu ayarı yok sayan özel çağrılar varsa etkisiz kalabilir.", "This is the SDK's documented setting; it may have no effect if the code has custom calls that ignore it."),
             )
         }
 
@@ -116,9 +121,9 @@ object CleanPlanner {
         m.components.filter { it.permission in CONTROL_BIND_PERMISSIONS && it.enabled != false }.forEach { c ->
             out += CleanOption(
                 id = "comp:${c.name}", kind = CleanOption.Kind.DISABLE_COMPONENT, target = c.name,
-                title = "${simpleName(c.name)} bileşenini kapat",
-                reason = "Bileşen ${CONTROL_BIND_PERMISSIONS[c.permission]}: ${c.name}",
-                sideEffect = "Uygulamanın asıl işi bu yetkiyse (ör. erişilebilirlik aracı) o işlev çalışmaz.",
+                title = t("${simpleName(c.name)} bileşenini kapat", "Disable the ${simpleName(c.name)} component"),
+                reason = t("Bileşen ${CONTROL_BIND_PERMISSIONS[c.permission]}: ${c.name}", "The component is ${CONTROL_BIND_PERMISSIONS[c.permission]}: ${c.name}"),
+                sideEffect = t("Uygulamanın asıl işi bu yetkiyse (ör. erişilebilirlik aracı) o işlev çalışmaz.", "If this power is the app's main purpose (e.g. an accessibility tool), that function won't work."),
             )
         }
 
@@ -129,37 +134,37 @@ object CleanPlanner {
             if (launcher) return@forEach
             out += CleanOption(
                 id = "unexport:${c.name}", kind = CleanOption.Kind.UNEXPORT_COMPONENT, target = c.name,
-                title = "${simpleName(c.name)} (${kindLabel(c.kind)}) yalnızca uygulamanın kendisine açık olsun",
-                reason = "Diğer uygulamalar izin gerekmeden erişebiliyor: ${c.name}",
-                sideEffect = "Başka uygulamalardan bu bileşene gelen istekler (ör. paylaşım, bağlantı açma) çalışmaz; sistem duyuruları gelmeye devam eder.",
+                title = t("${simpleName(c.name)} (${kindLabel(c.kind)}) yalnızca uygulamanın kendisine açık olsun", "Make ${simpleName(c.name)} (${kindLabel(c.kind)}) open only to the app itself"),
+                reason = t("Diğer uygulamalar izin gerekmeden erişebiliyor: ${c.name}", "Other apps can access it without a permission: ${c.name}"),
+                sideEffect = t("Başka uygulamalardan bu bileşene gelen istekler (ör. paylaşım, bağlantı açma) çalışmaz; sistem duyuruları gelmeye devam eder.", "Requests from other apps to this component (e.g. sharing, opening links) won't work; system broadcasts still arrive."),
             )
         }
 
         // 4) Uygulama bayrakları.
         val app = m.application
         if (app.debuggable == true) out += CleanOption(
-            "debuggable", CleanOption.Kind.DEBUGGABLE_OFF, "", "Hata ayıklama modunu kapat",
-            "Manifestte android:debuggable=\"true\"",
-            "Normal kullanımda etkisi yoktur.",
+            "debuggable", CleanOption.Kind.DEBUGGABLE_OFF, "", t("Hata ayıklama modunu kapat", "Turn off debug mode"),
+            t("Manifestte android:debuggable=\"true\"", "The manifest has android:debuggable=\"true\""),
+            t("Normal kullanımda etkisi yoktur.", "No effect in normal use."),
         )
         if (app.allowBackup != false) out += CleanOption(
-            "allowBackup", CleanOption.Kind.ALLOW_BACKUP_OFF, "", "Yedekten veri çıkarılmasını kapat",
-            if (app.allowBackup == true) "Manifestte android:allowBackup=\"true\"" else "android:allowBackup belirtilmemiş (varsayılan açık)",
-            "Uygulamanın verileri telefon yedeğine girmez.",
+            "allowBackup", CleanOption.Kind.ALLOW_BACKUP_OFF, "", t("Yedekten veri çıkarılmasını kapat", "Turn off data extraction via backup"),
+            if (app.allowBackup == true) t("Manifestte android:allowBackup=\"true\"", "The manifest has android:allowBackup=\"true\"") else t("android:allowBackup belirtilmemiş (varsayılan açık)", "android:allowBackup not set (on by default)"),
+            t("Uygulamanın verileri telefon yedeğine girmez.", "The app's data won't go into phone backups."),
         )
         val nsc = facts.networkSecurity
         val cleartext = app.usesCleartextTraffic == true || nsc?.baseCleartextPermitted == true || nsc?.trustsUserCertificates == true
         if (cleartext) {
             val httpCount = facts.code?.urls.orEmpty().count { it.value.startsWith("http://") }
             out += CleanOption(
-                "cleartext", CleanOption.Kind.CLEARTEXT_OFF, "", "Şifresiz (http) bağlantıları kapat",
+                "cleartext", CleanOption.Kind.CLEARTEXT_OFF, "", t("Şifresiz (http) bağlantıları kapat", "Turn off unencrypted (http) connections"),
                 buildList {
                     if (app.usesCleartextTraffic == true) add("android:usesCleartextTraffic=\"true\"")
-                    if (nsc?.baseCleartextPermitted == true) add("ağ güvenliği yapılandırması şifresiz trafiğe izin veriyor")
-                    if (nsc?.trustsUserCertificates == true) add("ağ güvenliği yapılandırması kullanıcı sertifikalarına güveniyor")
+                    if (nsc?.baseCleartextPermitted == true) add(t("ağ güvenliği yapılandırması şifresiz trafiğe izin veriyor", "the network security config allows unencrypted traffic"))
+                    if (nsc?.trustsUserCertificates == true) add(t("ağ güvenliği yapılandırması kullanıcı sertifikalarına güveniyor", "the network security config trusts user certificates"))
                 }.joinToString("; "),
-                if (httpCount > 0) "Kodda $httpCount http:// adresi var; bunlara bağlanan özellikler (ör. yayın akışı) çalışmayabilir."
-                else "Uygulama şifresiz adreslere bağlanıyorsa o bağlantılar kurulamaz.",
+                if (httpCount > 0) t("Kodda $httpCount http:// adresi var; bunlara bağlanan özellikler (ör. yayın akışı) çalışmayabilir.", "The code has $httpCount http:// addresses; features that connect to them (e.g. streams) may not work.")
+                else t("Uygulama şifresiz adreslere bağlanıyorsa o bağlantılar kurulamaz.", "If the app connects to unencrypted addresses, those connections will fail."),
             )
         }
         out += deepOptions(report, out.any { it.kind == CleanOption.Kind.DISABLE_COMPONENT && it.defaultOn })
@@ -172,39 +177,39 @@ object CleanPlanner {
         val out = mutableListOf<CleanOption>()
         fun add(cat: DexCategory, ruleIds: List<String>, sideEffect: String, extra: Set<String> = emptySet()) {
             val f = ruleIds.firstNotNullOfOrNull { byRule[it] } ?: return
-            val where = f.evidence.mapNotNull { e -> e.detail?.takeIf { it.startsWith("çağıran") }?.let { "${e.value} ($it)" } }.take(3)
+            val where = f.evidence.mapNotNull { e -> e.detail?.takeIf { it.startsWith("çağıran") || it.startsWith("called by") }?.let { "${e.value} ($it)" } }.take(3)
             out += CleanOption(
                 id = "dex:${cat.name}", kind = CleanOption.Kind.DEX_NEUTRALIZE,
                 target = cat.name + if (extra.isEmpty()) "" else "|" + extra.joinToString(","),
-                title = "${cat.label} kodunu etkisizleştir (derin)",
-                reason = "Bulgu: ${f.title}" + if (where.isEmpty()) "" else ". Kanıt: " + where.joinToString("; "),
+                title = t("${cat.label} kodunu etkisizleştir (derin)", "Neutralize ${cat.label} code (deep)"),
+                reason = t("Bulgu: ${f.title}", "Finding: ${f.title}") + if (where.isEmpty()) "" else t(". Kanıt: ", ". Evidence: ") + where.joinToString("; "),
                 sideEffect = sideEffect,
             )
         }
-        add(DexCategory.EXEC, listOf("CODE_EXEC", "CODE_ROOT_SEARCH"), "Komut çalıştırmaya çalışan özellik hata alır; uygulama bu hatayı karşılamıyorsa kapanabilir.")
-        add(DexCategory.DEX_LOAD, listOf("CODE_DYNAMIC_LOADING"), "Sonradan yüklenen eklentiler hiç yüklenmez; bunlara dayanan özellikler çalışmaz veya uygulama açılmaz.")
-        add(DexCategory.SMS, listOf("CODE_SMS_SEND"), "Uygulama SMS gönderdiğini sanır ama hiçbir SMS gitmez.")
-        add(DexCategory.JS_BRIDGE, listOf("WEB_JS_BRIDGE"), "Web sayfası uygulamanın içine erişemez; arayüzü web sayfası olan uygulamalarda (ör. yayın listesi, oynatıcı) bazı düğmeler çalışmayabilir, reklamlar da bozulabilir.")
+        add(DexCategory.EXEC, listOf("CODE_EXEC", "CODE_ROOT_SEARCH"), t("Komut çalıştırmaya çalışan özellik hata alır; uygulama bu hatayı karşılamıyorsa kapanabilir.", "A feature that tries to run commands gets an error; the app may close if it doesn't handle that error."))
+        add(DexCategory.DEX_LOAD, listOf("CODE_DYNAMIC_LOADING"), t("Sonradan yüklenen eklentiler hiç yüklenmez; bunlara dayanan özellikler çalışmaz veya uygulama açılmaz.", "Plugins loaded later won't load at all; features that rely on them won't work or the app won't open."))
+        add(DexCategory.SMS, listOf("CODE_SMS_SEND"), t("Uygulama SMS gönderdiğini sanır ama hiçbir SMS gitmez.", "The app thinks it sent an SMS, but no SMS is sent."))
+        add(DexCategory.JS_BRIDGE, listOf("WEB_JS_BRIDGE"), t("Web sayfası uygulamanın içine erişemez; arayüzü web sayfası olan uygulamalarda (ör. yayın listesi, oynatıcı) bazı düğmeler çalışmayabilir, reklamlar da bozulabilir.", "Web pages can't reach into the app; in apps whose interface is a web page (e.g. channel list, player) some buttons may not work and ads may break."))
         val installMethods = byRule["CODE_REMOTE_INSTALL"]?.evidence.orEmpty()
             .map { it.value }
             .filter { it in report.facts.code?.appMethods.orEmpty() && it.substringAfterLast('.').contains("install", ignoreCase = true) }
             .toSet()
         if (disablesComponents) out += CleanOption(
             id = "dex:${DexCategory.COMPONENT_TOGGLE.name}", kind = CleanOption.Kind.DEX_NEUTRALIZE, target = DexCategory.COMPONENT_TOGGLE.name,
-            title = "Kapatılan bileşenlerin yeniden açılmasını engelle (derin)",
-            reason = "Kapatılan bileşenleri uygulama kendi kodundan yeniden açabilir; bu çağrı etkisizleştirilir.",
-            sideEffect = "Uygulamanın simge değiştirme gibi kendi bileşenlerini açıp kapatan özellikleri çalışmaz.",
+            title = t("Kapatılan bileşenlerin yeniden açılmasını engelle (derin)", "Block re-enabling of disabled components (deep)"),
+            reason = t("Kapatılan bileşenleri uygulama kendi kodundan yeniden açabilir; bu çağrı etkisizleştirilir.", "The app can re-enable disabled components from its own code; this call is neutralized."),
+            sideEffect = t("Uygulamanın simge değiştirme gibi kendi bileşenlerini açıp kapatan özellikleri çalışmaz.", "App features that turn its own components on or off, like changing the icon, won't work."),
         )
-        add(DexCategory.INSTALL, listOf("CODE_REMOTE_INSTALL"), "Uygulama içinden gelen \"güncelleme kur\" adımı hiçbir şey yapmaz; güncellemeyi siz elle, inceleyerek yaparsınız.", installMethods)
+        add(DexCategory.INSTALL, listOf("CODE_REMOTE_INSTALL"), t("Uygulama içinden gelen \"güncelleme kur\" adımı hiçbir şey yapmaz; güncellemeyi siz elle, inceleyerek yaparsınız.", "The \"install update\" step from inside the app does nothing; you update manually after checking."), installMethods)
         return out
     }
 
     private fun shortPerm(p: String) = p.substringAfterLast('.')
     private fun simpleName(c: String) = c.substringAfterLast('.')
     private fun kindLabel(k: ComponentKind) = when (k) {
-        ComponentKind.SERVICE -> "hizmet"
-        ComponentKind.RECEIVER -> "alıcı"
-        ComponentKind.PROVIDER -> "sağlayıcı"
-        else -> "ekran"
+        ComponentKind.SERVICE -> t("hizmet", "service")
+        ComponentKind.RECEIVER -> t("alıcı", "receiver")
+        ComponentKind.PROVIDER -> t("sağlayıcı", "provider")
+        else -> t("ekran", "screen")
     }
 }

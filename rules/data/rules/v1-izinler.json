@@ -18,6 +18,11 @@
           "android.permission.RECEIVE_MMS",
           "android.permission.RECEIVE_WAP_PUSH"
         ]
+      },
+      "en": {
+        "title": "Can read or send your SMS messages",
+        "description": "It can read incoming SMS messages, including the one-time verification codes your bank sends, and send SMS messages on your behalf (including to premium-rate numbers). This is the permission most often requested by apps that commit bank fraud.",
+        "advice": "Don't install it unless it is a messaging app. If you already installed it, deny the request to grant this permission."
       }
     },
     {
@@ -38,6 +43,11 @@
           "android.permission.ANSWER_PHONE_CALLS",
           "android.permission.READ_PHONE_NUMBERS"
         ]
+      },
+      "en": {
+        "title": "Can access your call history and phone calls",
+        "description": "It can see who you call and who calls you. With some permissions, it can start calls or answer incoming calls.",
+        "advice": "Don't grant these permissions unless it is a calling or contacts app."
       }
     },
     {
@@ -55,6 +65,11 @@
           "android.permission.WRITE_CONTACTS",
           "android.permission.GET_ACCOUNTS"
         ]
+      },
+      "en": {
+        "title": "Can read your contacts",
+        "description": "It can read the names, phone numbers and email addresses of your saved contacts. This is personal data not only about you but also about the people you know.",
+        "advice": "Don't grant the permission unless it is clear why the app needs your contacts."
       }
     },
     {
@@ -71,6 +86,11 @@
           "android.permission.ACCESS_FINE_LOCATION",
           "android.permission.ACCESS_COARSE_LOCATION"
         ]
+      },
+      "en": {
+        "title": "Can find out your location",
+        "description": "It can get the approximate or exact location of your phone.",
+        "advice": "Don't grant the permission unless the app truly needs your location, like a map or weather app. If you do grant it, choose \"Only while using the app\"."
       }
     },
     {
@@ -86,6 +106,11 @@
         "permissions": [
           "android.permission.ACCESS_BACKGROUND_LOCATION"
         ]
+      },
+      "en": {
+        "title": "Can track your location even when the app is closed",
+        "description": "Background location permission lets your location be recorded even when you are not using the app.",
+        "advice": "Only grant this permission to apps you really trust that actually need it."
       }
     },
     {
@@ -101,6 +126,11 @@
         "permissions": [
           "android.permission.RECORD_AUDIO"
         ]
+      },
+      "en": {
+        "title": "Can record audio with the microphone",
+        "description": "It can use the microphone to record sounds around you or your conversations.",
+        "advice": "Don't grant this permission if the app has no voice message, calling or recording feature."
       }
     },
     {
@@ -116,6 +146,11 @@
         "permissions": [
           "android.permission.CAMERA"
         ]
+      },
+      "en": {
+        "title": "Can use the camera",
+        "description": "It can take photos and videos.",
+        "advice": "Don't grant it if an app without a camera feature asks for it."
       }
     },
     {
@@ -131,6 +166,11 @@
         "permissions": [
           "android.permission.READ_PHONE_STATE"
         ]
+      },
+      "en": {
+        "title": "Can read phone status and identity information",
+        "description": "It can read carrier information and call status, and on older Android versions, device identifiers (such as the IMEI).",
+        "advice": "Apps without a calling feature don't need this; don't grant the permission."
       }
     },
     {
@@ -148,6 +188,11 @@
           "android.permission.BODY_SENSORS_BACKGROUND",
           "android.permission.ACTIVITY_RECOGNITION"
         ]
+      },
+      "en": {
+        "title": "Can access body sensors and motion data",
+        "description": "It can read body sensor data such as your heart rate, or your activities such as walking or driving.",
+        "advice": "Don't grant the permission unless it is a fitness or health app."
       }
     },
     {
@@ -163,6 +208,11 @@
         "permissions": [
           "android.permission.MANAGE_EXTERNAL_STORAGE"
         ]
+      },
+      "en": {
+        "title": "Wants access to all files on the phone",
+        "description": "With the \"All files access\" permission, your photos, documents and every file you have downloaded can be read and changed.",
+        "advice": "Don't grant this permission unless it is a file manager."
       }
     },
     {
@@ -179,6 +229,11 @@
           "android.permission.READ_EXTERNAL_STORAGE",
           "android.permission.WRITE_EXTERNAL_STORAGE"
         ]
+      },
+      "en": {
+        "title": "Can read and write shared storage",
+        "description": "On older Android versions, it can access files in shared folders (photos, downloads).",
+        "advice": "Usually low risk. When it asks for photo access, allow only the photos you select."
       }
     },
     {
@@ -194,6 +249,11 @@
         "permissions": [
           "android.permission.PACKAGE_USAGE_STATS"
         ]
+      },
+      "en": {
+        "title": "Can see which apps you use and when",
+        "description": "With the usage statistics permission, it can track when you open other apps.",
+        "advice": "Don't grant this access in Settings unless it has a clear purpose, such as screen time."
       }
     },
     {
@@ -209,6 +269,11 @@
         "permissions": [
           "android.permission.QUERY_ALL_PACKAGES"
         ]
+      },
+      "en": {
+        "title": "Can see the list of all apps on your phone",
+        "description": "This list can reveal which banking, health or messaging apps you use.",
+        "advice": "Not needed unless it is an app like an antivirus or a launcher."
       }
     },
     {
@@ -224,6 +289,11 @@
         "permissions": [
           "android.permission.REQUEST_INSTALL_PACKAGES"
         ]
+      },
+      "en": {
+        "title": "Can get other apps installed",
+        "description": "With this permission, the app can ask you to install other APK files it downloads from the internet. \"Updates\" that skip the app store's checks come this way; if a harmful version arrives later, it is hard to notice.",
+        "advice": "Unless the app is an app store or a file manager, don't approve install requests that come from it. Keep the Settings > \"Install unknown apps\" permission turned off."
       }
     },
     {
@@ -239,6 +309,11 @@
         "permissions": [
           "android.permission.REQUEST_DELETE_PACKAGES"
         ]
+      },
+      "en": {
+        "title": "Can show requests to uninstall apps",
+        "description": "It can ask you to uninstall other apps. Some malware uses this to get security apps removed.",
+        "advice": "Read any uninstall requests the app shows carefully."
       }
     },
     {
@@ -254,6 +329,11 @@
         "permissions": [
           "android.permission.SYSTEM_ALERT_WINDOW"
         ]
+      },
+      "en": {
+        "title": "Can open windows on top of other apps",
+        "description": "It can draw on the screen over other apps. This can be used to steal bank passwords with fake login screens.",
+        "advice": "Only grant this permission to apps with a clear need, such as chat bubbles or floating windows."
       }
     },
     {
@@ -270,6 +350,11 @@
           "android.permission.WRITE_SETTINGS",
           "android.permission.WRITE_SECURE_SETTINGS"
         ]
+      },
+      "en": {
+        "title": "Can change system settings",
+        "description": "It can change system settings such as brightness and ringtone. The permission for protected settings is normally given only to system apps.",
+        "advice": "Don't grant this access if it isn't needed."
       }
     },
     {
@@ -285,6 +370,11 @@
         "permissions": [
           "com.google.android.gms.permission.AD_ID"
         ]
+      },
+      "en": {
+        "title": "Can read your advertising ID",
+        "description": "The advertising ID is used to recognize you across different apps and build a profile for ads and tracking.",
+        "advice": "You can delete your advertising ID in Settings > Privacy > Ads."
       }
     },
     {
@@ -300,6 +390,11 @@
         "permissions": [
           "android.permission.RECEIVE_BOOT_COMPLETED"
         ]
+      },
+      "en": {
+        "title": "Can start by itself when the phone turns on",
+        "description": "Even if you don't open the app, it can start running in the background every time the phone turns on.",
+        "advice": "Not dangerous on its own; consider it together with the other findings."
       }
     }
   ]

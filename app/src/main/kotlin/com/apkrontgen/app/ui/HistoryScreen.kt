@@ -38,12 +38,13 @@ import com.apkrontgen.app.history.HistoryStore
 import com.apkrontgen.rules.VersionDiff
 import java.text.DateFormat
 import java.util.Date
+import com.apkrontgen.core.i18n.t
 
 private fun formatTime(t: Long): String = DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(Date(t))
 
 /** V8: önceki taramaya göre değişenler. İmza değişimi her zaman en üstte. */
 @Composable
-fun DiffCard(diff: VersionDiff, title: String = "Önceki taramaya göre") {
+fun DiffCard(diff: VersionDiff, title: String = t("Önceki taramaya göre", "Compared with the previous scan")) {
     val serious = diff.signatureChanged || diff.downgrade || diff.addedPermissions.isNotEmpty() || diff.scoreDelta >= 10
     Card(
         Modifier.fillMaxWidth(),
@@ -52,23 +53,23 @@ fun DiffCard(diff: VersionDiff, title: String = "Önceki taramaya göre") {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(title, style = MaterialTheme.typography.titleSmall)
             Text(
-                "${diff.old.versionName ?: "?"} (${formatTime(diff.old.scannedAt)}) → ${diff.new.versionName ?: "?"} · puan ${diff.old.score} → ${diff.new.score}",
+                t("${diff.old.versionName ?: "?"} (${formatTime(diff.old.scannedAt)}) → ${diff.new.versionName ?: "?"} · puan ${diff.old.score} → ${diff.new.score}", "${diff.old.versionName ?: "?"} (${formatTime(diff.old.scannedAt)}) → ${diff.new.versionName ?: "?"} · score ${diff.old.score} → ${diff.new.score}"),
                 style = MaterialTheme.typography.bodySmall,
             )
-            if (!diff.hasChanges) Text("İzinlerde, takipçilerde, adreslerde ve imzada değişiklik yok.", style = MaterialTheme.typography.bodyMedium)
+            if (!diff.hasChanges) Text(t("İzinlerde, takipçilerde, adreslerde ve imzada değişiklik yok.", "No changes in permissions, trackers, addresses or signature."), style = MaterialTheme.typography.bodyMedium)
             diff.warnings.forEachIndexed { i, w ->
                 Text("• $w", style = MaterialTheme.typography.bodyMedium, fontWeight = if (i == 0 && diff.signatureChanged) FontWeight.Bold else FontWeight.Normal)
             }
-            DiffLine("Yeni izinler", diff.addedPermissions.map { it.substringAfterLast('.') })
-            DiffLine("Kaldırılan izinler", diff.removedPermissions.map { it.substringAfterLast('.') })
-            DiffLine("Yeni takipçiler", diff.addedTrackers)
-            DiffLine("Kaldırılan takipçiler", diff.removedTrackers)
-            DiffLine("Yeni adresler", diff.addedHosts)
-            DiffLine("Kaldırılan adresler", diff.removedHosts)
-            DiffLine("Yeni bulgular", diff.addedFindings.values)
-            DiffLine("Kaybolan bulgular", diff.removedFindings.values)
+            DiffLine(t("Yeni izinler", "New permissions"), diff.addedPermissions.map { it.substringAfterLast('.') })
+            DiffLine(t("Kaldırılan izinler", "Removed permissions"), diff.removedPermissions.map { it.substringAfterLast('.') })
+            DiffLine(t("Yeni takipçiler", "New trackers"), diff.addedTrackers)
+            DiffLine(t("Kaldırılan takipçiler", "Removed trackers"), diff.removedTrackers)
+            DiffLine(t("Yeni adresler", "New addresses"), diff.addedHosts)
+            DiffLine(t("Kaldırılan adresler", "Removed addresses"), diff.removedHosts)
+            DiffLine(t("Yeni bulgular", "New findings"), diff.addedFindings.values)
+            DiffLine(t("Kaybolan bulgular", "Findings no longer present"), diff.removedFindings.values)
             if (diff.rulesChanged) Text(
-                "Not: iki tarama arasında APK Röntgen'in kuralları güncellendi (${diff.old.rulesVersion} → ${diff.new.rulesVersion}); bazı bulgu farkları bundan olabilir.",
+                t("Not: iki tarama arasında APK Röntgen'in kuralları güncellendi (${diff.old.rulesVersion} → ${diff.new.rulesVersion}); bazı bulgu farkları bundan olabilir.", "Note: APK Röntgen's rules were updated between the two scans (${diff.old.rulesVersion} → ${diff.new.rulesVersion}); some finding changes may come from that."),
                 style = MaterialTheme.typography.bodySmall,
             )
         }
@@ -96,49 +97,49 @@ fun HistoryScreen(onBack: () -> Unit, onScanUpdated: (Set<String>) -> Unit) {
         PackageHistory(pkg, onBack = { openPkg = null; refresh++ })
         return
     }
-    Scaffold(topBar = { BackTopBar("Tarama geçmişi", onBack) }) { pad ->
+    Scaffold(topBar = { BackTopBar(t("Tarama geçmişi", "Scan history"), onBack) }) { pad ->
         Box(Modifier.padding(pad).fillMaxSize(), contentAlignment = Alignment.TopCenter) {
             LazyColumn(Modifier.widthIn(max = 860.dp).padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 item {
                     Text(
-                        "Geçmiş yalnızca bu telefonda tutulur, yedeklenmez ve hiçbir yere gönderilmez. Her paket için en fazla 20 tarama saklanır.",
+                        t("Geçmiş yalnızca bu telefonda tutulur, yedeklenmez ve hiçbir yere gönderilmez. Her paket için en fazla 20 tarama saklanır.", "History is kept only on this phone, is not backed up and is never sent anywhere. Up to 20 scans are kept per package."),
                         style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 8.dp),
                     )
                 }
                 if (updated.isNotEmpty()) item {
                     Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)) {
                         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                            Text("${updated.size} uygulama son taramadan sonra güncellendi", style = MaterialTheme.typography.titleSmall)
-                            Text("Yeni sürümleri tarayınca önceki sürüme göre farklar gösterilir.", style = MaterialTheme.typography.bodySmall)
-                            Button(onClick = { onScanUpdated(updated) }, modifier = Modifier.fillMaxWidth()) { Text("Güncellenenleri tara") }
+                            Text(t("${updated.size} uygulama son taramadan sonra güncellendi", "${updated.size} app(s) updated since the last scan"), style = MaterialTheme.typography.titleSmall)
+                            Text(t("Yeni sürümleri tarayınca önceki sürüme göre farklar gösterilir.", "When you scan the new versions, the changes from the previous version are shown."), style = MaterialTheme.typography.bodySmall)
+                            Button(onClick = { onScanUpdated(updated) }, modifier = Modifier.fillMaxWidth()) { Text(t("Güncellenenleri tara", "Scan updated apps")) }
                         }
                     }
                 }
-                if (latest.isEmpty()) item { Text("Henüz kayıtlı tarama yok.", style = MaterialTheme.typography.bodyMedium) }
+                if (latest.isEmpty()) item { Text(t("Henüz kayıtlı tarama yok.", "No saved scans yet."), style = MaterialTheme.typography.bodyMedium) }
                 items(latest, key = { it.packageName }) { s ->
                     Card(Modifier.fillMaxWidth().clickable { openPkg = s.packageName }) {
                         Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
                             Column(Modifier.weight(1f)) {
                                 Text(s.label ?: s.packageName, style = MaterialTheme.typography.titleSmall)
                                 Text("${s.packageName} · ${s.versionName ?: "?"}", style = MaterialTheme.typography.bodySmall)
-                                Text(formatTime(s.scannedAt) + if (s.packageName in updated) " · güncellendi" else "", style = MaterialTheme.typography.labelSmall)
+                                Text(formatTime(s.scannedAt) + if (s.packageName in updated) t(" · güncellendi", " · updated") else "", style = MaterialTheme.typography.labelSmall)
                             }
                             Text("${s.score}", style = MaterialTheme.typography.titleLarge)
                         }
                     }
                 }
                 if (latest.isNotEmpty()) item {
-                    OutlinedButton(onClick = { confirmClear = true }, modifier = Modifier.fillMaxWidth().padding(vertical = 16.dp)) { Text("Tüm geçmişi sil") }
+                    OutlinedButton(onClick = { confirmClear = true }, modifier = Modifier.fillMaxWidth().padding(vertical = 16.dp)) { Text(t("Tüm geçmişi sil", "Delete all history")) }
                 }
             }
         }
     }
     if (confirmClear) AlertDialog(
         onDismissRequest = { confirmClear = false },
-        title = { Text("Tüm tarama geçmişi silinsin mi?") },
-        text = { Text("Kayıtlı tüm tarama özetleri bu telefondan silinir. APK'lere ve kurulu uygulamalara dokunulmaz.") },
-        confirmButton = { TextButton(onClick = { HistoryStore.clear(ctx); confirmClear = false; refresh++ }) { Text("Sil") } },
-        dismissButton = { TextButton(onClick = { confirmClear = false }) { Text("Vazgeç") } },
+        title = { Text(t("Tüm tarama geçmişi silinsin mi?", "Delete all scan history?")) },
+        text = { Text(t("Kayıtlı tüm tarama özetleri bu telefondan silinir. APK'lere ve kurulu uygulamalara dokunulmaz.", "All saved scan summaries are deleted from this phone. APKs and installed apps are not touched.")) },
+        confirmButton = { TextButton(onClick = { HistoryStore.clear(ctx); confirmClear = false; refresh++ }) { Text(t("Sil", "Delete")) } },
+        dismissButton = { TextButton(onClick = { confirmClear = false }) { Text(t("Vazgeç", "Cancel")) } },
     )
 }
 
@@ -150,7 +151,7 @@ private fun PackageHistory(pkg: String, onBack: () -> Unit) {
     Scaffold(topBar = { BackTopBar(scans.firstOrNull()?.label ?: pkg, onBack) }) { pad ->
         Box(Modifier.padding(pad).fillMaxSize(), contentAlignment = Alignment.TopCenter) {
             LazyColumn(Modifier.widthIn(max = 860.dp).padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                item { Text("Karşılaştırmak için iki tarama seçin.", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 8.dp)) }
+                item { Text(t("Karşılaştırmak için iki tarama seçin.", "Pick two scans to compare."), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 8.dp)) }
                 items(scans, key = { it.scannedAt }) { s ->
                     Card(Modifier.fillMaxWidth()) {
                         Row(Modifier.padding(8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -158,17 +159,17 @@ private fun PackageHistory(pkg: String, onBack: () -> Unit) {
                                 if (on) { picked.add(s.scannedAt); while (picked.size > 2) picked.removeAt(0) } else picked.remove(s.scannedAt)
                             })
                             Column(Modifier.weight(1f)) {
-                                Text("${s.versionName ?: "?"} (${s.versionCode ?: "?"}) · puan ${s.score}", style = MaterialTheme.typography.bodyMedium)
-                                Text(formatTime(s.scannedAt) + if (s.fromInstalled) " · kurulu uygulama" else " · ${s.fileName ?: "dosya"}", style = MaterialTheme.typography.bodySmall)
+                                Text(t("${s.versionName ?: "?"} (${s.versionCode ?: "?"}) · puan ${s.score}", "${s.versionName ?: "?"} (${s.versionCode ?: "?"}) · score ${s.score}"), style = MaterialTheme.typography.bodyMedium)
+                                Text(formatTime(s.scannedAt) + if (s.fromInstalled) t(" · kurulu uygulama", " · installed app") else t(" · ${s.fileName ?: "dosya"}", " · ${s.fileName ?: "file"}"), style = MaterialTheme.typography.bodySmall)
                             }
                         }
                     }
                 }
                 val chosen = scans.filter { it.scannedAt in picked }.sortedBy { it.scannedAt }
-                if (chosen.size == 2) item { DiffCard(VersionDiff.compare(chosen[0], chosen[1]), "Seçilen iki tarama arasındaki fark") }
+                if (chosen.size == 2) item { DiffCard(VersionDiff.compare(chosen[0], chosen[1]), t("Seçilen iki tarama arasındaki fark", "Difference between the two selected scans")) }
                 item {
                     OutlinedButton(onClick = { HistoryStore.deletePackage(ctx, pkg); onBack() }, modifier = Modifier.fillMaxWidth().padding(vertical = 16.dp)) {
-                        Text("Bu uygulamanın geçmişini sil")
+                        Text(t("Bu uygulamanın geçmişini sil", "Delete this app's history"))
                     }
                 }
             }

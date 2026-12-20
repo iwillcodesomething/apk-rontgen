@@ -8,6 +8,7 @@ import android.os.Build
 import android.os.UserManager
 import com.apkrontgen.rules.EvidenceType
 import com.apkrontgen.rules.Report
+import com.apkrontgen.core.i18n.t
 
 /**
  * Katman 1 (V7) — sıfır değişiklikli koruma: APK'ye dokunmadan, yalıtılmış alanın yöneticisi olarak
@@ -150,18 +151,18 @@ object PermissionPolicy {
 
     fun label(perm: String): String = LABELS[perm] ?: perm.substringAfterLast('.')
 
-    private val LABELS = mapOf(
-        "android.permission.READ_SMS" to "SMS okuma", "android.permission.RECEIVE_SMS" to "SMS alma", "android.permission.SEND_SMS" to "SMS gönderme",
-        "android.permission.READ_CALL_LOG" to "Arama kaydı okuma", "android.permission.WRITE_CALL_LOG" to "Arama kaydı yazma",
-        "android.permission.READ_CONTACTS" to "Rehber okuma", "android.permission.WRITE_CONTACTS" to "Rehber yazma",
-        "android.permission.GET_ACCOUNTS" to "Hesap listesi",
-        "android.permission.ACCESS_FINE_LOCATION" to "Kesin konum", "android.permission.ACCESS_COARSE_LOCATION" to "Yaklaşık konum",
-        "android.permission.ACCESS_BACKGROUND_LOCATION" to "Arka planda konum",
-        "android.permission.RECORD_AUDIO" to "Mikrofon", "android.permission.CAMERA" to "Kamera",
-        "android.permission.READ_PHONE_STATE" to "Telefon durumu ve kimlikleri", "android.permission.CALL_PHONE" to "Arama yapma",
-        "android.permission.READ_EXTERNAL_STORAGE" to "Depolama okuma", "android.permission.WRITE_EXTERNAL_STORAGE" to "Depolama yazma",
-        "android.permission.BODY_SENSORS" to "Vücut sensörleri", "android.permission.ACTIVITY_RECOGNITION" to "Fiziksel etkinlik",
-        "android.permission.READ_CALENDAR" to "Takvim okuma", "android.permission.WRITE_CALENDAR" to "Takvim yazma",
+    private val LABELS get() = mapOf(
+        "android.permission.READ_SMS" to t("SMS okuma", "Read SMS"), "android.permission.RECEIVE_SMS" to t("SMS alma", "Receive SMS"), "android.permission.SEND_SMS" to t("SMS gönderme", "Send SMS"),
+        "android.permission.READ_CALL_LOG" to t("Arama kaydı okuma", "Read call log"), "android.permission.WRITE_CALL_LOG" to t("Arama kaydı yazma", "Write call log"),
+        "android.permission.READ_CONTACTS" to t("Rehber okuma", "Read contacts"), "android.permission.WRITE_CONTACTS" to t("Rehber yazma", "Write contacts"),
+        "android.permission.GET_ACCOUNTS" to t("Hesap listesi", "Account list"),
+        "android.permission.ACCESS_FINE_LOCATION" to t("Kesin konum", "Precise location"), "android.permission.ACCESS_COARSE_LOCATION" to t("Yaklaşık konum", "Approximate location"),
+        "android.permission.ACCESS_BACKGROUND_LOCATION" to t("Arka planda konum", "Background location"),
+        "android.permission.RECORD_AUDIO" to t("Mikrofon", "Microphone"), "android.permission.CAMERA" to t("Kamera", "Camera"),
+        "android.permission.READ_PHONE_STATE" to t("Telefon durumu ve kimlikleri", "Phone status and IDs"), "android.permission.CALL_PHONE" to t("Arama yapma", "Make calls"),
+        "android.permission.READ_EXTERNAL_STORAGE" to t("Depolama okuma", "Read storage"), "android.permission.WRITE_EXTERNAL_STORAGE" to t("Depolama yazma", "Write storage"),
+        "android.permission.BODY_SENSORS" to t("Vücut sensörleri", "Body sensors"), "android.permission.ACTIVITY_RECOGNITION" to t("Fiziksel etkinlik", "Physical activity"),
+        "android.permission.READ_CALENDAR" to t("Takvim okuma", "Read calendar"), "android.permission.WRITE_CALENDAR" to t("Takvim yazma", "Write calendar"),
     )
 
     private fun isInstalled(ctx: Context, pkg: String) = runCatching { ctx.packageManager.getPackageInfo(pkg, 0); true }.getOrDefault(false)

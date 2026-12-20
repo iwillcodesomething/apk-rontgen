@@ -15,6 +15,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import com.apkrontgen.core.i18n.t
 
 sealed interface AnalysisState {
     data object Idle : AnalysisState
@@ -39,7 +40,7 @@ class AnalysisViewModel(app: Application) : AndroidViewModel(app) {
     fun analyze(uri: Uri) {
         if (_state.value is AnalysisState.Running) return
         viewModelScope.launch {
-            _state.value = AnalysisState.Running("Dosya hazırlanıyor…")
+            _state.value = AnalysisState.Running(t("Dosya hazırlanıyor…", "Preparing the file…"))
             val ctx = getApplication<Application>()
             val result = withContext(Dispatchers.IO) {
                 runCatching {
@@ -69,7 +70,7 @@ class AnalysisViewModel(app: Application) : AndroidViewModel(app) {
     /** Raporu gösterilen APK'yi yalıtılmış alana aktarır. Sonuç mesajı döner. */
     fun sendToIsolation(denyPermissions: List<String>, noInternet: Boolean, onResult: (String) -> Unit) {
         val done = _state.value as? AnalysisState.Done ?: return
-        val uri = done.source ?: return onResult("Bu kaynak yalıtılmış alana gönderilemez.")
+        val uri = done.source ?: return onResult(t("Bu kaynak yalıtılmış alana gönderilemez.", "This source can't be sent to the isolated space."))
         val ctx = getApplication<Application>()
         viewModelScope.launch {
             val r = withContext(Dispatchers.IO) {
@@ -85,8 +86,8 @@ class AnalysisViewModel(app: Application) : AndroidViewModel(app) {
             onResult(
                 when {
                     r.isFailure -> ApkFiles.friendlyError(r.exceptionOrNull()!!)
-                    r.getOrNull() == true -> "APK yalıtılmış alana aktarıldı; açılan ekrandaki adımları izleyin."
-                    else -> "Yalıtılmış alan bulunamadı. Önce ana ekrandan yalıtılmış alanı kurun."
+                    r.getOrNull() == true -> t("APK yalıtılmış alana aktarıldı; açılan ekrandaki adımları izleyin.", "The APK was sent to the isolated space; follow the steps on the screen that opens.")
+                    else -> t("Yalıtılmış alan bulunamadı. Önce ana ekrandan yalıtılmış alanı kurun.", "Isolated space not found. Set it up from the home screen first.")
                 },
             )
         }

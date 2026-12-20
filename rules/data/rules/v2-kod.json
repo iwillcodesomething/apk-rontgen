@@ -66,6 +66,11 @@
             ]
           }
         ]
+      },
+      "en": {
+        "title": "Can get APKs it downloads from the internet installed (updates from outside the app store)",
+        "description": "The app both asks for permission to install other APKs and has steps in its code to open/install APK files. This lets \"updates\" that skip the app store's checks be installed directly on the phone; if the file on the server is later replaced with a harmful version, it is hard for you to notice.",
+        "advice": "Don't approve \"update\" or \"install\" requests that come from inside the app. Keep this app's permission turned off in Settings > Apps > Special access > Install unknown apps."
       }
     },
     {
@@ -79,6 +84,11 @@
       "condition": {
         "type": "url_match",
         "regex": "(?i)(firebaseio\\.com|firebasestorage\\.googleapis\\.com|raw\\.githubusercontent\\.com|github\\.com/[^/]+/[^/]+/releases|api\\.github\\.com/repos|gitlab\\.com/.+/raw|pastebin\\.com|gist\\.githubusercontent\\.com|bitbucket\\.org/.+/raw)"
+      },
+      "en": {
+        "title": "May be pulling update or settings information from a remote source",
+        "description": "The code contains addresses that their owner can change at any time, such as a Firebase database, GitHub or a text-sharing site. If the app learns what to do from these addresses, its behavior can change after you install it.",
+        "advice": "Not harmful on its own; be careful if it appears together with the remote install finding."
       }
     },
     {
@@ -105,6 +115,11 @@
           "kotlin.",
           "com.google.android.play.core."
         ]
+      },
+      "en": {
+        "title": "Can load and run code later",
+        "description": "The app can load a code file that is not inside the APK while it is running. The loaded code can't be seen in this report; harmful behavior is often hidden this way.",
+        "advice": "This is a blind spot of static analysis. If you don't trust its source, don't install it, or use it in an isolated profile."
       }
     },
     {
@@ -121,6 +136,11 @@
           "java.lang.Runtime.exec",
           "java.lang.ProcessBuilder.start"
         ]
+      },
+      "en": {
+        "title": "Can run commands on the phone",
+        "description": "The code runs system commands. Some libraries do this for harmless reasons, but it is also used to try to get root access or to start hidden processes.",
+        "advice": "Don't install it if it appears together with the root search finding."
       }
     },
     {
@@ -154,6 +174,11 @@
           "java.io.File.canExecute",
           "android.os.Build.getRadioVersion"
         ]
+      },
+      "en": {
+        "title": "Looks for root (full admin) access on the phone",
+        "description": "The code actually looks for root tools such as the \"su\" command, Magisk or Superuser, or tries to run them (with a file check or command run in the same place). Banking apps do this to protect themselves; in suspicious apps, it may point to an attempt to take full control.",
+        "advice": "Be careful if it appears for a purpose other than banking or game protection."
       }
     },
     {
@@ -171,6 +196,11 @@
           "android.telephony.SmsManager.sendMultipartTextMessage",
           "android.telephony.SmsManager.sendDataMessage"
         ]
+      },
+      "en": {
+        "title": "Has code that sends SMS messages",
+        "description": "The code is written to send SMS messages from your phone. This is seen in malware that sends messages to premium-rate numbers.",
+        "advice": "Don't install it unless it is a messaging app."
       }
     },
     {
@@ -198,6 +228,11 @@
             "mode": "legacy"
           }
         ]
+      },
+      "en": {
+        "title": "Can lock the screen or reset the phone",
+        "description": "The code contains device admin commands (lock the screen, change the password, erase data), and the app wants to become a device admin in your personal space. Ransomware locks phones this way.",
+        "advice": "Always deny the request to become a device admin."
       }
     },
     {
@@ -214,6 +249,11 @@
           "android.media.projection.MediaProjectionManager.createScreenCaptureIntent",
           "android.media.projection.MediaProjectionManager.getMediaProjection"
         ]
+      },
+      "en": {
+        "title": "Can take screenshots or record the screen",
+        "description": "The code includes screen capture (MediaProjection). If you allow it, everything you see on the screen (passwords, messages) can be recorded.",
+        "advice": "Unless it is meant for screen recording or casting, decline the \"Start sharing your screen?\" prompt."
       }
     },
     {
@@ -234,6 +274,11 @@
           "com.google.android.gms.",
           "com.google.firebase."
         ]
+      },
+      "en": {
+        "title": "Can hide its own icon",
+        "description": "The code can turn the app's parts on and off. Some malware hides its icon after it is installed to avoid being noticed; normal apps may also use this feature for other reasons.",
+        "advice": "If its icon disappears after you install it, uninstall it from Settings > Apps."
       }
     },
     {
@@ -265,6 +310,11 @@
             ]
           }
         ]
+      },
+      "en": {
+        "title": "Gives web pages a bridge into the app",
+        "description": "The app shows a web page and opens a bridge (a JavaScript interface) so that the page can call the app's code. If the page comes from an unencrypted (http) or changeable address, someone who intercepts the connection could use this bridge.",
+        "advice": "Don't use it on public Wi-Fi networks; don't enter personal information on pages the app opens."
       }
     },
     {
@@ -284,6 +334,11 @@
         "excludeSources": [
           "com.google.android.gms."
         ]
+      },
+      "en": {
+        "title": "May let web pages access files on the phone",
+        "description": "The code has WebView settings that let pages opened from a local file access other files or the internet.",
+        "advice": "For your information; consider it together with the other web findings."
       }
     },
     {
@@ -298,6 +353,11 @@
         "type": "url_match",
         "regex": "(?i)^(http|ws|ftp|rtmp|rtsp)://",
         "excludeRegex": "(?i)^http://(localhost|127\\.0\\.0\\.1|10\\.0\\.2\\.2)([:/]|$)"
+      },
+      "en": {
+        "title": "Has unencrypted (http) addresses in its code",
+        "description": "Connections to these addresses are not encrypted; someone on the same network can read or change the traffic.",
+        "advice": "Don't use it on public Wi-Fi networks; don't enter account details."
       }
     },
     {
@@ -312,6 +372,11 @@
         "type": "url_match",
         "regex": "(?i)^(?:[a-z]+://)?(?:\\d{1,3}(?:\\.\\d{1,3}){3}|[^/:?#]+:(?!80(?:[/?#]|$)|443(?:[/?#]|$))\\d{2,5}(?:[/?#]|$))",
         "excludeRegex": "^(?:[a-z]+://)?(127\\.0\\.0\\.1|0\\.0\\.0\\.0|10\\.0\\.2\\.2|localhost)([:/]|$)|^(?:[a-z]+://)?(\\d{1,3}\\.){3}\\d{1,3}$"
+      },
+      "en": {
+        "title": "Connects directly to an IP address or a non-standard port",
+        "description": "Normal apps usually use domain names and standard ports (80/443). A direct IP address or an unusual port may point to unregistered servers.",
+        "advice": "Consider it together with the other findings."
       }
     },
     {
@@ -334,6 +399,11 @@
             "list": "kacak-yayin"
           }
         ]
+      },
+      "en": {
+        "title": "Contains unlicensed streaming (IPTV panel) patterns",
+        "description": "The code contains panel address patterns used for pirated TV/movie streams (e.g. get.php / player_api.php, which fetch a channel list with a username and password). Apps like this are usually not in the official store, are heavy on ads and tracking, and change servers often.",
+        "advice": "Unlicensed content carries legal risk, and these apps are often spread with harmful updates. Don't install it; choose official streaming apps instead."
       }
     },
     {
@@ -367,6 +437,11 @@
             ]
           }
         ]
+      },
+      "en": {
+        "title": "Code is hidden by a protector/packer",
+        "description": "The app uses a protector that encrypts its real code and unpacks it while running. In this case, the actual code can't be seen in this report. Some legitimate apps use this too, but malware often uses it to avoid inspection.",
+        "advice": "This is a blind spot of static analysis; even if there are few findings, it can't be considered safe. If you don't trust its source, don't install it."
       }
     },
     {
@@ -381,6 +456,11 @@
         "type": "obfuscation",
         "minClasses": 300,
         "minShortRatio": 0.6
+      },
+      "en": {
+        "title": "Class names are heavily obfuscated",
+        "description": "Most of the code is written with meaningless short names (a, b, aa…). This is a common and mostly harmless way to make the app smaller, but it makes analysis harder.",
+        "advice": "Not considered harmful on its own; for your information."
       }
     },
     {
@@ -393,6 +473,11 @@
       "category": "BLIND_SPOT",
       "condition": {
         "type": "native_libs"
+      },
+      "en": {
+        "title": "Contains native (C/C++) code",
+        "description": "The app has native libraries with the .so extension. What's inside these libraries is not examined in this report. This is normal for games and media apps.",
+        "advice": "For your information."
       }
     }
   ]

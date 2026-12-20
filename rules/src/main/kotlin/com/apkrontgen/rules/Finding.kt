@@ -1,10 +1,13 @@
 package com.apkrontgen.rules
 
 import kotlinx.serialization.Serializable
+import com.apkrontgen.core.i18n.t
 
 @Serializable
-enum class Severity(val label: String) {
-    INFO("Bilgi"), LOW("Düşük"), MEDIUM("Orta"), HIGH("Yüksek"), CRITICAL("Çok yüksek");
+enum class Severity(private val tr: String, private val en: String) {
+    INFO("Bilgi", "Info"), LOW("Düşük", "Low"), MEDIUM("Orta", "Medium"), HIGH("Yüksek", "High"), CRITICAL("Çok yüksek", "Very high");
+
+    val label: String get() = t(tr, en)
 
     companion object {
         /** V1 geçici eşleme; V4'te puan modeliyle birlikte gözden geçirilecek (KARARLAR.md). */

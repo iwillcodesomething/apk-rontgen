@@ -16,6 +16,7 @@ import android.os.UserHandle
 import android.os.UserManager
 import androidx.core.content.FileProvider
 import java.io.File
+import com.apkrontgen.core.i18n.t
 
 /**
  * Yalıtılmış alan (iş profili) yardımcıları.
@@ -28,7 +29,7 @@ object Isolation {
     const val ACTION_RECEIVE_APK = "com.apkrontgen.app.action.YALITIM_APK_AL"
     const val EXTRA_NO_INTERNET = "com.apkrontgen.app.extra.INTERNETSIZ"
     const val SECURE_FOLDER_PACKAGE = "com.samsung.knox.securefolder"
-    private const val PROFILE_NAME = "APK Röntgen alanı"
+    private val PROFILE_NAME get() = t("APK Röntgen alanı", "APK Röntgen space")
 
     private fun dpm(ctx: Context) = ctx.getSystemService(DevicePolicyManager::class.java)
 

@@ -29,15 +29,19 @@ import com.android.tools.smali.dexlib2.immutable.reference.ImmutableStringRefere
 import com.android.tools.smali.dexlib2.immutable.reference.ImmutableTypeReference
 import com.android.tools.smali.dexlib2.writer.io.MemoryDataStore
 import com.android.tools.smali.dexlib2.writer.pool.DexPool
+import com.apkrontgen.core.i18n.Tr
 
 /** Derin temizlikte etkisizleştirilebilen davranış türleri. */
-enum class DexCategory(val label: String) {
-    EXEC("Komut çalıştırma"),
-    DEX_LOAD("Sonradan kod yükleme"),
-    SMS("SMS gönderme"),
-    JS_BRIDGE("Web sayfasına uygulama köprüsü"),
-    INSTALL("Uzaktan APK kurdurma"),
-    COMPONENT_TOGGLE("Kapatılan bileşenleri yeniden açma"),
+enum class DexCategory(private val tr: String, private val en: String) {
+    EXEC("Komut çalıştırma", "Running commands"),
+    DEX_LOAD("Sonradan kod yükleme", "Loading code later"),
+    SMS("SMS gönderme", "Sending SMS"),
+    JS_BRIDGE("Web sayfasına uygulama köprüsü", "App bridge for web pages"),
+    INSTALL("Uzaktan APK kurdurma", "Installing APKs remotely"),
+    COMPONENT_TOGGLE("Kapatılan bileşenleri yeniden açma", "Re-enabling disabled components"),
+    ;
+
+    val label: String get() = Tr.t(tr, en)
 }
 
 class DexPatchResult(
@@ -69,26 +73,28 @@ object DexNeutralizer {
     private val DEX_LOAD_EXCLUDE = listOf("Lcom/google/android/gms/", "Lcom/google/firebase/", "Landroidx/", "Lcom/google/android/play/core/")
 
     private sealed interface Behavior {
-        data class Throw(val exception: String, val message: String) : Behavior
+        data class Throw(val exception: String, private val tr: String, private val en: String) : Behavior {
+            val message: String get() = Tr.t(tr, en)
+        }
         data object Default : Behavior
     }
 
     private data class Target(val cls: String, val name: String, val category: DexCategory, val behavior: Behavior, val isStatic: Boolean = false)
 
     private val TARGETS = listOf(
-        Target("Ljava/lang/Runtime;", "exec", DexCategory.EXEC, Behavior.Throw("Ljava/io/IOException;", "APK Röntgen: komut çalıştırma engellendi")),
-        Target("Ljava/lang/ProcessBuilder;", "start", DexCategory.EXEC, Behavior.Throw("Ljava/io/IOException;", "APK Röntgen: komut çalıştırma engellendi")),
+        Target("Ljava/lang/Runtime;", "exec", DexCategory.EXEC, Behavior.Throw("Ljava/io/IOException;", "APK Röntgen: komut çalıştırma engellendi", "APK Röntgen: running commands blocked")),
+        Target("Ljava/lang/ProcessBuilder;", "start", DexCategory.EXEC, Behavior.Throw("Ljava/io/IOException;", "APK Röntgen: komut çalıştırma engellendi", "APK Röntgen: running commands blocked")),
         Target("Landroid/telephony/SmsManager;", "sendTextMessage", DexCategory.SMS, Behavior.Default),
         Target("Landroid/telephony/SmsManager;", "sendMultipartTextMessage", DexCategory.SMS, Behavior.Default),
         Target("Landroid/telephony/SmsManager;", "sendDataMessage", DexCategory.SMS, Behavior.Default),
         Target("Landroid/telephony/gsm/SmsManager;", "sendTextMessage", DexCategory.SMS, Behavior.Default),
         Target("Landroid/webkit/WebView;", "addJavascriptInterface", DexCategory.JS_BRIDGE, Behavior.Default),
         Target("Landroid/content/pm/PackageInstaller\$Session;", "commit", DexCategory.INSTALL,
-            Behavior.Throw("Ljava/lang/SecurityException;", "APK Röntgen: uygulama kurma engellendi")),
+            Behavior.Throw("Ljava/lang/SecurityException;", "APK Röntgen: uygulama kurma engellendi", "APK Röntgen: installing apps blocked")),
         Target("Landroid/content/pm/PackageManager;", "setComponentEnabledSetting", DexCategory.COMPONENT_TOGGLE, Behavior.Default),
         Target("Landroid/content/pm/PackageManager;", "setComponentEnabledSettings", DexCategory.COMPONENT_TOGGLE, Behavior.Default),
         Target("Ldalvik/system/DexFile;", "loadDex", DexCategory.DEX_LOAD,
-            Behavior.Throw("Ljava/io/IOException;", "APK Röntgen: kod yükleme engellendi"), isStatic = true),
+            Behavior.Throw("Ljava/io/IOException;", "APK Röntgen: kod yükleme engellendi", "APK Röntgen: code loading blocked"), isStatic = true),
     )
 
     /** Sarmalayıcı yükleyici kurucuları: orijinal imza → üst sınıfa giden etkisiz çağrı. */
@@ -137,7 +143,7 @@ object DexNeutralizer {
 
         hits.forEach { (title, sites) ->
             val list = sites.sorted()
-            changes += "$title: " + list.take(10).joinToString() + if (list.size > 10) " (+${list.size - 10} yer daha)" else ""
+            changes += "$title: " + list.take(10).joinToString() + if (list.size > 10) Tr.t(" (+${list.size - 10} yer daha)", " (+${list.size - 10} more places)") else ""
         }
         return DexPatchResult(out, changes)
     }
@@ -168,7 +174,7 @@ object DexNeutralizer {
             // Uygulamanın kendi yükleyici alt sınıfı: üst sınıf etkisiz yükleyiciye çevrilir.
             val ctorsOk = cls.directMethods.filter { it.name == "<init>" }.all { m -> superCtorSigs(m, superclass!!).all { it in LOADER_CTORS.getValue(superclass!!) } }
             if (ctorsOk) {
-                hits.getOrPut("${DexCategory.DEX_LOAD.label} etkisizleştirildi (yükleyici sınıfı)") { linkedSetOf() } += javaName(cls.type)
+                hits.getOrPut(Tr.t("${DexCategory.DEX_LOAD.label} etkisizleştirildi (yükleyici sınıfı)", "${DexCategory.DEX_LOAD.label} neutralized (loader class)")) { linkedSetOf() } += javaName(cls.type)
                 stubs.needLoader(superclass!!)
                 superclass = LOADER_SUBST.getValue(superclass)
                 changed = true
@@ -218,7 +224,7 @@ object DexNeutralizer {
 
         // Uygulamanın kendi uzaktan-kurma metodu: gövde "hiçbir şey yapma" olur.
         if (DexCategory.INSTALL in categories && (cls.type to m.name) in appTargets && m.name != "<init>") {
-            hits.getOrPut("${DexCategory.INSTALL.label} metodu etkisizleştirildi") { linkedSetOf() } += where
+            hits.getOrPut(Tr.t("${DexCategory.INSTALL.label} metodu etkisizleştirildi", "${DexCategory.INSTALL.label} method neutralized")) { linkedSetOf() } += where
             return copyMethod(m, defaultBody(m, impl.registerCount))
         }
 
@@ -241,7 +247,7 @@ object DexNeutralizer {
                 LOADER_SUBST[t]?.let { sub ->
                     stubs.needLoader(t)
                     mi.replaceInstruction(idx, BuilderInstruction21c(Opcode.NEW_INSTANCE, ins.registerA, ImmutableTypeReference(sub)))
-                    hits.getOrPut("${DexCategory.DEX_LOAD.label} etkisizleştirildi (${javaName(t)})") { linkedSetOf() } += where
+                    hits.getOrPut(Tr.t("${DexCategory.DEX_LOAD.label} etkisizleştirildi (${javaName(t)})", "${DexCategory.DEX_LOAD.label} neutralized (${javaName(t)})")) { linkedSetOf() } += where
                     changed = true
                 }
                 continue
@@ -266,7 +272,7 @@ object DexNeutralizer {
             val stubRef = stubs.need(t, ref)
             val newOp = if (ins is Instruction3rc) Opcode.INVOKE_STATIC_RANGE else Opcode.INVOKE_STATIC
             mi.replaceInstruction(idx, reinvoke(ins, newOp, stubRef))
-            hits.getOrPut("${t.category.label} etkisizleştirildi (${javaName(t.cls)}.${t.name})") { linkedSetOf() } += where
+            hits.getOrPut(Tr.t("${t.category.label} etkisizleştirildi (${javaName(t.cls)}.${t.name})", "${t.category.label} neutralized (${javaName(t.cls)}.${t.name})")) { linkedSetOf() } += where
             changed = true
         }
         return if (changed) copyMethod(m, mi) else m
@@ -278,7 +284,7 @@ object DexNeutralizer {
             if (op == Opcode.INVOKE_STATIC) Opcode.INVOKE_STATIC_RANGE else if (op == Opcode.INVOKE_DIRECT) Opcode.INVOKE_DIRECT_RANGE else op,
             ins.startRegister, ins.registerCount, ref,
         )
-        else -> error("Beklenmeyen çağrı biçimi: ${ins.opcode}")
+        else -> error(Tr.t("Beklenmeyen çağrı biçimi: ${ins.opcode}", "Unexpected call format: ${ins.opcode}"))
     }
 
     private fun copyMethod(m: Method, impl: com.android.tools.smali.dexlib2.iface.MethodImplementation) =

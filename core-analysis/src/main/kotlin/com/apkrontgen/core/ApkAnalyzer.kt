@@ -18,6 +18,7 @@ import java.io.File
 import java.security.MessageDigest
 import java.util.zip.ZipEntry
 import java.util.zip.ZipFile
+import com.apkrontgen.core.i18n.t
 
 /** APK dosyasından [ApkFacts] çıkarır. Tamamen yerel; ağ erişimi yok. */
 object ApkAnalyzer {
@@ -35,14 +36,14 @@ object ApkAnalyzer {
             val entries = zip.entries().asSequence().toList()
             val arsc = entries.firstOrNull { it.name == "resources.arsc" }?.let { e ->
                 runCatching { ArscTable.parse(read(zip, e)) }
-                    .onFailure { warnings += "resources.arsc okunamadı: ${it.message}" }.getOrNull()
+                    .onFailure { warnings += t("resources.arsc okunamadı: ${it.message}", "Couldn't read resources.arsc: ${it.message}") }.getOrNull()
             }
             val manifestEntry = entries.firstOrNull { it.name == "AndroidManifest.xml" }
             val manifestXml = manifestEntry?.let { e ->
                 runCatching { AxmlParser.parse(read(zip, e)) }
-                    .onFailure { warnings += "AndroidManifest.xml ayrıştırılamadı: ${it.message}" }.getOrNull()
+                    .onFailure { warnings += t("AndroidManifest.xml ayrıştırılamadı: ${it.message}", "Couldn't parse AndroidManifest.xml: ${it.message}") }.getOrNull()
             }
-            if (manifestEntry == null) warnings += "APK içinde AndroidManifest.xml yok"
+            if (manifestEntry == null) warnings += t("APK içinde AndroidManifest.xml yok", "No AndroidManifest.xml in the APK")
             val manifest = manifestXml?.let { ManifestExtractor.extract(it, arsc) } ?: ManifestFacts(packageName = "?")
 
             val nsc = networkSecurity(zip, entries, manifest.application.networkSecurityConfig, warnings)
@@ -52,7 +53,7 @@ object ApkAnalyzer {
 
             val code = CodeExtractor().apply {
                 entries.filter { it.name.matches(DEX_NAME) }.sortedBy { it.name }.forEach { e ->
-                    runCatching { addDex(e.name, read(zip, e)) }.onFailure { warnings += "${e.name} okunamadı: ${it.message}" }
+                    runCatching { addDex(e.name, read(zip, e)) }.onFailure { warnings += t("${e.name} okunamadı: ${it.message}", "Couldn't read ${e.name}: ${it.message}") }
                 }
                 arsc?.let { addResourceStrings("resources.arsc", it.allStrings()) }
             }.build()
@@ -111,7 +112,7 @@ object ApkAnalyzer {
             val xml = runCatching { AxmlParser.parse(read(zip, e)) }.getOrNull() ?: continue
             NetworkSecurityExtractor.extract(xml, e.name)?.let { return it }
         }
-        warnings += "Ağ güvenliği yapılandırması bulunamadı: $ref"
+        warnings += t("Ağ güvenliği yapılandırması bulunamadı: $ref", "Network security config not found: $ref")
         return null
     }
 
@@ -123,7 +124,7 @@ object ApkAnalyzer {
             val n = input.read(buf)
             if (n < 0) break
             total += n
-            if (total > MAX_ENTRY_BYTES) throw IllegalStateException("${e.name} çok büyük (> 64 MB)")
+            if (total > MAX_ENTRY_BYTES) throw IllegalStateException(t("${e.name} çok büyük (> 64 MB)", "${e.name} is too large (> 64 MB)"))
             out.write(buf, 0, n)
         }
         out.toByteArray()

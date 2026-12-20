@@ -23,6 +23,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import com.apkrontgen.app.history.HistoryStore
 import java.io.File
+import com.apkrontgen.core.i18n.t
 
 /** Toplu tarama kaynağı: SAF ile seçilen dosya veya telefonda kurulu bir uygulamanın APK'si. */
 sealed interface ItemSource {
@@ -77,23 +78,23 @@ class BatchViewModel(app: Application) : AndroidViewModel(app) {
         val ctx = getApplication<Application>()
         runCatching { ctx.contentResolver.takePersistableUriPermission(tree, Intent.FLAG_GRANT_READ_URI_PERMISSION) }
         prefs.edit().putString(KEY_FOLDER, tree.toString()).apply()
-        load(BatchKind.FOLDER, "Klasördeki APK'ler") { listFolder(tree) }
+        load(BatchKind.FOLDER, t("Klasördeki APK'ler", "APKs in folder")) { listFolder(tree) }
     }
 
     fun openFiles(uris: List<Uri>) {
-        load(BatchKind.FILES, "Seçilen dosyalar") {
-            uris.map { u -> BatchItem(u.toString(), displayName(u) ?: "dosya.apk", "Seçilen dosya", ItemSource.Document(u)) }
+        load(BatchKind.FILES, t("Seçilen dosyalar", "Selected files")) {
+            uris.map { u -> BatchItem(u.toString(), displayName(u) ?: "dosya.apk", t("Seçilen dosya", "Selected file"), ItemSource.Document(u)) }
         }
     }
 
     fun openInstalled(includeSystem: Boolean = _state.value.includeSystemApps) {
         _state.update { it.copy(includeSystemApps = includeSystem) }
-        load(BatchKind.INSTALLED, "Kurulu uygulamalar") { listInstalled(includeSystem) }
+        load(BatchKind.INSTALLED, t("Kurulu uygulamalar", "Installed apps")) { listInstalled(includeSystem) }
     }
 
     /** V8: son taramadan sonra güncellenen kurulu uygulamaları açar ve hemen tarar. */
     fun openUpdated(packages: Set<String>) {
-        load(BatchKind.INSTALLED, "Güncellenen uygulamalar") { listInstalled(true).filter { it.id.removePrefix("pkg:") in packages } }
+        load(BatchKind.INSTALLED, t("Güncellenen uygulamalar", "Updated apps")) { listInstalled(true).filter { it.id.removePrefix("pkg:") in packages } }
     }
 
     fun close() {
@@ -156,8 +157,8 @@ class BatchViewModel(app: Application) : AndroidViewModel(app) {
                 it.copy(
                     loading = false,
                     items = r.getOrDefault(emptyList()),
-                    message = r.exceptionOrNull()?.let { e -> "Liste okunamadı: ${e.message}" }
-                        ?: if (r.getOrNull().isNullOrEmpty()) "Burada APK bulunamadı." else null,
+                    message = r.exceptionOrNull()?.let { e -> t("Liste okunamadı: ${e.message}", "Couldn't read the list: ${e.message}") }
+                        ?: if (r.getOrNull().isNullOrEmpty()) t("Burada APK bulunamadı.", "No APKs found here.") else null,
                 )
             }
         }
@@ -205,7 +206,7 @@ class BatchViewModel(app: Application) : AndroidViewModel(app) {
                 BatchItem(
                     id = "pkg:" + ai.packageName,
                     title = label,
-                    subtitle = ai.packageName + if (splits > 0) " · +$splits parça" else "",
+                    subtitle = ai.packageName + if (splits > 0) t(" · +$splits parça", " · +$splits parts") else "",
                     source = ItemSource.Installed(ai.packageName, ai.sourceDir),
                 )
             }

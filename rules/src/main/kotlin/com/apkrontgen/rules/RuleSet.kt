@@ -1,6 +1,7 @@
 package com.apkrontgen.rules
 
 import kotlinx.serialization.Serializable
+import com.apkrontgen.core.i18n.t
 
 /** Alan adı listesi (rules/data/domains altındaki JSON). Her girdinin kaynağı belirtilir. */
 @Serializable
@@ -31,7 +32,7 @@ class RuleSet(
                 RuleJson.json.decodeFromString(RuleFile.serializer(), source.open(name)).rules
             }
             val dup = rules.groupBy { it.id }.filterValues { it.size > 1 }.keys
-            require(dup.isEmpty()) { "Yinelenen kural kimliği: $dup" }
+            require(dup.isEmpty()) { t("Yinelenen kural kimliği: $dup", "Duplicate rule id: $dup") }
             val lists = index.domainLists.associate { name ->
                 val l = RuleJson.json.decodeFromString(DomainListFile.serializer(), source.open(name))
                 l.id to l

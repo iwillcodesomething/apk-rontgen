@@ -38,6 +38,7 @@ import com.apkrontgen.rules.Report
 import com.apkrontgen.rules.RiskLevel
 import com.apkrontgen.rules.Severity
 import java.util.Locale
+import com.apkrontgen.core.i18n.t
 
 @Composable
 fun ReportScreen(
@@ -51,7 +52,7 @@ fun ReportScreen(
     showSafeCopy: Boolean = false,
     diff: com.apkrontgen.rules.VersionDiff? = null,
 ) {
-    Scaffold(topBar = { BackTopBar("İnceleme raporu", onBack) }) { pad ->
+    Scaffold(topBar = { BackTopBar(t("İnceleme raporu", "Check report"), onBack) }) { pad ->
         // Tablet ve yatay ekranda rapor okunaklı genişlikte ortalanır.
         Box(Modifier.padding(pad).fillMaxSize(), contentAlignment = Alignment.TopCenter) {
             ReportBody(report, Modifier.widthIn(max = 860.dp), onPickAnother, onIsolate, isolateMessage, onSafeCopy, showSafeCopy, diff = diff)
@@ -80,6 +81,7 @@ fun ReportBody(
         ) {
             extra?.let { e -> item { e() } }
             item { AppHeader(report) }
+            item { ShareRow(report, diff) }
             item { ScoreCard(report) }
             // V8: aynı uygulamanın önceki taramasına göre fark (imza değişimi en üstte).
             diff?.let { d -> item { DiffCard(d) } }
@@ -87,13 +89,13 @@ fun ReportBody(
             if (report.contributions.isNotEmpty() || report.combos.isNotEmpty()) item { ScoreExplanationCard(report) }
             item { LimitationsCard(report.limitations) }
             if (f.extractionWarnings.isNotEmpty()) item {
-                InfoCard("Okunamayan kısımlar", f.extractionWarnings.joinToString("\n• ", prefix = "• ") +
-                    "\nBu kısımlar rapora dahil edilemedi; bu da bir uyarı işaretidir.")
+                InfoCard(t("Okunamayan kısımlar", "Parts that couldn't be read"), f.extractionWarnings.joinToString("\n• ", prefix = "• ") +
+                    t("\nBu kısımlar rapora dahil edilemedi; bu da bir uyarı işaretidir.", "\nThese parts couldn't be included in the report; this is a warning sign in itself."))
             }
             item {
                 Text(
-                    if (report.findings.isEmpty()) "Bu sürümün kurallarıyla bulgu çıkmadı."
-                    else "Bulgular (${report.findings.size})",
+                    if (report.findings.isEmpty()) t("Bu sürümün kurallarıyla bulgu çıkmadı.", "No findings with this version's rules.")
+                    else t("Bulgular (${report.findings.size})", "Findings (${report.findings.size})"),
                     style = MaterialTheme.typography.titleMedium,
                     modifier = Modifier.padding(top = 8.dp),
                 )
@@ -107,7 +109,7 @@ fun ReportBody(
             if (showSafeCopy) item { SafeCopyEntryCard(onSafeCopy) }
             if (onPickAnother != null) item {
                 Button(onClick = onPickAnother, modifier = Modifier.fillMaxWidth().padding(vertical = 16.dp)) {
-                    Text("Başka bir APK incele")
+                    Text(t("Başka bir APK incele", "Check another APK"))
                 }
             } else item { Spacer(Modifier.padding(12.dp)) }
         }
@@ -122,7 +124,7 @@ private fun AppHeader(report: Report) {
         Text(m.label ?: m.packageName, style = MaterialTheme.typography.headlineSmall)
         Text(m.packageName, style = MaterialTheme.typography.bodyMedium)
         Text(
-            listOfNotNull(m.versionName?.let { "Sürüm $it" }, m.targetSdk?.let { "hedef Android API $it" }).joinToString(" · "),
+            listOfNotNull(m.versionName?.let { t("Sürüm $it", "Version $it") }, m.targetSdk?.let { t("hedef Android API $it", "target Android API $it") }).joinToString(" · "),
             style = MaterialTheme.typography.bodySmall,
         )
         Text("${s.fileName ?: "?"} · ${formatSize(s.sizeBytes)}", style = MaterialTheme.typography.bodySmall)
@@ -140,9 +142,9 @@ private fun ScoreCard(report: Report) {
             Spacer(Modifier.width(16.dp))
             Column {
                 Text("Risk: ${report.level.label}", style = MaterialTheme.typography.titleMedium, color = color)
-                Text("${report.findings.size} bulgu · ${report.trackers.size} takipçi", style = MaterialTheme.typography.bodySmall)
+                Text(t("${report.findings.size} bulgu · ${report.trackers.size} takipçi", "${report.findings.size} findings · ${report.trackers.size} trackers"), style = MaterialTheme.typography.bodySmall)
                 if (report.scoreIsProvisional) Text(
-                    "Ön puan: puanlama modeli yüklenemedi.",
+                    t("Ön puan: puanlama modeli yüklenemedi.", "Provisional score: the scoring model couldn't be loaded."),
                     style = MaterialTheme.typography.bodySmall,
                 )
             }
@@ -154,7 +156,7 @@ private fun ScoreCard(report: Report) {
 private fun VerdictCard(v: com.apkrontgen.rules.Verdict) {
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text("Ne yapmalısın?", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+            Text(t("Ne yapmalısın?", "What should you do?"), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
             Text(v.headline, style = MaterialTheme.typography.titleMedium)
             Text(v.summary, style = MaterialTheme.typography.bodyMedium)
             v.steps.forEachIndexed { i, s -> Text("${i + 1}. $s", style = MaterialTheme.typography.bodyMedium) }
@@ -167,9 +169,9 @@ private fun ScoreExplanationCard(report: Report) {
     var open by rememberSaveable { mutableStateOf(false) }
     Card(Modifier.fillMaxWidth().clickable { open = !open }) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text("Puan nasıl hesaplandı?", style = MaterialTheme.typography.titleSmall)
+            Text(t("Puan nasıl hesaplandı?", "How was the score calculated?"), style = MaterialTheme.typography.titleSmall)
             if (report.combos.isNotEmpty()) {
-                Text("Birlikte daha tehlikeli:", style = MaterialTheme.typography.labelLarge)
+                Text(t("Birlikte daha tehlikeli:", "More dangerous together:"), style = MaterialTheme.typography.labelLarge)
                 report.combos.forEach { c ->
                     Text("• ${c.title}", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
                     Text(c.description, style = MaterialTheme.typography.bodySmall)
@@ -177,20 +179,20 @@ private fun ScoreExplanationCard(report: Report) {
             }
             AnimatedVisibility(open) {
                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    Text("Puana en çok katkı verenler:", style = MaterialTheme.typography.labelLarge)
+                    Text(t("Puana en çok katkı verenler:", "Biggest contributors to the score:"), style = MaterialTheme.typography.labelLarge)
                     report.contributions.take(5).forEach { c ->
                         Text("+${"%.0f".format(c.points)}  ${c.title}", style = MaterialTheme.typography.bodySmall)
                     }
-                    report.combos.forEach { Text("+${"%.0f".format(it.points)}  Birleşim: ${it.title}", style = MaterialTheme.typography.bodySmall) }
-                    report.floorReason?.let { Text("Alt sınır uygulandı: $it", style = MaterialTheme.typography.bodySmall) }
+                    report.combos.forEach { Text(t("+${"%.0f".format(it.points)}  Birleşim: ${it.title}", "+${"%.0f".format(it.points)}  Combination: ${it.title}"), style = MaterialTheme.typography.bodySmall) }
+                    report.floorReason?.let { Text(t("Alt sınır uygulandı: $it", "Minimum score applied: $it"), style = MaterialTheme.typography.bodySmall) }
                     Text(
-                        "Aynı türden bulgular azalan ağırlıkla toplanır ve her türün bir üst sınırı vardır; " +
-                            "toplam 0–100 arasına doygun bir eğriyle çevrilir. Model sürümü: ${report.scoreModelVersion ?: "-"}.",
+                        t("Aynı türden bulgular azalan ağırlıkla toplanır ve her türün bir üst sınırı vardır; " +
+                            "toplam 0–100 arasına doygun bir eğriyle çevrilir. Model sürümü: ${report.scoreModelVersion ?: "-"}.", "Findings of the same kind are added with decreasing weight, and each kind has a cap; the total is mapped to 0–100 with a saturating curve. Model version: ${report.scoreModelVersion ?: "-"}."),
                         style = MaterialTheme.typography.labelSmall,
                     )
                 }
             }
-            Text(if (open) "Gizle" else "Ayrıntıları göster", style = MaterialTheme.typography.labelMedium,
+            Text(if (open) t("Gizle", "Hide") else t("Ayrıntıları göster", "Show details"), style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.primary)
         }
     }
@@ -201,13 +203,13 @@ private fun LimitationsCard(items: List<String>) {
     var open by rememberSaveable { mutableStateOf(false) }
     Card(Modifier.fillMaxWidth().clickable { open = !open }) {
         Column(Modifier.padding(16.dp)) {
-            Text("Bu rapor \"kesin güvenli\" demez", style = MaterialTheme.typography.titleSmall)
+            Text(t("Bu rapor \"kesin güvenli\" demez", "This report never says \"completely safe\""), style = MaterialTheme.typography.titleSmall)
             Text(items.first(), style = MaterialTheme.typography.bodySmall)
             AnimatedVisibility(open) {
                 Text(items.drop(1).joinToString("\n• ", prefix = "• "), style = MaterialTheme.typography.bodySmall,
                     modifier = Modifier.padding(top = 6.dp))
             }
-            Text(if (open) "Daha az göster" else "Sınırları göster", style = MaterialTheme.typography.labelMedium,
+            Text(if (open) t("Daha az göster", "Show less") else t("Sınırları göster", "Show limits"), style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 6.dp))
         }
     }
@@ -225,19 +227,19 @@ private fun FindingCard(f: Finding) {
             }
             Text(f.title, style = MaterialTheme.typography.titleSmall)
             Text(f.description, style = MaterialTheme.typography.bodyMedium)
-            Text("Ne yapmalısın: ${f.advice}", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
+            Text(t("Ne yapmalısın: ${f.advice}", "What to do: ${f.advice}"), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
             AnimatedVisibility(open) {
                 Column(Modifier.padding(top = 4.dp)) {
                     HorizontalDivider()
-                    Text("Kanıt", style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(top = 6.dp))
+                    Text(t("Kanıt", "Evidence"), style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(top = 6.dp))
                     f.evidence.forEach { e ->
                         Text(e.value, style = MaterialTheme.typography.bodySmall, fontFamily = FontFamily.Monospace)
                         e.detail?.let { Text(it, style = MaterialTheme.typography.labelSmall) }
                     }
-                    Text("Kural: ${f.ruleId}", style = MaterialTheme.typography.labelSmall, modifier = Modifier.padding(top = 4.dp))
+                    Text(t("Kural: ${f.ruleId}", "Rule: ${f.ruleId}"), style = MaterialTheme.typography.labelSmall, modifier = Modifier.padding(top = 4.dp))
                 }
             }
-            Text(if (open) "Kanıtı gizle" else "Kanıtı göster (${f.evidence.size})", style = MaterialTheme.typography.labelMedium,
+            Text(if (open) t("Kanıtı gizle", "Hide evidence") else t("Kanıtı göster (${f.evidence.size})", "Show evidence (${f.evidence.size})"), style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.primary)
         }
     }
@@ -249,23 +251,23 @@ private fun SignatureCard(report: Report) {
     var open by rememberSaveable { mutableStateOf(false) }
     Card(Modifier.fillMaxWidth().clickable { open = !open }) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text("İmza", style = MaterialTheme.typography.titleSmall)
+            Text(t("İmza", "Signature"), style = MaterialTheme.typography.titleSmall)
             Text(
-                (if (s.verified) "İmza doğrulandı" else "İmza doğrulanamadı") +
-                    if (s.schemes.isNotEmpty()) " · şema: " + s.schemes.joinToString { if (it == 31) "v3.1" else "v$it" } else "",
+                (if (s.verified) t("İmza doğrulandı", "Signature verified") else t("İmza doğrulanamadı", "Signature could not be verified")) +
+                    if (s.schemes.isNotEmpty()) t(" · şema: ", " · scheme: ") + s.schemes.joinToString { if (it == 31) "v3.1" else "v$it" } else "",
                 style = MaterialTheme.typography.bodyMedium,
             )
             s.certificates.firstOrNull()?.let { Text(it.subject, style = MaterialTheme.typography.bodySmall) }
             AnimatedVisibility(open) {
                 Column {
                     s.certificates.forEach { c ->
-                        Text("Sertifika: ${c.subject}", style = MaterialTheme.typography.bodySmall)
-                        Text("Veren: ${c.issuer}", style = MaterialTheme.typography.bodySmall)
-                        Text("Geçerlilik: ${c.notBefore} – ${c.notAfter}", style = MaterialTheme.typography.bodySmall)
-                        Text("Anahtar: ${c.publicKeyAlgorithm} ${c.publicKeyBits ?: ""} · ${c.signatureAlgorithm}", style = MaterialTheme.typography.bodySmall)
+                        Text(t("Sertifika: ${c.subject}", "Certificate: ${c.subject}"), style = MaterialTheme.typography.bodySmall)
+                        Text(t("Veren: ${c.issuer}", "Issuer: ${c.issuer}"), style = MaterialTheme.typography.bodySmall)
+                        Text(t("Geçerlilik: ${c.notBefore} – ${c.notAfter}", "Valid: ${c.notBefore} – ${c.notAfter}"), style = MaterialTheme.typography.bodySmall)
+                        Text(t("Anahtar: ${c.publicKeyAlgorithm} ${c.publicKeyBits ?: ""} · ${c.signatureAlgorithm}", "Key: ${c.publicKeyAlgorithm} ${c.publicKeyBits ?: ""} · ${c.signatureAlgorithm}"), style = MaterialTheme.typography.bodySmall)
                         Text("SHA-256: ${c.sha256}", style = MaterialTheme.typography.labelSmall, fontFamily = FontFamily.Monospace)
                     }
-                    s.errors.take(5).forEach { Text("Hata: $it", style = MaterialTheme.typography.labelSmall) }
+                    s.errors.take(5).forEach { Text(t("Hata: $it", "Error: $it"), style = MaterialTheme.typography.labelSmall) }
                 }
             }
         }
@@ -279,11 +281,11 @@ private fun TrackersCard(report: Report) {
     Card(Modifier.fillMaxWidth().clickable { open = !open }) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(
-                if (list.isEmpty()) "Bilinen takipçi bulunamadı" else "Bu uygulamada ${list.size} takipçi var",
+                if (list.isEmpty()) t("Bilinen takipçi bulunamadı", "No known trackers found") else t("Bu uygulamada ${list.size} takipçi var", "This app has ${list.size} tracker(s)"),
                 style = MaterialTheme.typography.titleSmall,
             )
             if (list.isEmpty()) Text(
-                "Listemizdeki takip ve reklam bileşenlerinden hiçbiri görülmedi. Gizlenmiş kodda bulunamamış olabilir.",
+                t("Listemizdeki takip ve reklam bileşenlerinden hiçbiri görülmedi. Gizlenmiş kodda bulunamamış olabilir.", "None of the tracking and ad components on our list were seen. They may still be hidden in obfuscated code."),
                 style = MaterialTheme.typography.bodySmall,
             )
             AnimatedVisibility(open && list.isNotEmpty()) {
@@ -306,18 +308,18 @@ private fun CodeCard(code: com.apkrontgen.core.model.CodeFacts) {
     var open by rememberSaveable { mutableStateOf(false) }
     Card(Modifier.fillMaxWidth().clickable { open = !open }) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text("Kod ve adresler", style = MaterialTheme.typography.titleSmall)
-            Text("${code.dexFiles} kod dosyası, ${code.classCount} sınıf, ${code.urls.size} adres", style = MaterialTheme.typography.bodyMedium)
+            Text(t("Kod ve adresler", "Code and addresses"), style = MaterialTheme.typography.titleSmall)
+            Text(t("${code.dexFiles} kod dosyası, ${code.classCount} sınıf, ${code.urls.size} adres", "${code.dexFiles} code files, ${code.classCount} classes, ${code.urls.size} addresses"), style = MaterialTheme.typography.bodyMedium)
             AnimatedVisibility(open) {
                 Column {
                     code.urls.take(50).forEach {
                         Text(it.value, style = MaterialTheme.typography.bodySmall, fontFamily = FontFamily.Monospace)
                     }
-                    if (code.urls.size > 50) Text("… ve ${code.urls.size - 50} adres daha", style = MaterialTheme.typography.labelSmall)
-                    code.scanErrors.forEach { Text("Okunamadı: $it", style = MaterialTheme.typography.labelSmall) }
+                    if (code.urls.size > 50) Text(t("… ve ${code.urls.size - 50} adres daha", "… and ${code.urls.size - 50} more addresses"), style = MaterialTheme.typography.labelSmall)
+                    code.scanErrors.forEach { Text(t("Okunamadı: $it", "Couldn't read: $it"), style = MaterialTheme.typography.labelSmall) }
                 }
             }
-            Text(if (open) "Gizle" else "Adresleri göster", style = MaterialTheme.typography.labelMedium,
+            Text(if (open) t("Gizle", "Hide") else t("Adresleri göster", "Show addresses"), style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.primary)
         }
     }
@@ -329,13 +331,13 @@ private fun PermissionsCard(report: Report) {
     var open by rememberSaveable { mutableStateOf(false) }
     Card(Modifier.fillMaxWidth().clickable { open = !open }) {
         Column(Modifier.padding(16.dp)) {
-            Text("İstenen tüm izinler (${perms.size})", style = MaterialTheme.typography.titleSmall)
+            Text(t("İstenen tüm izinler (${perms.size})", "All requested permissions (${perms.size})"), style = MaterialTheme.typography.titleSmall)
             AnimatedVisibility(open) {
                 Column(Modifier.padding(top = 6.dp)) {
                     perms.forEach { Text(it.name, style = MaterialTheme.typography.bodySmall, fontFamily = FontFamily.Monospace) }
                 }
             }
-            Text(if (open) "Gizle" else "Listeyi göster", style = MaterialTheme.typography.labelMedium,
+            Text(if (open) t("Gizle", "Hide") else t("Listeyi göster", "Show list"), style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 6.dp))
         }
     }
@@ -377,5 +379,25 @@ private fun levelColor(l: RiskLevel) = when (l) {
 private fun formatSize(b: Long): String = when {
     b >= 1024 * 1024 -> String.format(Locale("tr"), "%.1f MB", b / 1024.0 / 1024.0)
     b >= 1024 -> String.format(Locale("tr"), "%.0f KB", b / 1024.0)
-    else -> "$b bayt"
+    else -> t("$b bayt", "$b bytes")
+}
+
+/** V9: raporu PDF veya metin olarak paylaş (kullanıcının seçtiği uygulamaya). */
+@Composable
+private fun ShareRow(report: Report, diff: com.apkrontgen.rules.VersionDiff?) {
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    var msg by androidx.compose.runtime.remember { mutableStateOf<String?>(null) }
+    Column {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            androidx.compose.material3.OutlinedButton(onClick = {
+                runCatching { ctx.startActivity(com.apkrontgen.app.analysis.ReportShare.sharePdf(ctx, report, diff)) }
+                    .onFailure { msg = com.apkrontgen.core.i18n.t("PDF hazırlanamadı: ", "Could not create PDF: ") + it.message }
+            }) { Text(com.apkrontgen.core.i18n.t("PDF paylaş", "Share PDF")) }
+            androidx.compose.material3.OutlinedButton(onClick = {
+                runCatching { ctx.startActivity(com.apkrontgen.app.analysis.ReportShare.shareText(ctx, report, diff)) }
+                    .onFailure { msg = com.apkrontgen.core.i18n.t("Metin hazırlanamadı: ", "Could not create text: ") + it.message }
+            }) { Text(com.apkrontgen.core.i18n.t("Metin paylaş", "Share text")) }
+        }
+        msg?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
+    }
 }

@@ -10,6 +10,7 @@ import java.util.zip.CRC32
 import java.util.zip.ZipEntry
 import java.util.zip.ZipFile
 import java.util.zip.ZipOutputStream
+import com.apkrontgen.core.i18n.t
 
 /** Yeniden imzalama anahtarı: cihazda yerel olarak üretilir, cihazdan çıkmaz. */
 class SigningKey(val privateKey: PrivateKey, val certificates: List<X509Certificate>)
@@ -35,15 +36,23 @@ object ApkCleaner {
     private val OLD_SIGNATURE = Regex("""META-INF/([^/]+\.(SF|RSA|DSA|EC)|MANIFEST\.MF)""", RegexOption.IGNORE_CASE)
 
     /** Kullanıcıya her zaman gösterilen uyarılar (değişmez kural 3: "kesin güvenli" denmez). */
-    val WARNINGS = listOf(
-        "Temizlenmiş kopya tamamen güvenli değildir: yalnızca manifestteki izinler ve bileşenler değişir, uygulamanın kodu aynı kalır.",
-        "Bazı özellikler çalışmayabilir; kendi imzasını denetleyen uygulamalar hiç açılmayabilir.",
-        "Kaldırılan izinler geri gelmez, ama kapatılan bileşenleri uygulama kendi kodundan yeniden açabilir.",
-        "Derin temizlik yalnızca bulunan çağrıları etkisizleştirir; şifrelenmiş, sonradan indirilen veya yansıma (reflection) ile yapılan çağrılara ulaşamaz.",
-        "Kopya farklı bir imzayla imzalanır: orijinalin güncellemeleri bunun üzerine kurulamaz, orijinal yüklüyse önce kaldırılmalıdır.",
-        "Bu kopya yalnızca kendi cihazınızda kişisel kullanım içindir; başkalarıyla paylaşmayın.",
-        "Önerilen: temizlenmiş kopyayı da yalıtılmış alana kurun.",
-    )
+    val WARNINGS: List<String>
+        get() = listOf(
+            t("Temizlenmiş kopya tamamen güvenli değildir: yalnızca manifestteki izinler ve bileşenler değişir, uygulamanın kodu aynı kalır.",
+                "The cleaned copy is not completely safe: only permissions and components in the manifest change; the app's code stays the same."),
+            t("Bazı özellikler çalışmayabilir; kendi imzasını denetleyen uygulamalar hiç açılmayabilir.",
+                "Some features may not work; apps that check their own signature may not open at all."),
+            t("Kaldırılan izinler geri gelmez, ama kapatılan bileşenleri uygulama kendi kodundan yeniden açabilir.",
+                "Removed permissions don't come back, but the app can turn disabled components back on from its own code."),
+            t("Derin temizlik yalnızca bulunan çağrıları etkisizleştirir; şifrelenmiş, sonradan indirilen veya yansıma (reflection) ile yapılan çağrılara ulaşamaz.",
+                "Deep cleaning only neutralizes the calls it found; it can't reach encrypted calls, code downloaded later, or calls made via reflection."),
+            t("Kopya farklı bir imzayla imzalanır: orijinalin güncellemeleri bunun üzerine kurulamaz, orijinal yüklüyse önce kaldırılmalıdır.",
+                "The copy is signed with a different signature: updates of the original can't be installed over it, and the original must be uninstalled first if installed."),
+            t("Bu kopya yalnızca kendi cihazınızda kişisel kullanım içindir; başkalarıyla paylaşmayın.",
+                "This copy is only for personal use on your own device; don't share it with others."),
+            t("Önerilen: temizlenmiş kopyayı da yalıtılmış alana kurun.",
+                "Recommended: install the cleaned copy in the isolated space too."),
+        )
 
     fun clean(input: File, options: List<CleanOption>, key: SigningKey, workDir: File, outName: String = "temiz-kopya.apk"): CleanResult {
         workDir.mkdirs()
@@ -51,11 +60,11 @@ object ApkCleaner {
         val output = File(workDir, outName)
         try {
             val changes = ZipFile(input).use { zip ->
-                val manifestEntry = zip.getEntry("AndroidManifest.xml") ?: throw CleanException("APK'de AndroidManifest.xml yok.")
+                val manifestEntry = zip.getEntry("AndroidManifest.xml") ?: throw CleanException(t("APK'de AndroidManifest.xml yok.", "No AndroidManifest.xml in the APK."))
                 val doc = AxmlParser.parseDocument(zip.getInputStream(manifestEntry).use { it.readBytes() })
                 if (doc.root.attributes.any { it.name == "isSplitRequired" || it.name == "requiredSplitTypes" } ||
                     doc.root.childrenNamed("application").firstOrNull()?.attributes?.any { it.name == "isSplitRequired" } == true
-                ) throw CleanException("Bu uygulama parçalı (split) APK olarak dağıtılıyor; tek dosyalık temiz kopya kurulamaz.")
+                ) throw CleanException(t("Bu uygulama parçalı (split) APK olarak dağıtılıyor; tek dosyalık temiz kopya kurulamaz.", "This app is distributed as split APKs; a single-file clean copy can't be installed."))
                 val changes = ManifestCleaner.apply(doc, options).toMutableList()
                 val deepOpts = options.filter { it.kind == CleanOption.Kind.DEX_NEUTRALIZE }
                 var dexOut: Map<String, ByteArray> = emptyMap()
@@ -66,7 +75,7 @@ object ApkCleaner {
                     dexOut = r.dexes
                     changes += r.changes
                 }
-                if (changes.isEmpty()) throw CleanException("Seçili değişiklik yok.")
+                if (changes.isEmpty()) throw CleanException(t("Seçili değişiklik yok.", "No changes selected."))
                 val manifest = AxmlWriter.write(doc)
                 repack(zip, manifest, dexOut, unsigned)
                 Triple(changes, dexOut.isNotEmpty(),
@@ -77,7 +86,7 @@ object ApkCleaner {
         } catch (e: CleanException) {
             throw e
         } catch (e: Exception) {
-            throw CleanException("Temiz kopya üretilemedi: ${e.message ?: e.javaClass.simpleName}", e)
+            throw CleanException(t("Temiz kopya üretilemedi: ${e.message ?: e.javaClass.simpleName}", "Couldn't make the clean copy: ${e.message ?: e.javaClass.simpleName}"), e)
         } finally {
             unsigned.delete()
         }

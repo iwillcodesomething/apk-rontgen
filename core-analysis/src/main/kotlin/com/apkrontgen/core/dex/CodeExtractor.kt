@@ -2,6 +2,7 @@ package com.apkrontgen.core.dex
 
 import com.apkrontgen.core.model.CodeFacts
 import com.apkrontgen.core.model.CodeRef
+import com.apkrontgen.core.i18n.t
 
 /**
  * Birden çok DEX dosyasını tarayıp [CodeFacts] üretir.
@@ -59,7 +60,7 @@ class CodeExtractor {
                     }
                 }
             }
-        }.onFailure { errors += "$name: tarama yarıda kaldı (${it.message})" }
+        }.onFailure { errors += t("$name: tarama yarıda kaldı (${it.message})", "$name: scan stopped partway (${it.message})") }
     }
 
     /** resources.arsc gibi kod dışı kaynaklardaki adresler. */

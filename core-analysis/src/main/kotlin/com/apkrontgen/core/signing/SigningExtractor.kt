@@ -12,6 +12,7 @@ import java.security.interfaces.RSAPublicKey
 import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
 import java.util.zip.ZipFile
+import com.apkrontgen.core.i18n.t
 
 /** apksig (Apache-2.0) ile imza doğrulama ve sertifika bilgisi. */
 object SigningExtractor {
@@ -27,7 +28,7 @@ object SigningExtractor {
             ?: return SigningFacts(
                 verified = false,
                 certificates = v1Fallback(apk),
-                errors = listOf("İmza okunamadı: ${result.exceptionOrNull()?.message ?: "bilinmeyen hata"}"),
+                errors = listOf(t("İmza okunamadı: ${result.exceptionOrNull()?.message ?: "bilinmeyen hata"}", "Couldn't read the signature: ${result.exceptionOrNull()?.message ?: "unknown error"}")),
             )
 
         val schemes = buildList {

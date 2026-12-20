@@ -7,6 +7,7 @@ import android.content.pm.PackageManager
 import android.net.VpnService
 import android.os.ParcelFileDescriptor
 import java.io.FileInputStream
+import com.apkrontgen.core.i18n.t
 
 /**
  * V7 "İnternetsiz çalıştır": yalıtılmış alanın içinde yerel bir VPN kurar ve yalnızca seçilen
@@ -89,7 +90,7 @@ class BlackholeVpnService : VpnService() {
         // Boş liste "tüm uygulamalar" demektir; bu yüzden hiç uygulama yoksa VPN kurulmaz.
         if (pkgs.isEmpty()) { stopSelf(); return }
         val b = Builder()
-            .setSession("APK Röntgen alanı: internetsiz")
+            .setSession(t("APK Röntgen alanı: internetsiz", "APK Röntgen space: no internet"))
             .addAddress("10.111.222.1", 32)
             .addRoute("0.0.0.0", 0)
             .addAddress("fd6b:5265:6e74::1", 128)

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Yalnızca yalıtılmış alana gönderilecek geçici APK kopyaları paylaşılır. -->
+<!-- Yalnızca yalıtılmış alana gönderilecek geçici APK kopyaları ve kullanıcının paylaştığı raporlar paylaşılır. -->
 <paths>
     <cache-path name="yalitim" path="yalitim/" />
+    <cache-path name="paylas" path="paylas/" />
 </paths>

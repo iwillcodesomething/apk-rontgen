@@ -4,6 +4,7 @@ import com.apkrontgen.core.axml.ResType
 import com.apkrontgen.core.axml.StringPool
 import com.apkrontgen.core.io.LeReader
 import com.apkrontgen.core.io.MalformedDataException
+import com.apkrontgen.core.i18n.t
 
 /**
  * resources.arsc için asgari çözücü: bir kaynak kimliğini (0xPPTTEEEE) basit değere
@@ -46,7 +47,7 @@ class ArscTable private constructor(
 
         fun parse(bytes: ByteArray): ArscTable {
             val r = LeReader(bytes)
-            if (r.u16(0) != RES_TABLE_TYPE) throw MalformedDataException("resources.arsc değil")
+            if (r.u16(0) != RES_TABLE_TYPE) throw MalformedDataException(t("resources.arsc değil", "Not a resources.arsc file"))
             var off = r.u16(2)
             var global: StringPool? = null
             val entries = HashMap<Int, MutableList<Candidate>>()

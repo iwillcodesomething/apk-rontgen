@@ -39,6 +39,7 @@ import com.apkrontgen.app.analysis.BatchKind
 import com.apkrontgen.app.analysis.BatchViewModel
 import com.apkrontgen.app.analysis.ItemStatus
 import com.apkrontgen.rules.Report
+import com.apkrontgen.core.i18n.t
 
 @Composable
 fun BatchScreen(vm: BatchViewModel, onOpenReport: (Report, android.net.Uri?) -> Unit, onChangeFolder: () -> Unit, onBack: () -> Unit) {
@@ -57,29 +58,29 @@ fun BatchScreen(vm: BatchViewModel, onOpenReport: (Report, android.net.Uri?) -> 
                     if (s.kind == BatchKind.INSTALLED) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Checkbox(checked = s.includeSystemApps, enabled = !s.running, onCheckedChange = { vm.openInstalled(it) })
-                            Text("Sistem uygulamalarını da göster", style = MaterialTheme.typography.bodyMedium)
+                            Text(t("Sistem uygulamalarını da göster", "Also show system apps"), style = MaterialTheme.typography.bodyMedium)
                         }
                     }
                     if (s.kind == BatchKind.FOLDER) {
-                        OutlinedButton(onClick = onChangeFolder, enabled = !s.running) { Text("Başka klasör seç") }
+                        OutlinedButton(onClick = onChangeFolder, enabled = !s.running) { Text(t("Başka klasör seç", "Choose another folder")) }
                         Text(
-                            "Not: Android 11 ve sonrasında \"İndirilenler\" klasörünün kendisi seçilemez; içindeki bir alt klasörü " +
-                                "seçin veya ana ekrandaki \"Birden çok APK seç\" ile İndirilenler'den dosya seçin.",
+                            t("Not: Android 11 ve sonrasında \"İndirilenler\" klasörünün kendisi seçilemez; içindeki bir alt klasörü " +
+                                "seçin veya ana ekrandaki \"Birden çok APK seç\" ile İndirilenler'den dosya seçin.", "Note: On Android 11 and later the \"Downloads\" folder itself can't be chosen; pick a subfolder inside it, or use \"Choose several APKs\" on the home screen to pick files from Downloads."),
                             style = MaterialTheme.typography.bodySmall,
                         )
                     }
                     if (s.loading) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp); Text("Liste hazırlanıyor…")
+                        CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp); Text(t("Liste hazırlanıyor…", "Preparing the list…"))
                     }
                     s.message?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
                     if (s.items.isNotEmpty()) {
-                        Text("${s.items.size} öğe · $done tarandı", style = MaterialTheme.typography.bodyMedium)
+                        Text(t("${s.items.size} öğe · $done tarandı", "${s.items.size} items · $done scanned"), style = MaterialTheme.typography.bodyMedium)
                         if (s.running) {
                             LinearProgressIndicator(progress = { done / s.items.size.toFloat() }, modifier = Modifier.fillMaxWidth())
-                            OutlinedButton(onClick = vm::stop) { Text("Durdur") }
+                            OutlinedButton(onClick = vm::stop) { Text(t("Durdur", "Stop")) }
                         } else if (done < s.items.size) {
                             Button(onClick = { vm.scan() }, modifier = Modifier.fillMaxWidth()) {
-                                Text(if (done == 0) "Hepsini tara" else "Kalanları tara")
+                                Text(if (done == 0) t("Hepsini tara", "Scan all") else t("Kalanları tara", "Scan the rest"))
                             }
                         }
                     }
@@ -103,11 +104,11 @@ fun BatchScreen(vm: BatchViewModel, onOpenReport: (Report, android.net.Uri?) -> 
             val report = selected?.let { vm.report(it) }
             Box(Modifier.weight(0.58f).fillMaxSize()) {
                 if (report == null || item == null) Text(
-                    "Raporunu görmek için soldan taranmış bir uygulama seçin.",
+                    t("Raporunu görmek için soldan taranmış bir uygulama seçin.", "Pick a scanned app on the left to see its report."),
                     style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(24.dp),
                 ) else ReportBody(report, extra = {
                     OutlinedButton(onClick = { onOpenReport(report, (item.source as? com.apkrontgen.app.analysis.ItemSource.Document)?.uri) },
-                        modifier = Modifier.padding(top = 8.dp)) { Text("Tam ekranda aç (yalıtma ve temiz kopya)") }
+                        modifier = Modifier.padding(top = 8.dp)) { Text(t("Tam ekranda aç (yalıtma ve temiz kopya)", "Open full screen (isolation and cleaned copy)")) }
                 })
             }
         }
@@ -124,12 +125,12 @@ private fun BatchRow(item: BatchItem, onClick: () -> Unit) {
                 Text(item.subtitle, style = MaterialTheme.typography.bodySmall)
                 when (val st = item.status) {
                     is ItemStatus.Done -> {
-                        Text("${st.findings} bulgu · ${st.trackers} takipçi · raporu aç", style = MaterialTheme.typography.labelSmall)
-                        if (st.changes > 0) Text("Önceki taramaya göre ${st.changes} önemli değişiklik", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.error)
+                        Text(t("${st.findings} bulgu · ${st.trackers} takipçi · raporu aç", "${st.findings} findings · ${st.trackers} trackers · open report"), style = MaterialTheme.typography.labelSmall)
+                        if (st.changes > 0) Text(t("Önceki taramaya göre ${st.changes} önemli değişiklik", "${st.changes} important change(s) since the previous scan"), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.error)
                     }
                     is ItemStatus.Failed -> Text(st.message, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.error)
-                    ItemStatus.Waiting -> Text("Taramak için dokunun", style = MaterialTheme.typography.labelSmall)
-                    ItemStatus.Running -> Text("İnceleniyor…", style = MaterialTheme.typography.labelSmall)
+                    ItemStatus.Waiting -> Text(t("Taramak için dokunun", "Tap to scan"), style = MaterialTheme.typography.labelSmall)
+                    ItemStatus.Running -> Text(t("İnceleniyor…", "Checking…"), style = MaterialTheme.typography.labelSmall)
                 }
             }
             Spacer(Modifier.width(8.dp))

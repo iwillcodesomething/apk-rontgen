@@ -2,6 +2,8 @@ package com.apkrontgen.rules
 
 import com.apkrontgen.core.model.ApkFacts
 import kotlinx.serialization.Serializable
+import com.apkrontgen.core.i18n.t
+import com.apkrontgen.core.i18n.Tr
 
 /** Takipçi imza listesi (rules/data/rules/trackers altındaki JSON). Çevrimdışı; yalnızca uygulama güncellemesiyle değişir. */
 @Serializable
@@ -33,13 +35,14 @@ data class DetectedTracker(
 )
 
 object TrackerCategories {
-    val labels = mapOf(
-        "analytics" to "Analitik / kullanım takibi",
-        "crash" to "Hata raporlama",
-        "attribution" to "Kurulum ve reklam ölçümü",
-        "ads" to "Reklam",
-        "location" to "Konum verisi toplama",
-    )
+    val labels: Map<String, String>
+        get() = mapOf(
+            "analytics" to t("Analitik / kullanım takibi", "Analytics / usage tracking"),
+            "crash" to t("Hata raporlama", "Crash reporting"),
+            "attribution" to t("Kurulum ve reklam ölçümü", "Install and ad attribution"),
+            "ads" to t("Reklam", "Ads"),
+            "location" to t("Konum verisi toplama", "Location data collection"),
+        )
 }
 
 class TrackerDetector(private val list: TrackerListFile?) {
@@ -52,7 +55,7 @@ class TrackerDetector(private val list: TrackerListFile?) {
         return list.trackers.mapNotNull { t ->
             val pk = packages.filter { p -> t.packages.any { pre -> p == pre || p.startsWith("$pre.") } }
             val hs = hosts.filter { (h, _) -> t.hosts.any { th -> h == th || h.endsWith(".$th") } }.map { it.second }
-            val matches = (pk.sorted().take(3).map { "paket: $it" } + hs.take(3).map { "adres: $it" })
+            val matches = (pk.sorted().take(3).map { Tr.t("paket: $it", "package: $it") } + hs.take(3).map { Tr.t("adres: $it", "address: $it") })
             if (matches.isEmpty()) null else DetectedTracker(t.id, t.name, t.category, matches)
         }
     }

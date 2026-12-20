@@ -1,5 +1,7 @@
 package com.apkrontgen.core.io
 
+import com.apkrontgen.core.i18n.t
+
 /** Little-endian, sınır denetimli bayt okuyucu. Bozuk/kasıtlı bozulmuş dosyalarda istisna fırlatır, çökmez. */
 class LeReader(val bytes: ByteArray) {
     val size: Int get() = bytes.size
@@ -27,7 +29,7 @@ class LeReader(val bytes: ByteArray) {
     fun inBounds(off: Int, len: Int): Boolean = off >= 0 && len >= 0 && off.toLong() + len <= bytes.size
 
     private fun check(off: Int, len: Int) {
-        if (!inBounds(off, len)) throw MalformedDataException("Okuma sınır dışı: $off+$len / ${bytes.size}")
+        if (!inBounds(off, len)) throw MalformedDataException(t("Okuma sınır dışı: $off+$len / ${bytes.size}", "Read out of bounds: $off+$len / ${bytes.size}"))
     }
 }
 
