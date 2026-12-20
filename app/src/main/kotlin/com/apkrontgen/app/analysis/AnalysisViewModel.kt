@@ -61,7 +61,7 @@ class AnalysisViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     /** Raporu gösterilen APK'yi yalıtılmış alana aktarır. Sonuç mesajı döner. */
-    fun sendToIsolation(denyPermissions: List<String>, onResult: (String) -> Unit) {
+    fun sendToIsolation(denyPermissions: List<String>, noInternet: Boolean, onResult: (String) -> Unit) {
         val done = _state.value as? AnalysisState.Done ?: return
         val uri = done.source ?: return onResult("Bu kaynak yalıtılmış alana gönderilemez.")
         val ctx = getApplication<Application>()
@@ -71,7 +71,7 @@ class AnalysisViewModel(app: Application) : AndroidViewModel(app) {
                     ApkFiles.withCopy(ctx, uri) { f ->
                         com.apkrontgen.app.isolation.Isolation.sendApkToProfile(
                             ctx, f, done.report.facts.source.fileName ?: "uygulama.apk",
-                            done.report.facts.manifest.packageName, denyPermissions,
+                            done.report.facts.manifest.packageName, denyPermissions, noInternet,
                         )
                     }
                 }

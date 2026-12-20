@@ -26,8 +26,9 @@ import java.io.File
  */
 object Isolation {
     const val ACTION_RECEIVE_APK = "com.apkrontgen.app.action.YALITIM_APK_AL"
+    const val EXTRA_NO_INTERNET = "com.apkrontgen.app.extra.INTERNETSIZ"
     const val SECURE_FOLDER_PACKAGE = "com.samsung.knox.securefolder"
-    private const val PROFILE_NAME = "APK Röntgen yalıtılmış alan"
+    private const val PROFILE_NAME = "APK Röntgen alanı"
 
     private fun dpm(ctx: Context) = ctx.getSystemService(DevicePolicyManager::class.java)
 
@@ -41,6 +42,28 @@ object Isolation {
         val me = android.os.Process.myUserHandle()
         return um.userProfiles.firstOrNull { u ->
             u != me && runCatching { la.getActivityList(ctx.packageName, u).isNotEmpty() }.getOrDefault(false)
+        }
+    }
+
+    enum class OtherProfileKind { WORK, PRIVATE_SPACE, CLONE, OTHER }
+
+    /**
+     * Kişisel kullanıcının APK Röntgen'e ait olmayan diğer profilleri (ör. şirketin iş profili, Shelter/Island,
+     * Android'in Özel alanı). Android cihaz başına tek iş profiline izin verdiği için kurulum öncesi söylenir.
+     */
+    fun otherProfiles(ctx: Context): List<OtherProfileKind> {
+        val um = ctx.getSystemService(UserManager::class.java)
+        val la = ctx.getSystemService(LauncherApps::class.java)
+        val me = android.os.Process.myUserHandle()
+        val ours = isolatedProfile(ctx)
+        return um.userProfiles.filter { it != me && it != ours }.map { u ->
+            val type = if (Build.VERSION.SDK_INT >= 35) runCatching { la.getLauncherUserInfo(u)?.userType }.getOrNull() else null
+            when (type) {
+                null, "android.os.usertype.profile.MANAGED" -> OtherProfileKind.WORK
+                "android.os.usertype.profile.PRIVATE" -> OtherProfileKind.PRIVATE_SPACE
+                "android.os.usertype.profile.CLONE" -> OtherProfileKind.CLONE
+                else -> OtherProfileKind.OTHER
+            }
         }
     }
 
@@ -71,6 +94,8 @@ object Isolation {
         // V7: GitHub sürümünde bu alandaki uygulamaların başka APK kurması varsayılan olarak kapalı
         // (APK Röntgen kendi kurulumları sırasında geçici olarak açar).
         if (PermissionPolicy.installBlockWanted(ctx, BuildConfig.FULL_ISOLATION)) PermissionPolicy.setInstallBlocked(ctx, true, remember = false)
+        // V7 alan politikaları (kopyala-yapıştır, paylaşım, hesap, erişilebilirlik, klavye...).
+        AreaPolicy.hardenOnce(ctx)
         runCatching { dpm.setProfileEnabled(admin) }
     }
 
@@ -91,6 +116,7 @@ object Isolation {
         displayName: String,
         packageName: String? = null,
         denyPermissions: List<String> = emptyList(),
+        noInternet: Boolean = false,
     ): Boolean {
         val dir = File(ctx.cacheDir, "yalitim").apply { mkdirs() }
         dir.listFiles()?.forEach { it.delete() }
@@ -104,6 +130,7 @@ object Isolation {
             .putExtra(Intent.EXTRA_TITLE, displayName)
             .putExtra(PermissionPolicy.EXTRA_PACKAGE, packageName)
             .putExtra(PermissionPolicy.EXTRA_DENY, denyPermissions.toTypedArray())
+            .putExtra(EXTRA_NO_INTERNET, noInternet)
             .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
         return try {
             ctx.startActivity(intent)
@@ -111,6 +138,23 @@ object Isolation {
         } catch (e: ActivityNotFoundException) {
             false
         }
+    }
+
+    /** Kişisel taraftan: alandaki açılabilir uygulamalar (APK Röntgen'in kendisi hariç). */
+    data class AreaLaunchable(val label: String, val component: ComponentName, val packageName: String)
+
+    fun listAreaApps(ctx: Context, profile: UserHandle): List<AreaLaunchable> {
+        val la = ctx.getSystemService(LauncherApps::class.java)
+        return runCatching { la.getActivityList(null, profile) }.getOrDefault(emptyList())
+            .filter { it.applicationInfo.packageName != ctx.packageName }
+            .filter { it.applicationInfo.flags and ApplicationInfo.FLAG_SYSTEM == 0 }
+            .map { AreaLaunchable(it.label.toString(), it.componentName, it.applicationInfo.packageName) }
+            .sortedBy { it.label.lowercase() }
+    }
+
+    fun launchInArea(ctx: Context, app: AreaLaunchable, profile: UserHandle): Boolean {
+        val la = ctx.getSystemService(LauncherApps::class.java)
+        return runCatching { la.startMainActivity(app.component, profile, null, null); true }.getOrDefault(false)
     }
 
     // ---- Profil içindeki yönetim ----

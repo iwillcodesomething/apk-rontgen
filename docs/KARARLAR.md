@@ -19,7 +19,7 @@ Tarihli kararlar ve gerekçeleri. Lisans/yayın etkili veya geri alınamaz karar
 - Test APK'leri repodaki `signing/test-imza.p12` ile imzalanır (parola gizli değil, `signing/README.md`).
 - Gerekçe: CI ve yerel derlemeler aynı anahtarla imzalanırsa yeni test APK'si eskisinin üstüne kurulur (kaldır-kur gerekmez). GitHub sırlarına (Secrets) bu oturumdan yazma izni yok.
 - Sınır: bu anahtar gizli sayılmaz; repo açık yapılırsa herkes görebilir. Yalnızca test sürümleri içindir. (Güncelleme: repo açıldı, aşağıya bakın.)
-  Kalıcı yayın (Play) anahtarı repoya asla girmez (V10). İstenirse Ekrem test anahtarını GitHub Secrets'a taşıyabilir.
+  Kalıcı yayın (Play) anahtarı repoya asla girmez (V11; yol haritası kaydı öncesi V10). İstenirse Ekrem test anahtarını GitHub Secrets'a taşıyabilir.
 
 ## 2026-12-20 — Repo açık yapıldı (Ekrem'in kararı)
 - Ekrem repoyu herkese açık yaptı; Actions artık çalışıyor.
@@ -39,7 +39,7 @@ Tarihli kararlar ve gerekçeleri. Lisans/yayın etkili veya geri alınamaz karar
 - Ajan GitHub Secrets'a yazamıyor (bu ortamdan izin yok); sırları Ekrem ekleyebilir.
 - **Açık karar (Ekrem):** Öneri: yeni gizli test anahtarı üretilsin, Ekrem 3 sırrı GitHub'a eklesin. Geçişte telefondaki
   test uygulaması bir kez kaldırılıp yeniden kurulur (imza değiştiği için). Karar verilene kadar herkese açık anahtar kullanılır.
-- Play/kalıcı yayın anahtarı her durumda repoya girmez (V10).
+- Play/kalıcı yayın anahtarı her durumda repoya girmez (V11).
 
 ## 2026-12-20 — İnternet izni denetimi
 - Manifestte INTERNET ve ACCESS_NETWORK_STATE `tools:node="remove"` ile silinir (bağımlılıklar eklemeye çalışırsa da).
@@ -118,8 +118,8 @@ Tarihli kararlar ve gerekçeleri. Lisans/yayın etkili veya geri alınamaz karar
 - Kurulu uygulamalar: `QUERY_ALL_PACKAGES` (Play'de kısıtlı izin) + `<queries>` ile başlatıcıda görünen uygulamalar.
   APK yolu `ApplicationInfo.sourceDir` (temel APK). Bölünmüş (split) APK'lerin kod içeren parçaları henüz taranmıyor
   (çoğu dil/ekran/işlemci parçasıdır); listede "+N parça" olarak görünür.
-  **V10 öncesi açık karar:** Play çeşidinde QUERY_ALL_PACKAGES yerine yalnızca `<queries>` (başlatıcı uygulamaları; çoğu kullanıcı
-  uygulamasını kapsar) önerilecek; GitHub çeşidinde tam liste kalabilir. Karar Ekrem'e V10'da sorulacak.
+  **V11 (eski V10) öncesi açık karar:** Play çeşidinde QUERY_ALL_PACKAGES yerine yalnızca `<queries>` (başlatıcı uygulamaları; çoğu kullanıcı
+  uygulamasını kapsar) önerilecek; GitHub çeşidinde tam liste kalabilir. Karar Ekrem'e V11'de sorulacak.
 - APK Röntgen kendini tararken QUERY_ALL_PACKAGES izni nedeniyle "tüm uygulamaların listesini görebilir" bulgusu çıkar; bu doğru bir bulgudur.
 - Toplu tarama uygulama açıkken sırayla (coroutine) yapılır, "Durdur" ile kesilebilir. Arka planda (WorkManager) tarama ve
   bildirim V7'deki güncelleme takibiyle birlikte ele alınacak. Raporlar yalnızca bellekte tutulur (tarama geçmişi V7).
@@ -160,6 +160,53 @@ genel olarak doğru hale getirdik:
 - Sonuç: GitHub çeşidi 49 (orta: kurma izni, kaldırma izni, tüm uygulamaları görme, iş profili), Play çeşidi 19 (düşük).
   Sentetik riskli/tehlikeli örnekler değişmedi (95 / 98).
 
+## 2026-12-20 — V7: yol haritası kaydı (Ekrem'in isteği)
+- Ekrem: "SADECE riskli olup olmadığını göstermesin, bulduklarını ayıklayarak daha güvenli bir hâlini de sunsun" ve
+  "kötü niyetli davranışı EN EN minimal düzeye indir". Bu yeni V7 oldu; eski V7–V10 birer kaydı (V8 geçmiş/fark, V9 arayüz,
+  V10 yanlış pozitif, V11 = 1.0.0 Play). `docs/GOREV.md` özgün görev metni olarak değiştirilmedi.
+
+## 2026-12-20 — V7: uygulama içi sanal alan yapılmadı (Ekrem onayladı)
+- İstek: riskli APK'yi iş profili/Güvenli Klasör yerine APK Röntgen'in içinde çalıştırmak (Parallel Space/VMOS tarzı).
+- Araştırma: VirtualApp açık kodu 2017'den beri güncellenmiyor ve ticari lisans istiyor; VirtualXposed GPL-3.0 ve en fazla Android 10;
+  FBlackBox'ın bakımcısı projeyi bıraktı, lisans belirsiz; NewBlackbox Apache-2.0 ama Android 15+ sorunlu; SpaceCore kapalı kaynak;
+  Android Virtualization Framework (pKVM/Microdroid) üçüncü taraf uygulamalara kapalı (yalnızca sistemle gelen uygulamalar).
+- Güvenlik: sanal motorda misafir uygulama APK Röntgen'in UID'si ve izinleriyle çalışır; yalıtımı çekirdek değil motor yapar;
+  misafire internet için APK Röntgen'e INTERNET izni gerekir (değişmez kural 1 bozulur).
+- Karar: sanal motor yok. Bunun yerine iş profili tamamen APK Röntgen'den yönetilir ("APK Röntgen alanı": uygulamaları listele/aç,
+  izin/internet/dondur/sil). Ekrem: "o kadar verimsizse yapma".
+
+## 2026-12-20 — V7: koruma katmanları
+- **Katman 1 (iki sürüm, APK değişmez):** profil sahibi olarak `setPermissionGrantState(DENIED)` (yalnızca çalışma anı izinleri;
+  AD_ID ve INTERNET gibi normal izinler bu yolla engellenemez, ekranda yazılır), `DISALLOW_INSTALL_UNKNOWN_SOURCES`
+  (GitHub'da varsayılan açık; APK Röntgen kendi kurulumu süresince kaldırıp sonuç gelince geri koyar; Play'de varsayılan kapalı,
+  çünkü kurulum alandaki Dosyalar uygulamasıyla yapılır), isteğe bağlı `PERMISSION_POLICY_AUTO_DENY`.
+- **Alan politikaları (bir kez, V6 alanlarına da):** kopyala-yapıştır, kişisel alandan paylaşım (APK Röntgen'in kendi aktarım
+  filtresi korunur — cihazda doğrulanacak), hesap ekleme, SMS, giden arama, hata ayıklama kapalı; `setPermittedAccessibilityServices`
+  ve `setPermittedInputMethods` boş liste (yalnızca sistem); rehber/takvim alanlar arası kapalı. Ekran görüntüsü ve kamera: seçenek.
+- **İnternetsiz çalıştır:** alanda `VpnService`, yalnızca seçilen uygulamalar `addAllowedApplication` ile yönlendirilir, paketler
+  okunup atılır; soket açılmaz, INTERNET izni gerekmez. Profil sahibi olarak `setAlwaysOnVpnPackage` (onay ekranı gerekmez,
+  yeniden başlatmada sürer); olmazsa Android'in VPN onayı istenir. Liste boşsa VPN kurulmaz (boş liste "tüm uygulamalar" demektir).
+  Yüksek/çok yüksek riskte varsayılan önerilir. Cihazda doğrulanacak (S25-DENEME.md).
+  Play: VpnService için Play Console beyanı gerekir; V11'de Ekrem'e sorulacak.
+- **Katman 2 (yalnızca GitHub; Play uygulamaların başka uygulamaları değiştirmesine izin vermez):** yeni `cleaner` modülü,
+  `githubImplementation` ile yalnızca GitHub sürümüne girer. Kendi AXML yazıcımız (core-analysis), apksig ile yeniden imza.
+  Cihaz anahtarı Android Keystore'da cihazda üretilir, dışarı çıkmaz (`LocalSigner`). Tek APK; parçalı (split) uygulamalar reddedilir.
+- **Derin temizlik (DEX):** Ekrem'in "EN EN minimal" isteği üzerine (koordinatörün önceki "DEX yamalama yok" notunun yerine).
+  Yalnızca bulguyla kanıtlanmış çağrılar: çağrı aynı imzalı statik sarmalayıcıya (`apkrontgen.kalkan.Kalkan`) yönlendirilir;
+  sarmalayıcı hiçbir şey yapmaz veya "engellendi" hatası verir. `DexClassLoader`/`InMemoryDexClassLoader` boş kaynaklı alt sınıfa
+  çevrilir. Uygulamanın kendi `install*` metodu (kanıtta geçen) boş gövdeye çevrilir. Bilinen kütüphaneler (gms, firebase, androidx,
+  play core) dinamik yüklemede hariç. Yeniden taramada yalnızca APK Röntgen'in kendi ürettiği kopyada `apkrontgen.kalkan` kaynakları
+  sayılmaz (dışarıdan gelen APK'de bu paket adı ayrıcalık sağlamaz). İmza/lisans/ödeme/bütünlük denetimi atlatma yok.
+- **Lisans:** dexlib2 3.0.10 (BSD-3-Clause) + Guava (Apache-2.0) ve ek açıklama kütüphaneleri (Apache-2.0, checker-qual MIT).
+  Hepsi yalnızca GitHub sürümüne girer; Lisanslar ekranında "yalnızca GitHub sürümünde" notuyla listelenir. GPL kod yok.
+- **Kural düzeltmesi:** `COMP_VPN` artık INTERNET izni ister; INTERNET olmadan VPN servisi `COMP_VPN_LOCAL` (5, düşük):
+  trafiği dışarı iletemez. Genel bir kural; paket adına göre kendi kendini hariç tutma yok. Kurallar 0.7.0.
+
+## 2026-12-20 — V7: tablet (Ekrem'in isteği: Galaxy Tab S10+)
+- Ekran genişliği ≥ 840 dp: toplu taramada liste solda, rapor sağda; tek raporda ve ana ekranda içerik ortalanmış en fazla 860/640 dp.
+- Cihazda başka iş profili varsa (Android cihaz başına bir iş profili) kurulum yerine bu açıkça söylenir; Android 15+ Özel alan ayrı gösterilir.
+- Güvenli Klasör kartı yalnızca alan kurulamıyorsa gösterilir (Ekrem iş profili/Güvenli Klasör sekmesiyle uğraşmak istemiyor).
+
 ## Lisans envanteri
 | Bileşen | Sürüm | Lisans | Nerede | Not |
 |---|---|---|---|---|
@@ -169,3 +216,7 @@ genel olarak doğru hale getirdik:
 | Jetpack Compose + Material 3 (BOM 2025.10.01) | — | Apache-2.0 | app | |
 | apksig | 8.13.2 | Apache-2.0 | core-analysis | İmza doğrulama (v1–v4), sertifika okuma |
 | JUnit 4 | 4.13.2 | EPL-1.0 | yalnızca testler | APK'ye girmez |
+| dexlib2 (smali) | 3.0.10 | BSD-3-Clause | cleaner (yalnızca GitHub sürümü) | DEX okuma/yazma, derin temizlik |
+| Guava + failureaccess | 31.1-android / 1.0.1 | Apache-2.0 | cleaner (GitHub) | dexlib2 bağımlılığı |
+| jsr305, error_prone_annotations, j2objc-annotations | 3.0.2 / 2.11.0 / 1.3 | Apache-2.0 | cleaner (GitHub) | yalnızca ek açıklamalar |
+| checker-qual | 3.12.0 | MIT | cleaner (GitHub) | yalnızca ek açıklamalar |

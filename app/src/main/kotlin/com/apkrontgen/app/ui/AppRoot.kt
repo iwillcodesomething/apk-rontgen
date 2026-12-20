@@ -55,7 +55,7 @@ fun AppRoot(vm: AnalysisViewModel = viewModel(), batch: BatchViewModel = viewMod
             done.report,
             onBack = { isolateMessage = null; vm.reset() },
             onPickAnother = { isolateMessage = null; vm.reset(); picker.launch(APK_MIME_TYPES) },
-            onIsolate = if (source != null) ({ deny -> vm.sendToIsolation(deny) { isolateMessage = it } }) else null,
+            onIsolate = if (source != null) ({ deny, noNet -> vm.sendToIsolation(deny, noNet) { isolateMessage = it } }) else null,
             isolateMessage = isolateMessage,
             onSafeCopy = if (source != null && Flavor.SAFE_COPY_AVAILABLE) ({ safeCopy = true }) else null,
             showSafeCopy = source != null,

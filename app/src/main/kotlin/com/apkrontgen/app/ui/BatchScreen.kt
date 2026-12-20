@@ -25,6 +25,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -38,8 +44,14 @@ import com.apkrontgen.rules.Report
 fun BatchScreen(vm: BatchViewModel, onOpenReport: (Report, android.net.Uri?) -> Unit, onChangeFolder: () -> Unit, onBack: () -> Unit) {
     val s by vm.state.collectAsStateWithLifecycle()
     val done = s.items.count { it.status is ItemStatus.Done }
+    val wide = LocalConfiguration.current.screenWidthDp >= 840
+    var selected by rememberSaveable { mutableStateOf<String?>(null) }
     Scaffold(topBar = { BackTopBar(s.title, onBack) }) { pad ->
-        LazyColumn(Modifier.padding(pad).padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+      Row(Modifier.padding(pad).fillMaxSize()) {
+        LazyColumn(
+            (if (wide) Modifier.weight(0.42f) else Modifier.fillMaxWidth()).padding(horizontal = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 8.dp)) {
                     if (s.kind == BatchKind.INSTALLED) {
@@ -76,7 +88,8 @@ fun BatchScreen(vm: BatchViewModel, onOpenReport: (Report, android.net.Uri?) -> 
             items(s.items, key = { it.id }) { item ->
                 BatchRow(item, onClick = {
                     when (item.status) {
-                        is ItemStatus.Done -> vm.report(item.id)?.let { onOpenReport(it, (item.source as? com.apkrontgen.app.analysis.ItemSource.Document)?.uri) }
+                        is ItemStatus.Done -> if (wide) selected = item.id
+                            else vm.report(item.id)?.let { onOpenReport(it, (item.source as? com.apkrontgen.app.analysis.ItemSource.Document)?.uri) }
                         is ItemStatus.Waiting, is ItemStatus.Failed -> if (!s.running) vm.scan(listOf(item.id))
                         ItemStatus.Running -> Unit
                     }
@@ -84,6 +97,21 @@ fun BatchScreen(vm: BatchViewModel, onOpenReport: (Report, android.net.Uri?) -> 
             }
             item { Spacer(Modifier.padding(16.dp)) }
         }
+        if (wide) {
+            // Tablet / yatay ekran: liste solda, seçilen rapor sağda.
+            val item = s.items.firstOrNull { it.id == selected }
+            val report = selected?.let { vm.report(it) }
+            Box(Modifier.weight(0.58f).fillMaxSize()) {
+                if (report == null || item == null) Text(
+                    "Raporunu görmek için soldan taranmış bir uygulama seçin.",
+                    style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(24.dp),
+                ) else ReportBody(report, extra = {
+                    OutlinedButton(onClick = { onOpenReport(report, (item.source as? com.apkrontgen.app.analysis.ItemSource.Document)?.uri) },
+                        modifier = Modifier.padding(top = 8.dp)) { Text("Tam ekranda aç (yalıtma ve temiz kopya)") }
+                })
+            }
+        }
+      }
     }
 }
 

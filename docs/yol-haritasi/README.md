@@ -1,4 +1,4 @@
-# Yol haritası (V0 → V10)
+# Yol haritası (V0 → V11)
 
 | Sürüm | Sürüm adı | Konu | Durum |
 |---|---|---|---|
@@ -9,10 +9,11 @@
 | V4 | 0.4.x | Risk puanı modeli, sade Türkçe rapor, öneriler | tamam |
 | V5 | 0.5.x | Paylaş menüsü, indirilenler (SAF), kurulu uygulamalar | tamam |
 | V6 | 0.6.x | İzolasyon: iş profili, dondur/sil, Güvenli Klasör | tamam (telefonda deneme bekleniyor) |
-| V7 | 0.7.x | Güncelleme farkı, tarama geçmişi | planlandı |
-| V8 | 0.8.x | Arayüz cilası, PDF/görsel paylaşım, İngilizce | planlandı |
-| V9 | 0.9.x | Yanlış pozitif ölçümü ve ayarı | planlandı |
-| V10 | 1.0.0 | Play Store hazırlığı, kalıcı yayın imzası | planlandı |
+| V7 | 0.7.x | Ayıkla ve koru: alanda izin/internet engeli, temizlenmiş kopya (manifest + DEX), tablet | tamam (telefonda deneme bekleniyor) |
+| V8 | 0.8.x | Güncelleme farkı, tarama geçmişi | planlandı |
+| V9 | 0.9.x | Arayüz cilası, PDF/görsel paylaşım, İngilizce | planlandı |
+| V10 | 0.10.x | Yanlış pozitif ölçümü ve ayarı | planlandı |
+| V11 | 1.0.0 | Play Store hazırlığı, kalıcı yayın imzası | planlandı |
 
 ## Ortak kurallar (her sürüm)
 - Her sürüm kendi dalında (`vN-...`) ve taslak PR olarak gelir; main'e birleştirme Ekrem'in açık onayıyla.

@@ -101,7 +101,8 @@ fun SafeCopyScreen(report: Report, source: Uri, onBack: () -> Unit, vm: SafeCopy
                                 if (s.after.findings.isEmpty()) Text("Kural setiyle bulgu kalmadı; bu yine de kesin güvenli olduğu anlamına gelmez.", style = MaterialTheme.typography.bodySmall)
                                 s.after.findings.forEach { Text("• ${it.title}", style = MaterialTheme.typography.bodySmall) }
                                 Text(
-                                    "Koddaki davranışlar (ör. uzaktan dosya indirme, gömülü adresler) kopyada da durur; manifest değişikliği bunları silmez.",
+                                    "Kalan bulguların çoğu ağ bağlantısıyla ilgiliyse, kopyayı yalıtılmış alanda \"internetsiz\" çalıştırmak bunları da etkisiz bırakır. " +
+                                        "Şifrelenmiş, sonradan indirilen veya yansıma ile yapılan çağrılara temizlik ulaşamaz.",
                                     style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 4.dp),
                                 )
                             }

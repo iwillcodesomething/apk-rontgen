@@ -13,8 +13,10 @@ import com.apkrontgen.cleaner.ApkCleaner
 import com.apkrontgen.cleaner.CleanException
 import com.apkrontgen.cleaner.CleanOption
 import com.apkrontgen.cleaner.CleanPlanner
+import com.apkrontgen.cleaner.CleanRescan
 import com.apkrontgen.core.ApkAnalyzer
 import com.apkrontgen.rules.Report
+import com.apkrontgen.rules.RiskLevel
 import com.apkrontgen.rules.ReportBuilder
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -52,7 +54,7 @@ class SafeCopyViewModel(app: Application) : AndroidViewModel(app) {
                     val base = (report.facts.manifest.label ?: report.facts.manifest.packageName).replace(Regex("[^A-Za-z0-9._-]"), "_")
                     val name = "$base-temiz.apk"
                     val result = ApkFiles.withCopy(ctx, source) { file -> ApkCleaner.clean(file, selected, LocalSigner.key(), dir, name) }
-                    val after = ReportBuilder.build(ApkAnalyzer.analyze(result.output, name).facts, RuleSets.get(ctx))
+                    val after = CleanRescan.report(result, name, RuleSets.get(ctx))
                     SafeCopyState.Ready(result.output, name, result.changes, report, after)
                 }
             }
@@ -72,10 +74,12 @@ class SafeCopyViewModel(app: Application) : AndroidViewModel(app) {
                     Isolation.sendApkToProfile(
                         ctx, ready.file, ready.name, ready.after.facts.manifest.packageName,
                         PermissionPolicy.suggestions(ready.after).keys.toList(),
+                        noInternet = ready.before.level == RiskLevel.HIGH || ready.before.level == RiskLevel.VERY_HIGH,
                     )
                 }.getOrDefault(false)
             }
-            _message.value = if (ok) "Kopya yalıtılmış alana aktarıldı; açılan ekrandaki adımları izleyin."
+            _message.value = if (ok) "Kopya yalıtılmış alana aktarıldı; açılan ekrandaki adımları izleyin." +
+                (if (ready.before.level == RiskLevel.HIGH || ready.before.level == RiskLevel.VERY_HIGH) " Orada internetsiz çalışacak." else "")
             else "Yalıtılmış alan bulunamadı. Önce ana ekrandan yalıtılmış alanı kurun."
         }
     }

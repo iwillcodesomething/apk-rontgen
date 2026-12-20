@@ -13,22 +13,28 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.apkrontgen.app.isolation.PermissionPolicy
 import com.apkrontgen.rules.Report
+import com.apkrontgen.rules.RiskLevel
 
 /**
  * Katman 1: yalıtılmış alana gönderirken, bulgulardaki izinleri orada kalıcı olarak engelleme seçimi.
  * APK'nin kendisi değişmez.
  */
 @Composable
-fun IsolationCard(report: Report, onIsolate: (List<String>) -> Unit, message: String?) {
+fun IsolationCard(report: Report, onIsolate: (List<String>, Boolean) -> Unit, message: String?) {
     val suggestions = remember(report) { PermissionPolicy.suggestions(report) }
     val notBlockable = remember(report) { PermissionPolicy.notBlockable(report) }
     val checked = remember(report) { mutableStateMapOf<String, Boolean>().apply { suggestions.keys.forEach { put(it, true) } } }
+    // Yüksek ve çok yüksek riskte internetsiz çalıştırma varsayılan olarak önerilir.
+    var noInternet by remember(report) { mutableStateOf(report.level == RiskLevel.HIGH || report.level == RiskLevel.VERY_HIGH) }
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text("Yalıtılmış alanda dene", style = MaterialTheme.typography.titleSmall)
@@ -52,12 +58,23 @@ fun IsolationCard(report: Report, onIsolate: (List<String>) -> Unit, message: St
                     style = MaterialTheme.typography.bodySmall,
                 )
             }
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Checkbox(checked = noInternet, onCheckedChange = { noInternet = it })
+                Column {
+                    Text("İnternetsiz çalıştır", style = MaterialTheme.typography.bodyMedium)
+                    Text(
+                        "Uygulama yalıtılmış alanda internete hiç çıkamaz (reklam, takip, uzaktan güncelleme, sunucu bağlantıları kesilir). " +
+                            "İnternet isteyen özellikleri çalışmaz; istediğinizde alandan açabilirsiniz.",
+                        style = MaterialTheme.typography.bodySmall,
+                    )
+                }
+            }
             if (notBlockable.isNotEmpty()) Text(
                 "Bu yolla engellenemeyenler: " + notBlockable.joinToString { it.substringAfterLast('.') } +
                     ". Başka uygulama kurma yetkisi yalıtılmış alanda ayrıca kapatılabilir.",
                 style = MaterialTheme.typography.bodySmall,
             )
-            OutlinedButton(onClick = { onIsolate(checked.filterValues { it }.keys.toList()) }, modifier = Modifier.fillMaxWidth()) {
+            OutlinedButton(onClick = { onIsolate(checked.filterValues { it }.keys.toList(), noInternet) }, modifier = Modifier.fillMaxWidth()) {
                 Text("Yalıtılmış alana gönder")
             }
             message?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary) }

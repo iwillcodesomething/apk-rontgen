@@ -24,6 +24,8 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.Box
 import androidx.compose.ui.unit.dp
 import com.apkrontgen.app.BuildConfig
 import com.apkrontgen.app.analysis.AnalysisState
@@ -43,8 +45,10 @@ fun HomeScreen(
 ) {
     val running = state as? AnalysisState.Running
     Scaffold(topBar = { TopAppBar(title = { Text("APK Röntgen") }) }) { pad ->
+      // Tablet ve yatay ekranda içerik okunaklı genişlikte ortalanır.
+      Box(Modifier.padding(pad).fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         Column(
-            Modifier.padding(pad).fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
+            Modifier.widthIn(max = 640.dp).fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             Text(
@@ -78,7 +82,7 @@ fun HomeScreen(
             }
             Text("Yalıtım", style = MaterialTheme.typography.titleSmall)
             OutlinedButton(onClick = onIsolation, modifier = Modifier.fillMaxWidth()) {
-                Text("Yalıtılmış alan (iş profili)")
+                Text("APK Röntgen alanı (yalıtılmış alan)")
             }
             Text(
                 "İpucu: Dosya yöneticisinde veya tarayıcıda bir APK'ye uzun basıp Paylaş > \"APK Röntgen ile incele\" diyebilirsiniz.",
@@ -97,5 +101,6 @@ fun HomeScreen(
             title = { Text("İncelenemedi") },
             text = { Text(state.message) },
         )
+    }
     }
 }

@@ -60,6 +60,7 @@ class InstallResultReceiver : BroadcastReceiver() {
             }
             PackageInstaller.STATUS_SUCCESS -> {
                 val denied = PermissionPolicy.applyAll(context)
+                NetBlock.refresh(context)
                 restoreInstallBlock(context)
                 val extra = if (denied > 0) " $denied izin bu alanda engellendi." else ""
                 Toast.makeText(context, "$title yalıtılmış alana kuruldu.$extra", Toast.LENGTH_LONG).show()

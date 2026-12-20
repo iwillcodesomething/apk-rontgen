@@ -30,6 +30,34 @@
       "artifact": "androidx.compose.*",
       "license": "Apache-2.0",
       "url": "https://developer.android.com/jetpack/compose"
+    },
+    {
+      "name": "dexlib2 (smali)",
+      "artifact": "com.android.tools.smali:smali-dexlib2",
+      "license": "BSD-3-Clause",
+      "url": "https://github.com/google/smali",
+      "note": "Yalnızca GitHub sürümünde (temizlenmiş kopya). DEX okuma/yazma."
+    },
+    {
+      "name": "Guava + failureaccess",
+      "artifact": "com.google.guava:guava, com.google.guava:failureaccess",
+      "license": "Apache-2.0",
+      "url": "https://github.com/google/guava",
+      "note": "Yalnızca GitHub sürümünde (temizlenmiş kopya). dexlib2'nin bağımlılığı."
+    },
+    {
+      "name": "JSR-305, Error Prone ve J2ObjC ek açıklamaları",
+      "artifact": "com.google.code.findbugs:jsr305, com.google.errorprone:error_prone_annotations, com.google.j2objc:j2objc-annotations",
+      "license": "Apache-2.0",
+      "url": "https://github.com/google/guava",
+      "note": "Yalnızca GitHub sürümünde (temizlenmiş kopya). Yalnızca derleme ek açıklamaları."
+    },
+    {
+      "name": "Checker Framework ek açıklamaları",
+      "artifact": "org.checkerframework:checker-qual",
+      "license": "MIT",
+      "url": "https://checkerframework.org/",
+      "note": "Yalnızca GitHub sürümünde (temizlenmiş kopya). Yalnızca derleme ek açıklamaları."
     }
   ]
 }

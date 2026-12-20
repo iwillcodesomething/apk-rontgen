@@ -130,6 +130,10 @@ sealed class Condition {
     @Serializable @SerialName("tracker_count")
     data class TrackerCount(val min: Int) : Condition()
 
+    /** Listelenen izinlerin hiçbiri istenmiyorsa (ör. INTERNET izni olmayan yerel VPN). */
+    @Serializable @SerialName("permission_none")
+    data class PermissionNone(val permissions: List<String>) : Condition()
+
     /** Tüm alt koşullar sağlanırsa; kanıtlar birleşir. */
     @Serializable @SerialName("all_of")
     data class AllOf(val conditions: List<Condition>) : Condition()

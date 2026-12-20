@@ -51,6 +51,7 @@ class ReceiveApkActivity : ComponentActivity() {
     private var inside = false
     private var denyList: List<String> = emptyList()
     private var liftedInstallBlock = false
+    private var noInternet = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -61,6 +62,8 @@ class ReceiveApkActivity : ComponentActivity() {
         denyList = intent?.getStringArrayExtra(PermissionPolicy.EXTRA_DENY)?.toList().orEmpty()
         // Katman 1: kurulunca uygulanacak izin engellerini bu alanda sakla (APK değişmez).
         if (inside && pkg != null && denyList.isNotEmpty()) PermissionPolicy.savePending(this, pkg, denyList)
+        noInternet = intent?.getBooleanExtra(Isolation.EXTRA_NO_INTERNET, false) == true
+        if (inside && pkg != null && noInternet) NetBlock.remember(this, pkg, true)
         when {
             !inside || apkUri == null -> status = "Bu ekran yalnızca APK Röntgen'in yalıtılmış alanında çalışır."
             BuildConfig.FULL_ISOLATION -> status =
@@ -79,6 +82,11 @@ class ReceiveApkActivity : ComponentActivity() {
                         if (inside && denyList.isNotEmpty()) Text(
                             "Kurulunca bu alanda engellenecek izinler: " + denyList.joinToString { PermissionPolicy.label(it) } +
                                 ". Uygulama ilk açılışta bu izinleri isterse vermeyin; APK Röntgen bunları kalıcı olarak kapatır.",
+                            style = MaterialTheme.typography.bodyMedium,
+                        )
+                        if (inside && noInternet) Text(
+                            "Bu uygulama internetsiz çalışacak: kurulunca APK Röntgen yerel bir VPN ile tüm trafiğini keser. " +
+                                "Android bir kez VPN onayı isteyebilir.",
                             style = MaterialTheme.typography.bodyMedium,
                         )
                         if (BuildConfig.FULL_ISOLATION && inside && apkUri != null && !saved) {
@@ -108,7 +116,10 @@ class ReceiveApkActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
-        if (inside) PermissionPolicy.applyAll(this)
+        if (inside) {
+            PermissionPolicy.applyAll(this)
+            NetBlock.refresh(this)?.let { consent -> runCatching { startActivity(consent) } }
+        }
     }
 
     override fun onDestroy() {

@@ -4,6 +4,9 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -41,18 +44,39 @@ fun ReportScreen(
     report: Report,
     onBack: () -> Unit,
     onPickAnother: () -> Unit,
-    onIsolate: ((List<String>) -> Unit)? = null,
+    onIsolate: ((List<String>, Boolean) -> Unit)? = null,
     isolateMessage: String? = null,
     /** Yalnızca GitHub sürümünde dolu; Play sürümünde kart bilgi notu olarak gösterilir. */
     onSafeCopy: (() -> Unit)? = null,
     showSafeCopy: Boolean = false,
 ) {
-    val f = report.facts
     Scaffold(topBar = { BackTopBar("İnceleme raporu", onBack) }) { pad ->
+        // Tablet ve yatay ekranda rapor okunaklı genişlikte ortalanır.
+        Box(Modifier.padding(pad).fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+            ReportBody(report, Modifier.widthIn(max = 860.dp), onPickAnother, onIsolate, isolateMessage, onSafeCopy, showSafeCopy)
+        }
+    }
+}
+
+/** Raporun gövdesi: tam ekranda ve tabletteki iki bölmeli düzende ortak kullanılır. */
+@Composable
+fun ReportBody(
+    report: Report,
+    modifier: Modifier = Modifier,
+    onPickAnother: (() -> Unit)? = null,
+    onIsolate: ((List<String>, Boolean) -> Unit)? = null,
+    isolateMessage: String? = null,
+    onSafeCopy: (() -> Unit)? = null,
+    showSafeCopy: Boolean = false,
+    extra: (@Composable () -> Unit)? = null,
+) {
+    val f = report.facts
+    run {
         LazyColumn(
-            Modifier.padding(pad).padding(horizontal = 16.dp),
+            modifier.padding(horizontal = 16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
+            extra?.let { e -> item { e() } }
             item { AppHeader(report) }
             item { ScoreCard(report) }
             report.verdict?.let { v -> item { VerdictCard(v) } }
@@ -77,11 +101,11 @@ fun ReportScreen(
             item { PermissionsCard(report) }
             if (onIsolate != null) item { IsolationCard(report, onIsolate, isolateMessage) }
             if (showSafeCopy) item { SafeCopyEntryCard(onSafeCopy) }
-            item {
+            if (onPickAnother != null) item {
                 Button(onClick = onPickAnother, modifier = Modifier.fillMaxWidth().padding(vertical = 16.dp)) {
                     Text("Başka bir APK incele")
                 }
-            }
+            } else item { Spacer(Modifier.padding(12.dp)) }
         }
     }
 }

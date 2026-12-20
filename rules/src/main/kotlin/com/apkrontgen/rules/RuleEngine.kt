@@ -173,6 +173,11 @@ class RuleEngine(
 
         is Condition.AnyOf -> c.conditions.flatMap { evidenceFor(it, f, trackers) }
 
+        is Condition.PermissionNone -> {
+            val declared = f.manifest.usesPermissions.map { it.name }.toSet()
+            if (c.permissions.none { it in declared }) c.permissions.map { Evidence(EvidenceType.PERMISSION, it, "bu izin istenmiyor") } else emptyList()
+        }
+
         is Condition.TrackerCategory -> trackers.filter { it.category in c.categories }
             .map { Evidence(EvidenceType.TRACKER, it.name, it.matches.joinToString()) }
 

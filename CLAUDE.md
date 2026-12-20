@@ -17,6 +17,7 @@ Asıl görev tanımı: `docs/GOREV.md` (Ekrem'in istemi).
 
 ## Mimari
 - `core-analysis` (saf Kotlin/JVM): APK → `ApkFacts` çıkarıcıları (ZIP, AXML, ARSC, imza, ileride DEX).
+- `cleaner` (saf Kotlin/JVM, yalnızca GitHub sürümü): temizlenmiş kopya — AXML yazıcı (core'da), manifest temizliği, derin DEX etkisizleştirme (dexlib2), apksig ile yeniden imza. `./gradlew :cleaner:clean-apk --args="<apk> <klasör> <p12> <parola>"` yerel deneme.
 - `rules` (saf Kotlin/JVM): JSON kural seti (`rules/data/rules/*.json`, uygulamada `assets/rules/`) + kural motoru: `ApkFacts` → bulgular.
 - `app` (Android, Compose/M3): girdi yolları, rapor ekranları, izolasyon.
 - Fikstür = serileştirilmiş `ApkFacts` JSON'u; gerçek APK'ler yalnızca yerelde/geçici işlenir.

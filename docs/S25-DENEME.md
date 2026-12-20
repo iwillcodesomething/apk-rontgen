@@ -1,18 +1,18 @@
-# Galaxy S25+ deneme listesi (V6 / 0.6.0)
+# Galaxy S25+ ve Tab S10+ deneme listesi (V7 / 0.7.0)
 
 Bu liste, bu ortamda emülatör olmadığı için telefonda yapılacak denemeler içindir. Her adımın yanına ✓ / ✗ ve kısa not yazmanız yeterli.
 Sorun çıkan adımda ekran görüntüsü çok yardımcı olur.
 
 **Hangi APK?**
 - GitHub sürümü (tam izolasyon): https://github.com/iwillcodesomething/apk-rontgen/releases/latest/download/apk-rontgen.apk
-- Play sürümü (yönlendirmeli izolasyon): aynı sürümün sayfasındaki `apk-rontgen-0.6.0-play-test.apk`
+- Play sürümü (yönlendirmeli izolasyon): aynı sürümün sayfasındaki `apk-rontgen-0.7.0-play-test.apk`
 - İkisi aynı paket adını kullanır; birini denedikten sonra diğerine geçerken önce kaldırın.
 
 **Ön not:** Telefonda zaten bir iş profili (şirket hesabı, Shelter, Island vb.) varsa ikinci bir iş profili kurulamaz. Güvenli Klasör iş profili sayılmaz.
 
 ## A. Kurulum ve temel analiz (her iki sürüm)
 1. APK'yi indirip kurun (tarayıcıya bir kez "bilinmeyen uygulama yükleme" izni gerekir). Uygulama açılıyor mu?
-2. Ana ekranın altındaki sürüm "0.6.0" mı? Hakkında ve Lisanslar ekranları açılıyor mu?
+2. Ana ekranın altındaki sürüm "0.7.0" mı? Hakkında ve Lisanslar ekranları açılıyor mu?
 3. "APK dosyası seç ve incele" ile İndirilenler'den bir APK seçin. Rapor açılıyor mu? Üstte puan, altında "Ne yapmalısın?" var mı?
 4. Raporda "Puan nasıl hesaplandı?", takipçi bölümü, kod ve adresler, imza ve izin kartları açılıp kapanıyor mu?
 5. Dosyalarım'da bir APK'ye uzun basın > Paylaş > "APK Röntgen ile incele". Rapor doğrudan açılıyor mu?
@@ -22,9 +22,9 @@ Sorun çıkan adımda ekran görüntüsü çok yardımcı olur.
 9. Uçak modunu açıp 3. adımı tekrarlayın: analiz internetsiz de çalışıyor mu? (Uygulamanın internet izni yok.)
 
 ## B. Yalıtılmış alan kurulumu (her iki sürüm)
-10. Ana ekran > "Yalıtılmış alan (iş profili)" > "Yalıtılmış alanı kur". Android'in iş profili kurulum ekranı geliyor mu? Adımları tamamlayın.
-11. Kurulum bitince uygulama listesinde çanta işaretli ikinci bir APK Röntgen ve "İş" sekmesi görünüyor mu? Profil adı "APK Röntgen yalıtılmış alan" mı?
-12. Kişisel alandaki APK Röntgen > Yalıtılmış alan ekranı artık "Yalıtılmış alan hazır" diyor mu? "Yalıtılmış alanı yönet" çanta işaretli kopyayı açıyor mu?
+10. Ana ekran > "APK Röntgen alanı (yalıtılmış alan)" > "APK Röntgen alanını kur". Android'in iş profili kurulum ekranı geliyor mu? Adımları tamamlayın.
+11. Kurulum bitince uygulama listesinde çanta işaretli ikinci bir APK Röntgen ve "İş" sekmesi görünüyor mu? Profil adı "APK Röntgen alanı" mı? (V6'dan kalan alanda eski ad kalabilir.)
+12. Kişisel alandaki APK Röntgen > alan ekranı "APK Röntgen alanı hazır" diyor mu? "Alanı yönet" çanta işaretli kopyayı açıyor mu?
 
 ## C1. APK'yi yalıtılmış alana kurma — GitHub sürümü
 13. Kişisel alanda bir APK inceleyin > raporun altında "Yalıtılmış alana gönder". Çanta işaretli "Yalıtılmış alana kurulum" ekranı açılıyor mu?
@@ -44,10 +44,36 @@ Sorun çıkan adımda ekran görüntüsü çok yardımcı olur.
 20. Kişisel alandaki APK Röntgen > Yalıtılmış alan: tekrar "henüz yok" diyor ve yeniden kurmaya izin veriyor mu?
 
 ## E. Güvenli Klasör (Samsung)
-21. Güvenli Klasör kuruluysa Yalıtılmış alan ekranında "Alternatif: Samsung Güvenli Klasör" kartı görünüyor mu? "Güvenli Klasör'ü aç" çalışıyor mu?
+21. (V7'de değişti) Güvenli Klasör kartı yalnızca APK Röntgen alanı kurulamıyorsa görünür. Alan kuruluyken görünmemeli.
 
 ## F. Pulsar TV
 22. Pulsar TV APK'sini (indirilen dosya) APK Röntgen ile inceleyin. Puan ve bulgular nedir? Beklenen: debug imzası, debuggable, kendini güncelleme (REQUEST_INSTALL_PACKAGES + APK kurma), Firebase Analytics + Mixpanel + reklam kimliği, şifresiz http adresi (node19.botkeep.cloud:61151), JavaScript köprülü WebView, kaçak yayın kalıpları. SMS/rehber/konum/erişilebilirlik/dinamik kod yükleme ÇIKMAMALI.
+
+## G. V7: alanda koruma (her iki sürüm)
+23. Alan kurulmuşken: çanta işaretli APK Röntgen > Alan ekranında "Alan geneli koruma" kartı var mı? "Her zaman açık kısıtlar" listesinde kopyala-yapıştır, paylaşım, hesap, SMS, arama satırları görünüyor mu?
+24. Kişisel alanda bir yazı kopyalayıp alandaki bir uygulamaya yapıştırmayı deneyin: yapıştırma engelleniyor mu?
+25. Kişisel alanda yüksek riskli bir APK'yi inceleyin > "Yalıtılmış alanda dene" kartında engellenecek izinler işaretli mi, "İnternetsiz çalıştır" işaretli mi? Gönderin.
+26. Aktarım ekranı açılıyor mu? (Paylaşım kısıtı APK Röntgen'in aktarımını engellememeli; engellerse en önemli hata budur, hemen yazın.)
+27. Kurulumdan sonra: Android bir kez VPN onayı istedi mi? Bildirim çubuğunda anahtar simgesi görünüyor mu?
+28. Kurulan uygulamayı açın: internet gerektiren bir şey yüklemeye çalışınca bağlantı yok gibi davranıyor mu? Kişisel alandaki uygulamaların interneti etkilenmiyor mu?
+29. Alan ekranında o uygulamada "İnternetsiz çalıştır" kapatınca internet geri geliyor mu?
+30. "İzinler" > engellenen izin (ör. kamera veya konum) açık mı? Uygulama o izni isteyince Android reddediyor mu?
+31. "Başka uygulama kurmayı engelle" açıkken (GitHub'da varsayılan) alandaki bir uygulamadan APK kurmayı deneyin: engelleniyor mu? APK Röntgen'in kendi kurulumu yine de çalışıyor mu?
+32. "Ekran görüntüsünü engelle" ve "Kamerayı kapat" anahtarları çalışıyor mu?
+33. Kişisel alandaki APK Röntgen > alan ekranında alandaki uygulamalar listeleniyor ve "Aç" ile açılıyor mu (İş sekmesine girmeden)?
+
+## H. V7: temizlenmiş kopya (yalnızca GitHub sürümü)
+34. Raporun altında "Daha güvenli bir kopya" > "Temizlenmiş kopya hazırla". Değişiklik listesi, her birinin nedeni ve olası etkisi görünüyor mu?
+35. "Kopyayı hazırla ve yeniden tara": önce/sonra puanı ve yapılan değişiklikler çıkıyor mu? Ne kadar sürdü?
+36. "Yalıtılmış alana gönder (önerilen)": kopya alana kuruluyor mu? (Orijinal aynı alanda yüklüyse önce onu kaldırın; imzalar farklı.)
+37. Kopya açılıyor mu, temel işlevi çalışıyor mu? Hangi özellikler bozuldu? (Beklenen: bazı uygulamalar çalışmayabilir; bu bilgi önemli.)
+38. Play sürümünde bu kartta yalnızca "yalnızca GitHub sürümünde" notu görünüyor mu?
+
+## I. Tablet (Galaxy Tab S10+)
+39. Uygulamayı tablete kurun; ana ekran ortalanmış ve okunaklı mı? Yatay çevirince bozulma var mı?
+40. "Birden çok APK seç" veya "Kurulu uygulamaları tara" > tarayın > bir satıra dokunun: rapor sağ bölmede açılıyor mu? "Tam ekranda aç" çalışıyor mu?
+41. Alan kurulumu tablette de çalışıyor mu (B bölümü)? Tablette zaten bir iş profili varsa ekran bunu açıkça söylüyor mu?
+42. Tablette G ve H bölümlerinden en az 25, 27, 28 ve 34. adımları deneyin.
 
 ## Geri bildirim
 Sonuçları kanala yazmanız yeterli (ör. "10 ✗: kurulum ekranında 'kuruluş yöneticisi' hatası"). Kanala eklenen Pulsar TV APK'si repoya girmez; yalnızca zararsız fikstür çıkarılır.

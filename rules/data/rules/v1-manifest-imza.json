@@ -68,11 +68,49 @@
       "evidenceType": "COMPONENT",
       "category": "NETWORK",
       "condition": {
-        "type": "component_with_permission",
-        "kinds": [
-          "SERVICE"
-        ],
-        "permission": "android.permission.BIND_VPN_SERVICE"
+        "type": "all_of",
+        "conditions": [
+          {
+            "type": "component_with_permission",
+            "kinds": [
+              "SERVICE"
+            ],
+            "permission": "android.permission.BIND_VPN_SERVICE"
+          },
+          {
+            "type": "permission_any",
+            "permissions": [
+              "android.permission.INTERNET"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "COMP_VPN_LOCAL",
+      "title": "Yerel VPN servisi var (internet izni yok)",
+      "description": "Uygulamanın VPN servisi var ama internet izni yok; bu yüzden trafiği internete iletemez. Bu tür yerel VPN'ler genellikle seçilen uygulamaların bağlantısını kesmek (güvenlik duvarı) için kullanılır. Yine de VPN'e yönlendirilen trafiği cihaz içinde görebilir.",
+      "advice": "VPN onayını yalnızca bu uygulamanın ne için VPN kurduğunu biliyorsanız verin.",
+      "weight": 5,
+      "evidenceType": "COMPONENT",
+      "category": "NETWORK",
+      "condition": {
+        "type": "all_of",
+        "conditions": [
+          {
+            "type": "component_with_permission",
+            "kinds": [
+              "SERVICE"
+            ],
+            "permission": "android.permission.BIND_VPN_SERVICE"
+          },
+          {
+            "type": "permission_none",
+            "permissions": [
+              "android.permission.INTERNET"
+            ]
+          }
+        ]
       }
     },
     {

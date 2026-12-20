@@ -32,6 +32,8 @@ import androidx.compose.ui.unit.dp
 import com.apkrontgen.app.BuildConfig
 import com.apkrontgen.app.isolation.Isolation
 import com.apkrontgen.app.isolation.PermissionPolicy
+import com.apkrontgen.app.isolation.AreaPolicy
+import com.apkrontgen.app.isolation.NetBlock
 
 /** Yalıtılmış alan ekranı: kişisel profilde kurulum/açma, profilin içinde yönetim. */
 @Composable
@@ -51,6 +53,8 @@ private fun PersonalSide(modifier: Modifier) {
     val profile = remember(refresh) { Isolation.isolatedProfile(ctx) }
     val canProvision = remember(refresh) { Isolation.canProvision(ctx) }
     val hasSecureFolder = remember { Isolation.hasSecureFolder(ctx) }
+    val others = remember(refresh) { Isolation.otherProfiles(ctx) }
+    val areaApps = remember(refresh, profile) { profile?.let { Isolation.listAreaApps(ctx, it) }.orEmpty() }
     val provision = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { r ->
         refresh++
         message = if (r.resultCode == android.app.Activity.RESULT_OK) "Yalıtılmış alan kuruldu." else "Kurulum tamamlanmadı."
@@ -68,29 +72,43 @@ private fun PersonalSide(modifier: Modifier) {
             Card(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     if (profile != null) {
-                        Text("Yalıtılmış alan hazır", style = MaterialTheme.typography.titleMedium)
+                        Text("APK Röntgen alanı hazır", style = MaterialTheme.typography.titleMedium)
                         Text(
-                            "Bir APK'yi oraya göndermek için önce inceleyin, sonra raporun altındaki \"Yalıtılmış alana gönder\" düğmesine dokunun. " +
-                                "Kurulu uygulamaları dondurmak veya silmek için yalıtılmış alandaki APK Röntgen'i açın (simgesinde çanta işareti vardır).",
+                            "Bir APK'yi buraya göndermek için önce inceleyin, sonra raporun altındaki \"Yalıtılmış alana gönder\" düğmesine dokunun. " +
+                                "Alandaki uygulamaları aşağıdan açabilirsiniz; izin, internet, dondurma ve silme ayarları \"Alanı yönet\" ekranındadır.",
                             style = MaterialTheme.typography.bodySmall,
                         )
-                        Button(onClick = { if (!Isolation.openIsolatedApp(ctx, profile)) message = "Yalıtılmış alan açılamadı. Bölme kapalıysa önce açın." },
-                            modifier = Modifier.fillMaxWidth()) { Text("Yalıtılmış alanı yönet") }
+                        if (areaApps.isEmpty()) Text("Alanda henüz uygulama yok.", style = MaterialTheme.typography.bodyMedium)
+                        areaApps.forEach { app ->
+                            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+                                Text(app.label, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+                                OutlinedButton(onClick = {
+                                    if (!Isolation.launchInArea(ctx, app, profile)) message = "${app.label} açılamadı; uygulama dondurulmuş veya alan kapalı olabilir."
+                                }) { Text("Aç") }
+                            }
+                        }
+                        Button(onClick = { if (!Isolation.openIsolatedApp(ctx, profile)) message = "Alan açılamadı. Alan kapalıysa önce açın." },
+                            modifier = Modifier.fillMaxWidth()) { Text("Alanı yönet") }
+                        OutlinedButton(onClick = { refresh++ }, modifier = Modifier.fillMaxWidth()) { Text("Listeyi yenile") }
                     } else {
-                        Text("Yalıtılmış alan henüz yok", style = MaterialTheme.typography.titleMedium)
+                        Text("APK Röntgen alanı henüz yok", style = MaterialTheme.typography.titleMedium)
                         if (canProvision) {
                             Text(
-                                "Kurulumda Android bir \"iş profili\" oluşturduğunu söyleyecek. Bu profili APK Röntgen yönetir; hiçbir şirket " +
-                                    "veya sunucu dahil değildir, uygulamanın internet izni yoktur.",
+                                "APK Röntgen kendi alanını kurar ve tamamen kendisi yönetir. Android bunu iş profili altyapısıyla yaptığı için kurulumda " +
+                                    "\"iş profili\" ifadesini görürsünüz; hiçbir şirket veya sunucu dahil değildir, APK Röntgen'in internet izni yoktur.",
                                 style = MaterialTheme.typography.bodySmall,
                             )
                             Button(onClick = { provision.launch(Isolation.provisioningIntent(ctx)) }, modifier = Modifier.fillMaxWidth()) {
-                                Text("Yalıtılmış alanı kur")
+                                Text("APK Röntgen alanını kur")
                             }
                         } else {
                             Text(
-                                "Bu telefonda yeni bir iş profili kurulamıyor. Genellikle zaten bir iş profili (ör. şirket hesabı, başka bir " +
-                                    "yalıtım uygulaması) olduğu için olur. Aşağıdaki Güvenli Klasör seçeneğini kullanabilirsiniz.",
+                                if (Isolation.OtherProfileKind.WORK in others)
+                                    "Bu cihazda zaten başka bir iş profili var (ör. şirket hesabı veya Shelter, Island gibi bir uygulama). " +
+                                        "Android her cihazda yalnızca bir iş profiline izin verdiği için APK Röntgen alanı kurulamıyor. " +
+                                        "Kurmak için önce o profili kaldırmanız gerekir; kaldırmak içindeki uygulamaları ve verileri siler. " +
+                                        "Ayarlar'da \"iş profili\" diye aratarak bulabilirsiniz."
+                                else "Bu cihaz şu an yeni bir alan kurulmasına izin vermiyor (ör. yönetici kısıtı, misafir kullanıcı veya cihazda boş yer yok).",
                                 style = MaterialTheme.typography.bodySmall,
                             )
                         }
@@ -102,7 +120,13 @@ private fun PersonalSide(modifier: Modifier) {
                 }
             }
         }
-        if (hasSecureFolder) item {
+        if (Isolation.OtherProfileKind.PRIVATE_SPACE in others) item {
+            Text(
+                "Not: Android'in \"Özel alan\" özelliği açık. Bu ayrı bir alandır ve APK Röntgen alanını etkilemez.",
+                style = MaterialTheme.typography.bodySmall,
+            )
+        }
+        if (hasSecureFolder && profile == null && !canProvision) item {
             Card(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text("Alternatif: Samsung Güvenli Klasör", style = MaterialTheme.typography.titleMedium)
@@ -134,7 +158,17 @@ private fun InsideProfile(modifier: Modifier) {
     var installBlocked by remember { mutableStateOf(false) }
     var autoDeny by remember { mutableStateOf(false) }
     var expanded by remember { mutableStateOf<String?>(null) }
+    var restrictions by remember { mutableStateOf(emptyList<String>()) }
+    var screenBlocked by remember { mutableStateOf(false) }
+    var cameraOff by remember { mutableStateOf(false) }
+    var blockedNet by remember { mutableStateOf(emptySet<String>()) }
+    val vpnConsent = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { NetBlock.refresh(ctx); refresh++ }
     LaunchedEffect(refresh) {
+        AreaPolicy.hardenOnce(ctx)
+        restrictions = AreaPolicy.activeRestrictions(ctx)
+        screenBlocked = AreaPolicy.isScreenCaptureBlocked(ctx)
+        cameraOff = AreaPolicy.isCameraOff(ctx)
+        blockedNet = NetBlock.blockedPackages(ctx)
         // Bekleyen izin engellerini kurulu uygulamalara uygula; kurulum engeli tercihini geri koy.
         PermissionPolicy.applyAll(ctx)
         if (PermissionPolicy.installBlockWanted(ctx, BuildConfig.FULL_ISOLATION) && !PermissionPolicy.isInstallBlocked(ctx))
@@ -166,6 +200,17 @@ private fun InsideProfile(modifier: Modifier) {
                         "Buradaki hiçbir uygulamaya soru sorulmadan yeni izin verilmez. Kamera, konum gibi izinleri isteyen özellikler çalışmaz.",
                         autoDeny,
                     ) { on -> if (PermissionPolicy.setAutoDeny(ctx, on)) autoDeny = on }
+                    SwitchRow("Ekran görüntüsünü engelle", "Bu alandaki uygulamaların ekranı görüntülenemez ve kaydedilemez.", screenBlocked) { on ->
+                        if (AreaPolicy.setScreenCaptureBlocked(ctx, on)) screenBlocked = on
+                    }
+                    SwitchRow("Kamerayı kapat", "Bu alandaki hiçbir uygulama kamerayı kullanamaz. Mikrofonu uygulama başına \"İzinler\"den engelleyin.", cameraOff) { on ->
+                        if (AreaPolicy.setCameraOff(ctx, on)) cameraOff = on
+                    }
+                    if (restrictions.isNotEmpty()) {
+                        Text("Her zaman açık kısıtlar:", style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(top = 6.dp))
+                        restrictions.forEach { Text("• $it", style = MaterialTheme.typography.bodySmall) }
+                        Text("• Bu alandaki uygulamalar erişilebilirlik hizmeti veya klavye olarak çalışamaz", style = MaterialTheme.typography.bodySmall)
+                    }
                 }
             }
         }
@@ -185,6 +230,14 @@ private fun InsideProfile(modifier: Modifier) {
                             refresh++
                         }) { Text("Kaldır") }
                         OutlinedButton(onClick = { expanded = if (expanded == app.packageName) null else app.packageName }) { Text("İzinler") }
+                    }
+                    SwitchRow(
+                        "İnternetsiz çalıştır",
+                        if (app.packageName in blockedNet) "İnternete çıkamaz (yerel VPN trafiğini keser)." else null,
+                        app.packageName in blockedNet,
+                    ) { on ->
+                        NetBlock.set(ctx, app.packageName, on)?.let { vpnConsent.launch(it) }
+                        refresh++
                     }
                     if (expanded == app.packageName) AppPermissions(app.packageName)
                 }

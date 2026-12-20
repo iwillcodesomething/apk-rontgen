@@ -10,13 +10,15 @@
 - V4 (0.4.0): risk puanı modeli 1.0, "ne yapmalısın" önerileri, puan açıklaması — dal `v4-puan`, taslak PR (taban: v3-takipci).
 - V5 (0.5.0): Paylaş menüsü, çoklu dosya/klasör (SAF), kurulu uygulamalar; root araması yanlış pozitif düzeltmesi — dal `v5-girdiler`, taslak PR (taban: v4-puan).
 - V6 (0.6.0): yalıtılmış alan (iş profili), github/play çeşitleri, kural düzeltmeleri — dal `v6-izolasyon`, taslak PR (taban: v5-girdiler).
+- V7 (0.7.0): ayıkla ve koru — alanda izin/internet engeli ve alan politikaları, temizlenmiş kopya (manifest + derin DEX, yalnızca GitHub), uygulama içinden alan, tablet düzeni — dal `v7-temizleme`, taslak PR (taban: v6-izolasyon). Eski V7–V10 → V8–V11.
 - Ekrem: V6'ya kadar durmadan devam (2026-12-20). Durma noktaları: GPL kod kopyalama, V6 başı Play/REQUEST_INSTALL_PACKAGES kararı.
 
 ## Sıradaki adım
-- Ekrem'in Galaxy S25+ denemesi: docs/S25-DENEME.md (iş profili akışı yalnızca telefonda denenebilir).
-- V7: güncelleme farkı ve tarama geçmişi — Ekrem V6'da durmamızı istedi; devam onayı bekleniyor.
+- Ekrem'in Galaxy S25+ ve Tab S10+ denemesi: docs/S25-DENEME.md (alan, VPN ve temiz kopya yalnızca cihazda denenebilir).
+- V8: güncelleme farkı ve tarama geçmişi — Ekrem'in devam onayı bekleniyor.
 
 ## Bekleyenler
 - Pulsar TV APK'si: Ekrem kanala ekleyecek. Gelince fikstür çıkarılacak (`fixtures/pulsartv/`), ikili repoya girmez.
 - Repo açık (Ekrem, 2026-12-20). Sabit link: releases/latest/download/apk-rontgen.apk
 - Test imzası rotasyonu: Ekrem'in kararı bekleniyor (KARARLAR.md).
+- Play sürümünde VpnService beyanı ve QUERY_ALL_PACKAGES: V11'de Ekrem'e sorulacak.
