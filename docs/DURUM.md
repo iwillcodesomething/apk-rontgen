@@ -10,4 +10,5 @@
 
 ## Bekleyenler
 - Pulsar TV APK'si: Ekrem kanala ekleyecek. Gelince fikstür çıkarılacak (`fixtures/pulsartv/`), ikili repoya girmez.
-- Özel repoda Actions bütçesi: CI çalışmazsa APK yerelde derlenip proje klasörüne konur; repoyu açık yapma kararı Ekrem'in.
+- Repo açık (Ekrem, 2026-12-20). Sabit link: releases/latest/download/apk-rontgen.apk
+- Test imzası rotasyonu: Ekrem'in kararı bekleniyor (KARARLAR.md).

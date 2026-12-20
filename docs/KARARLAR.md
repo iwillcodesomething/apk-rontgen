@@ -18,8 +18,28 @@ Tarihli kararlar ve gerekçeleri. Lisans/yayın etkili veya geri alınamaz karar
 ## 2026-12-20 — Test imzası
 - Test APK'leri repodaki `signing/test-imza.p12` ile imzalanır (parola gizli değil, `signing/README.md`).
 - Gerekçe: CI ve yerel derlemeler aynı anahtarla imzalanırsa yeni test APK'si eskisinin üstüne kurulur (kaldır-kur gerekmez). GitHub sırlarına (Secrets) bu oturumdan yazma izni yok.
-- Sınır: bu anahtar gizli sayılmaz; repo açık yapılırsa herkes görebilir. Yalnızca test sürümleri içindir.
+- Sınır: bu anahtar gizli sayılmaz; repo açık yapılırsa herkes görebilir. Yalnızca test sürümleri içindir. (Güncelleme: repo açıldı, aşağıya bakın.)
   Kalıcı yayın (Play) anahtarı repoya asla girmez (V10). İstenirse Ekrem test anahtarını GitHub Secrets'a taşıyabilir.
+
+## 2026-12-20 — Repo açık yapıldı (Ekrem'in kararı)
+- Ekrem repoyu herkese açık yaptı; Actions artık çalışıyor.
+- Sabit indirme linki: her sürüm dalına push'ta CI, GitHub Releases'a `test-<sürüm>` etiketiyle test APK'sini koyar.
+  - En güncel test APK'si: https://github.com/iwillcodesomething/apk-rontgen/releases/latest/download/apk-rontgen.apk
+  - Belirli sürüm: `releases/download/test-<sürüm>/apk-rontgen-<sürüm>-test.apk`
+  - "latest" yalnızca en yüksek sürüm numarasını gösterir (eski dal yeniden derlense de geri gitmez).
+  - Bu release'ler test sürümüdür; main'e birleştirme anlamına gelmez.
+
+## 2026-12-20 — Test imzası yeniden değerlendirildi (repo açık)
+- Durum: `signing/test-imza.p12` ve parolası artık herkese açık. Bu anahtarla imzalanmış, `com.apkrontgen.app` adlı
+  sahte bir APK, Ekrem'in telefonundaki test sürümünün üzerine "güncelleme" olarak kurulabilir. Kullanıcının o APK'yi
+  bilerek kurması gerektiğinden pratik risk düşük, ama bir güvenlik uygulaması için doğru değil.
+- Anahtarı repodan silmek çözüm değil (git geçmişinde kaldı); çözüm anahtarı değiştirmek (rotasyon).
+- Hazırlanan altyapı: CI, `APK_RONTGEN_KEYSTORE_B64`, `APK_RONTGEN_KEYSTORE_PASSWORD`, `APK_RONTGEN_KEY_ALIAS` sırları
+  tanımlıysa onları kullanır; tanımlı değilse repodaki herkese açık anahtara düşer.
+- Ajan GitHub Secrets'a yazamıyor (bu ortamdan izin yok); sırları Ekrem ekleyebilir.
+- **Açık karar (Ekrem):** Öneri: yeni gizli test anahtarı üretilsin, Ekrem 3 sırrı GitHub'a eklesin. Geçişte telefondaki
+  test uygulaması bir kez kaldırılıp yeniden kurulur (imza değiştiği için). Karar verilene kadar herkese açık anahtar kullanılır.
+- Play/kalıcı yayın anahtarı her durumda repoya girmez (V10).
 
 ## 2026-12-20 — İnternet izni denetimi
 - Manifestte INTERNET ve ACCESS_NETWORK_STATE `tools:node="remove"` ile silinir (bağımlılıklar eklemeye çalışırsa da).

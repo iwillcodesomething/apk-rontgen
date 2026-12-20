@@ -7,13 +7,19 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
+
+permissions:
+  contents: read
 
 jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    outputs:
+      version: ${{ steps.apk.outputs.version }}
+      name: ${{ steps.apk.outputs.name }}
     steps:
       - uses: actions/checkout@v4
 
@@ -24,7 +30,24 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
+      # Test imzası: APK_RONTGEN_KEYSTORE_B64 sırrı tanımlıysa o kullanılır, yoksa repodaki
+      # signing/test-imza.p12 (herkese açık, yalnızca test). Bkz. docs/KARARLAR.md.
+      - name: Test imza anahtarı (sır varsa)
+        env:
+          KS_B64: ${{ secrets.APK_RONTGEN_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KS_B64" ]; then
+            echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/test.p12"
+            echo "APK_RONTGEN_KEYSTORE=$RUNNER_TEMP/test.p12" >> "$GITHUB_ENV"
+            echo "Sırdaki test anahtarı kullanılıyor."
+          else
+            echo "Sır yok: repodaki herkese açık test anahtarı kullanılıyor."
+          fi
+
       - name: Testler ve test APK'si
+        env:
+          APK_RONTGEN_KEYSTORE_PASSWORD: ${{ secrets.APK_RONTGEN_KEYSTORE_PASSWORD }}
+          APK_RONTGEN_KEY_ALIAS: ${{ secrets.APK_RONTGEN_KEY_ALIAS }}
         run: ./gradlew --no-daemon test assembleRelease
 
       - name: İzin kontrolü (internet yok)
@@ -34,9 +57,9 @@ jobs:
         id: apk
         run: |
           ver=$(grep '^apkRontgen.versionName=' gradle.properties | cut -d= -f2)
-          src=$(ls app/build/outputs/apk/release/*.apk)
           dst="apk-rontgen-${ver}-test.apk"
-          cp "$src" "$dst"
+          cp app/build/outputs/apk/release/*.apk "$dst"
+          echo "version=$ver" >> "$GITHUB_OUTPUT"
           echo "name=$dst" >> "$GITHUB_OUTPUT"
 
       - uses: actions/upload-artifact@v4
@@ -52,3 +75,44 @@ jobs:
           name: test-raporlari
           path: "**/build/reports/tests/**"
           retention-days: 7
+
+  # Sürüm dallarına (vN-...) her push'ta test APK'si GitHub Releases'a konur:
+  #  - sürüme özel: releases/download/test-<sürüm>/apk-rontgen-<sürüm>-test.apk
+  #  - sabit link (en yüksek sürüm): releases/latest/download/apk-rontgen.apk
+  release:
+    needs: build
+    if: github.event_name == 'push' && startsWith(github.ref_name, 'v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: release
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.build.outputs.name }}
+
+      - name: Release oluştur / güncelle
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          VER: ${{ needs.build.outputs.version }}
+          NAME: ${{ needs.build.outputs.name }}
+          SHA: ${{ github.sha }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          tag="test-$VER"
+          cp "$NAME" apk-rontgen.apk
+          # Sabit link yalnızca en yüksek sürümü göstersin.
+          current=$(gh api "repos/$REPO/releases/latest" --jq .tag_name 2>/dev/null | sed 's/^test-//' || true)
+          latest=true
+          if [ -n "$current" ] && [ "$(printf '%s\n%s\n' "$current" "$VER" | sort -V | tail -1)" != "$VER" ]; then latest=false; fi
+          notes="Test APK'si (Play sürümü değildir). Dal: $BRANCH, commit: $SHA. İmza: yalnızca test anahtarı."
+          if gh release view "$tag" --repo "$REPO" >/dev/null 2>&1; then
+            gh release upload "$tag" "$NAME" apk-rontgen.apk --repo "$REPO" --clobber
+            gh release edit "$tag" --repo "$REPO" --notes "$notes" --latest="$latest"
+          else
+            gh release create "$tag" "$NAME" apk-rontgen.apk --repo "$REPO" --target "$SHA" \
+              --title "APK Röntgen $VER (test)" --notes "$notes" --latest="$latest"
+          fi

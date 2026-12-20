@@ -14,9 +14,13 @@ fun versionCodeOf(name: String): Int {
     return major * 10000 + minor * 100 + patch
 }
 
-// Test imzası: repodaki signing/test-imza.p12 (yalnızca test; bkz. signing/README.md).
+// Test imzası: APK_RONTGEN_KEYSTORE ortam değişkeni (CI sırrı) varsa o; yoksa repodaki
+// herkese açık signing/test-imza.p12 (yalnızca test; bkz. signing/README.md, docs/KARARLAR.md).
 // Kalıcı yayın (Play) anahtarı bu dosyada ve repoda YOK; V10'da ayrıca ele alınır.
-val testKeystore = rootProject.file("signing/test-imza.p12")
+val envKeystore: String? = System.getenv("APK_RONTGEN_KEYSTORE")?.takeIf { it.isNotBlank() }
+val testKeystore = envKeystore?.let { file(it) } ?: rootProject.file("signing/test-imza.p12")
+fun envOr(name: String, fallback: String) =
+    if (envKeystore != null) System.getenv(name)?.takeIf { it.isNotBlank() } ?: fallback else fallback
 
 android {
     namespace = "com.apkrontgen.app"
@@ -34,9 +38,9 @@ android {
         create("test") {
             storeFile = testKeystore
             storeType = "PKCS12"
-            storePassword = "apkrontgen-test"
-            keyAlias = "apkrontgen-test"
-            keyPassword = "apkrontgen-test"
+            storePassword = envOr("APK_RONTGEN_KEYSTORE_PASSWORD", "apkrontgen-test")
+            keyAlias = envOr("APK_RONTGEN_KEY_ALIAS", "apkrontgen-test")
+            keyPassword = envOr("APK_RONTGEN_KEYSTORE_PASSWORD", "apkrontgen-test")
         }
     }
 
