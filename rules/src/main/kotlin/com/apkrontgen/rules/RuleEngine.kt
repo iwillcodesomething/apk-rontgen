@@ -93,6 +93,23 @@ class RuleEngine(
                 .map { Evidence(EvidenceType.STRING, it.value, "kullanan: " + it.sources.joinToString()) }
         }
 
+        is Condition.StringWithApi -> {
+            val re = c.regex?.let { Regex(it) }
+            val code = f.code
+            if (code == null) emptyList() else {
+                val apiByClass = HashMap<String, MutableList<String>>()
+                code.apiCalls.filter { call -> c.apis.any { matchesPattern(call.value, it) } }
+                    .forEach { call -> call.sources.forEach { src -> apiByClass.getOrPut(src) { mutableListOf() } += call.value } }
+                code.notableStrings
+                    .filter { it.value in c.values || (re != null && re.containsMatchIn(it.value)) }
+                    .flatMap { str ->
+                        str.sources.mapNotNull { src ->
+                            apiByClass[src]?.let { apis -> Evidence(EvidenceType.STRING, str.value, "$src içinde, birlikte: ${apis.distinct().joinToString()}") }
+                        }
+                    }
+            }
+        }
+
         is Condition.UrlMatch -> {
             val re = Regex(c.regex)
             val ex = c.excludeRegex?.let { Regex(it) }

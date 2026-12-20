@@ -88,6 +88,11 @@ sealed class Condition {
     @Serializable @SerialName("string_any")
     data class StringAny(val values: List<String> = emptyList(), val regex: String? = null) : Condition()
 
+    /** Aynı sınıfta hem dikkat çekici string (values/regex) kullanılıyor hem de apis'teki bir API çağrılıyorsa.
+     *  Ör. "/system/xbin/su" stringi + File.exists veya Runtime.exec: gerçek kullanım kanıtı. Yalnızca stringin varlığı yetmez. */
+    @Serializable @SerialName("string_with_api")
+    data class StringWithApi(val values: List<String> = emptyList(), val regex: String? = null, val apis: List<String>) : Condition()
+
     /** Kodda/kaynaklarda geçen adreslerden düzenli ifadeye uyanlar. */
     @Serializable @SerialName("url_match")
     data class UrlMatch(val regex: String, val excludeRegex: String? = null, val max: Int = 10) : Condition()

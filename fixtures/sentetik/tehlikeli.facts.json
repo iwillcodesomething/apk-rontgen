@@ -160,6 +160,27 @@
                 "sourceCount": 1
             },
             {
+                "value": "java.io.File.<init>",
+                "sources": [
+                    "com.example.tehlikeli.Casus"
+                ],
+                "sourceCount": 1
+            },
+            {
+                "value": "java.io.File.exists",
+                "sources": [
+                    "com.example.tehlikeli.Casus"
+                ],
+                "sourceCount": 1
+            },
+            {
+                "value": "java.io.File.getPath",
+                "sources": [
+                    "com.example.tehlikeli.Casus"
+                ],
+                "sourceCount": 1
+            },
+            {
                 "value": "java.lang.Runtime.exec",
                 "sources": [
                     "com.example.tehlikeli.Casus"

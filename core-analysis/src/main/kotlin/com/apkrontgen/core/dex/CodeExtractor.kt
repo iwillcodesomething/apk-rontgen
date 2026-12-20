@@ -118,7 +118,10 @@ class CodeExtractor {
             "com.google.android.gms.ads.identifier.", "com.android.installreferrer.", "android.os.Build", "android.os.Debug",
         )
 
-        fun isWatchedApi(cls: String) = WATCHED.any { cls.startsWith(it) }
+        /** Tam sınıf adıyla izlenenler (önek eşleşmesi çok geniş olacağı için). */
+        private val WATCHED_EXACT = setOf("java.io.File")
+
+        fun isWatchedApi(cls: String) = cls in WATCHED_EXACT || WATCHED.any { cls.startsWith(it) }
     }
 }
 

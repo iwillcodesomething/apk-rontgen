@@ -6,155 +6,379 @@
       "title": "İnternetten indirdiği APK'leri kurdurabilir (mağaza dışı güncelleme)",
       "description": "Uygulama hem başka APK kurma izni istiyor hem de kodunda APK dosyası açtırma/kurdurma adımları var. Bu, mağaza denetiminden geçmeyen \"güncellemelerin\" doğrudan telefona kurulmasını sağlar; sunucudaki dosya ileride zararlı bir sürümle değiştirilirse fark etmeniz zordur.",
       "advice": "Uygulamanın içinden gelen \"güncelleme\" ve \"kur\" isteklerini onaylamayın. Ayarlar > Uygulamalar > Özel erişim > Bilinmeyen uygulamaları yükle bölümünde bu uygulamanın iznini kapalı tutun.",
-      "weight": 35, "evidenceType": "API", "category": "INSTALL",
-      "condition": {"type": "all_of", "conditions": [
-        {"type": "permission_any", "permissions": ["android.permission.REQUEST_INSTALL_PACKAGES"]},
-        {"type": "any_of", "conditions": [
-          {"type": "api_any", "apis": ["android.content.pm.PackageInstaller.createSession", "android.content.pm.PackageInstaller$Session.commit"], "excludeSources": ["com.google.android.play.core.", "com.google.android.gms."]},
-          {"type": "string_any", "values": ["application/vnd.android.package-archive", "android.intent.action.INSTALL_PACKAGE"]}
-        ]},
-        {"type": "any_of", "conditions": [
-          {"type": "app_method", "regex": "(?i)(install|download|upgrade).*apk|apk.*(install|download)|selfupdate"},
-          {"type": "api_any", "apis": ["android.app.DownloadManager.enqueue", "androidx.core.content.FileProvider.getUriForFile", "android.content.Intent.setDataAndType", "android.content.pm.PackageInstaller*"]}
-        ]}
-      ]}
+      "weight": 35,
+      "evidenceType": "API",
+      "category": "INSTALL",
+      "condition": {
+        "type": "all_of",
+        "conditions": [
+          {
+            "type": "permission_any",
+            "permissions": [
+              "android.permission.REQUEST_INSTALL_PACKAGES"
+            ]
+          },
+          {
+            "type": "any_of",
+            "conditions": [
+              {
+                "type": "api_any",
+                "apis": [
+                  "android.content.pm.PackageInstaller.createSession",
+                  "android.content.pm.PackageInstaller$Session.commit"
+                ],
+                "excludeSources": [
+                  "com.google.android.play.core.",
+                  "com.google.android.gms."
+                ]
+              },
+              {
+                "type": "string_any",
+                "values": [
+                  "application/vnd.android.package-archive",
+                  "android.intent.action.INSTALL_PACKAGE"
+                ]
+              }
+            ]
+          },
+          {
+            "type": "any_of",
+            "conditions": [
+              {
+                "type": "app_method",
+                "regex": "(?i)(install|download|upgrade).*apk|apk.*(install|download)|selfupdate"
+              },
+              {
+                "type": "api_any",
+                "apis": [
+                  "android.app.DownloadManager.enqueue",
+                  "androidx.core.content.FileProvider.getUriForFile",
+                  "android.content.Intent.setDataAndType",
+                  "android.content.pm.PackageInstaller*"
+                ]
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "CODE_UPDATE_SOURCE",
       "title": "Güncelleme veya ayar bilgisini uzaktaki bir kaynaktan çekiyor olabilir",
       "description": "Kodda Firebase veritabanı, GitHub veya metin paylaşım sitesi gibi, sahibinin istediği an değiştirebileceği adresler var. Uygulama ne yapacağını bu adreslerden öğreniyorsa davranışı kurulumdan sonra değişebilir.",
       "advice": "Tek başına zararlı değildir; uzaktan kurdurma bulgusuyla birlikte görülüyorsa dikkatli olun.",
-      "weight": 8, "evidenceType": "URL", "category": "INSTALL",
-      "condition": {"type": "url_match", "regex": "(?i)(firebaseio\\.com|firebasestorage\\.googleapis\\.com|raw\\.githubusercontent\\.com|github\\.com/[^/]+/[^/]+/releases|api\\.github\\.com/repos|gitlab\\.com/.+/raw|pastebin\\.com|gist\\.githubusercontent\\.com|bitbucket\\.org/.+/raw)"}
+      "weight": 8,
+      "evidenceType": "URL",
+      "category": "INSTALL",
+      "condition": {
+        "type": "url_match",
+        "regex": "(?i)(firebaseio\\.com|firebasestorage\\.googleapis\\.com|raw\\.githubusercontent\\.com|github\\.com/[^/]+/[^/]+/releases|api\\.github\\.com/repos|gitlab\\.com/.+/raw|pastebin\\.com|gist\\.githubusercontent\\.com|bitbucket\\.org/.+/raw)"
+      }
     },
     {
       "id": "CODE_DYNAMIC_LOADING",
       "title": "Sonradan kod yükleyip çalıştırabilir",
       "description": "Uygulama, APK'nin içinde olmayan bir kod dosyasını çalışırken yükleyebiliyor. Yüklenen kod bu raporda görülemez; zararlı davranışlar sıklıkla bu yolla gizlenir.",
       "advice": "Statik analizin kör noktasıdır. Kaynağına güvenmiyorsanız kurmayın veya izole profilde kullanın.",
-      "weight": 30, "evidenceType": "API", "category": "BLIND_SPOT",
-      "condition": {"type": "api_any", "apis": ["dalvik.system.DexClassLoader.<init>", "dalvik.system.InMemoryDexClassLoader.<init>", "dalvik.system.DexFile.loadDex", "dalvik.system.DexFile.<init>", "dalvik.system.BaseDexClassLoader.<init>"], "excludeSources": ["com.google.android.gms.", "com.google.firebase.", "androidx.", "kotlin.", "com.google.android.play.core."]}
+      "weight": 30,
+      "evidenceType": "API",
+      "category": "BLIND_SPOT",
+      "condition": {
+        "type": "api_any",
+        "apis": [
+          "dalvik.system.DexClassLoader.<init>",
+          "dalvik.system.InMemoryDexClassLoader.<init>",
+          "dalvik.system.DexFile.loadDex",
+          "dalvik.system.DexFile.<init>",
+          "dalvik.system.BaseDexClassLoader.<init>"
+        ],
+        "excludeSources": [
+          "com.google.android.gms.",
+          "com.google.firebase.",
+          "androidx.",
+          "kotlin.",
+          "com.google.android.play.core."
+        ]
+      }
     },
     {
       "id": "CODE_EXEC",
       "title": "Telefonda komut çalıştırabilir",
       "description": "Kodda sistem komutu çalıştırma var. Bazı kütüphaneler bunu zararsız amaçlarla kullanır, ama root erişimi denemek veya gizli işlem başlatmak için de kullanılır.",
       "advice": "Root araması bulgusuyla birlikte görülüyorsa kurmayın.",
-      "weight": 12, "evidenceType": "API", "category": "CONTROL",
-      "condition": {"type": "api_any", "apis": ["java.lang.Runtime.exec", "java.lang.ProcessBuilder.start"]}
+      "weight": 12,
+      "evidenceType": "API",
+      "category": "CONTROL",
+      "condition": {
+        "type": "api_any",
+        "apis": [
+          "java.lang.Runtime.exec",
+          "java.lang.ProcessBuilder.start"
+        ]
+      }
     },
     {
       "id": "CODE_ROOT_SEARCH",
       "title": "Telefonda root (tam yönetici) erişimi arıyor",
-      "description": "Kodda \"su\" komutu, Magisk veya Superuser gibi root araçlarının izleri aranıyor. Bankacılık uygulamaları bunu korunmak için yapar; şüpheli uygulamalarda ise tam yetki ele geçirme denemesine işaret edebilir.",
+      "description": "Kod, \"su\" komutu, Magisk veya Superuser gibi root araçlarını gerçekten arıyor ya da çalıştırmayı deniyor (aynı yerde dosya kontrolü veya komut çalıştırma var). Bankacılık uygulamaları bunu korunmak için yapar; şüpheli uygulamalarda ise tam yetki ele geçirme denemesine işaret edebilir.",
       "advice": "Bankacılık/oyun koruma amacı dışında görülüyorsa dikkatli olun.",
-      "weight": 10, "evidenceType": "STRING", "category": "CONTROL",
-      "condition": {"type": "string_any", "values": ["su", "/system/bin/su", "/system/xbin/su", "/sbin/su", "/system/app/Superuser.apk", "which su", "busybox", "magisk", "test-keys"]}
+      "weight": 10,
+      "evidenceType": "STRING",
+      "category": "CONTROL",
+      "condition": {
+        "type": "string_with_api",
+        "values": [
+          "su",
+          "/system/bin/su",
+          "/system/xbin/su",
+          "/sbin/su",
+          "/system/app/Superuser.apk",
+          "which su",
+          "busybox",
+          "magisk",
+          "test-keys"
+        ],
+        "regex": "(?i)/(su|busybox)$|magisk",
+        "apis": [
+          "java.lang.Runtime.exec",
+          "java.lang.ProcessBuilder.<init>",
+          "java.lang.ProcessBuilder.start",
+          "java.io.File.<init>",
+          "java.io.File.exists",
+          "java.io.File.canExecute",
+          "android.os.Build.getRadioVersion"
+        ]
+      }
     },
     {
       "id": "CODE_SMS_SEND",
       "title": "Kodunda SMS gönderme var",
       "description": "Kod, telefonunuzdan SMS gönderecek şekilde yazılmış. Ücretli numaralara mesaj gönderen zararlılarda görülür.",
       "advice": "Mesajlaşma uygulaması değilse kurmayın.",
-      "weight": 15, "evidenceType": "API", "category": "PRIVACY",
-      "condition": {"type": "api_any", "apis": ["android.telephony.SmsManager.sendTextMessage", "android.telephony.SmsManager.sendMultipartTextMessage", "android.telephony.SmsManager.sendDataMessage"]}
+      "weight": 15,
+      "evidenceType": "API",
+      "category": "PRIVACY",
+      "condition": {
+        "type": "api_any",
+        "apis": [
+          "android.telephony.SmsManager.sendTextMessage",
+          "android.telephony.SmsManager.sendMultipartTextMessage",
+          "android.telephony.SmsManager.sendDataMessage"
+        ]
+      }
     },
     {
       "id": "CODE_DEVICE_LOCK_WIPE",
       "title": "Ekranı kilitleyebilir veya telefonu sıfırlayabilir",
       "description": "Kodda cihaz yöneticisi komutları (ekranı kilitle, şifre değiştir, verileri sil) var. Fidye yazılımları bu yolla telefonu kilitler.",
       "advice": "Cihaz yöneticisi olma isteğini kesinlikle reddedin.",
-      "weight": 25, "evidenceType": "API", "category": "CONTROL",
-      "condition": {"type": "api_any", "apis": ["android.app.admin.DevicePolicyManager.lockNow", "android.app.admin.DevicePolicyManager.wipeData", "android.app.admin.DevicePolicyManager.resetPassword", "android.app.admin.DevicePolicyManager.resetPasswordWithToken"]}
+      "weight": 25,
+      "evidenceType": "API",
+      "category": "CONTROL",
+      "condition": {
+        "type": "api_any",
+        "apis": [
+          "android.app.admin.DevicePolicyManager.lockNow",
+          "android.app.admin.DevicePolicyManager.wipeData",
+          "android.app.admin.DevicePolicyManager.resetPassword",
+          "android.app.admin.DevicePolicyManager.resetPasswordWithToken"
+        ]
+      }
     },
     {
       "id": "CODE_SCREEN_CAPTURE",
       "title": "Ekran görüntüsü veya kaydı alabilir",
       "description": "Kodda ekran yakalama (MediaProjection) var. İzin verirseniz ekranda gördüğünüz her şey (şifreler, mesajlar) kaydedilebilir.",
       "advice": "Ekran kaydı/yansıtma amaçlı değilse \"Ekranınızı paylaşmaya başlansın mı?\" sorusunu reddedin.",
-      "weight": 15, "evidenceType": "API", "category": "PRIVACY",
-      "condition": {"type": "api_any", "apis": ["android.media.projection.MediaProjectionManager.createScreenCaptureIntent", "android.media.projection.MediaProjectionManager.getMediaProjection"]}
+      "weight": 15,
+      "evidenceType": "API",
+      "category": "PRIVACY",
+      "condition": {
+        "type": "api_any",
+        "apis": [
+          "android.media.projection.MediaProjectionManager.createScreenCaptureIntent",
+          "android.media.projection.MediaProjectionManager.getMediaProjection"
+        ]
+      }
     },
     {
       "id": "CODE_HIDE_ICON",
       "title": "Kendi simgesini gizleyebilir",
       "description": "Kod, uygulamanın bileşenlerini açıp kapatabiliyor. Bazı zararlılar kurulduktan sonra simgesini gizleyip fark edilmemeye çalışır; normal uygulamalar da bu özelliği başka amaçlarla kullanabilir.",
       "advice": "Kurduktan sonra simgesi kaybolursa Ayarlar > Uygulamalar'dan kaldırın.",
-      "weight": 5, "evidenceType": "API", "category": "CONTROL",
-      "condition": {"type": "api_any", "apis": ["android.content.pm.PackageManager.setComponentEnabledSetting"], "excludeSources": ["androidx.", "com.google.android.gms.", "com.google.firebase."]}
+      "weight": 5,
+      "evidenceType": "API",
+      "category": "CONTROL",
+      "condition": {
+        "type": "api_any",
+        "apis": [
+          "android.content.pm.PackageManager.setComponentEnabledSetting"
+        ],
+        "excludeSources": [
+          "androidx.",
+          "com.google.android.gms.",
+          "com.google.firebase."
+        ]
+      }
     },
     {
       "id": "WEB_JS_BRIDGE",
       "title": "Web sayfalarına uygulamanın içine açılan bir köprü veriyor",
       "description": "Uygulama bir web sayfası gösteriyor ve o sayfanın uygulama kodunu çağırabilmesi için köprü (JavaScript arayüzü) açıyor. Sayfa şifresiz (http) veya değiştirilebilir bir adresten geliyorsa, araya giren biri bu köprüyü kullanabilir.",
       "advice": "Ortak Wi-Fi ağlarında kullanmayın; uygulamanın açtığı sayfalara kişisel bilgi girmeyin.",
-      "weight": 18, "evidenceType": "API", "category": "NETWORK",
-      "condition": {"type": "all_of", "conditions": [
-        {"type": "api_any", "apis": ["android.webkit.WebView.addJavascriptInterface"], "excludeSources": ["com.google.android.gms."]},
-        {"type": "api_any", "apis": ["android.webkit.WebView.loadUrl", "android.webkit.WebView.loadDataWithBaseURL", "android.webkit.WebView.loadData"]}
-      ]}
+      "weight": 18,
+      "evidenceType": "API",
+      "category": "NETWORK",
+      "condition": {
+        "type": "all_of",
+        "conditions": [
+          {
+            "type": "api_any",
+            "apis": [
+              "android.webkit.WebView.addJavascriptInterface"
+            ],
+            "excludeSources": [
+              "com.google.android.gms."
+            ]
+          },
+          {
+            "type": "api_any",
+            "apis": [
+              "android.webkit.WebView.loadUrl",
+              "android.webkit.WebView.loadDataWithBaseURL",
+              "android.webkit.WebView.loadData"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "WEB_FILE_ACCESS",
       "title": "Web sayfalarının telefon dosyalarına erişmesine izin verebilir",
       "description": "Kodda, yerel dosyadan açılan sayfaların başka dosyalara veya internete erişmesine izin veren WebView ayarları var.",
       "advice": "Bilgi amaçlıdır; diğer web bulgularıyla birlikte değerlendirin.",
-      "weight": 8, "evidenceType": "API", "category": "NETWORK",
-      "condition": {"type": "api_any", "apis": ["android.webkit.WebSettings.setAllowUniversalAccessFromFileURLs", "android.webkit.WebSettings.setAllowFileAccessFromFileURLs"], "excludeSources": ["com.google.android.gms."]}
+      "weight": 8,
+      "evidenceType": "API",
+      "category": "NETWORK",
+      "condition": {
+        "type": "api_any",
+        "apis": [
+          "android.webkit.WebSettings.setAllowUniversalAccessFromFileURLs",
+          "android.webkit.WebSettings.setAllowFileAccessFromFileURLs"
+        ],
+        "excludeSources": [
+          "com.google.android.gms."
+        ]
+      }
     },
     {
       "id": "NET_HTTP_URLS",
       "title": "Kodunda şifresiz (http) adresler var",
       "description": "Bu adreslere yapılan bağlantılar şifrelenmez; aynı ağdaki biri trafiği okuyabilir veya değiştirebilir.",
       "advice": "Ortak Wi-Fi ağlarında kullanmayın; hesap bilgisi girmeyin.",
-      "weight": 10, "evidenceType": "URL", "category": "NETWORK",
-      "condition": {"type": "url_match", "regex": "(?i)^(http|ws|ftp|rtmp|rtsp)://", "excludeRegex": "(?i)^http://(localhost|127\\.0\\.0\\.1|10\\.0\\.2\\.2)([:/]|$)"}
+      "weight": 10,
+      "evidenceType": "URL",
+      "category": "NETWORK",
+      "condition": {
+        "type": "url_match",
+        "regex": "(?i)^(http|ws|ftp|rtmp|rtsp)://",
+        "excludeRegex": "(?i)^http://(localhost|127\\.0\\.0\\.1|10\\.0\\.2\\.2)([:/]|$)"
+      }
     },
     {
       "id": "NET_IP_PORT",
       "title": "Doğrudan IP adresine veya standart dışı porta bağlanıyor",
       "description": "Normal uygulamalar genellikle alan adı ve standart portlar (80/443) kullanır. Doğrudan IP veya alışılmadık port, kayıt dışı sunuculara işaret edebilir.",
       "advice": "Diğer bulgularla birlikte değerlendirin.",
-      "weight": 10, "evidenceType": "URL", "category": "NETWORK",
-      "condition": {"type": "url_match", "regex": "(?i)^(?:[a-z]+://)?(?:\\d{1,3}(?:\\.\\d{1,3}){3}|[^/:?#]+:(?!80(?:[/?#]|$)|443(?:[/?#]|$))\\d{2,5}(?:[/?#]|$))", "excludeRegex": "^(?:[a-z]+://)?(127\\.0\\.0\\.1|0\\.0\\.0\\.0|10\\.0\\.2\\.2|localhost)([:/]|$)|^(?:[a-z]+://)?(\\d{1,3}\\.){3}\\d{1,3}$"}
+      "weight": 10,
+      "evidenceType": "URL",
+      "category": "NETWORK",
+      "condition": {
+        "type": "url_match",
+        "regex": "(?i)^(?:[a-z]+://)?(?:\\d{1,3}(?:\\.\\d{1,3}){3}|[^/:?#]+:(?!80(?:[/?#]|$)|443(?:[/?#]|$))\\d{2,5}(?:[/?#]|$))",
+        "excludeRegex": "^(?:[a-z]+://)?(127\\.0\\.0\\.1|0\\.0\\.0\\.0|10\\.0\\.2\\.2|localhost)([:/]|$)|^(?:[a-z]+://)?(\\d{1,3}\\.){3}\\d{1,3}$"
+      }
     },
     {
       "id": "NET_IPTV_PANEL",
       "title": "Lisanssız yayın (IPTV paneli) kalıpları içeriyor",
       "description": "Kodda kaçak TV/film yayınlarında kullanılan panel adres kalıpları var (ör. kullanıcı adı ve şifreyle kanal listesi çeken get.php / player_api.php). Bu tür uygulamalar genellikle resmi mağazada bulunmaz, reklam ve takip yoğundur, sunucuları sık değişir.",
       "advice": "Lisanssız içerik hem yasal risk taşır hem de bu uygulamalar sıkça zararlı güncellemelerle dağıtılır. Kurmayın; resmi yayın uygulamalarını tercih edin.",
-      "weight": 20, "evidenceType": "URL", "category": "INTEGRITY",
-      "condition": {"type": "any_of", "conditions": [
-        {"type": "url_match", "regex": "(?i)(/get\\.php\\?username=|/player_api\\.php|/xmltv\\.php|/portal\\.php|stalker_portal|type=m3u|/live/[^/]+/[^/]+/\\d+\\.(ts|m3u8))"},
-        {"type": "domain_list", "list": "kacak-yayin"}
-      ]}
+      "weight": 20,
+      "evidenceType": "URL",
+      "category": "INTEGRITY",
+      "condition": {
+        "type": "any_of",
+        "conditions": [
+          {
+            "type": "url_match",
+            "regex": "(?i)(/get\\.php\\?username=|/player_api\\.php|/xmltv\\.php|/portal\\.php|stalker_portal|type=m3u|/live/[^/]+/[^/]+/\\d+\\.(ts|m3u8))"
+          },
+          {
+            "type": "domain_list",
+            "list": "kacak-yayin"
+          }
+        ]
+      }
     },
     {
       "id": "BLIND_PACKER",
       "title": "Kodu bir koruyucu/paketleyici ile gizlenmiş",
       "description": "Uygulama, gerçek kodunu şifreleyip çalışırken açan bir koruyucu kullanıyor. Bu durumda asıl kod bu raporda görülemez. Bazı meşru uygulamalar da kullanır, ama zararlılar incelemeden kaçmak için sıkça başvurur.",
       "advice": "Statik analizin kör noktasıdır; bulgu az çıksa bile güvenli sayılamaz. Kaynağına güvenmiyorsanız kurmayın.",
-      "weight": 15, "evidenceType": "STRING", "category": "BLIND_SPOT",
-      "condition": {"type": "any_of", "conditions": [
-        {"type": "native_libs", "regex": "(?i)/(libjiagu[^/]*|libsecexe|libsecmain|libSecShell|libDexHelper[^/]*|libprotectClass|libshell[a-z0-9-]*|libtup|libexecmain|libmobisec|libbaiduprotect|libnqshield|libapssec|libx3g|libjgdtc|libedog|libuusafe)\\.so$"},
-        {"type": "package_any", "prefixes": ["com.stub", "com.secneo.apkwrapper", "com.tencent.StubShell", "com.baidu.protect", "com.bangcle", "com.ijiami", "s.h.e.l.l", "com.qihoo.util", "com.shell.superapplication", "com.nqshield"]}
-      ]}
+      "weight": 15,
+      "evidenceType": "STRING",
+      "category": "BLIND_SPOT",
+      "condition": {
+        "type": "any_of",
+        "conditions": [
+          {
+            "type": "native_libs",
+            "regex": "(?i)/(libjiagu[^/]*|libsecexe|libsecmain|libSecShell|libDexHelper[^/]*|libprotectClass|libshell[a-z0-9-]*|libtup|libexecmain|libmobisec|libbaiduprotect|libnqshield|libapssec|libx3g|libjgdtc|libedog|libuusafe)\\.so$"
+          },
+          {
+            "type": "package_any",
+            "prefixes": [
+              "com.stub",
+              "com.secneo.apkwrapper",
+              "com.tencent.StubShell",
+              "com.baidu.protect",
+              "com.bangcle",
+              "com.ijiami",
+              "s.h.e.l.l",
+              "com.qihoo.util",
+              "com.shell.superapplication",
+              "com.nqshield"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "BLIND_OBFUSCATION",
       "title": "Sınıf adları büyük ölçüde karartılmış",
       "description": "Kodun çoğu anlamsız kısa adlarla (a, b, aa…) yazılmış. Bu, uygulamayı küçültmek için yaygın ve çoğunlukla zararsız bir yöntemdir; ama analizi zorlaştırır.",
       "advice": "Tek başına zararlı sayılmaz; bilgi amaçlıdır.",
-      "weight": 3, "evidenceType": "STRING", "category": "BLIND_SPOT",
-      "condition": {"type": "obfuscation", "minClasses": 300, "minShortRatio": 0.6}
+      "weight": 3,
+      "evidenceType": "STRING",
+      "category": "BLIND_SPOT",
+      "condition": {
+        "type": "obfuscation",
+        "minClasses": 300,
+        "minShortRatio": 0.6
+      }
     },
     {
       "id": "BLIND_NATIVE",
       "title": "Yerel (C/C++) kod içeriyor",
       "description": "Uygulamada .so uzantılı yerel kütüphaneler var. Bu kütüphanelerin içi bu raporda incelenmez. Oyunlar ve medya uygulamaları için olağandır.",
       "advice": "Bilgi amaçlıdır.",
-      "weight": 2, "evidenceType": "STRING", "category": "BLIND_SPOT",
-      "condition": {"type": "native_libs"}
+      "weight": 2,
+      "evidenceType": "STRING",
+      "category": "BLIND_SPOT",
+      "condition": {
+        "type": "native_libs"
+      }
     }
   ]
 }

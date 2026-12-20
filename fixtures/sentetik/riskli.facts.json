@@ -235,6 +235,13 @@
                 "sourceCount": 1
             },
             {
+                "value": "java.io.File.getPath",
+                "sources": [
+                    "com.google.android.gms.dynamite.DynamiteModule"
+                ],
+                "sourceCount": 1
+            },
+            {
                 "value": "java.net.URL.<init>",
                 "sources": [
                     "com.example.riskli.update.AppUpdateManager"

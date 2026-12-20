@@ -103,8 +103,10 @@ Tarihli kararlar ve gerekçeleri. Lisans/yayın etkili veya geri alınamaz karar
 - **Bantlar:** 0–19 düşük, 20–49 orta, 50–74 yüksek, 75–100 çok yüksek.
 - Bu ağırlıklar V9'daki ölçümle (temiz/zararlı küme) yeniden ayarlanacak; değişiklikler regresyon testleriyle (`ScoreModelTest`) sabitlenir.
 - Öneri metni (Advisor) "virüs var/yok" veya "güvenlidir" demez; düşük bantta bile "kesin güvenli anlamına gelmez" yazar.
-- Bilinen durum: APK Röntgen kendini taradığında, kendi tarama listesindeki "su", "magisk" gibi stringler yüzünden "root arıyor"
-  bulgusu çıkar (kanıtta kaynak sınıf `StringClassifier` görünür). Kendimizi özel olarak dışlamıyoruz.
+- (Düzeltildi, V5) APK Röntgen kendini taradığında kendi arama listesindeki "su", "magisk" stringleri yüzünden "root arıyor"
+  bulgusu çıkıyordu. Kural düzeltildi (paket adına göre dışlama YOK): `CODE_ROOT_SEARCH` artık aynı sınıfta hem root stringi
+  hem de dosya kontrolü/komut çalıştırma (File.exists, Runtime.exec, ProcessBuilder) görülmesini şart koşar
+  (`string_with_api` koşulu). Kendi taramamız artık 4/100 (yalnızca yerel kütüphane bilgisi).
 
 ## Lisans envanteri
 | Bileşen | Sürüm | Lisans | Nerede | Not |
