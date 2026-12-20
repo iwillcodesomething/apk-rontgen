@@ -3,10 +3,12 @@
 **Son güncelleme:** 2026-12-20
 
 ## Şu an
-- V0 (0.0.1): iskelet, modüller, CI, proje hafızası — dal `v0-iskelet`, taslak PR.
+- V0 (0.0.1): dal `v0-iskelet`, taslak PR #1.
+- V1 (0.1.0): manifest + imza + izin analizi, rapor ekranı — dal `v1-manifest-imza`, taslak PR (taban: v0-iskelet).
+- Ekrem: V6'ya kadar durmadan devam (2026-12-20). Durma noktaları: GPL kod kopyalama, V6 başı Play/REQUEST_INSTALL_PACKAGES kararı.
 
 ## Sıradaki adım
-- V1: manifest + imza + izin analizi, ilk rapor ekranı (dal `v1-manifest-imza`, V0 dalının üstünde).
+- V2: DEX taraması, tehlikeli API kalıpları, gömülü adresler (dal `v2-dex`, V1'in üstünde).
 
 ## Bekleyenler
 - Pulsar TV APK'si: Ekrem kanala ekleyecek. Gelince fikstür çıkarılacak (`fixtures/pulsartv/`), ikili repoya girmez.

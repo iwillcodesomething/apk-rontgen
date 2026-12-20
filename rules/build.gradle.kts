@@ -21,3 +21,15 @@ dependencies {
     testImplementation(libs.kotlin.test)
     testImplementation(libs.junit)
 }
+
+tasks.withType<Test>().configureEach {
+    systemProperty("fixtures.dir", rootProject.file("fixtures").absolutePath)
+}
+
+tasks.register<JavaExec>("report") {
+    group = "apk-rontgen"
+    description = "APK veya fikstür JSON'u için konsol raporu."
+    classpath = sourceSets["main"].runtimeClasspath
+    mainClass.set("com.apkrontgen.rules.tools.ReportCliKt")
+    jvmArgs("-Dfile.encoding=UTF-8", "-Dstdout.encoding=UTF-8")
+}

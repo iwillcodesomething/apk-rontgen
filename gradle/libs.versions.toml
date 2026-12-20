@@ -7,6 +7,7 @@ lifecycle = "2.9.4"
 coreKtx = "1.17.0"
 serialization = "1.9.0"
 apksig = "8.13.2"
+
 junit = "4.13.2"
 
 [libraries]
@@ -21,6 +22,7 @@ compose-ui-tooling = { module = "androidx.compose.ui:ui-tooling" }
 compose-material3 = { module = "androidx.compose.material3:material3" }
 compose-material-icons = { module = "androidx.compose.material:material-icons-core" }
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "serialization" }
+
 apksig = { module = "com.android.tools.build:apksig", version.ref = "apksig" }
 junit = { module = "junit:junit", version.ref = "junit" }
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test-junit", version.ref = "kotlin" }

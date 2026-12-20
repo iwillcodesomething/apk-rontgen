@@ -1,0 +1,116 @@
+{
+    "schemaVersion": 1,
+    "source": {
+        "fileName": "riskli.apk",
+        "sizeBytes": 12701,
+        "sha256": "1003f64c048f5bfbbdade9645f80c16558af8565330b488a7daf5148c06da688"
+    },
+    "manifest": {
+        "packageName": "com.example.riskli",
+        "versionCode": 7,
+        "versionName": "1.2.3",
+        "minSdk": 21,
+        "targetSdk": 34,
+        "label": "Sentetik Riskli",
+        "usesPermissions": [
+            {
+                "name": "android.permission.INTERNET"
+            },
+            {
+                "name": "android.permission.ACCESS_NETWORK_STATE"
+            },
+            {
+                "name": "android.permission.REQUEST_INSTALL_PACKAGES"
+            },
+            {
+                "name": "com.google.android.gms.permission.AD_ID"
+            },
+            {
+                "name": "android.permission.WAKE_LOCK"
+            },
+            {
+                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+            }
+        ],
+        "application": {
+            "debuggable": true,
+            "usesCleartextTraffic": true,
+            "networkSecurityConfig": "res/xml/network_security_config.xml",
+            "applicationClass": "com.example.riskli.RiskliApp"
+        },
+        "components": [
+            {
+                "kind": "ACTIVITY",
+                "name": "com.example.riskli.MainActivity",
+                "exportedAttr": true,
+                "exported": true,
+                "intentFilters": [
+                    {
+                        "actions": [
+                            "android.intent.action.MAIN"
+                        ],
+                        "categories": [
+                            "android.intent.category.LAUNCHER"
+                        ]
+                    }
+                ]
+            },
+            {
+                "kind": "SERVICE",
+                "name": "com.example.riskli.GuncellemeServisi",
+                "exportedAttr": true,
+                "exported": true
+            },
+            {
+                "kind": "RECEIVER",
+                "name": "com.example.riskli.AcilisAlici",
+                "exportedAttr": true,
+                "exported": true,
+                "intentFilters": [
+                    {
+                        "actions": [
+                            "android.intent.action.BOOT_COMPLETED"
+                        ]
+                    }
+                ]
+            },
+            {
+                "kind": "PROVIDER",
+                "name": "androidx.core.content.FileProvider",
+                "exportedAttr": false,
+                "exported": false,
+                "authorities": "com.example.riskli.fileprovider"
+            }
+        ]
+    },
+    "networkSecurity": {
+        "path": "res/xml/network_security_config.xml",
+        "baseCleartextPermitted": true,
+        "cleartextDomains": [
+            "ornek-sunucu.invalid"
+        ],
+        "trustsUserCertificates": true
+    },
+    "signing": {
+        "verified": true,
+        "schemes": [
+            1,
+            2
+        ],
+        "certificates": [
+            {
+                "subject": "CN=Android Debug,O=Android,C=US",
+                "issuer": "CN=Android Debug,O=Android,C=US",
+                "sha256": "eb6ec23962b24e5d4c8fdfd142480acc9cc144a3eea801b2d8fe6b2466564def",
+                "notBefore": "2026-12-20",
+                "notAfter": "2054-05-07",
+                "signatureAlgorithm": "SHA384withRSA",
+                "publicKeyAlgorithm": "RSA",
+                "publicKeyBits": 2048
+            }
+        ]
+    },
+    "archive": {
+        "entryCount": 6
+    }
+}

@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "rules": [
+    {
+      "id": "PERM_SMS",
+      "title": "SMS mesajlarınızı okuyabilir veya gönderebilir",
+      "description": "Gelen SMS'leri, bankanızın gönderdiği tek kullanımlık doğrulama kodları dahil, okuyabilir ve sizin adınıza (ücretli numaralara da) SMS gönderebilir. Banka dolandırıcılığı yapan uygulamaların en sık istediği izindir.",
+      "advice": "Bu uygulama bir mesajlaşma uygulaması değilse kurmayın. Kurduysanız bu izni verme isteğini reddedin.",
+      "weight": 35, "evidenceType": "PERMISSION", "category": "PRIVACY",
+      "condition": {"type": "permission_any", "permissions": ["android.permission.READ_SMS", "android.permission.RECEIVE_SMS", "android.permission.SEND_SMS", "android.permission.RECEIVE_MMS", "android.permission.RECEIVE_WAP_PUSH"]}
+    },
+    {
+      "id": "PERM_CALL_LOG",
+      "title": "Arama geçmişinize ve telefon aramalarına erişebilir",
+      "description": "Kimi aradığınızı, kimin sizi aradığını görebilir; bazı izinlerle arama başlatabilir veya gelen aramayı yanıtlayabilir.",
+      "advice": "Arama veya rehber uygulaması değilse bu izinleri vermeyin.",
+      "weight": 25, "evidenceType": "PERMISSION", "category": "PRIVACY",
+      "condition": {"type": "permission_any", "permissions": ["android.permission.READ_CALL_LOG", "android.permission.WRITE_CALL_LOG", "android.permission.PROCESS_OUTGOING_CALLS", "android.permission.CALL_PHONE", "android.permission.ANSWER_PHONE_CALLS", "android.permission.READ_PHONE_NUMBERS"]}
+    },
+    {
+      "id": "PERM_CONTACTS",
+      "title": "Rehberinizi okuyabilir",
+      "description": "Kayıtlı kişilerinizin adlarını, numaralarını ve e-postalarını okuyabilir. Bu bilgiler sizin değil, tanıdıklarınızın da kişisel verisidir.",
+      "advice": "Uygulamanın rehbere neden ihtiyacı olduğu açık değilse izni vermeyin.",
+      "weight": 20, "evidenceType": "PERMISSION", "category": "PRIVACY",
+      "condition": {"type": "permission_any", "permissions": ["android.permission.READ_CONTACTS", "android.permission.WRITE_CONTACTS", "android.permission.GET_ACCOUNTS"]}
+    },
+    {
+      "id": "PERM_LOCATION",
+      "title": "Konumunuzu öğrenebilir",
+      "description": "Telefonunuzun yaklaşık veya tam konumunu alabilir.",
+      "advice": "Harita, hava durumu gibi konuma gerçekten ihtiyaç duyan bir uygulama değilse izni vermeyin; verirseniz \"yalnızca kullanırken\" seçin.",
+      "weight": 15, "evidenceType": "PERMISSION", "category": "PRIVACY",
+      "condition": {"type": "permission_any", "permissions": ["android.permission.ACCESS_FINE_LOCATION", "android.permission.ACCESS_COARSE_LOCATION"]}
+    },
+    {
+      "id": "PERM_BACKGROUND_LOCATION",
+      "title": "Uygulama kapalıyken bile konumunuzu izleyebilir",
+      "description": "Arka plan konum izni, uygulamayı kullanmadığınız anlarda da konumunuzun kaydedilmesine izin verir.",
+      "advice": "Bu izni yalnızca gerçekten güvendiğiniz ve buna ihtiyacı olan uygulamalara verin.",
+      "weight": 20, "evidenceType": "PERMISSION", "category": "PRIVACY",
+      "condition": {"type": "permission_any", "permissions": ["android.permission.ACCESS_BACKGROUND_LOCATION"]}
+    },
+    {
+      "id": "PERM_MICROPHONE",
+      "title": "Mikrofonla ses kaydedebilir",
+      "description": "Mikrofonu kullanarak ortam sesini veya konuşmalarınızı kaydedebilir.",
+      "advice": "Sesli mesaj, arama veya kayıt özelliği yoksa bu izni vermeyin.",
+      "weight": 20, "evidenceType": "PERMISSION", "category": "PRIVACY",
+      "condition": {"type": "permission_any", "permissions": ["android.permission.RECORD_AUDIO"]}
+    },
+    {
+      "id": "PERM_CAMERA",
+      "title": "Kamerayı kullanabilir",
+      "description": "Fotoğraf ve video çekebilir.",
+      "advice": "Kamera özelliği olmayan bir uygulama istiyorsa vermeyin.",
+      "weight": 12, "evidenceType": "PERMISSION", "category": "PRIVACY",
+      "condition": {"type": "permission_any", "permissions": ["android.permission.CAMERA"]}
+    },
+    {
+      "id": "PERM_PHONE_STATE",
+      "title": "Telefon durumunu ve kimlik bilgilerini okuyabilir",
+      "description": "Operatör bilgisi, arama durumu ve eski Android sürümlerinde cihaz kimlikleri (IMEI gibi) okunabilir.",
+      "advice": "Arama özelliği olmayan uygulamalar için gereksizdir; izni vermeyin.",
+      "weight": 10, "evidenceType": "PERMISSION", "category": "PRIVACY",
+      "condition": {"type": "permission_any", "permissions": ["android.permission.READ_PHONE_STATE"]}
+    },
+    {
+      "id": "PERM_SENSORS",
+      "title": "Vücut sensörlerine ve hareket bilgisine erişebilir",
+      "description": "Nabız gibi vücut sensörü verilerini veya yürüme, araç kullanma gibi hareketlerinizi okuyabilir.",
+      "advice": "Spor/sağlık uygulaması değilse izni vermeyin.",
+      "weight": 10, "evidenceType": "PERMISSION", "category": "PRIVACY",
+      "condition": {"type": "permission_any", "permissions": ["android.permission.BODY_SENSORS", "android.permission.BODY_SENSORS_BACKGROUND", "android.permission.ACTIVITY_RECOGNITION"]}
+    },
+    {
+      "id": "PERM_ALL_FILES",
+      "title": "Telefondaki tüm dosyalara erişmek istiyor",
+      "description": "\"Tüm dosyalara erişim\" izniyle fotoğraflarınız, belgeleriniz ve indirdiğiniz her dosya okunup değiştirilebilir.",
+      "advice": "Dosya yöneticisi değilse bu izni vermeyin.",
+      "weight": 20, "evidenceType": "PERMISSION", "category": "PRIVACY",
+      "condition": {"type": "permission_any", "permissions": ["android.permission.MANAGE_EXTERNAL_STORAGE"]}
+    },
+    {
+      "id": "PERM_STORAGE_LEGACY",
+      "title": "Paylaşılan depolamayı okuyup yazabilir",
+      "description": "Eski Android sürümlerinde ortak klasörlerdeki (fotoğraflar, indirilenler) dosyalara erişebilir.",
+      "advice": "Genellikle düşük risklidir; fotoğraf erişimi istediğinde yalnızca seçtiğiniz fotoğraflara izin verin.",
+      "weight": 4, "evidenceType": "PERMISSION", "category": "PRIVACY",
+      "condition": {"type": "permission_any", "permissions": ["android.permission.READ_EXTERNAL_STORAGE", "android.permission.WRITE_EXTERNAL_STORAGE"]}
+    },
+    {
+      "id": "PERM_USAGE_STATS",
+      "title": "Hangi uygulamaları ne zaman kullandığınızı görebilir",
+      "description": "Kullanım istatistikleri izniyle diğer uygulamaları ne zaman açtığınızı izleyebilir.",
+      "advice": "Ekran süresi gibi açık bir amacı yoksa ayarlardan bu erişimi vermeyin.",
+      "weight": 15, "evidenceType": "PERMISSION", "category": "PRIVACY",
+      "condition": {"type": "permission_any", "permissions": ["android.permission.PACKAGE_USAGE_STATS"]}
+    },
+    {
+      "id": "PERM_QUERY_ALL_PACKAGES",
+      "title": "Telefonunuzdaki tüm uygulamaların listesini görebilir",
+      "description": "Hangi bankacılık, sağlık veya mesajlaşma uygulamalarını kullandığınız bu listeden anlaşılabilir.",
+      "advice": "Antivirüs, başlatıcı gibi bir uygulama değilse gereksizdir.",
+      "weight": 8, "evidenceType": "PERMISSION", "category": "PRIVACY",
+      "condition": {"type": "permission_any", "permissions": ["android.permission.QUERY_ALL_PACKAGES"]}
+    },
+    {
+      "id": "PERM_INSTALL_PACKAGES",
+      "title": "Başka uygulamalar kurdurabilir",
+      "description": "Bu izinle uygulama, internetten indirdiği başka APK dosyalarını kurmanızı isteyebilir. Mağaza denetiminden geçmeyen \"güncellemeler\" bu yolla gelir; sonradan zararlı bir sürüm gelirse fark etmek zordur.",
+      "advice": "Uygulama mağaza veya dosya yöneticisi değilse, içinden gelen kurulum isteklerini onaylamayın; Ayarlar > \"Bilinmeyen uygulamaları yükle\" iznini kapalı tutun.",
+      "weight": 25, "evidenceType": "PERMISSION", "category": "INSTALL",
+      "condition": {"type": "permission_any", "permissions": ["android.permission.REQUEST_INSTALL_PACKAGES"]}
+    },
+    {
+      "id": "PERM_DELETE_PACKAGES",
+      "title": "Uygulama kaldırma isteği gösterebilir",
+      "description": "Diğer uygulamaları kaldırmanızı isteyebilir. Bazı zararlılar güvenlik uygulamalarını kaldırtmak için kullanır.",
+      "advice": "Uygulamanın gösterdiği kaldırma isteklerini dikkatle okuyun.",
+      "weight": 8, "evidenceType": "PERMISSION", "category": "INSTALL",
+      "condition": {"type": "permission_any", "permissions": ["android.permission.REQUEST_DELETE_PACKAGES"]}
+    },
+    {
+      "id": "PERM_OVERLAY",
+      "title": "Diğer uygulamaların üzerinde pencere açabilir",
+      "description": "Ekranda başka uygulamaların üstüne çizebilir. Sahte giriş ekranlarıyla banka şifresi çalmak için kullanılabilir.",
+      "advice": "Bu izni yalnızca baloncuk/yüzen pencere gibi açık bir ihtiyacı olan uygulamalara verin.",
+      "weight": 20, "evidenceType": "PERMISSION", "category": "CONTROL",
+      "condition": {"type": "permission_any", "permissions": ["android.permission.SYSTEM_ALERT_WINDOW"]}
+    },
+    {
+      "id": "PERM_WRITE_SETTINGS",
+      "title": "Sistem ayarlarını değiştirebilir",
+      "description": "Parlaklık, zil sesi gibi sistem ayarlarını değiştirebilir; korumalı ayarlar izni ise normalde yalnızca sistem uygulamalarına verilir.",
+      "advice": "Gerekmiyorsa bu erişimi vermeyin.",
+      "weight": 10, "evidenceType": "PERMISSION", "category": "CONTROL",
+      "condition": {"type": "permission_any", "permissions": ["android.permission.WRITE_SETTINGS", "android.permission.WRITE_SECURE_SETTINGS"]}
+    },
+    {
+      "id": "PERM_AD_ID",
+      "title": "Reklam kimliğinizi okuyabilir",
+      "description": "Reklam kimliği, sizi farklı uygulamalar arasında tanıyıp reklam ve takip için profil çıkarmaya yarar.",
+      "advice": "Ayarlar > Gizlilik > Reklamlar bölümünden reklam kimliğinizi silebilirsiniz.",
+      "weight": 8, "evidenceType": "PERMISSION", "category": "TRACKING",
+      "condition": {"type": "permission_any", "permissions": ["com.google.android.gms.permission.AD_ID"]}
+    },
+    {
+      "id": "PERM_BOOT",
+      "title": "Telefon açılınca kendiliğinden başlayabilir",
+      "description": "Siz uygulamayı açmasanız da telefon her açıldığında arka planda çalışmaya başlayabilir.",
+      "advice": "Tek başına tehlikeli değildir; diğer bulgularla birlikte değerlendirin.",
+      "weight": 3, "evidenceType": "PERMISSION", "category": "CONTROL",
+      "condition": {"type": "permission_any", "permissions": ["android.permission.RECEIVE_BOOT_COMPLETED"]}
+    }
+  ]
+}

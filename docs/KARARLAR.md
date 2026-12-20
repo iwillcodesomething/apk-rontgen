@@ -49,6 +49,23 @@ Tarihli kararlar ve gerekçeleri. Lisans/yayın etkili veya geri alınamaz karar
 ## 2026-12-20 — Gezinme
 - V0'da kütüphanesiz basit ekran durumu (`AppRoot`). Ekran sayısı artarsa Navigation Compose (Apache-2.0) değerlendirilir.
 
+## 2026-12-20 — V1: analiz mimarisi
+- APK → çıkarıcılar → `ApkFacts` (saf veri, JSON) → kural motoru → bulgular. Fikstür = `ApkFacts` JSON'u (+ okunabilir manifest XML);
+  `./gradlew :core-analysis:extractFixture --args="<apk> <klasör> <ad>"` ile üretilir. İkili APK repoya girmez.
+- AXML ve resources.arsc ayrıştırıcıları kendi yazımımız (bağımlılık yok, karartılmış öznitelik adlarına karşı kaynak kimliğiyle okuma).
+  Bozuk girdide yalnızca `MalformedDataException` fırlatır (bulanık test: 500 rastgele bozulma).
+- İmza: apksig (Apache-2.0). Doğrulanamazsa v1 PKCS#7'den sertifika okunmaya çalışılır.
+- Ağ güvenliği yapılandırması manifestteki referanstan, çözülemezse res/ altındaki `network-security-config` kök elemanlı XML'lerden okunur.
+- Sentetik test APK'leri (`core-analysis/src/test/resources/apks/`): kodu olmayan, bizim ürettiğimiz zararsız APK'ler
+  (`tools/fixtures/olustur.sh`). Bunlar kural 8 kapsamında değildir (zararlı/korsan değil).
+- Pulsar TV testi yazıldı (`PulsarTvFixtureTest`); fikstür gelene kadar "atlandı" olarak raporlanır.
+
+## 2026-12-20 — V1: geçici puan ve önem seviyeleri
+- Önem: ağırlık ≥40 çok yüksek, ≥25 yüksek, ≥12 orta, ≥4 düşük, altı bilgi.
+- Ön puan: `100·(1−e^(−Σağırlık/60))`; seviye bantları 0–19 düşük, 20–49 orta, 50–74 yüksek, 75–100 çok yüksek.
+- Gerekçe: V4'e kadar kullanıcıya bir fikir vermek; çok bulgu 100'e yaklaşır ama aşmaz. Ekranda "ön puan" olarak etiketli. V4'te gerekçeli modelle değişecek.
+- `allowBackup` yazılmamışsa Android varsayılanı (true) sayılır, kanıtta "varsayılan" diye belirtilir.
+
 ## Lisans envanteri
 | Bileşen | Sürüm | Lisans | Nerede | Not |
 |---|---|---|---|---|
@@ -56,4 +73,5 @@ Tarihli kararlar ve gerekçeleri. Lisans/yayın etkili veya geri alınamaz karar
 | kotlinx.serialization-json | 1.9.0 | Apache-2.0 | core-analysis, rules, app | |
 | AndroidX core/activity/lifecycle | 1.17 / 1.11 / 2.9 | Apache-2.0 | app | |
 | Jetpack Compose + Material 3 (BOM 2025.10.01) | — | Apache-2.0 | app | |
+| apksig | 8.13.2 | Apache-2.0 | core-analysis | İmza doğrulama (v1–v4), sertifika okuma |
 | JUnit 4 | 4.13.2 | EPL-1.0 | yalnızca testler | APK'ye girmez |

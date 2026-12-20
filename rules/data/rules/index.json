@@ -1,5 +1,5 @@
 {
   "schemaVersion": 1,
-  "rulesVersion": "0.0.1",
-  "files": []
+  "rulesVersion": "0.1.0",
+  "files": ["v1-izinler.json", "v1-manifest-imza.json"]
 }

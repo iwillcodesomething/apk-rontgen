@@ -30,3 +30,10 @@ VN → `0.N.k` (`gradle.properties` → `apkRontgen.versionName`). versionCode =
 
 ## Dil
 Kod tanımlayıcıları İngilizce, kullanıcıya görünen metinler ve belgeler Türkçe.
+- `./gradlew :core-analysis:extractFixture --args="<apk> <klasör> <ad>"` — APK'den fikstür (ApkFacts JSON + manifest XML).
+- `./gradlew :rules:report --args="<apk|facts.json>"` — konsol raporu.
+- `tools/fixtures/olustur.sh` — sentetik test APK'lerini yeniden üretir (ANDROID_HOME gerekir).
+
+## Test APK linki
+En güncel: https://github.com/iwillcodesomething/apk-rontgen/releases/latest/download/apk-rontgen.apk
+(Sürüm dallarına push → CI → GitHub Releases `test-<sürüm>`.)

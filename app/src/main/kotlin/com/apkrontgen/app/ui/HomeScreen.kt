@@ -2,26 +2,40 @@ package com.apkrontgen.app.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.apkrontgen.app.BuildConfig
+import com.apkrontgen.app.analysis.AnalysisState
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun HomeScreen(onLicenses: () -> Unit, onAbout: () -> Unit) {
+fun HomeScreen(
+    state: AnalysisState,
+    onPick: () -> Unit,
+    onDismissError: () -> Unit,
+    onLicenses: () -> Unit,
+    onAbout: () -> Unit,
+) {
+    val running = state as? AnalysisState.Running
     Scaffold(topBar = { TopAppBar(title = { Text("APK Röntgen") }) }) { pad ->
         Column(
             Modifier.padding(pad).padding(24.dp).fillMaxSize(),
@@ -37,13 +51,27 @@ fun HomeScreen(onLicenses: () -> Unit, onAbout: () -> Unit) {
                 style = MaterialTheme.typography.bodyMedium,
             )
             Spacer(Modifier.height(8.dp))
-            Button(onClick = {}, enabled = false, modifier = Modifier.fillMaxWidth()) {
-                Text("APK seç (V1'de gelecek)")
+            Button(onClick = onPick, enabled = running == null, modifier = Modifier.fillMaxWidth()) {
+                Text("APK dosyası seç ve incele")
+            }
+            if (running != null) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    CircularProgressIndicator(Modifier.size(24.dp), strokeWidth = 3.dp)
+                    Text(running.step, style = MaterialTheme.typography.bodyMedium)
+                }
             }
             OutlinedButton(onClick = onAbout, modifier = Modifier.fillMaxWidth()) { Text("Hakkında ve gizlilik") }
             OutlinedButton(onClick = onLicenses, modifier = Modifier.fillMaxWidth()) { Text("Lisanslar") }
             Spacer(Modifier.weight(1f))
             Text("Sürüm ${BuildConfig.VERSION_NAME}", style = MaterialTheme.typography.labelSmall)
         }
+    }
+    if (state is AnalysisState.Failed) {
+        AlertDialog(
+            onDismissRequest = onDismissError,
+            confirmButton = { TextButton(onClick = onDismissError) { Text("Tamam") } },
+            title = { Text("İncelenemedi") },
+            text = { Text(state.message) },
+        )
     }
 }

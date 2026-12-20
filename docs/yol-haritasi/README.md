@@ -2,8 +2,8 @@
 
 | Sürüm | Sürüm adı | Konu | Durum |
 |---|---|---|---|
-| V0 | 0.0.x | İskelet, modüller, CI, proje hafızası | devam |
-| V1 | 0.1.x | Manifest + imza + izin analizi, ilk rapor ekranı | planlandı |
+| V0 | 0.0.x | İskelet, modüller, CI, proje hafızası | tamam (PR #1) |
+| V1 | 0.1.x | Manifest + imza + izin analizi, ilk rapor ekranı | tamam |
 | V2 | 0.2.x | DEX taraması, tehlikeli API kalıpları, gömülü adresler | planlandı |
 | V3 | 0.3.x | Takipçi/SDK tespiti (çevrimdışı imza listesi) | planlandı |
 | V4 | 0.4.x | Risk puanı modeli, sade Türkçe rapor, öneriler | planlandı |
