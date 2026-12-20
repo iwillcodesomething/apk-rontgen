@@ -108,6 +108,22 @@ Tarihli kararlar ve gerekçeleri. Lisans/yayın etkili veya geri alınamaz karar
   hem de dosya kontrolü/komut çalıştırma (File.exists, Runtime.exec, ProcessBuilder) görülmesini şart koşar
   (`string_with_api` koşulu). Kendi taramamız artık 4/100 (yalnızca yerel kütüphane bilgisi).
 
+## 2026-12-20 — V5: girdi yolları
+- Paylaş menüsü: `IncelePaylas` activity-alias'ı ("APK Röntgen ile incele"), SEND (APK ve genel ikili dosya MIME türü) ve
+  VIEW (content://, APK MIME). Dosya yalnızca okunur, uygulama önbelleğine geçici kopyalanır, analizden sonra silinir.
+- İndirilenler: MANAGE_EXTERNAL_STORAGE kullanılmadı. İki yol:
+  1) Klasör (SAF `OPEN_DOCUMENT_TREE`, kalıcı okuma izni, 2 alt seviye). Android 11+ "Download" kök klasörünün seçilmesine izin
+     vermez; ekranda alt klasör seçilmesi öneriliyor.
+  2) Çoklu dosya seçimi (SAF `OPEN_MULTIPLE_DOCUMENTS`): İndirilenler içindeki APK'ler doğrudan seçilebilir.
+- Kurulu uygulamalar: `QUERY_ALL_PACKAGES` (Play'de kısıtlı izin) + `<queries>` ile başlatıcıda görünen uygulamalar.
+  APK yolu `ApplicationInfo.sourceDir` (temel APK). Bölünmüş (split) APK'lerin kod içeren parçaları henüz taranmıyor
+  (çoğu dil/ekran/işlemci parçasıdır); listede "+N parça" olarak görünür.
+  **V10 öncesi açık karar:** Play çeşidinde QUERY_ALL_PACKAGES yerine yalnızca `<queries>` (başlatıcı uygulamaları; çoğu kullanıcı
+  uygulamasını kapsar) önerilecek; GitHub çeşidinde tam liste kalabilir. Karar Ekrem'e V10'da sorulacak.
+- APK Röntgen kendini tararken QUERY_ALL_PACKAGES izni nedeniyle "tüm uygulamaların listesini görebilir" bulgusu çıkar; bu doğru bir bulgudur.
+- Toplu tarama uygulama açıkken sırayla (coroutine) yapılır, "Durdur" ile kesilebilir. Arka planda (WorkManager) tarama ve
+  bildirim V7'deki güncelleme takibiyle birlikte ele alınacak. Raporlar yalnızca bellekte tutulur (tarama geçmişi V7).
+
 ## Lisans envanteri
 | Bileşen | Sürüm | Lisans | Nerede | Not |
 |---|---|---|---|---|

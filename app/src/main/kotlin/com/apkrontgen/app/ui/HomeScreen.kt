@@ -9,6 +9,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
@@ -31,6 +33,9 @@ import com.apkrontgen.app.analysis.AnalysisState
 fun HomeScreen(
     state: AnalysisState,
     onPick: () -> Unit,
+    onPickMany: () -> Unit,
+    onFolder: () -> Unit,
+    onInstalled: () -> Unit,
     onDismissError: () -> Unit,
     onLicenses: () -> Unit,
     onAbout: () -> Unit,
@@ -38,7 +43,7 @@ fun HomeScreen(
     val running = state as? AnalysisState.Running
     Scaffold(topBar = { TopAppBar(title = { Text("APK Röntgen") }) }) { pad ->
         Column(
-            Modifier.padding(pad).padding(24.dp).fillMaxSize(),
+            Modifier.padding(pad).fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             Text(
@@ -60,9 +65,23 @@ fun HomeScreen(
                     Text(running.step, style = MaterialTheme.typography.bodyMedium)
                 }
             }
+            Text("Toplu tarama", style = MaterialTheme.typography.titleSmall)
+            OutlinedButton(onClick = onPickMany, enabled = running == null, modifier = Modifier.fillMaxWidth()) {
+                Text("Birden çok APK seç (ör. İndirilenler)")
+            }
+            OutlinedButton(onClick = onFolder, enabled = running == null, modifier = Modifier.fillMaxWidth()) {
+                Text("Bir klasördeki APK'leri tara")
+            }
+            OutlinedButton(onClick = onInstalled, enabled = running == null, modifier = Modifier.fillMaxWidth()) {
+                Text("Kurulu uygulamaları tara")
+            }
+            Text(
+                "İpucu: Dosya yöneticisinde veya tarayıcıda bir APK'ye uzun basıp Paylaş > \"APK Röntgen ile incele\" diyebilirsiniz.",
+                style = MaterialTheme.typography.bodySmall,
+            )
             OutlinedButton(onClick = onAbout, modifier = Modifier.fillMaxWidth()) { Text("Hakkında ve gizlilik") }
             OutlinedButton(onClick = onLicenses, modifier = Modifier.fillMaxWidth()) { Text("Lisanslar") }
-            Spacer(Modifier.weight(1f))
+            Spacer(Modifier.height(16.dp))
             Text("Sürüm ${BuildConfig.VERSION_NAME}", style = MaterialTheme.typography.labelSmall)
         }
     }
