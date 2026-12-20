@@ -132,7 +132,7 @@ object StringClassifier {
     private val IGNORE_URL_PREFIXES = listOf(
         "http://schemas.android.com/", "http://www.w3.org/", "http://xmlpull.org/", "http://xml.org/sax/",
         "http://www.apache.org/licenses", "https://www.apache.org/licenses", "http://ns.adobe.com/", "http://purl.org/",
-        "http://java.sun.com/", "http://apache.org/xml/", "http://javax.xml.", "http://www.xmlpull.org/",
+        "http://java.sun.com/", "http://apache.org/xml/", "http://javax.xml", "http://www.xmlpull.org/",
     )
 
     private val NOTABLE_EXACT = setOf(

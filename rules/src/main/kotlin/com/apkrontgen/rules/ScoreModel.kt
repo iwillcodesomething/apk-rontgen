@@ -1,0 +1,94 @@
+package com.apkrontgen.rules
+
+import kotlinx.serialization.Serializable
+import kotlin.math.exp
+import kotlin.math.pow
+import kotlin.math.roundToInt
+
+/**
+ * Risk puanı modeli (V4). Parametreler rules/data/rules/puan-modeli.json'da, gerekçeleri docs/KARARLAR.md'de.
+ *
+ * 1) Her kategoride bulgular ağırlığa göre sıralanır; i. bulgu ağırlığı decay^i ile çarpılarak toplanır
+ *    (aynı türden çok bulgu puanı şişirmesin), toplam kategori tavanıyla sınırlanır.
+ * 2) Tehlikeli birleşimler (combo) ek puan verir.
+ * 3) Ham toplam T doygunluk eğrisiyle 0–100'e çevrilir: 100·(1−e^(−T/k)).
+ * 4) Taban kuralları (ör. imzası doğrulanamayan dosya en az 75) uygulanır.
+ */
+@Serializable
+data class ScoreModelFile(
+    val schemaVersion: Int,
+    val modelVersion: String,
+    val saturationK: Double,
+    val decay: Double,
+    val categoryCaps: Map<String, Double>,
+    val floors: List<Floor> = emptyList(),
+    val combos: List<Combo> = emptyList(),
+) {
+    @Serializable
+    data class Floor(val anyOf: List<String> = emptyList(), val minWeight: Int? = null, val minScore: Int, val reason: String)
+
+    @Serializable
+    data class Combo(
+        val id: String,
+        val requires: List<String>,
+        val anyOf: List<String> = emptyList(),
+        val points: Double,
+        val title: String,
+        val description: String,
+    )
+}
+
+/** Puana katkı: hangi bulgu kaç puanlık ham katkı yaptı. */
+@Serializable
+data class Contribution(val ruleId: String, val title: String, val points: Double)
+
+@Serializable
+data class ComboHit(val id: String, val title: String, val description: String, val points: Double, val ruleIds: List<String>)
+
+data class ScoreResult(
+    val score: Int,
+    val raw: Double,
+    val contributions: List<Contribution>,
+    val combos: List<ComboHit>,
+    val floorReason: String?,
+)
+
+class ScoreModel(private val m: ScoreModelFile) {
+    val version: String get() = m.modelVersion
+
+    fun score(findings: List<Finding>): ScoreResult {
+        val contributions = mutableListOf<Contribution>()
+        var total = 0.0
+        for ((cat, list) in findings.groupBy { it.category }) {
+            val cap = m.categoryCaps[cat.name] ?: 30.0
+            var catSum = 0.0
+            list.sortedByDescending { it.weight }.forEachIndexed { i, f ->
+                val raw = f.weight * m.decay.pow(i)
+                val add = raw.coerceAtMost((cap - catSum).coerceAtLeast(0.0))
+                catSum += add
+                if (add > 0) contributions += Contribution(f.ruleId, f.title, add)
+            }
+            total += catSum
+        }
+        val ids = findings.map { it.ruleId }.toSet()
+        val combos = m.combos.mapNotNull { c ->
+            if (!ids.containsAll(c.requires)) return@mapNotNull null
+            val extra = c.anyOf.filter { it in ids }
+            if (c.anyOf.isNotEmpty() && extra.isEmpty()) return@mapNotNull null
+            ComboHit(c.id, c.title, c.description, c.points, c.requires + extra)
+        }
+        total += combos.sumOf { it.points }
+
+        var score = (100 * (1 - exp(-total / m.saturationK))).roundToInt().coerceIn(0, 100)
+        var floorReason: String? = null
+        for (fl in m.floors) {
+            val hit = (fl.anyOf.isNotEmpty() && fl.anyOf.any { it in ids }) ||
+                (fl.minWeight != null && findings.any { it.weight >= fl.minWeight })
+            if (hit && score < fl.minScore) {
+                score = fl.minScore
+                floorReason = fl.reason
+            }
+        }
+        return ScoreResult(score, total, contributions.sortedByDescending { it.points }, combos, floorReason)
+    }
+}

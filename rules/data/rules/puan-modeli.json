@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "modelVersion": "1.0",
+  "saturationK": 55,
+  "decay": 0.5,
+  "categoryCaps": {
+    "CONTROL": 60,
+    "PRIVACY": 50,
+    "INSTALL": 50,
+    "INTEGRITY": 40,
+    "NETWORK": 30,
+    "BLIND_SPOT": 25,
+    "TRACKING": 20,
+    "EXPOSURE": 10
+  },
+  "floors": [
+    {"anyOf": ["SIG_NOT_VERIFIED", "SIG_NONE"], "minScore": 75, "reason": "İmzası doğrulanamayan dosya"},
+    {"minWeight": 40, "minScore": 50, "reason": "Çok yüksek önemde en az bir bulgu"}
+  ],
+  "combos": [
+    {
+      "id": "COMBO_INSTALL_CLEARTEXT",
+      "requires": ["CODE_REMOTE_INSTALL"],
+      "anyOf": ["NET_HTTP_URLS", "NET_CLEARTEXT"],
+      "points": 15,
+      "title": "Güncellemeyi şifresiz bağlantıdan alıp kurdurabilir",
+      "description": "Uygulama kendi kendine APK kurdurabiliyor ve şifresiz (http) bağlantı kullanıyor. Aynı ağdaki biri (ör. ortak Wi-Fi) indirilen \"güncellemeyi\" zararlı bir dosyayla değiştirebilir."
+    },
+    {
+      "id": "COMBO_UNOFFICIAL_SELF_UPDATE",
+      "requires": ["CODE_REMOTE_INSTALL"],
+      "anyOf": ["SIG_DEBUG_CERT", "SIG_PUBLIC_TEST_KEY", "MAN_DEBUGGABLE"],
+      "points": 10,
+      "title": "Resmi olmayan sürüm, kendini mağaza dışından güncelliyor",
+      "description": "Geliştirici/test imzalı bir sürüm kendi güncellemelerini doğrudan kurdurabiliyor. Gelecek \"güncellemelerin\" kimden geldiği doğrulanamaz."
+    },
+    {
+      "id": "COMBO_BANKER",
+      "requires": ["COMP_ACCESSIBILITY"],
+      "anyOf": ["PERM_OVERLAY", "PERM_SMS", "COMP_NOTIFICATION_LISTENER"],
+      "points": 20,
+      "title": "Banka truva atlarına benzer izin birleşimi",
+      "description": "Ekranı okuma/dokunma (erişilebilirlik) ile sahte pencere açma, SMS veya bildirim okuma birlikte isteniyor. Bu birleşim banka şifresi ve doğrulama kodu çalan zararlılarda tipiktir."
+    },
+    {
+      "id": "COMBO_RANSOM",
+      "requires": ["COMP_DEVICE_ADMIN"],
+      "anyOf": ["CODE_DEVICE_LOCK_WIPE", "PERM_OVERLAY"],
+      "points": 15,
+      "title": "Telefonu kilitleyip kontrolü ele geçirebilir",
+      "description": "Cihaz yöneticisi isteği, kilitleme/silme kodu veya ekranı kaplayan pencere ile birlikte görülüyor. Fidye yazılımlarında görülen bir birleşimdir."
+    },
+    {
+      "id": "COMBO_HIDDEN_CODE",
+      "requires": ["CODE_DYNAMIC_LOADING"],
+      "anyOf": ["BLIND_PACKER", "BLIND_EMBEDDED", "CODE_UPDATE_SOURCE"],
+      "points": 10,
+      "title": "Görünmeyen kodu sonradan çalıştırabilir",
+      "description": "Uygulama gizlenmiş veya uzaktan gelen kodu çalışırken yükleyebiliyor. Asıl davranışı bu rapordan görülemez."
+    }
+  ]
+}

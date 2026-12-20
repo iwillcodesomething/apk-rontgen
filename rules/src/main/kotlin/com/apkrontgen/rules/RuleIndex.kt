@@ -11,6 +11,7 @@ data class RuleIndex(
     val files: List<String>,
     val domainLists: List<String> = emptyList(),
     val trackers: String? = null,
+    val scoreModel: String? = null,
 )
 
 /** Kural dosyalarını adla açan kaynak. JVM'de sınıf yolu, Android'de AssetManager. */

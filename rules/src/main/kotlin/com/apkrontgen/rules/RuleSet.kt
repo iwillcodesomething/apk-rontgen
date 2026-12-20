@@ -20,6 +20,7 @@ class RuleSet(
     val rules: List<Rule>,
     val domainLists: Map<String, DomainListFile> = emptyMap(),
     val trackerList: TrackerListFile? = null,
+    val scoreModel: ScoreModel? = null,
 ) {
     val engine: RuleEngine by lazy { RuleEngine(rules, domainLists, trackerList) }
 
@@ -36,7 +37,8 @@ class RuleSet(
                 l.id to l
             }
             val trackers = index.trackers?.let { RuleJson.json.decodeFromString(TrackerListFile.serializer(), source.open(it)) }
-            return RuleSet(index.rulesVersion, rules, lists, trackers)
+            val model = index.scoreModel?.let { ScoreModel(RuleJson.json.decodeFromString(ScoreModelFile.serializer(), source.open(it))) }
+            return RuleSet(index.rulesVersion, rules, lists, trackers, model)
         }
     }
 }

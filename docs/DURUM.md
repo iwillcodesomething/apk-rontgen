@@ -7,10 +7,11 @@
 - V1 (0.1.0): manifest + imza + izin analizi, rapor ekranı — dal `v1-manifest-imza`, taslak PR (taban: v0-iskelet).
 - V2 (0.2.0): DEX taraması, API kalıpları, adresler — dal `v2-dex`, taslak PR (taban: v1-manifest-imza).
 - V3 (0.3.0): takipçi/SDK tespiti (kendi listemiz, 60 SDK) — dal `v3-takipci`, taslak PR (taban: v2-dex).
+- V4 (0.4.0): risk puanı modeli 1.0, "ne yapmalısın" önerileri, puan açıklaması — dal `v4-puan`, taslak PR (taban: v3-takipci).
 - Ekrem: V6'ya kadar durmadan devam (2026-12-20). Durma noktaları: GPL kod kopyalama, V6 başı Play/REQUEST_INSTALL_PACKAGES kararı.
 
 ## Sıradaki adım
-- V4: risk puanı modeli, sade rapor, öneriler (dal `v4-puan`).
+- V5: Paylaş menüsü, indirilenler (SAF), kurulu uygulamalar (dal `v5-girdiler`).
 
 ## Bekleyenler
 - Pulsar TV APK'si: Ekrem kanala ekleyecek. Gelince fikstür çıkarılacak (`fixtures/pulsartv/`), ikili repoya girmez.

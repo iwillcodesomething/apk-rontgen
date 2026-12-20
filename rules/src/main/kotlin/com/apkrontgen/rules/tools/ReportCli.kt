@@ -15,6 +15,10 @@ fun main(args: Array<String>) {
     val report = ReportBuilder.build(facts, RuleSet.load(ClasspathRuleSource))
     println("${facts.manifest.label ?: "?"} (${facts.manifest.packageName}) — puan ${report.score}/100, ${report.level.label}")
     facts.extractionWarnings.forEach { println("  ! $it") }
+    report.verdict?.let { v -> println("Öneri: ${v.headline}"); v.steps.forEach { println("  * $it") } }
+    report.floorReason?.let { println("Taban kuralı: $it") }
+    report.combos.forEach { println("Birleşim +${it.points}: ${it.title} ${it.ruleIds}") }
+    println("Katkılar: " + report.contributions.take(6).joinToString { "${it.ruleId}=${"%.1f".format(it.points)}" })
     for (x in report.findings) {
         println("[${x.severity.label}] ${x.ruleId} (${x.weight}): ${x.title}")
         x.evidence.forEach { println("      - ${it.value}${it.detail?.let { d -> "  ($d)" } ?: ""}") }

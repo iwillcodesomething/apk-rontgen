@@ -46,6 +46,8 @@ fun ReportScreen(report: Report, onBack: () -> Unit, onPickAnother: () -> Unit) 
         ) {
             item { AppHeader(report) }
             item { ScoreCard(report) }
+            report.verdict?.let { v -> item { VerdictCard(v) } }
+            if (report.contributions.isNotEmpty() || report.combos.isNotEmpty()) item { ScoreExplanationCard(report) }
             item { LimitationsCard(report.limitations) }
             if (f.extractionWarnings.isNotEmpty()) item {
                 InfoCard("Okunamayan kısımlar", f.extractionWarnings.joinToString("\n• ", prefix = "• ") +
@@ -99,11 +101,58 @@ private fun ScoreCard(report: Report) {
             Spacer(Modifier.width(16.dp))
             Column {
                 Text("Risk: ${report.level.label}", style = MaterialTheme.typography.titleMedium, color = color)
+                Text("${report.findings.size} bulgu · ${report.trackers.size} takipçi", style = MaterialTheme.typography.bodySmall)
                 if (report.scoreIsProvisional) Text(
-                    "Ön puan: puanlama modeli sonraki sürümde kesinleşecek.",
+                    "Ön puan: puanlama modeli yüklenemedi.",
                     style = MaterialTheme.typography.bodySmall,
                 )
             }
+        }
+    }
+}
+
+@Composable
+private fun VerdictCard(v: com.apkrontgen.rules.Verdict) {
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text("Ne yapmalısın?", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+            Text(v.headline, style = MaterialTheme.typography.titleMedium)
+            Text(v.summary, style = MaterialTheme.typography.bodyMedium)
+            v.steps.forEachIndexed { i, s -> Text("${i + 1}. $s", style = MaterialTheme.typography.bodyMedium) }
+        }
+    }
+}
+
+@Composable
+private fun ScoreExplanationCard(report: Report) {
+    var open by rememberSaveable { mutableStateOf(false) }
+    Card(Modifier.fillMaxWidth().clickable { open = !open }) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text("Puan nasıl hesaplandı?", style = MaterialTheme.typography.titleSmall)
+            if (report.combos.isNotEmpty()) {
+                Text("Birlikte daha tehlikeli:", style = MaterialTheme.typography.labelLarge)
+                report.combos.forEach { c ->
+                    Text("• ${c.title}", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
+                    Text(c.description, style = MaterialTheme.typography.bodySmall)
+                }
+            }
+            AnimatedVisibility(open) {
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text("Puana en çok katkı verenler:", style = MaterialTheme.typography.labelLarge)
+                    report.contributions.take(5).forEach { c ->
+                        Text("+${"%.0f".format(c.points)}  ${c.title}", style = MaterialTheme.typography.bodySmall)
+                    }
+                    report.combos.forEach { Text("+${"%.0f".format(it.points)}  Birleşim: ${it.title}", style = MaterialTheme.typography.bodySmall) }
+                    report.floorReason?.let { Text("Alt sınır uygulandı: $it", style = MaterialTheme.typography.bodySmall) }
+                    Text(
+                        "Aynı türden bulgular azalan ağırlıkla toplanır ve her türün bir üst sınırı vardır; " +
+                            "toplam 0–100 arasına doygun bir eğriyle çevrilir. Model sürümü: ${report.scoreModelVersion ?: "-"}.",
+                        style = MaterialTheme.typography.labelSmall,
+                    )
+                }
+            }
+            Text(if (open) "Gizle" else "Ayrıntıları göster", style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.primary)
         }
     }
 }

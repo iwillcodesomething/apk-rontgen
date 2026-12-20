@@ -89,6 +89,23 @@ Tarihli kararlar ve gerekçeleri. Lisans/yayın etkili veya geri alınamaz karar
   sağlaması gerekir; o zaman Lisanslar ekranına ODbL atfı eklenir.
 - Reklam kimliği istemcisi paketi (`com.google.android.gms.ads.identifier`) AdMob sayılmaz; reklam kimliği ayrı kuralla raporlanır.
 
+## 2026-12-20 — V4: risk puanı modeli 1.0 (`rules/data/rules/puan-modeli.json`)
+- **Kategori içi azalan toplam:** her kategoride bulgular ağırlığa göre sıralanır, i. bulgu `ağırlık·0,5^i` katkı verir.
+  Gerekçe: aynı türden 10 izin, 10 kat daha tehlikeli değildir; ilk bulgu asıl bilgiyi taşır.
+- **Kategori tavanları:** Cihaz kontrolü 60, Kişisel veri 50, Uygulama kurma 50, Kimlik/bütünlük 40, Ağ 30, Kör nokta 25,
+  Takip 20, Dışa açık bileşen 10. Gerekçe: telefonun ele geçirilmesi ve veri hırsızlığı, takipten daha ağır zarar; yalnızca
+  takipçi içeren bir uygulama tek başına "yüksek"e çıkmamalı.
+- **Birleşimler (+10…+20):** uzaktan kurdurma + şifresiz bağlantı (araya girilip güncelleme değiştirilebilir), resmi olmayan
+  imza + kendini güncelleme, banka truva atı (erişilebilirlik + üstte pencere/SMS/bildirim), fidye (cihaz yöneticisi + kilitleme),
+  gizli kod (dinamik yükleme + paketleyici/uzak kaynak). Gerekçe: bu birleşimler tek tek bulgulardan daha güçlü zararlı işaretidir.
+- **Doygunluk:** `puan = 100·(1−e^(−T/55))`. k=55: tek bir "çok yüksek" bulgu (40) ≈ 52 (yüksek), iki güçlü bulgu ≈ 75+.
+- **Alt sınırlar:** imzası doğrulanamayan/imzasız dosya en az 75; ağırlığı ≥40 bulgu varsa en az 50.
+- **Bantlar:** 0–19 düşük, 20–49 orta, 50–74 yüksek, 75–100 çok yüksek.
+- Bu ağırlıklar V9'daki ölçümle (temiz/zararlı küme) yeniden ayarlanacak; değişiklikler regresyon testleriyle (`ScoreModelTest`) sabitlenir.
+- Öneri metni (Advisor) "virüs var/yok" veya "güvenlidir" demez; düşük bantta bile "kesin güvenli anlamına gelmez" yazar.
+- Bilinen durum: APK Röntgen kendini taradığında, kendi tarama listesindeki "su", "magisk" gibi stringler yüzünden "root arıyor"
+  bulgusu çıkar (kanıtta kaynak sınıf `StringClassifier` görünür). Kendimizi özel olarak dışlamıyoruz.
+
 ## Lisans envanteri
 | Bileşen | Sürüm | Lisans | Nerede | Not |
 |---|---|---|---|---|

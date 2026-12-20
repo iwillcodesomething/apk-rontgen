@@ -44,6 +44,13 @@ class PulsarTvFixtureTest {
     }
 
     @Test
+    fun v4ScoreBand() {
+        assumeTrue("Pulsar TV fikstürü henüz yok", Fixtures.file(path).exists())
+        val report = ReportBuilder.build(Fixtures.load(path), Fixtures.ruleSet)
+        assertTrue(report.level >= RiskLevel.HIGH, "Pulsar TV puanı ${report.score} (${report.level})")
+    }
+
+    @Test
     fun v1MustNotFind() {
         val ids = ids()
         for (id in listOf("PERM_SMS", "PERM_CONTACTS", "PERM_LOCATION", "PERM_BACKGROUND_LOCATION", "COMP_ACCESSIBILITY", "CODE_DYNAMIC_LOADING", "CODE_SMS_SEND"))
