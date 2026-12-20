@@ -1,0 +1,93 @@
+plugins {
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.kotlin.serialization)
+}
+
+val appVersionName = providers.gradleProperty("apkRontgen.versionName").get()
+
+/** 0.N.k -> ana*10000 + N*100 + k (bkz. docs/yol-haritasi/README.md). */
+fun versionCodeOf(name: String): Int {
+    val (major, minor, patch) = name.split(".").map { it.toInt() }
+    require(minor in 0..99 && patch in 0..99) { "Sürüm adı 0.N.k biçiminde olmalı: $name" }
+    return major * 10000 + minor * 100 + patch
+}
+
+// Test imzası: repodaki signing/test-imza.p12 (yalnızca test; bkz. signing/README.md).
+// Kalıcı yayın (Play) anahtarı bu dosyada ve repoda YOK; V10'da ayrıca ele alınır.
+val testKeystore = rootProject.file("signing/test-imza.p12")
+
+android {
+    namespace = "com.apkrontgen.app"
+    compileSdk = 36
+
+    defaultConfig {
+        applicationId = "com.apkrontgen.app"
+        minSdk = 26
+        targetSdk = 36
+        versionCode = versionCodeOf(appVersionName)
+        versionName = appVersionName
+    }
+
+    signingConfigs {
+        create("test") {
+            storeFile = testKeystore
+            storeType = "PKCS12"
+            storePassword = "apkrontgen-test"
+            keyAlias = "apkrontgen-test"
+            keyPassword = "apkrontgen-test"
+        }
+    }
+
+    buildTypes {
+        release {
+            // V10'a kadar küçültme kapalı (hata ayıklaması kolay olsun diye).
+            isMinifyEnabled = false
+            signingConfig = signingConfigs.getByName("test")
+        }
+    }
+
+    sourceSets {
+        // Kural JSON'ları tek kaynaktan: rules/data -> assets/rules/*.json
+        named("main") { assets.srcDir("../rules/data") }
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    buildFeatures {
+        compose = true
+        buildConfig = true
+    }
+
+    packaging {
+        resources.excludes += setOf("META-INF/{AL2.0,LGPL2.1}", "META-INF/LICENSE*", "META-INF/NOTICE*")
+    }
+
+    lint {
+        abortOnError = false
+    }
+}
+
+kotlin { compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17) } }
+
+base.archivesName.set("apk-rontgen-$appVersionName")
+
+dependencies {
+    implementation(project(":rules"))
+    implementation(libs.kotlinx.serialization.json)
+    implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.lifecycle.runtime.compose)
+    implementation(libs.androidx.lifecycle.viewmodel.compose)
+    implementation(platform(libs.compose.bom))
+    implementation(libs.compose.ui)
+    implementation(libs.compose.ui.tooling.preview)
+    implementation(libs.compose.material3)
+    implementation(libs.compose.material.icons)
+    debugImplementation(libs.compose.ui.tooling)
+    testImplementation(libs.junit)
+}

@@ -1,0 +1,8 @@
+{
+  "components": [
+    {"name": "Kotlin standart kütüphanesi", "artifact": "org.jetbrains.kotlin:kotlin-stdlib", "license": "Apache-2.0", "url": "https://github.com/JetBrains/kotlin"},
+    {"name": "kotlinx.serialization", "artifact": "org.jetbrains.kotlinx:kotlinx-serialization-json", "license": "Apache-2.0", "url": "https://github.com/Kotlin/kotlinx.serialization"},
+    {"name": "AndroidX Core / Activity / Lifecycle", "artifact": "androidx.core, androidx.activity, androidx.lifecycle", "license": "Apache-2.0", "url": "https://developer.android.com/jetpack/androidx"},
+    {"name": "Jetpack Compose + Material 3", "artifact": "androidx.compose.*", "license": "Apache-2.0", "url": "https://developer.android.com/jetpack/compose"}
+  ]
+}

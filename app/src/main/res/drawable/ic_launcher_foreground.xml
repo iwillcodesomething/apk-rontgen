@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Basit simge: kalkan içinde tarama çizgisi. Kendi çizimimiz. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#E8F1FA"
+        android:pathData="M54,26 L78,35 L78,54 C78,68 67,79 54,84 C41,79 30,68 30,54 L30,35 Z" />
+    <path android:fillColor="#0E2A47"
+        android:pathData="M54,32 L72,39 L72,54 C72,65 64,73 54,77 C44,73 36,65 36,54 L36,39 Z" />
+    <path android:fillColor="#4FC3F7"
+        android:pathData="M38,53 L70,53 L70,57 L38,57 Z" />
+</vector>
