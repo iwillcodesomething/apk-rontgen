@@ -16,7 +16,7 @@ import com.apkrontgen.app.analysis.AnalysisViewModel
 import com.apkrontgen.app.analysis.BatchViewModel
 import com.apkrontgen.app.flavor.Flavor
 
-enum class Screen { Home, Batch, Isolation, Licenses, About }
+enum class Screen { Home, Batch, Isolation, History, Licenses, About }
 
 /** APK olarak açılabilecek MIME türleri (bazı dosya yöneticileri APK'yi genel ikili dosya olarak bildirir). */
 private val APK_MIME_TYPES = arrayOf(
@@ -59,6 +59,7 @@ fun AppRoot(vm: AnalysisViewModel = viewModel(), batch: BatchViewModel = viewMod
             isolateMessage = isolateMessage,
             onSafeCopy = if (source != null && Flavor.SAFE_COPY_AVAILABLE) ({ safeCopy = true }) else null,
             showSafeCopy = source != null,
+            diff = done.diff,
         )
         return
     }
@@ -79,6 +80,7 @@ fun AppRoot(vm: AnalysisViewModel = viewModel(), batch: BatchViewModel = viewMod
             },
             onInstalled = { batch.openInstalled(); screen = Screen.Batch },
             onIsolation = { screen = Screen.Isolation },
+            onHistory = { screen = Screen.History },
             onDismissError = vm::reset,
             onLicenses = { screen = Screen.Licenses },
             onAbout = { screen = Screen.About },
@@ -90,6 +92,10 @@ fun AppRoot(vm: AnalysisViewModel = viewModel(), batch: BatchViewModel = viewMod
             onBack = { batch.close(); screen = Screen.Home },
         )
         Screen.Isolation -> IsolationScreen(onBack = { screen = Screen.Home })
+        Screen.History -> HistoryScreen(
+            onBack = { screen = Screen.Home },
+            onScanUpdated = { pkgs -> batch.openUpdated(pkgs); screen = Screen.Batch },
+        )
         Screen.Licenses -> LicensesScreen(onBack = { screen = Screen.Home })
         Screen.About -> AboutScreen(onBack = { screen = Screen.Home })
     }

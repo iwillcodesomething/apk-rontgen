@@ -123,7 +123,10 @@ private fun BatchRow(item: BatchItem, onClick: () -> Unit) {
                 Text(item.title, style = MaterialTheme.typography.titleSmall)
                 Text(item.subtitle, style = MaterialTheme.typography.bodySmall)
                 when (val st = item.status) {
-                    is ItemStatus.Done -> Text("${st.findings} bulgu · ${st.trackers} takipçi · raporu aç", style = MaterialTheme.typography.labelSmall)
+                    is ItemStatus.Done -> {
+                        Text("${st.findings} bulgu · ${st.trackers} takipçi · raporu aç", style = MaterialTheme.typography.labelSmall)
+                        if (st.changes > 0) Text("Önceki taramaya göre ${st.changes} önemli değişiklik", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.error)
+                    }
                     is ItemStatus.Failed -> Text(st.message, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.error)
                     ItemStatus.Waiting -> Text("Taramak için dokunun", style = MaterialTheme.typography.labelSmall)
                     ItemStatus.Running -> Text("İnceleniyor…", style = MaterialTheme.typography.labelSmall)

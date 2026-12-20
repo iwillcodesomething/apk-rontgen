@@ -22,7 +22,8 @@ fun AboutScreen(onBack: () -> Unit) {
             Section("Ne yapar?", "APK dosyasını kurmadan önce okur; hangi izinleri istediğini, nasıl imzalandığını " +
                 "ve neler yapabileceğini sade Türkçe ile anlatır.")
             Section("Gizlilik", "Uygulamanın internet izni yoktur. İncelediğiniz dosya, özeti (hash) veya rapor " +
-                "telefonunuzdan dışarı gönderilmez. Takip, analitik veya reklam bileşeni yoktur.")
+                "telefonunuzdan dışarı gönderilmez. Takip, analitik veya reklam bileşeni yoktur. Tarama geçmişi " +
+                "(izinler, takipçiler, adresler ve puanın özeti) yalnızca bu telefonda tutulur, yedeklenmez; Geçmiş ekranından silinebilir.")
             Section("Sınırlar", "Bu bir statik analizdir: uygulama çalıştırılmaz. Sonradan internetten indirilen kod " +
                 "veya şifrelenmiş/paketlenmiş kod görülemez. Rapor hiçbir zaman \"kesin güvenli\" demez; " +
                 "risk seviyesini ve gerekçesini gösterir.")

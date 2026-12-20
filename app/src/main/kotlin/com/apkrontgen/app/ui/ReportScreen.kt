@@ -49,11 +49,12 @@ fun ReportScreen(
     /** Yalnızca GitHub sürümünde dolu; Play sürümünde kart bilgi notu olarak gösterilir. */
     onSafeCopy: (() -> Unit)? = null,
     showSafeCopy: Boolean = false,
+    diff: com.apkrontgen.rules.VersionDiff? = null,
 ) {
     Scaffold(topBar = { BackTopBar("İnceleme raporu", onBack) }) { pad ->
         // Tablet ve yatay ekranda rapor okunaklı genişlikte ortalanır.
         Box(Modifier.padding(pad).fillMaxSize(), contentAlignment = Alignment.TopCenter) {
-            ReportBody(report, Modifier.widthIn(max = 860.dp), onPickAnother, onIsolate, isolateMessage, onSafeCopy, showSafeCopy)
+            ReportBody(report, Modifier.widthIn(max = 860.dp), onPickAnother, onIsolate, isolateMessage, onSafeCopy, showSafeCopy, diff = diff)
         }
     }
 }
@@ -69,6 +70,7 @@ fun ReportBody(
     onSafeCopy: (() -> Unit)? = null,
     showSafeCopy: Boolean = false,
     extra: (@Composable () -> Unit)? = null,
+    diff: com.apkrontgen.rules.VersionDiff? = null,
 ) {
     val f = report.facts
     run {
@@ -79,6 +81,8 @@ fun ReportBody(
             extra?.let { e -> item { e() } }
             item { AppHeader(report) }
             item { ScoreCard(report) }
+            // V8: aynı uygulamanın önceki taramasına göre fark (imza değişimi en üstte).
+            diff?.let { d -> item { DiffCard(d) } }
             report.verdict?.let { v -> item { VerdictCard(v) } }
             if (report.contributions.isNotEmpty() || report.combos.isNotEmpty()) item { ScoreExplanationCard(report) }
             item { LimitationsCard(report.limitations) }

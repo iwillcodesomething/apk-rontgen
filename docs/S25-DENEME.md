@@ -1,18 +1,18 @@
-# Galaxy S25+ ve Tab S10+ deneme listesi (V7 / 0.7.0)
+# Galaxy S25+ ve Tab S10+ deneme listesi (V8 / 0.8.0)
 
 Bu liste, bu ortamda emülatör olmadığı için telefonda yapılacak denemeler içindir. Her adımın yanına ✓ / ✗ ve kısa not yazmanız yeterli.
 Sorun çıkan adımda ekran görüntüsü çok yardımcı olur.
 
 **Hangi APK?**
 - GitHub sürümü (tam izolasyon): https://github.com/iwillcodesomething/apk-rontgen/releases/latest/download/apk-rontgen.apk
-- Play sürümü (yönlendirmeli izolasyon): aynı sürümün sayfasındaki `apk-rontgen-0.7.0-play-test.apk`
+- Play sürümü (yönlendirmeli izolasyon): aynı sürümün sayfasındaki `apk-rontgen-0.8.0-play-test.apk`
 - İkisi aynı paket adını kullanır; birini denedikten sonra diğerine geçerken önce kaldırın.
 
 **Ön not:** Telefonda zaten bir iş profili (şirket hesabı, Shelter, Island vb.) varsa ikinci bir iş profili kurulamaz. Güvenli Klasör iş profili sayılmaz.
 
 ## A. Kurulum ve temel analiz (her iki sürüm)
 1. APK'yi indirip kurun (tarayıcıya bir kez "bilinmeyen uygulama yükleme" izni gerekir). Uygulama açılıyor mu?
-2. Ana ekranın altındaki sürüm "0.7.0" mı? Hakkında ve Lisanslar ekranları açılıyor mu?
+2. Ana ekranın altındaki sürüm "0.8.0" mı? Hakkında ve Lisanslar ekranları açılıyor mu?
 3. "APK dosyası seç ve incele" ile İndirilenler'den bir APK seçin. Rapor açılıyor mu? Üstte puan, altında "Ne yapmalısın?" var mı?
 4. Raporda "Puan nasıl hesaplandı?", takipçi bölümü, kod ve adresler, imza ve izin kartları açılıp kapanıyor mu?
 5. Dosyalarım'da bir APK'ye uzun basın > Paylaş > "APK Röntgen ile incele". Rapor doğrudan açılıyor mu?
@@ -74,6 +74,13 @@ Sorun çıkan adımda ekran görüntüsü çok yardımcı olur.
 40. "Birden çok APK seç" veya "Kurulu uygulamaları tara" > tarayın > bir satıra dokunun: rapor sağ bölmede açılıyor mu? "Tam ekranda aç" çalışıyor mu?
 41. Alan kurulumu tablette de çalışıyor mu (B bölümü)? Tablette zaten bir iş profili varsa ekran bunu açıkça söylüyor mu?
 42. Tablette G ve H bölümlerinden en az 25, 27, 28 ve 34. adımları deneyin.
+
+## J. V8: geçmiş ve sürüm farkı
+43. Bir APK'yi inceleyin, sonra aynı uygulamanın başka bir sürümünü (eski veya yeni) inceleyin. Raporda puanın altında "Önceki taramaya göre" kartı çıkıyor mu? Yeni izinler ve adresler doğru mu?
+44. Aynı dosyayı ikinci kez incelediğinizde kart çıkmamalı (değişiklik yok). Doğru mu?
+45. Ana ekran > "Tarama geçmişi": paketler listeleniyor mu? Birine dokunup iki tarama seçince fark kartı geliyor mu?
+46. "Kurulu uygulamaları tara" ile birkaç uygulamayı tarayın; Play Store'dan biri güncellendikten sonra APK Röntgen'i açın. Ana ekranda "N uygulama son taramadan sonra güncellendi" yazıyor mu? "Güncellenenleri tara" çalışıyor mu?
+47. "Bu uygulamanın geçmişini sil" ve "Tüm geçmişi sil" çalışıyor mu?
 
 ## Geri bildirim
 Sonuçları kanala yazmanız yeterli (ör. "10 ✗: kurulum ekranında 'kuruluş yöneticisi' hatası"). Kanala eklenen Pulsar TV APK'si repoya girmez; yalnızca zararsız fikstür çıkarılır.

@@ -207,6 +207,17 @@ genel olarak doğru hale getirdik:
 - Cihazda başka iş profili varsa (Android cihaz başına bir iş profili) kurulum yerine bu açıkça söylenir; Android 15+ Özel alan ayrı gösterilir.
 - Güvenli Klasör kartı yalnızca alan kurulamıyorsa gösterilir (Ekrem iş profili/Güvenli Klasör sekmesiyle uğraşmak istemiyor).
 
+## 2026-12-20 — V8: tarama geçmişi ve sürüm farkı
+- Depolama: Room yerine uygulama klasöründe JSON dosyaları (`files/gecmis/<paket>/<zaman>.json`, kotlinx.serialization).
+  Gerekçe: yeni bağımlılık ve ek açıklama işlemcisi gerekmez, veri küçük; sorgu ihtiyacı yok. Yedekleme ve cihaz aktarımı
+  `data_extraction_rules` ile zaten kapalı. Paket başına 20, toplam 500 paket sınırı.
+- Saklanan yalnızca özet: APK veya içeriği saklanmaz. Adresler yalnızca sunucu:port olarak (yol ve sorgu dizgisi saklanmaz;
+  kullanıcı adı/parola içeren IPTV adreslerinin parametreleri geçmişe girmez).
+- İmzalayan değişimi: iki taramanın sertifika parmak izleri hiç kesişmiyorsa. Anahtar döndürme (v3 soy ağacı) şimdilik
+  ayrıca tanınmıyor; uyarı metni "resmi bir anahtar değişikliği duyurusu yoksa" diye yazıldı.
+- Güncelleme algılama: Android 8+ `PACKAGE_REPLACED` yayınını başka uygulamalara manifestten iletmediği için açılışta
+  `lastUpdateTime` > son tarama kontrolü. Arka planda çalışan bir izleyici yok (pil ve izin gerektirmemesi için).
+
 ## Lisans envanteri
 | Bileşen | Sürüm | Lisans | Nerede | Not |
 |---|---|---|---|---|

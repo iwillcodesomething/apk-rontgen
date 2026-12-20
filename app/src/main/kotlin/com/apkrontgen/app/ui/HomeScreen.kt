@@ -39,6 +39,7 @@ fun HomeScreen(
     onFolder: () -> Unit,
     onInstalled: () -> Unit,
     onIsolation: () -> Unit,
+    onHistory: () -> Unit = {},
     onDismissError: () -> Unit,
     onLicenses: () -> Unit,
     onAbout: () -> Unit,
@@ -79,6 +80,17 @@ fun HomeScreen(
             }
             OutlinedButton(onClick = onInstalled, enabled = running == null, modifier = Modifier.fillMaxWidth()) {
                 Text("Kurulu uygulamaları tara")
+            }
+            Text("Geçmiş", style = MaterialTheme.typography.titleSmall)
+            // V8: son taramadan sonra güncellenen kurulu uygulamalar (açılışta kontrol edilir).
+            val ctx = androidx.compose.ui.platform.LocalContext.current
+            val updated = androidx.compose.runtime.remember { com.apkrontgen.app.history.HistoryStore.updatedSinceLastScan(ctx).size }
+            if (updated > 0) Text(
+                "$updated uygulama son taramadan sonra güncellendi. Geçmiş ekranından yeni sürümleri tarayıp farkı görebilirsiniz.",
+                style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error,
+            )
+            OutlinedButton(onClick = onHistory, modifier = Modifier.fillMaxWidth()) {
+                Text(if (updated > 0) "Tarama geçmişi ($updated güncelleme)" else "Tarama geçmişi ve sürüm farkları")
             }
             Text("Yalıtım", style = MaterialTheme.typography.titleSmall)
             OutlinedButton(onClick = onIsolation, modifier = Modifier.fillMaxWidth()) {

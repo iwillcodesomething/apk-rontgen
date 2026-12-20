@@ -7,6 +7,8 @@ import androidx.lifecycle.viewModelScope
 import com.apkrontgen.core.ApkAnalyzer
 import com.apkrontgen.rules.Report
 import com.apkrontgen.rules.ReportBuilder
+import com.apkrontgen.rules.VersionDiff
+import com.apkrontgen.app.history.HistoryStore
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -18,7 +20,7 @@ sealed interface AnalysisState {
     data object Idle : AnalysisState
     data class Running(val step: String) : AnalysisState
     /** [source]: yalıtılmış alana göndermek için asıl dosyanın adresi (kurulu uygulamalarda yok). */
-    data class Done(val report: Report, val source: Uri? = null) : AnalysisState
+    data class Done(val report: Report, val source: Uri? = null, val diff: VersionDiff? = null) : AnalysisState
     data class Failed(val message: String) : AnalysisState
 }
 
@@ -42,14 +44,18 @@ class AnalysisViewModel(app: Application) : AndroidViewModel(app) {
             val result = withContext(Dispatchers.IO) {
                 runCatching {
                     val name = ApkFiles.displayName(ctx, uri) ?: "secilen.apk"
-                    ApkFiles.withCopy(ctx, uri) { file ->
+                    val report = ApkFiles.withCopy(ctx, uri) { file ->
                         val facts = ApkAnalyzer.analyze(file, name).facts
                         ReportBuilder.build(facts, RuleSets.get(ctx))
                     }
+                    // V8: aynı paketin önceki taramasıyla fark, sonra geçmişe kayıt (yalnızca cihazda).
+                    val diff = HistoryStore.diffWithPrevious(ctx, report)
+                    HistoryStore.record(ctx, report)
+                    report to diff
                 }
             }
             _state.value = result.fold(
-                onSuccess = { AnalysisState.Done(it, uri) },
+                onSuccess = { (r, d) -> AnalysisState.Done(r, uri, d) },
                 onFailure = { AnalysisState.Failed(ApkFiles.friendlyError(it)) },
             )
         }
@@ -57,7 +63,7 @@ class AnalysisViewModel(app: Application) : AndroidViewModel(app) {
 
     /** Toplu taramadan açılan hazır rapor. */
     fun show(report: Report, source: Uri? = null) {
-        _state.value = AnalysisState.Done(report, source)
+        _state.value = AnalysisState.Done(report, source, HistoryStore.diffWithPrevious(getApplication(), report)?.takeIf { it.hasChanges })
     }
 
     /** Raporu gösterilen APK'yi yalıtılmış alana aktarır. Sonuç mesajı döner. */

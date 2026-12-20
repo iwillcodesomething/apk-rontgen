@@ -21,6 +21,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import com.apkrontgen.app.history.HistoryStore
 import java.io.File
 
 /** Toplu tarama kaynağı: SAF ile seçilen dosya veya telefonda kurulu bir uygulamanın APK'si. */
@@ -32,7 +33,7 @@ sealed interface ItemSource {
 sealed interface ItemStatus {
     data object Waiting : ItemStatus
     data object Running : ItemStatus
-    data class Done(val score: Int, val levelLabel: String, val levelOrdinal: Int, val findings: Int, val trackers: Int) : ItemStatus
+    data class Done(val score: Int, val levelLabel: String, val levelOrdinal: Int, val findings: Int, val trackers: Int, val changes: Int = 0) : ItemStatus
     data class Failed(val message: String) : ItemStatus
 }
 
@@ -90,6 +91,11 @@ class BatchViewModel(app: Application) : AndroidViewModel(app) {
         load(BatchKind.INSTALLED, "Kurulu uygulamalar") { listInstalled(includeSystem) }
     }
 
+    /** V8: son taramadan sonra güncellenen kurulu uygulamaları açar ve hemen tarar. */
+    fun openUpdated(packages: Set<String>) {
+        load(BatchKind.INSTALLED, "Güncellenen uygulamalar") { listInstalled(true).filter { it.id.removePrefix("pkg:") in packages } }
+    }
+
     fun close() {
         job?.cancel()
         reports.clear()
@@ -117,12 +123,16 @@ class BatchViewModel(app: Application) : AndroidViewModel(app) {
                             is ItemSource.Installed -> ApkAnalyzer.analyze(File(src.apkPath), item.title).facts
                             is ItemSource.Document -> ApkFiles.withCopy(getApplication(), src.uri) { f -> ApkAnalyzer.analyze(f, item.title).facts }
                         }
-                        ReportBuilder.build(facts, ruleSet)
+                        val r = ReportBuilder.build(facts, ruleSet)
+                        // V8: önceki taramaya göre fark, sonra geçmişe kayıt (yalnızca cihazda).
+                        val diff = HistoryStore.diffWithPrevious(getApplication(), r)
+                        HistoryStore.record(getApplication(), r, fromInstalled = item.source is ItemSource.Installed)
+                        r to (diff?.warnings?.size ?: 0)
                     }
                 }
-                result.onSuccess { r ->
+                result.onSuccess { (r, changes) ->
                     reports[item.id] = r
-                    setStatus(item.id, ItemStatus.Done(r.score, r.level.label, r.level.ordinal, r.findings.size, r.trackers.size))
+                    setStatus(item.id, ItemStatus.Done(r.score, r.level.label, r.level.ordinal, r.findings.size, r.trackers.size, changes))
                 }.onFailure { setStatus(item.id, ItemStatus.Failed(ApkFiles.friendlyError(it))) }
             }
             _state.update { s -> s.copy(running = false, items = s.items.sortedForDisplay()) }
