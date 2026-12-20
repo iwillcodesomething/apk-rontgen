@@ -66,6 +66,18 @@ Tarihli kararlar ve gerekçeleri. Lisans/yayın etkili veya geri alınamaz karar
 - Gerekçe: V4'e kadar kullanıcıya bir fikir vermek; çok bulgu 100'e yaklaşır ama aşmaz. Ekranda "ön puan" olarak etiketli. V4'te gerekçeli modelle değişecek.
 - `allowBackup` yazılmamışsa Android varsayılanı (true) sayılır, kanıtta "varsayılan" diye belirtilir.
 
+## 2026-12-20 — V2: DEX taraması
+- dexlib2 (BSD-3) değerlendirildi; Guava bağımlılığıyla APK'ye birkaç MB ekliyor. İhtiyacımız yalnızca string/tür/metot tabloları ve
+  invoke-*/const-string hedefleri olduğu için kendi asgari DEX okuyucumuzu yazdık (bağımlılık ve lisans yükü yok).
+- Bayt kodu yürütülerek "hangi sınıf hangi API'yi çağırıyor / hangi adresi kullanıyor" çıkarılır. Bu sayede bilinen kütüphanelerden
+  gelen çağrılar (ör. Google Play hizmetlerinin dinamik modül yüklemesi) kural bazında dışlanabilir (`excludeSources`).
+  Sınır: kötü niyetli kod kendini bilinen bir kütüphane paketi adıyla gizleyebilir; kanıtta çağıran sınıf her zaman gösterilir.
+- Fikstürde tüm kod saklanmaz: izlenen API önekleri, adresler, dikkat çekici stringler, paket adları ve dikkat çekici metot adları.
+  İzleme listesi genişlerse gerçek APK'den fikstür yeniden çıkarılır (Pulsar TV APK'si proje klasöründe yerel tutulacak).
+- Kaçak yayın tespiti: belirli alan adlarını önceden "kaçak" ilan etmek yerine IPTV panel kalıpları (get.php?username=, player_api.php,
+  xmltv.php, stalker portal) kullanılır. `rules/data/rules/domains/kacak-yayin.json` listesi kaynak notuyla, incelenen örneklerden doldurulur.
+- Karartma (kısa sınıf adları) tek başına zararlı sayılmaz (ağırlık 3); bilinen paketleyiciler kör nokta uyarısıdır (ağırlık 15).
+
 ## Lisans envanteri
 | Bileşen | Sürüm | Lisans | Nerede | Not |
 |---|---|---|---|---|

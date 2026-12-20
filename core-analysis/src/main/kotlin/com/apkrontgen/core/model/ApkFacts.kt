@@ -14,6 +14,7 @@ data class ApkFacts(
     val networkSecurity: NetworkSecurityFacts? = null,
     val signing: SigningFacts,
     val archive: ArchiveFacts,
+    val code: CodeFacts? = null,
     /** Çıkarım sırasında karşılaşılan, analizi kısıtlayan sorunlar (ör. bozuk manifest). */
     val extractionWarnings: List<String> = emptyList(),
 )
@@ -122,3 +123,27 @@ data class ArchiveFacts(
     /** APK içine gömülü başka APK/JAR/DEX dosyaları (assets içinde vb.). */
     val embeddedPackages: List<String> = emptyList(),
 )
+
+/** DEX taramasından çıkan olgular (V2). Bayt kodu çözülmez; çağrılar ve string sabitleri sınıf bazında okunur. */
+@Serializable
+data class CodeFacts(
+    val dexFiles: Int = 0,
+    val classCount: Int = 0,
+    /** Tanımlı sınıfların paketleri ve sınıf sayıları (takipçi tespiti için). */
+    val packages: Map<String, Int> = emptyMap(),
+    /** İzlenen (hassas) API'lere yapılan çağrılar ve onları çağıran sınıflar (en fazla 5). */
+    val apiCalls: List<CodeRef> = emptyList(),
+    /** Uygulamanın kendi tanımladığı, adı dikkat çekici metotlar (install, apk, download, exec…). */
+    val appMethods: List<String> = emptyList(),
+    /** Kodda geçen adresler (URL, IP:port). */
+    val urls: List<CodeRef> = emptyList(),
+    /** Dikkat çekici string sabitleri (APK MIME türü, su yolları vb.). */
+    val notableStrings: List<CodeRef> = emptyList(),
+    /** Basit adı 1–2 harfli sınıf sayısı (karartma göstergesi). */
+    val shortNamedClasses: Int = 0,
+    val scanErrors: List<String> = emptyList(),
+)
+
+/** Bir değer (API, adres, string) ve onu kullanan sınıflar. */
+@Serializable
+data class CodeRef(val value: String, val sources: List<String> = emptyList(), val sourceCount: Int = 0)

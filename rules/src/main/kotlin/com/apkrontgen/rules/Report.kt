@@ -25,7 +25,7 @@ object ReportBuilder {
         "Uygulamanın kurulduktan sonra internetten indireceği kod veya dosyalar görülemez.",
         "Şifrelenmiş veya paketlenmiş (gizlenmiş) kod içeriği görülemez.",
         "Bulgu çıkmaması uygulamanın kesin güvenli olduğu anlamına gelmez.",
-        "Bu sürümde uygulama kodu (DEX) henüz taranmıyor; yalnızca manifest, izinler ve imza inceleniyor.",
+        "Yerel (C/C++) kütüphanelerin ve APK içine gömülü ek dosyaların içi incelenmez.",
     )
 
     fun build(facts: ApkFacts, ruleSet: RuleSet): Report {

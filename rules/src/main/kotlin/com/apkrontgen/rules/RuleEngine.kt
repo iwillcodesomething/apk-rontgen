@@ -5,10 +5,10 @@ import com.apkrontgen.core.model.Component
 import com.apkrontgen.core.model.ComponentKind
 
 /** [ApkFacts] üzerinde kuralları çalıştırır; her bulgu kanıtıyla döner. Saf, yan etkisiz. */
-class RuleEngine(private val rules: List<Rule>) {
+class RuleEngine(private val rules: List<Rule>, private val domainLists: Map<String, DomainListFile> = emptyMap()) {
 
     fun evaluate(facts: ApkFacts): List<Finding> = rules.mapNotNull { rule ->
-        val evidence = evidenceFor(rule, facts)
+        val evidence = evidenceFor(rule.condition, facts).distinct()
         if (evidence.isEmpty()) null else Finding(
             ruleId = rule.id,
             title = rule.title,
@@ -21,7 +21,7 @@ class RuleEngine(private val rules: List<Rule>) {
         )
     }.sortedWith(compareByDescending<Finding> { it.weight }.thenBy { it.ruleId })
 
-    private fun evidenceFor(rule: Rule, f: ApkFacts): List<Evidence> = when (val c = rule.condition) {
+    private fun evidenceFor(cond: Condition, f: ApkFacts): List<Evidence> = when (val c = cond) {
         is Condition.PermissionAny -> {
             val requested = f.manifest.usesPermissions.associateBy { it.name }
             c.permissions.mapNotNull { p ->
@@ -70,6 +70,73 @@ class RuleEngine(private val rules: List<Rule>) {
             if (t != null && t >= c.min && t < c.max) listOf(Evidence(EvidenceType.MANIFEST, "targetSdkVersion=$t")) else emptyList()
         }
 
+        is Condition.ApiAny -> f.code?.apiCalls.orEmpty().mapNotNull { call ->
+            if (c.apis.none { pat -> matchesPattern(call.value, pat) }) return@mapNotNull null
+            val src = call.sources.filter { s -> c.excludeSources.none { s.startsWith(it) } }
+            // Kaynakların hepsi dışlanan kütüphanelerdense say(ma); kaynak listesi kesilmişse (5'ten fazla) temkinli davran.
+            if (src.isEmpty() && call.sourceCount <= call.sources.size) null
+            else Evidence(EvidenceType.API, call.value, "çağıran: " + src.ifEmpty { call.sources }.joinToString())
+        }
+
+        is Condition.StringAny -> {
+            val re = c.regex?.let { Regex(it) }
+            f.code?.notableStrings.orEmpty()
+                .filter { it.value in c.values || (re != null && re.containsMatchIn(it.value)) }
+                .map { Evidence(EvidenceType.STRING, it.value, "kullanan: " + it.sources.joinToString()) }
+        }
+
+        is Condition.UrlMatch -> {
+            val re = Regex(c.regex)
+            val ex = c.excludeRegex?.let { Regex(it) }
+            f.code?.urls.orEmpty()
+                .filter { re.containsMatchIn(it.value) && (ex == null || !ex.containsMatchIn(it.value)) }
+                .take(c.max)
+                .map { Evidence(EvidenceType.URL, it.value, "geçtiği yer: " + it.sources.joinToString()) }
+        }
+
+        is Condition.DomainList -> {
+            val list = domainLists[c.list]
+            if (list == null) emptyList() else f.code?.urls.orEmpty().mapNotNull { u ->
+                val host = hostOf(u.value) ?: return@mapNotNull null
+                val hit = list.domains.firstOrNull { d -> host == d.domain || host.endsWith("." + d.domain) } ?: return@mapNotNull null
+                Evidence(EvidenceType.URL, u.value, "listede: ${hit.domain} (${list.title})")
+            }.take(10)
+        }
+
+        is Condition.AppMethod -> {
+            val re = Regex(c.regex)
+            f.code?.appMethods.orEmpty().filter { re.containsMatchIn(it.substringAfterLast('.')) }
+                .take(10).map { Evidence(EvidenceType.API, it, "uygulamanın kendi metodu") }
+        }
+
+        is Condition.NativeLibs -> {
+            val re = c.regex?.let { Regex(it) }
+            val libs = f.archive.nativeLibraries.filter { re == null || re.containsMatchIn(it) }
+            if (re == null) libs.map { it.substringAfterLast('/') }.distinct().take(10).map { Evidence(EvidenceType.STRING, it, "yerel kütüphane") }
+            else libs.take(10).map { Evidence(EvidenceType.STRING, it, "bilinen paketleyici/koruyucu kütüphanesi") }
+        }
+
+        is Condition.PackageAny -> f.code?.packages.orEmpty().keys
+            .filter { p -> c.prefixes.any { pre -> p == pre.trimEnd('.') || p.startsWith(pre.trimEnd('.') + ".") } }
+            .take(10).map { Evidence(EvidenceType.STRING, it, "paket (${f.code?.packages?.get(it)} sınıf)") }
+
+        is Condition.Obfuscation -> {
+            val code = f.code
+            if (code == null || code.classCount < c.minClasses) emptyList() else {
+                val ratio = code.shortNamedClasses.toDouble() / code.classCount
+                if (ratio >= c.minShortRatio) listOf(
+                    Evidence(EvidenceType.STRING, "%${"%.0f".format(ratio * 100)} sınıfın adı 1–2 harf", "${code.shortNamedClasses}/${code.classCount} sınıf"),
+                ) else emptyList()
+            }
+        }
+
+        is Condition.AllOf -> {
+            val parts = c.conditions.map { evidenceFor(it, f) }
+            if (parts.any { it.isEmpty() }) emptyList() else parts.flatten()
+        }
+
+        is Condition.AnyOf -> c.conditions.flatMap { evidenceFor(it, f) }
+
         Condition.EmbeddedPackages -> f.archive.embeddedPackages.take(20).map { Evidence(EvidenceType.STRING, it, "APK içinde gömülü paket/kod dosyası") }
     }
 
@@ -110,6 +177,15 @@ class RuleEngine(private val rules: List<Rule>) {
                 .map { Evidence(EvidenceType.SIGNATURE, it.subject, "RSA ${it.publicKeyBits} bit") }
             else -> emptyList()
         }
+    }
+
+    private fun matchesPattern(value: String, pattern: String) =
+        if (pattern.endsWith("*")) value.startsWith(pattern.dropLast(1)) else value == pattern
+
+    private fun hostOf(url: String): String? {
+        val afterScheme = url.substringAfter("://", url)
+        val host = afterScheme.substringBefore('/').substringBefore('?').substringBefore(':').lowercase()
+        return host.ifBlank { null }
     }
 
     /** AOSP'nin herkese açık test anahtarlarının (testkey/platform/shared/media) sertifika konusu. */

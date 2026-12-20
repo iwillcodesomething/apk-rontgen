@@ -1,9 +1,9 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "source": {
         "fileName": "tehlikeli.apk",
-        "sizeBytes": 3997,
-        "sha256": "2bfd31fb575dc629eb70ddf8c7cefa001fe8e4cb1f4ed56b4f6d67a0d1947c72"
+        "sizeBytes": 5547,
+        "sha256": "5e16be009420b75a649d94b7ef883a1bc4d6fb0b0a4938191c1445467179dbac"
     },
     "manifest": {
         "packageName": "com.example.tehlikeli",
@@ -113,7 +113,7 @@
             {
                 "subject": "CN=Sentetik Temiz,O=APK Rontgen Test,C=TR",
                 "issuer": "CN=Sentetik Temiz,O=APK Rontgen Test,C=TR",
-                "sha256": "c58d755cbcdf2f522e98325d8d268884113f0a39501c75912d7019fdc3034e39",
+                "sha256": "64ca6ebdeaea8a37c4bda1bebd03c6aa9eede4466c68b6f2889c5f899205eef0",
                 "notBefore": "2026-12-20",
                 "notAfter": "2054-05-07",
                 "signatureAlgorithm": "SHA384withRSA",
@@ -123,6 +123,82 @@
         ]
     },
     "archive": {
-        "entryCount": 5
+        "entryCount": 7,
+        "dexFiles": [
+            "classes.dex"
+        ],
+        "nativeLibraries": [
+            "lib/arm64-v8a/libjiagu.so"
+        ]
+    },
+    "code": {
+        "dexFiles": 1,
+        "classCount": 1,
+        "packages": {
+            "com.example.tehlikeli": 1
+        },
+        "apiCalls": [
+            {
+                "value": "android.telephony.SmsManager.getDefault",
+                "sources": [
+                    "com.example.tehlikeli.Casus"
+                ],
+                "sourceCount": 1
+            },
+            {
+                "value": "android.telephony.SmsManager.sendTextMessage",
+                "sources": [
+                    "com.example.tehlikeli.Casus"
+                ],
+                "sourceCount": 1
+            },
+            {
+                "value": "dalvik.system.DexClassLoader.<init>",
+                "sources": [
+                    "com.example.tehlikeli.Casus"
+                ],
+                "sourceCount": 1
+            },
+            {
+                "value": "java.lang.Runtime.exec",
+                "sources": [
+                    "com.example.tehlikeli.Casus"
+                ],
+                "sourceCount": 1
+            },
+            {
+                "value": "java.lang.Runtime.getRuntime",
+                "sources": [
+                    "com.example.tehlikeli.Casus"
+                ],
+                "sourceCount": 1
+            }
+        ],
+        "appMethods": [
+            "com.example.tehlikeli.Casus.root"
+        ],
+        "notableStrings": [
+            {
+                "value": "/data/local/tmp/ek.dex",
+                "sources": [
+                    "com.example.tehlikeli.Casus"
+                ],
+                "sourceCount": 1
+            },
+            {
+                "value": "/system/xbin/su",
+                "sources": [
+                    "com.example.tehlikeli.Casus"
+                ],
+                "sourceCount": 1
+            },
+            {
+                "value": "su",
+                "sources": [
+                    "com.example.tehlikeli.Casus"
+                ],
+                "sourceCount": 1
+            }
+        ]
     }
 }

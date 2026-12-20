@@ -1,9 +1,9 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "source": {
         "fileName": "temiz.apk",
-        "sizeBytes": 8339,
-        "sha256": "d6e86a2ca02eafb6df676ff177ca9b074cd69af9902f35b613588c2e06a8aa0b"
+        "sizeBytes": 8396,
+        "sha256": "e295c25e9206d3f9e6be8ad1f6a3e83fd5f9596786e7e36dfde8e24f0d9a1bc1"
     },
     "manifest": {
         "packageName": "com.example.temiz",
@@ -55,7 +55,7 @@
             {
                 "subject": "CN=Sentetik Temiz,O=APK Rontgen Test,C=TR",
                 "issuer": "CN=Sentetik Temiz,O=APK Rontgen Test,C=TR",
-                "sha256": "c58d755cbcdf2f522e98325d8d268884113f0a39501c75912d7019fdc3034e39",
+                "sha256": "64ca6ebdeaea8a37c4bda1bebd03c6aa9eede4466c68b6f2889c5f899205eef0",
                 "notBefore": "2026-12-20",
                 "notAfter": "2054-05-07",
                 "signatureAlgorithm": "SHA384withRSA",
@@ -65,6 +65,16 @@
         ]
     },
     "archive": {
-        "entryCount": 2
+        "entryCount": 3,
+        "dexFiles": [
+            "classes.dex"
+        ]
+    },
+    "code": {
+        "dexFiles": 1,
+        "classCount": 1,
+        "packages": {
+            "com.example.temiz": 1
+        }
     }
 }

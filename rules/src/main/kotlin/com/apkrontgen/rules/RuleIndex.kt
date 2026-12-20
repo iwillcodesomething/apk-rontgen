@@ -9,6 +9,7 @@ data class RuleIndex(
     val schemaVersion: Int,
     val rulesVersion: String,
     val files: List<String>,
+    val domainLists: List<String> = emptyList(),
 )
 
 /** Kural dosyalarını adla açan kaynak. JVM'de sınıf yolu, Android'de AssetManager. */

@@ -3,6 +3,7 @@ package com.apkrontgen.core
 import com.apkrontgen.core.arsc.ArscTable
 import com.apkrontgen.core.axml.AxmlParser
 import com.apkrontgen.core.axml.XmlElement
+import com.apkrontgen.core.dex.CodeExtractor
 import com.apkrontgen.core.manifest.ManifestExtractor
 import com.apkrontgen.core.manifest.NetworkSecurityExtractor
 import com.apkrontgen.core.model.ApkFacts
@@ -20,6 +21,8 @@ import java.util.zip.ZipFile
 object ApkAnalyzer {
     /** Manifest/arsc gibi tek bir girdinin açılmış hali için üst sınır (zip bombasına karşı). */
     private const val MAX_ENTRY_BYTES = 64L * 1024 * 1024
+
+    private val DEX_NAME = Regex("classes\\d*\\.dex")
 
     class Result(val facts: ApkFacts, val manifestXml: XmlElement?)
 
@@ -43,13 +46,20 @@ object ApkAnalyzer {
             val nsc = networkSecurity(zip, entries, manifest.application.networkSecurityConfig, warnings)
 
             val signing = SigningExtractor.extract(apk, manifest.minSdk)
+
+            val code = CodeExtractor().apply {
+                entries.filter { it.name.matches(DEX_NAME) }.sortedBy { it.name }.forEach { e ->
+                    runCatching { addDex(e.name, read(zip, e)) }.onFailure { warnings += "${e.name} okunamadı: ${it.message}" }
+                }
+                arsc?.let { addResourceStrings("resources.arsc", it.allStrings()) }
+            }.build()
             val names = entries.map { it.name }
             val archive = ArchiveFacts(
                 entryCount = entries.size,
-                dexFiles = names.filter { it.matches(Regex("classes\\d*\\.dex")) },
+                dexFiles = names.filter { it.matches(DEX_NAME) },
                 nativeLibraries = names.filter { it.startsWith("lib/") && it.endsWith(".so") },
                 embeddedPackages = names.filter { n ->
-                    !n.matches(Regex("classes\\d*\\.dex")) &&
+                    !n.matches(DEX_NAME) &&
                         (n.endsWith(".apk", true) || n.endsWith(".dex", true) || n.endsWith(".jar", true))
                 },
             )
@@ -61,6 +71,7 @@ object ApkAnalyzer {
                     networkSecurity = nsc,
                     signing = signing,
                     archive = archive,
+                    code = code,
                     extractionWarnings = warnings,
                 ),
                 manifestXml,

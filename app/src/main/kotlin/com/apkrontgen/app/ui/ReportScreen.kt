@@ -61,6 +61,7 @@ fun ReportScreen(report: Report, onBack: () -> Unit, onPickAnother: () -> Unit) 
             }
             items(report.findings, key = { it.ruleId }) { FindingCard(it) }
             item { SignatureCard(report) }
+            report.facts.code?.let { code -> item { CodeCard(code) } }
             item { PermissionsCard(report) }
             item {
                 Button(onClick = onPickAnother, modifier = Modifier.fillMaxWidth().padding(vertical = 16.dp)) {
@@ -178,6 +179,28 @@ private fun SignatureCard(report: Report) {
                     s.errors.take(5).forEach { Text("Hata: $it", style = MaterialTheme.typography.labelSmall) }
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun CodeCard(code: com.apkrontgen.core.model.CodeFacts) {
+    var open by rememberSaveable { mutableStateOf(false) }
+    Card(Modifier.fillMaxWidth().clickable { open = !open }) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text("Kod ve adresler", style = MaterialTheme.typography.titleSmall)
+            Text("${code.dexFiles} kod dosyası, ${code.classCount} sınıf, ${code.urls.size} adres", style = MaterialTheme.typography.bodyMedium)
+            AnimatedVisibility(open) {
+                Column {
+                    code.urls.take(50).forEach {
+                        Text(it.value, style = MaterialTheme.typography.bodySmall, fontFamily = FontFamily.Monospace)
+                    }
+                    if (code.urls.size > 50) Text("… ve ${code.urls.size - 50} adres daha", style = MaterialTheme.typography.labelSmall)
+                    code.scanErrors.forEach { Text("Okunamadı: $it", style = MaterialTheme.typography.labelSmall) }
+                }
+            }
+            Text(if (open) "Gizle" else "Adresleri göster", style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.primary)
         }
     }
 }

@@ -29,6 +29,12 @@ class ArscTable private constructor(
 
     fun resolveString(resId: Int): String? = resolve(resId)?.string
 
+    /** Genel string havuzundaki tüm değerler (adres taraması için). */
+    fun allStrings(): Sequence<String> = sequence {
+        val p = globalPool ?: return@sequence
+        for (i in 0 until p.count) p[i]?.let { yield(it) }
+    }
+
     companion object {
         private const val RES_TABLE_TYPE = 0x0002
         private const val RES_TABLE_PACKAGE_TYPE = 0x0200

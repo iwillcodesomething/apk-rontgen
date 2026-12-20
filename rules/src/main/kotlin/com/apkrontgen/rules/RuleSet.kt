@@ -1,8 +1,22 @@
 package com.apkrontgen.rules
 
-/** index.json'daki tüm kural dosyalarını yükler. */
-class RuleSet(val version: String, val rules: List<Rule>) {
-    val engine: RuleEngine by lazy { RuleEngine(rules) }
+import kotlinx.serialization.Serializable
+
+/** Alan adı listesi (rules/data/domains altındaki JSON). Her girdinin kaynağı belirtilir. */
+@Serializable
+data class DomainListFile(
+    val id: String,
+    val title: String,
+    val source: String,
+    val domains: List<DomainEntry>,
+)
+
+@Serializable
+data class DomainEntry(val domain: String, val note: String? = null)
+
+/** index.json'daki tüm kural dosyalarını ve alan adı listelerini yükler. */
+class RuleSet(val version: String, val rules: List<Rule>, val domainLists: Map<String, DomainListFile> = emptyMap()) {
+    val engine: RuleEngine by lazy { RuleEngine(rules, domainLists) }
 
     companion object {
         fun load(source: RuleSource): RuleSet {
@@ -12,7 +26,11 @@ class RuleSet(val version: String, val rules: List<Rule>) {
             }
             val dup = rules.groupBy { it.id }.filterValues { it.size > 1 }.keys
             require(dup.isEmpty()) { "Yinelenen kural kimliği: $dup" }
-            return RuleSet(index.rulesVersion, rules)
+            val lists = index.domainLists.associate { name ->
+                val l = RuleJson.json.decodeFromString(DomainListFile.serializer(), source.open(name))
+                l.id to l
+            }
+            return RuleSet(index.rulesVersion, rules, lists)
         }
     }
 }

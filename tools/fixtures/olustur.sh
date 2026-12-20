@@ -26,6 +26,16 @@ build() { # ad min target imza-anahtarı imza-bayrakları...
   "$bt/aapt2" link -o "$work/$name/u.apk" -I "$jar" --manifest "$src/AndroidManifest.xml" \
     --min-sdk-version "$min" --target-sdk-version "$target" --version-code 7 --version-name "1.2.3" \
     "$work/$name/res.zip"
+  if [ -d "$src/java" ]; then
+    mkdir -p "$work/$name/cls" "$work/$name/dex"
+    find "$src/java" -name '*.java' > "$work/$name/srcs.txt"
+    javac -nowarn -source 8 -target 8 -bootclasspath "$jar" -d "$work/$name/cls" @"$work/$name/srcs.txt" 2>/dev/null
+    "$bt/d8" --release --min-api "$min" --lib "$jar" --output "$work/$name/dex" $(find "$work/$name/cls" -name '*.class')
+    python3 "$here/addzip.py" "$work/$name/u.apk" classes.dex "$work/$name/dex/classes.dex"
+  fi
+  if [ -d "$src/lib" ]; then
+    (cd "$src" && find lib -type f) | while read -r f; do python3 "$here/addzip.py" "$work/$name/u.apk" "$f" "$src/$f"; done
+  fi
   "$bt/zipalign" -f 4 "$work/$name/u.apk" "$work/$name/a.apk"
   "$bt/apksigner" sign --ks "$work/$keyname.p12" --ks-pass pass:sentetik --ks-key-alias k \
     --min-sdk-version "$min" "$@" --out "$out/$name.apk" "$work/$name/a.apk"

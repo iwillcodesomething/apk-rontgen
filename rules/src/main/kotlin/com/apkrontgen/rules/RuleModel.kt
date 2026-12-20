@@ -79,6 +79,47 @@ sealed class Condition {
     @Serializable @SerialName("target_sdk_range")
     data class TargetSdkRange(val min: Int = 0, val max: Int) : Condition()
 
+    /** Kodda izlenen API'lerden en az birine çağrı. "*" ile biten değerler önek olarak eşleşir.
+     *  excludeSources: bu öneklerle başlayan sınıflardan gelen çağrılar sayılmaz (bilinen kütüphaneler). */
+    @Serializable @SerialName("api_any")
+    data class ApiAny(val apis: List<String>, val excludeSources: List<String> = emptyList()) : Condition()
+
+    /** Dikkat çekici string sabitlerinden biri (tam eşleşme) veya düzenli ifade. */
+    @Serializable @SerialName("string_any")
+    data class StringAny(val values: List<String> = emptyList(), val regex: String? = null) : Condition()
+
+    /** Kodda/kaynaklarda geçen adreslerden düzenli ifadeye uyanlar. */
+    @Serializable @SerialName("url_match")
+    data class UrlMatch(val regex: String, val excludeRegex: String? = null, val max: Int = 10) : Condition()
+
+    /** Adreslerin alan adı, bir alan adı listesinde (rules/data/domains) geçiyor mu. */
+    @Serializable @SerialName("domain_list")
+    data class DomainList(val list: String) : Condition()
+
+    /** Uygulamanın kendi metot adlarından düzenli ifadeye uyanlar. */
+    @Serializable @SerialName("app_method")
+    data class AppMethod(val regex: String) : Condition()
+
+    /** Yerel kütüphane (.so) adları; regex yoksa herhangi biri. */
+    @Serializable @SerialName("native_libs")
+    data class NativeLibs(val regex: String? = null) : Condition()
+
+    /** Tanımlı sınıfların paketlerinden biri bu öneklerden biriyle başlıyor mu. */
+    @Serializable @SerialName("package_any")
+    data class PackageAny(val prefixes: List<String>) : Condition()
+
+    /** Aşırı karartma: sınıf sayısı ≥ minClasses ve kısa adlı sınıf oranı ≥ minShortRatio. */
+    @Serializable @SerialName("obfuscation")
+    data class Obfuscation(val minClasses: Int, val minShortRatio: Double) : Condition()
+
+    /** Tüm alt koşullar sağlanırsa; kanıtlar birleşir. */
+    @Serializable @SerialName("all_of")
+    data class AllOf(val conditions: List<Condition>) : Condition()
+
+    /** Alt koşullardan en az biri sağlanırsa; sağlananların kanıtları birleşir. */
+    @Serializable @SerialName("any_of")
+    data class AnyOf(val conditions: List<Condition>) : Condition()
+
     /** APK içinde gömülü başka APK/DEX/JAR var mı. */
     @Serializable @SerialName("embedded_packages")
     data object EmbeddedPackages : Condition()

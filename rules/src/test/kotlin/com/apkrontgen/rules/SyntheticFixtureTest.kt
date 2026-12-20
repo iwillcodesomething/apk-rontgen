@@ -25,11 +25,25 @@ class SyntheticFixtureTest {
     }
 
     @Test
+    fun riskliCode() {
+        val findings = Fixtures.ruleSet.engine.evaluate(Fixtures.load("sentetik/riskli.facts.json")).associateBy { it.ruleId }
+        for (id in listOf("CODE_REMOTE_INSTALL", "CODE_UPDATE_SOURCE", "WEB_JS_BRIDGE", "NET_HTTP_URLS", "NET_IP_PORT", "NET_IPTV_PANEL"))
+            assertTrue(id in findings, "Bulunmalıydı: $id (bulunanlar: ${findings.keys})")
+        // DexClassLoader yalnızca bilinen kütüphane (gms.dynamite) içinde: yanlış pozitif olmamalı.
+        assertTrue("CODE_DYNAMIC_LOADING" !in findings)
+        assertTrue("CODE_EXEC" !in findings && "CODE_SMS_SEND" !in findings)
+        val install = findings.getValue("CODE_REMOTE_INSTALL").evidence.map { it.value }
+        assertTrue("com.example.riskli.update.AppUpdateManager.installApk" in install, "Kanıt: $install")
+        assertTrue(findings.getValue("NET_IP_PORT").evidence.any { it.value.contains(":61151") })
+    }
+
+    @Test
     fun tehlikeli() {
         val ids = Fixtures.findingIds(Fixtures.load("sentetik/tehlikeli.facts.json"))
         for (id in listOf(
             "PERM_SMS", "PERM_CONTACTS", "PERM_LOCATION", "PERM_MICROPHONE", "PERM_CAMERA", "PERM_OVERLAY", "PERM_CALL_LOG",
             "COMP_ACCESSIBILITY", "COMP_DEVICE_ADMIN", "COMP_NOTIFICATION_LISTENER", "SIG_V1_ONLY", "SDK_TARGET_VERY_OLD",
+            "CODE_DYNAMIC_LOADING", "CODE_EXEC", "CODE_ROOT_SEARCH", "CODE_SMS_SEND", "BLIND_PACKER", "BLIND_NATIVE",
         )) assertTrue(id in ids, "Bulunmalıydı: $id (bulunanlar: $ids)")
         assertTrue("SDK_TARGET_OLD" !in ids)
         val report = ReportBuilder.build(Fixtures.load("sentetik/tehlikeli.facts.json"), Fixtures.ruleSet)
@@ -41,6 +55,7 @@ class SyntheticFixtureTest {
         val facts = Fixtures.load("sentetik/temiz.facts.json")
         val findings = Fixtures.ruleSet.engine.evaluate(facts)
         assertTrue(findings.none { it.severity >= Severity.MEDIUM }, "Temiz örnekte: ${findings.map { it.ruleId }}")
+        assertTrue(findings.none { it.ruleId.startsWith("CODE_") || it.ruleId.startsWith("NET_") }, "Temiz örnekte: ${findings.map { it.ruleId }}")
         assertEquals(RiskLevel.LOW, ReportBuilder.build(facts, Fixtures.ruleSet).level)
     }
 
