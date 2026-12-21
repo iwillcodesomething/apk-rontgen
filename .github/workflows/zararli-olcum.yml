@@ -1,0 +1,65 @@
+name: Zararlı örnek ölçümü (elle)
+
+# V11: Açık araştırma kümesi MalwareBazaar'dan (abuse.ch) Android örneklerinin olgularını çıkarır.
+# - Yalnızca elle başlatılır ve MALWAREBAZAAR_AUTH_KEY sırrı tanımlıysa çalışır (ücretsiz abuse.ch hesabı; Ekrem'in kararı).
+# - İkili dosyalar yalnızca çalıştırıcının geçici klasöründe, şifreli arşivden açılır, analizden hemen sonra silinir.
+#   Hiçbiri çalıştırılmaz, kurulmaz, repoya veya yapıta girmez (değişmez kural 8).
+# - Yapıt olarak yalnızca <sha256>.facts.json, etiketler.json, kaynaklar.json ve ölçüm raporu çıkar.
+
+on:
+  workflow_dispatch:
+    inputs:
+      adet:
+        description: "Örnek sayısı (en çok 100)"
+        default: "50"
+
+permissions:
+  contents: read
+
+jobs:
+  olcum:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Sır kontrolü
+        env:
+          KEY: ${{ secrets.MALWAREBAZAAR_AUTH_KEY }}
+        run: |
+          if [ -z "$KEY" ]; then echo "MALWAREBAZAAR_AUTH_KEY sırrı yok; ölçüm yapılmadı." >&2; exit 1; fi
+
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Örnekleri indir (geçici, şifreli arşivden)
+        env:
+          KEY: ${{ secrets.MALWAREBAZAAR_AUTH_KEY }}
+          ADET: ${{ inputs.adet }}
+        run: |
+          n=$(( ADET > 100 ? 100 : ADET ))
+          mkdir -p "$RUNNER_TEMP/ornek"
+          curl -sS -H "Auth-Key: $KEY" --data-urlencode "query=get_file_type" --data-urlencode "file_type=apk" \
+            --data-urlencode "limit=$n" https://mb-api.abuse.ch/api/v1/ \
+            | jq -r '.data[]?.sha256_hash' | grep -E '^[0-9a-f]{64}$' > "$RUNNER_TEMP/liste.txt"
+          wc -l < "$RUNNER_TEMP/liste.txt"
+          while read -r h; do
+            curl -sS -H "Auth-Key: $KEY" --data-urlencode "query=get_file" --data-urlencode "sha256_hash=$h" \
+              -o "$RUNNER_TEMP/a.zip" https://mb-api.abuse.ch/api/v1/ || continue
+            7z e -y -pinfected -o"$RUNNER_TEMP/ornek" "$RUNNER_TEMP/a.zip" > /dev/null || true
+            rm -f "$RUNNER_TEMP/a.zip"
+          done < "$RUNNER_TEMP/liste.txt"
+
+      - name: Olguları çıkar ve ikili dosyaları sil
+        run: |
+          ./gradlew --no-daemon -q :rules:fixture --args="$RUNNER_TEMP/ornek $RUNNER_TEMP/fikstur --etiket MALICIOUS --kaynak malwarebazaar"
+          rm -rf "$RUNNER_TEMP/ornek"
+          ./gradlew --no-daemon -q :rules:measure --args="$RUNNER_TEMP/fikstur fixtures/sentetik fixtures/olcum --labels fixtures/olcum/etiketler.json --labels $RUNNER_TEMP/fikstur/etiketler.json --out $RUNNER_TEMP/fikstur/olcum-raporu.md"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zararli-olcum-fiksturleri
+          path: ${{ runner.temp }}/fikstur
+          retention-days: 14

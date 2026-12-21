@@ -1,6 +1,6 @@
 # Durum
 
-**Son güncelleme:** 2026-12-20
+**Son güncelleme:** 2026-12-21
 
 ## Şu an
 - V0 (0.0.1): dal `v0-iskelet`, taslak PR #1.
@@ -14,15 +14,17 @@
 - V8 (0.8.0): tarama geçmişi, sürüm farkı (imza değişimi en üstte), güncellenen kurulu uygulamalar, Geçmiş ekranı — dal `v8-gecmis`, taslak PR (taban: v7-temizleme).
 - V9 (0.9.0): İngilizce (sistem diline göre), raporu PDF/metin paylaşma — dal `v9-arayuz`, taslak PR (taban: v8-gecmis).
 - V10 (0.10.0): ölçüm aracı (`:rules:measure`), cihazdan "Ölçüm için dışa aktar", docs/olcum.md — dal `v10-olcum`, taslak PR (taban: v9-arayuz). Ağırlık ayarı Ekrem'in cihaz verisini bekliyor.
+- V11 (1.0.0): yayın adayı — araç zinciri, Play sürümü politika uyumu, R8, Play AAB (sırla), gizlilik/mağaza metinleri, zararlı örnek ölçüm hattı — dal `v11-yayin`, taslak PR #12 (taban: v10-olcum).
 - Ekrem: V6'ya kadar durmadan devam (2026-12-20). Durma noktaları: GPL kod kopyalama, V6 başı Play/REQUEST_INSTALL_PACKAGES kararı.
 
 ## Sıradaki adım
 - Ekrem'in Galaxy S25+ ve Tab S10+ denemesi: docs/S25-DENEME.md (alan, VPN ve temiz kopya yalnızca cihazda denenebilir).
 - V7 cihaz sonuçları gelince düzeltmeler ara sürüm olarak (0.7.x / 0.8.x).
-- V11 (Play hazırlığı, 1.0.0) öncesinde duruldu: Ekrem'in onayı bekleniyor (araç zinciri geçişi, Play beyanları, kalıcı imza).
+- Ekrem: docs/ANAHTARLAR.md komutları (test anahtarı sırrı + Play yükleme anahtarı), S25-DENEME.md M bölümü, QUERY_ALL_PACKAGES kararı, Play Console yüklemesi.
 
 ## Bekleyenler
 - Pulsar TV APK'si: Ekrem kanala ekleyecek. Gelince fikstür çıkarılacak (`fixtures/pulsartv/`), ikili repoya girmez.
 - Repo açık (Ekrem, 2026-12-20). Sabit link: releases/latest/download/apk-rontgen.apk
 - Test imzası rotasyonu: Ekrem'in kararı bekleniyor (KARARLAR.md).
-- Play sürümünde VpnService beyanı ve QUERY_ALL_PACKAGES: V11'de Ekrem'e sorulacak.
+- Play sürümünde QUERY_ALL_PACKAGES: beyanla tut (öneri) veya kaldır — Ekrem'in kararı. VpnService Play sürümünden çıkarıldı.
+- Zararlı örnek ölçümü için abuse.ch (MalwareBazaar) hesabı ve MALWAREBAZAAR_AUTH_KEY sırrı: Ekrem'in kararı.

@@ -15,19 +15,19 @@ import java.io.File
 
 /**
  * V10 ölçüm aracı:
- *   ./gradlew :rules:measure --args="<klasör|dosya>... [--labels etiketler.json] [--model aday-puan-modeli.json] [--out olcum.md]"
+ *   ./gradlew :rules:measure --args="<klasör|dosya>... [--labels etiketler.json]... [--model aday-puan-modeli.json] [--out olcum.md]"
  * Girdiler: *.facts.json fikstürleri ve cihazdan dışa aktarılan *.jsonl dosyaları (Measurement.DeviceRecord).
  * Etiketler: dosya adı (".facts.json" olmadan) → CLEAN | RISKY | MALICIOUS.
  */
 fun main(args: Array<String>) {
     val inputs = mutableListOf<File>()
-    var labels: File? = null
+    val labels = mutableListOf<File>()
     var model: File? = null
     var out: File? = null
     var i = 0
     while (i < args.size) {
         when (args[i]) {
-            "--labels" -> labels = File(args[++i])
+            "--labels" -> labels += File(args[++i])
             "--model" -> model = File(args[++i])
             "--out" -> out = File(args[++i])
             else -> inputs += File(args[i])
@@ -35,9 +35,10 @@ fun main(args: Array<String>) {
         i++
     }
     val rs = RuleSet.load(ClasspathRuleSource)
-    val labelMap = labels?.takeIf { it.exists() }?.let { f ->
-        Json.parseToJsonElement(f.readText()).jsonObject.mapValues { Measurement.Expected.valueOf(it.value.jsonPrimitive.content) }
-    }.orEmpty()
+    // --labels birden çok kez verilebilir; dosyalar birleştirilir.
+    val labelMap = labels.filter { it.exists() }.flatMap { f ->
+        Json.parseToJsonElement(f.readText()).jsonObject.mapValues { Measurement.Expected.valueOf(it.value.jsonPrimitive.content) }.entries
+    }.associate { it.key to it.value }
 
     val samples = mutableListOf<Measurement.Sample>()
     inputs.flatMap { if (it.isDirectory) it.walkTopDown().filter { f -> f.isFile }.toList() else listOf(it) }.sorted().forEach { f ->

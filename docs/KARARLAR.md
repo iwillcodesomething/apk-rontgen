@@ -251,6 +251,22 @@ genel olarak doğru hale getirdik:
   yaklaştığında ayrı bir ara sürümle yükseltilir.
 - Lisanslar değişmedi (hepsi Apache-2.0); envanterdeki sürümler güncellendi.
 
+## 2026-12-21 — V11: Play sürümü, küçültme, yayın paketi, zararlı ölçüm hattı
+- **"İnternetsiz çalıştır" yalnızca GitHub sürümünde** (Ekrem'in onayladığı öneri). Play, VpnService'i ana işlevi VPN olan
+  uygulamalara açıyor. Play sürümünde hizmet ve seçenek yok; izin kontrolü Play APK'sinde BIND_VPN_SERVICE bulursa CI'ı düşürür.
+- **QUERY_ALL_PACKAGES (açık karar, Ekrem):** Play bu kısıtlı izni beyanla "virüsten koruma/güvenlik taraması" uygulamalarına
+  veriyor. Öneri: beyanla tut, çünkü simgesiz uygulamalar (zararlıların saklandığı yer) ancak bununla taranır. Kaldırılırsa
+  Play sürümü yalnızca başlatıcıda görünen uygulamaları tarar (`<queries>`). Beyan metni: docs/play/PLAY-BEYANLARI.md.
+  Karar gelene kadar Play derlemesi izni taşır.
+- **R8 küçültme açık, karartma kapalı.** Kendi kodumuz, apksig ve dexlib2 tamamen korunur; yalnız kullanılmayan
+  AndroidX/Compose/Kotlin kodu atılır. APK ~9,5 MB → ~2 MB. Okunur yığın izi, cihazdan veri çıkmadığı için Ekrem'in
+  hata bildirimi için gerekli. Emülatör olmadığından küçültülmüş derleme cihazda denenir (S25-DENEME.md M).
+- **Play AAB:** CI yalnızca yükleme anahtarı sırları varsa `bundlePlayRelease` üretir; anahtar çalıştırıcının geçici
+  klasöründe açılır ve silinir. Play App Signing önerilir (uygulama imzası Google'da, yükleme anahtarı Ekrem'de).
+- **Zararlı örnek ölçümü:** abuse.ch/AndroZoo/VirusTotal bu ortamdan kapalı. `:rules:fixture` + elle başlatılan iş akışı
+  (MalwareBazaar, şifreli arşiv, geçici klasör, yalnız olgu çıkarma, ikili silinir). Hesap ve şartlar Ekrem'in kararı.
+- Gizlilik politikası ve mağaza metinleri docs/play/ altında (TR/EN). Formları doldurmak ve yüklemek Ekrem'in adımı.
+
 ## Lisans envanteri
 | Bileşen | Sürüm | Lisans | Nerede | Not |
 |---|---|---|---|---|

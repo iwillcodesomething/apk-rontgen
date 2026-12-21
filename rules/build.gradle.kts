@@ -42,3 +42,12 @@ tasks.register<JavaExec>("measure") {
     jvmArgs("-Dfile.encoding=UTF-8", "-Dstdout.encoding=UTF-8")
     workingDir = rootProject.projectDir
 }
+
+tasks.register<JavaExec>("fixture") {
+    group = "apk-rontgen"
+    description = "V11: APK klasöründen <sha256>.facts.json fikstürleri üretir (ikili dosya kopyalanmaz)."
+    classpath = sourceSets["main"].runtimeClasspath
+    mainClass.set("com.apkrontgen.rules.tools.FixtureCliKt")
+    jvmArgs("-Dfile.encoding=UTF-8", "-Dstdout.encoding=UTF-8")
+    workingDir = rootProject.projectDir
+}

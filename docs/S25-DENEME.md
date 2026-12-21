@@ -1,11 +1,11 @@
-# Galaxy S25+ ve Tab S10+ deneme listesi (V10 / 0.10.0)
+# Galaxy S25+ ve Tab S10+ deneme listesi (V11 / 1.0.0)
 
 Bu liste, bu ortamda emülatör olmadığı için telefonda yapılacak denemeler içindir. Her adımın yanına ✓ / ✗ ve kısa not yazmanız yeterli.
 Sorun çıkan adımda ekran görüntüsü çok yardımcı olur.
 
 **Hangi APK?**
 - GitHub sürümü (tam izolasyon): https://github.com/iwillcodesomething/apk-rontgen/releases/latest/download/apk-rontgen.apk
-- Play sürümü (yönlendirmeli izolasyon): aynı sürümün sayfasındaki `apk-rontgen-0.10.0-play-test.apk`
+- Play sürümü (yönlendirmeli izolasyon): aynı sürümün sayfasındaki `apk-rontgen-1.0.0-play-test.apk`
 - İkisi aynı paket adını kullanır; birini denedikten sonra diğerine geçerken önce kaldırın.
 
 **Ön not:** Telefonda zaten bir iş profili (şirket hesabı, Shelter, Island vb.) varsa ikinci bir iş profili kurulamaz. Güvenli Klasör iş profili sayılmaz.
@@ -89,6 +89,14 @@ Sorun çıkan adımda ekran görüntüsü çok yardımcı olur.
 
 ## L. V10: ölçüm katkısı (isteğe bağlı, 2 dakika)
 51. "Kurulu uygulamaları tara" > "Hepsini tara" bitince "Ölçüm için dışa aktar" > dosyayı kanala gönderin. Bu, puanın gerçek uygulamalarda yanlış alarm verip vermediğini ölçmek ve ayarlamak için kullanılır. Dosyada uygulama adları, sürümleri, izinleri ve bulgular var; kişisel veri yok, repoya girmez.
+
+## M. V11: 1.0.0 yayın adayı (önce bunu deneyin, 5 dakika)
+1.0.0 küçültülmüş (R8) ilk derleme: APK 9,5 MB'tan yaklaşık 2 MB'a indi. Küçültme bazen yalnızca cihazda görülen çökmelere yol açar; bu yüzden temel akışlar:
+52. Uygulama açılıyor mu? Bir APK seçip inceleyin: rapor, bulgu kanıtları ve "Lisanslar" ekranı açılıyor mu?
+53. "Kurulu uygulamaları tara" > "Hepsini tara" sonuna kadar çökmeden bitiyor mu?
+54. Geçmiş ekranı ve bir raporu "PDF paylaş" çalışıyor mu?
+55. GitHub sürümü: bir APK için "Temizlenmiş kopya" oluşturulup kurulabiliyor mu? Yalıtılmış alanda "İnternetsiz çalıştır" hâlâ görünüyor mu?
+56. Play sürümü: yalıtılmış alanda ve "Yalıtılmış alanda dene" kartında "İnternetsiz çalıştır" **görünmemeli** (yalnızca GitHub sürümünde).
 
 ## Geri bildirim
 Sonuçları kanala yazmanız yeterli (ör. "10 ✗: kurulum ekranında 'kuruluş yöneticisi' hatası"). Kanala eklenen Pulsar TV APK'si repoya girmez; yalnızca zararsız fikstür çıkarılır.

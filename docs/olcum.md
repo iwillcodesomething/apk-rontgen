@@ -11,6 +11,13 @@
   kullanılıp kullanılmayacağı Ekrem'in kararı (KARARLAR.md).
 - Bu küme kabul ölçütlerini sağlıyor ama **istatistiksel olarak anlamlı değil**; ağırlık değişikliği yapılmadı.
 
+## Zararlı örnekler: açık araştırma kümesi (V11)
+- Bu çalışma ortamından MalwareBazaar, AndroZoo ve VirusTotal'a erişim kapalı. Bu yüzden ölçüm GitHub'da elle başlatılan
+  "Zararlı örnek ölçümü (elle)" iş akışıyla yapılır: MalwareBazaar'dan son N Android örneğini şifreli arşivle indirir, yalnızca
+  geçici klasörde açar, `:rules:fixture` ile olguları çıkarır, ikili dosyaları hemen siler. Yapıt: `<sha256>.facts.json`,
+  etiketler, kaynaklar ve ölçüm raporu. Örnekler hiçbir zaman çalıştırılmaz veya kurulmaz; repoya yalnızca seçilen fikstürler girer.
+- Ön koşul: ücretsiz abuse.ch hesabı ve `MALWAREBAZAAR_AUTH_KEY` sırrı (hesap açmak ve kullanım şartlarını kabul etmek Ekrem'in kararı).
+
 ## Cihazdan ölçüm (Ekrem)
 1. APK Röntgen > "Kurulu uygulamaları tara" > "Hepsini tara".
 2. Aynı ekranda "Ölçüm için dışa aktar" > dosyayı bu kanala gönderin.
