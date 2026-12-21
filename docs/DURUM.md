@@ -20,11 +20,11 @@
 ## Sıradaki adım
 - Ekrem'in Galaxy S25+ ve Tab S10+ denemesi: docs/S25-DENEME.md (alan, VPN ve temiz kopya yalnızca cihazda denenebilir).
 - V7 cihaz sonuçları gelince düzeltmeler ara sürüm olarak (0.7.x / 0.8.x).
-- Ekrem: docs/ANAHTARLAR.md komutları (test anahtarı sırrı + Play yükleme anahtarı), S25-DENEME.md M bölümü, QUERY_ALL_PACKAGES kararı, Play Console yüklemesi.
+- Ekrem: docs/ANAHTARLAR.md komutları (test anahtarı sırrı + Play yükleme anahtarı), S25-DENEME.md M bölümü, Play Console yüklemesi.
 
 ## Bekleyenler
 - Pulsar TV APK'si: Ekrem kanala ekleyecek. Gelince fikstür çıkarılacak (`fixtures/pulsartv/`), ikili repoya girmez.
 - Repo açık (Ekrem, 2026-12-20). Sabit link: releases/latest/download/apk-rontgen.apk
 - Test imzası rotasyonu: Ekrem'in kararı bekleniyor (KARARLAR.md).
-- Play sürümünde QUERY_ALL_PACKAGES: beyanla tut (öneri) veya kaldır — Ekrem'in kararı. VpnService Play sürümünden çıkarıldı.
+- Play sürümünde QUERY_ALL_PACKAGES beyanla tutuluyor (Ekrem, 2026-12-21). VpnService Play sürümünden çıkarıldı.
 - Zararlı örnek ölçümü için abuse.ch (MalwareBazaar) hesabı ve MALWAREBAZAAR_AUTH_KEY sırrı: Ekrem'in kararı.

@@ -18,8 +18,8 @@ Taslak PR main'e birleştirildikten sonra:
 | Kullanıcı verilerinin silinmesini isteyebilir mi? | Toplanan veri yok; tarama geçmişi uygulama içinden silinebilir. |
 
 ## 3. Uygulama izinleri — QUERY_ALL_PACKAGES beyanı
-**Açık karar (Ekrem):** Play bu izni "virüsten koruma / güvenlik" uygulamalarına beyanla veriyor. Seçenekler PR raporunda.
-Beyan seçilirse kullanılacak metin:
+**Karar (Ekrem, 2026-12-21):** İzin Play sürümünde beyanla tutulur. Play Console > Uygulama içeriği > İzin beyanları formuna
+yapıştırılacak metin:
 
 - Kategori: **Antivirus / security / device scanning (güvenlik taraması)**
 - Açıklama (EN): "APK Röntgen is an on-device security scanner. Its core feature scans every installed app (including apps without a
