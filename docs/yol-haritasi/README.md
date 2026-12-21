@@ -13,6 +13,7 @@
 | V8 | 0.8.x | Güncelleme farkı, tarama geçmişi | tamam (telefonda deneme bekleniyor) |
 | V9 | 0.9.x | Arayüz cilası, PDF/metin paylaşım, İngilizce | tamam (telefonda deneme bekleniyor) |
 | V10 | 0.10.x | Yanlış pozitif ölçümü ve ayarı | ölçüm aracı tamam; ayar cihaz verisini bekliyor |
+| V12 | 1.1.0 | Zararlı tespiti odaklı puan (model 2.0), arka planda tarama | cihaz denemesi bekliyor |
 | V11 | 1.0.0 | Play Store hazırlığı, kalıcı yayın imzası | yayın adayı hazır; anahtarlar, Play yüklemesi ve cihaz denemesi Ekrem'de |
 
 ## Ortak kurallar (her sürüm)

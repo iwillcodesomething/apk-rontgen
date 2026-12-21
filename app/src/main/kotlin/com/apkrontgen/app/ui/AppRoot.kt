@@ -27,9 +27,10 @@ private val APK_MIME_TYPES = arrayOf(
 
 /** Basit, kütüphanesiz gezinme. */
 @Composable
-fun AppRoot(vm: AnalysisViewModel = viewModel(), batch: BatchViewModel = viewModel()) {
+fun AppRoot(vm: AnalysisViewModel = viewModel(), batch: BatchViewModel = BatchViewModel.get(androidx.compose.ui.platform.LocalContext.current)) {
     var screen by rememberSaveable { mutableStateOf(Screen.Home) }
     val state by vm.state.collectAsStateWithLifecycle()
+    val batchState by batch.state.collectAsStateWithLifecycle()
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) vm.analyze(uri)
     }
@@ -66,7 +67,7 @@ fun AppRoot(vm: AnalysisViewModel = viewModel(), batch: BatchViewModel = viewMod
     safeCopy = false
 
     BackHandler(enabled = screen != Screen.Home) {
-        if (screen == Screen.Batch) batch.close()
+        if (screen == Screen.Batch) batch.leave()
         screen = Screen.Home
     }
     when (screen) {
@@ -84,12 +85,14 @@ fun AppRoot(vm: AnalysisViewModel = viewModel(), batch: BatchViewModel = viewMod
             onDismissError = vm::reset,
             onLicenses = { screen = Screen.Licenses },
             onAbout = { screen = Screen.About },
+            batchProgress = batchState.takeIf { it.running }?.let { b -> b.items.count { it.status is com.apkrontgen.app.analysis.ItemStatus.Done } to b.items.size },
+            onOpenBatch = { screen = Screen.Batch },
         )
         Screen.Batch -> BatchScreen(
             vm = batch,
             onOpenReport = { report, source -> vm.show(report, source) },
             onChangeFolder = { folderPicker.launch(null) },
-            onBack = { batch.close(); screen = Screen.Home },
+            onBack = { batch.leave(); screen = Screen.Home },
         )
         Screen.Isolation -> IsolationScreen(onBack = { screen = Screen.Home })
         Screen.History -> HistoryScreen(

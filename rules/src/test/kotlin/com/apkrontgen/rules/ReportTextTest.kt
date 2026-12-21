@@ -23,7 +23,7 @@ class ReportTextTest {
         try {
             val r = ReportBuilder.build(Fixtures.load("sentetik/riskli.facts.json"), Fixtures.ruleSet)
             val txt = ReportText.plain(r, "2026-12-20 23:00", "0.9.0")
-            assertTrue("Findings (" in txt && "Limits of this report" in txt, txt.take(400))
+            assertTrue("Signs of malware (" in txt && "Privacy notes (" in txt && "Limits of this report" in txt, txt.take(400))
             r.findings.forEach { f -> assertTrue(f.title == Fixtures.ruleSet.rules.first { it.id == f.ruleId }.en!!.title) }
             assertTrue(r.level.label in listOf("Low", "Medium", "High", "Very high"), r.level.label)
         } finally {

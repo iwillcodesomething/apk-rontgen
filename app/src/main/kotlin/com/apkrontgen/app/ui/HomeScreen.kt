@@ -44,6 +44,9 @@ fun HomeScreen(
     onDismissError: () -> Unit,
     onLicenses: () -> Unit,
     onAbout: () -> Unit,
+    /** V12: arka planda süren toplu tarama (tarandı, toplam). */
+    batchProgress: Pair<Int, Int>? = null,
+    onOpenBatch: () -> Unit = {},
 ) {
     val running = state as? AnalysisState.Running
     Scaffold(topBar = { TopAppBar(title = { Text("APK Röntgen") }) }) { pad ->
@@ -62,6 +65,11 @@ fun HomeScreen(
                     "hiçbir dosya veya bilgi dışarı gönderilmez.", "The analysis runs entirely on your device. The app has no internet permission; no file or data is sent anywhere."),
                 style = MaterialTheme.typography.bodyMedium,
             )
+            batchProgress?.let { (done, total) ->
+                OutlinedButton(onClick = onOpenBatch, modifier = Modifier.fillMaxWidth()) {
+                    Text(t("Tarama sürüyor: $done/$total · göster", "Scan in progress: $done/$total · show"))
+                }
+            }
             Spacer(Modifier.height(8.dp))
             Button(onClick = onPick, enabled = running == null, modifier = Modifier.fillMaxWidth()) {
                 Text(t("APK dosyası seç ve incele", "Choose an APK file and check it"))

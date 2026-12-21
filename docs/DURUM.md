@@ -15,6 +15,7 @@
 - V9 (0.9.0): İngilizce (sistem diline göre), raporu PDF/metin paylaşma — dal `v9-arayuz`, taslak PR (taban: v8-gecmis).
 - V10 (0.10.0): ölçüm aracı (`:rules:measure`), cihazdan "Ölçüm için dışa aktar", docs/olcum.md — dal `v10-olcum`, taslak PR (taban: v9-arayuz). Ağırlık ayarı Ekrem'in cihaz verisini bekliyor.
 - V11 (1.0.0): yayın adayı — araç zinciri, Play sürümü politika uyumu, R8, Play AAB (sırla), gizlilik/mağaza metinleri, zararlı örnek ölçüm hattı — dal `v11-yayin`, taslak PR #12 (taban: v10-olcum).
+- V12 (1.1.0): zararlı tespiti odaklı puan modeli 2.0 (gizlilik notları ayrı, kütüphane kodu ayıklandı), arka planda toplu tarama — dal `v12-algilama`, taslak PR (taban: v11-yayin). Ekrem şimdilik GitHub sürümüne öncelik veriyor; Play bekleyebilir.
 - Ekrem: V6'ya kadar durmadan devam (2026-12-20). Durma noktaları: GPL kod kopyalama, V6 başı Play/REQUEST_INSTALL_PACKAGES kararı.
 
 ## Sıradaki adım

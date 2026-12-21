@@ -46,6 +46,14 @@ fun BatchScreen(vm: BatchViewModel, onOpenReport: (Report, android.net.Uri?) -> 
     val s by vm.state.collectAsStateWithLifecycle()
     val done = s.items.count { it.status is ItemStatus.Done }
     val wide = LocalConfiguration.current.screenWidthDp >= 840
+    // V12: ilerleme bildirimi için Android 13+ bildirim izni. Reddedilse de tarama arka planda sürer.
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    val notifyPerm = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.RequestPermission()) { }
+    val askNotify = {
+        if (android.os.Build.VERSION.SDK_INT >= 33 &&
+            androidx.core.content.ContextCompat.checkSelfPermission(ctx, android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED
+        ) notifyPerm.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+    }
     var selected by rememberSaveable { mutableStateOf<String?>(null) }
     Scaffold(topBar = { BackTopBar(s.title, onBack) }) { pad ->
       Row(Modifier.padding(pad).fillMaxSize()) {
@@ -77,9 +85,14 @@ fun BatchScreen(vm: BatchViewModel, onOpenReport: (Report, android.net.Uri?) -> 
                         Text(t("${s.items.size} öğe · $done tarandı", "${s.items.size} items · $done scanned"), style = MaterialTheme.typography.bodyMedium)
                         if (s.running) {
                             LinearProgressIndicator(progress = { done / s.items.size.toFloat() }, modifier = Modifier.fillMaxWidth())
+                            Text(
+                                t("Tarama arka planda sürer: bu ekrandan veya uygulamadan çıkabilirsiniz. İlerlemeyi bildirimden izleyebilirsiniz.",
+                                    "The scan continues in the background: you can leave this screen or the app. Follow progress in the notification."),
+                                style = MaterialTheme.typography.bodySmall,
+                            )
                             OutlinedButton(onClick = vm::stop) { Text(t("Durdur", "Stop")) }
                         } else if (done < s.items.size) {
-                            Button(onClick = { vm.scan() }, modifier = Modifier.fillMaxWidth()) {
+                            Button(onClick = { askNotify(); vm.scan() }, modifier = Modifier.fillMaxWidth()) {
                                 Text(if (done == 0) t("Hepsini tara", "Scan all") else t("Kalanları tara", "Scan the rest"))
                             }
                         }
@@ -101,8 +114,12 @@ fun BatchScreen(vm: BatchViewModel, onOpenReport: (Report, android.net.Uri?) -> 
             items(s.items, key = { it.id }) { item ->
                 BatchRow(item, onClick = {
                     when (item.status) {
-                        is ItemStatus.Done -> if (wide) selected = item.id
-                            else vm.report(item.id)?.let { onOpenReport(it, (item.source as? com.apkrontgen.app.analysis.ItemSource.Document)?.uri) }
+                        is ItemStatus.Done -> when {
+                            // Önceki taramadan geri yüklenen öğenin raporu bellekte yok: yeniden tara.
+                            vm.report(item.id) == null -> if (!s.running) vm.scan(listOf(item.id))
+                            wide -> selected = item.id
+                            else -> vm.report(item.id)?.let { onOpenReport(it, (item.source as? com.apkrontgen.app.analysis.ItemSource.Document)?.uri) }
+                        }
                         is ItemStatus.Waiting, is ItemStatus.Failed -> if (!s.running) vm.scan(listOf(item.id))
                         ItemStatus.Running -> Unit
                     }

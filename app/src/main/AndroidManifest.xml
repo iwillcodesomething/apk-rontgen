@@ -8,6 +8,12 @@
 
     <!-- V5: kurulu uygulamaları taramak için. Play'de kısıtlı izin; V10 öncesi karar KARARLAR.md'de.
          Yalnızca uygulama listesini görmeye yarar; hiçbir veri dışarı çıkmaz. -->
+    <!-- V12: toplu tarama ekrandan/uygulamadan çıkınca sürsün diye ön plan hizmeti ve ilerleme bildirimi.
+         Ağ izni değildir; değişmez kural 1 (internet yok) korunur. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
     <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"
         tools:ignore="QueryAllPackagesPermission" />
 
@@ -113,6 +119,10 @@
         <receiver
             android:name=".isolation.InstallResultReceiver"
             android:exported="false" />
+        <service
+            android:name=".analysis.BatchScanService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.yalitim"

@@ -1,11 +1,11 @@
-# Galaxy S25+ ve Tab S10+ deneme listesi (V11 / 1.0.0)
+# Galaxy S25+ ve Tab S10+ deneme listesi (V12 / 1.1.0)
 
 Bu liste, bu ortamda emülatör olmadığı için telefonda yapılacak denemeler içindir. Her adımın yanına ✓ / ✗ ve kısa not yazmanız yeterli.
 Sorun çıkan adımda ekran görüntüsü çok yardımcı olur.
 
 **Hangi APK?**
 - GitHub sürümü (tam izolasyon): https://github.com/iwillcodesomething/apk-rontgen/releases/latest/download/apk-rontgen.apk
-- Play sürümü (yönlendirmeli izolasyon): aynı sürümün sayfasındaki `apk-rontgen-1.0.0-play-test.apk`
+- Play sürümü (yönlendirmeli izolasyon): aynı sürümün sayfasındaki `apk-rontgen-1.1.0-play-test.apk`
 - İkisi aynı paket adını kullanır; birini denedikten sonra diğerine geçerken önce kaldırın.
 
 **Ön not:** Telefonda zaten bir iş profili (şirket hesabı, Shelter, Island vb.) varsa ikinci bir iş profili kurulamaz. Güvenli Klasör iş profili sayılmaz.
@@ -97,6 +97,13 @@ Sorun çıkan adımda ekran görüntüsü çok yardımcı olur.
 54. Geçmiş ekranı ve bir raporu "PDF paylaş" çalışıyor mu?
 55. GitHub sürümü: bir APK için "Temizlenmiş kopya" oluşturulup kurulabiliyor mu? Yalıtılmış alanda "İnternetsiz çalıştır" hâlâ görünüyor mu?
 56. Play sürümü: yalıtılmış alanda ve "Yalıtılmış alanda dene" kartında "İnternetsiz çalıştır" **görünmemeli** (yalnızca GitHub sürümünde).
+
+## N. V12 (1.1.0): arka planda tarama ve yeni puan (önce bunu deneyin, 5 dakika)
+57. "Kurulu uygulamaları tara" > "Hepsini tara". Bildirim izni sorulursa izin verin. Tarama sürerken geri tuşuyla ana ekrana dönün: üstte "Tarama sürüyor: x/y · göster" görünüyor mu?
+58. Uygulamadan çıkın (ana ekrana gidin). Bildirimde ilerleme artıyor mu? Bildirimdeki "Durdur" taramayı kesiyor mu? Yeniden başlatıp bitmesini bekleyin: "Tarama bitti" bildirimi geliyor mu?
+59. Amazon, 1000Kitap ve 112 Acil yeniden: puanlar Düşük–Orta mı? Raporda "Zararlı yazılım belirtileri" ve ayrı "Gizlilik notları" bölümleri var mı? En üstte "Kurulum kaynağı: Google Play Store. Bu bilgi puanı etkilemez." satırı görünüyor mu?
+60. Bu üç uygulamada "kurmayın", "yalıtılmış alana kurun" veya "internetsiz çalıştır" önerisi çıkmamalı; koruma seçenekleri yalnızca "Koruma seçeneklerini göster" düğmesiyle açılmalı.
+61. Uygulamayı tamamen kapatıp yeniden açın, "Kurulu uygulamaları tara": önceki taranmış uygulamalar "tarandı" olarak geliyor mu? Birine dokununca yeniden taranıp rapor açılıyor mu?
 
 ## Geri bildirim
 Sonuçları kanala yazmanız yeterli (ör. "10 ✗: kurulum ekranında 'kuruluş yöneticisi' hatası"). Kanala eklenen Pulsar TV APK'si repoya girmez; yalnızca zararsız fikstür çıkarılır.

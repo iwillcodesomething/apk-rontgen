@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
@@ -81,6 +82,7 @@ fun ReportBody(
         ) {
             extra?.let { e -> item { e() } }
             item { AppHeader(report) }
+            report.installSourceNote?.let { n -> item { Text(n, style = MaterialTheme.typography.bodySmall) } }
             item { ShareRow(report, diff) }
             item { ScoreCard(report) }
             // V8: aynı uygulamanın önceki taramasına göre fark (imza değişimi en üstte).
@@ -92,21 +94,34 @@ fun ReportBody(
                 InfoCard(t("Okunamayan kısımlar", "Parts that couldn't be read"), f.extractionWarnings.joinToString("\n• ", prefix = "• ") +
                     t("\nBu kısımlar rapora dahil edilemedi; bu da bir uyarı işaretidir.", "\nThese parts couldn't be included in the report; this is a warning sign in itself."))
             }
+            // V12: zararlı yazılım belirtileri ve gizlilik notları ayrı (Ekrem: amaç zararlı mı değil mi algılamak).
+            val indicators = report.indicators
+            val notes = report.privacyNotes
             item {
                 Text(
-                    if (report.findings.isEmpty()) t("Bu sürümün kurallarıyla bulgu çıkmadı.", "No findings with this version's rules.")
-                    else t("Bulgular (${report.findings.size})", "Findings (${report.findings.size})"),
+                    if (indicators.isEmpty()) t("Zararlı yazılım belirtisi bulunmadı", "No signs of malware found")
+                    else t("Zararlı yazılım belirtileri (${indicators.size})", "Signs of malware (${indicators.size})"),
                     style = MaterialTheme.typography.titleMedium,
                     modifier = Modifier.padding(top = 8.dp),
                 )
             }
-            items(report.findings, key = { it.ruleId }) { FindingCard(it) }
+            items(indicators, key = { it.ruleId }) { FindingCard(it) }
+            if (notes.isNotEmpty()) item { PrivacyNotesCard(notes) }
             item { TrackersCard(report) }
             item { SignatureCard(report) }
             report.facts.code?.let { code -> item { CodeCard(code) } }
             item { PermissionsCard(report) }
-            if (onIsolate != null) item { IsolationCard(report, onIsolate, isolateMessage) }
-            if (showSafeCopy) item { SafeCopyEntryCard(onSafeCopy) }
+            // V12: koruma seçenekleri (yalıtılmış alan, internetsiz, temizlenmiş kopya) yalnızca şüpheli/zararlı
+            // sonuçta öne çıkar; diğerlerinde istenirse açılan tek bir düğmenin arkasında durur.
+            if (onIsolate != null || showSafeCopy) item {
+                var showProtect by rememberSaveable(report.facts.source.sha256) { mutableStateOf(report.level >= RiskLevel.HIGH) }
+                if (!showProtect) OutlinedButton(onClick = { showProtect = true }, modifier = Modifier.fillMaxWidth()) {
+                    Text(t("Koruma seçeneklerini göster (yalıtılmış alan, temiz kopya)", "Show protection options (isolated space, clean copy)"))
+                } else Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    if (onIsolate != null) IsolationCard(report, onIsolate, isolateMessage)
+                    if (showSafeCopy) SafeCopyEntryCard(onSafeCopy)
+                }
+            }
             if (onPickAnother != null) item {
                 Button(onClick = onPickAnother, modifier = Modifier.fillMaxWidth().padding(vertical = 16.dp)) {
                     Text(t("Başka bir APK incele", "Check another APK"))
@@ -142,7 +157,8 @@ private fun ScoreCard(report: Report) {
             Spacer(Modifier.width(16.dp))
             Column {
                 Text("Risk: ${report.level.label}", style = MaterialTheme.typography.titleMedium, color = color)
-                Text(t("${report.findings.size} bulgu · ${report.trackers.size} takipçi", "${report.findings.size} findings · ${report.trackers.size} trackers"), style = MaterialTheme.typography.bodySmall)
+                Text(t("${report.indicators.size} zararlı belirtisi · ${report.privacyNotes.size} gizlilik notu · ${report.trackers.size} takipçi",
+                    "${report.indicators.size} malware signs · ${report.privacyNotes.size} privacy notes · ${report.trackers.size} trackers"), style = MaterialTheme.typography.bodySmall)
                 if (report.scoreIsProvisional) Text(
                     t("Ön puan: puanlama modeli yüklenemedi.", "Provisional score: the scoring model couldn't be loaded."),
                     style = MaterialTheme.typography.bodySmall,
@@ -186,8 +202,9 @@ private fun ScoreExplanationCard(report: Report) {
                     report.combos.forEach { Text(t("+${"%.0f".format(it.points)}  Birleşim: ${it.title}", "+${"%.0f".format(it.points)}  Combination: ${it.title}"), style = MaterialTheme.typography.bodySmall) }
                     report.floorReason?.let { Text(t("Alt sınır uygulandı: $it", "Minimum score applied: $it"), style = MaterialTheme.typography.bodySmall) }
                     Text(
-                        t("Aynı türden bulgular azalan ağırlıkla toplanır ve her türün bir üst sınırı vardır; " +
-                            "toplam 0–100 arasına doygun bir eğriyle çevrilir. Model sürümü: ${report.scoreModelVersion ?: "-"}.", "Findings of the same kind are added with decreasing weight, and each kind has a cap; the total is mapped to 0–100 with a saturating curve. Model version: ${report.scoreModelVersion ?: "-"}."),
+                        t("Puanı zararlı yazılım belirtileri belirler. Gizlilik notları hepsi birlikte en fazla küçük bir pay katar; " +
+                            "tek başına bir uygulamayı Düşük'ün üstüne çıkaramaz. Kurulum kaynağı (Play veya dosya) puanı değiştirmez. " +
+                            "Model sürümü: ${report.scoreModelVersion ?: "-"}.", "The score is driven by signs of malware. Privacy notes together add only a small share and can't lift an app above Low on their own. The install source (Play or a file) doesn't change the score. Model version: ${report.scoreModelVersion ?: "-"}."),
                         style = MaterialTheme.typography.labelSmall,
                     )
                 }
@@ -216,12 +233,36 @@ private fun LimitationsCard(items: List<String>) {
 }
 
 @Composable
+private fun PrivacyNotesCard(notes: List<Finding>) {
+    var open by rememberSaveable { mutableStateOf(false) }
+    Card(Modifier.fillMaxWidth().clickable { open = !open }) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(t("Gizlilik notları (${notes.size})", "Privacy notes (${notes.size})"), style = MaterialTheme.typography.titleSmall)
+            Text(
+                t("İzinler, reklam/analiz bileşenleri, web görünümü gibi normal uygulamalarda da sık görülen özellikler. " +
+                    "Tek başına zararlı olduğunu göstermez.", "Features common in normal apps too, such as permissions, ad/analytics components and web views. On their own they don't indicate malware."),
+                style = MaterialTheme.typography.bodySmall,
+            )
+            Text(notes.joinToString(" · ") { it.title }, style = MaterialTheme.typography.bodySmall)
+            AnimatedVisibility(open) {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 4.dp)) {
+                    notes.forEach { FindingCard(it) }
+                }
+            }
+            Text(if (open) t("Gizle", "Hide") else t("Ayrıntıları göster", "Show details"), style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.primary)
+        }
+    }
+}
+
+@Composable
 private fun FindingCard(f: Finding) {
     var open by rememberSaveable(f.ruleId) { mutableStateOf(false) }
     Card(Modifier.fillMaxWidth().clickable { open = !open }) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                SeverityChip(f.severity)
+                if (f.informational) Text(t("Gizlilik notu", "Privacy note"), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.secondary)
+                else SeverityChip(f.severity)
                 Spacer(Modifier.width(8.dp))
                 Text(f.category.label, style = MaterialTheme.typography.labelMedium)
             }

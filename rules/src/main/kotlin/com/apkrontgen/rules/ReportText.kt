@@ -34,19 +34,29 @@ object ReportText {
             v.steps.forEach { add(Block.Bullet(it)) }
         }
         report.floorReason?.let { add(Block.Paragraph(t("Alt sınır: $it", "Minimum score applied: $it"))) }
+        report.installSourceNote?.let { add(Block.Paragraph(it)) }
 
         diff?.takeIf { it.hasChanges }?.let { d ->
             add(Block.Heading(t("Önceki taramaya göre", "Compared with the previous scan")))
             d.warnings.forEach { add(Block.Bullet(it)) }
         }
 
-        add(Block.Heading(t("Bulgular (${report.findings.size})", "Findings (${report.findings.size})")))
-        if (report.findings.isEmpty()) add(Block.Paragraph(t("Bu sürümün kurallarıyla bulgu çıkmadı.", "No findings with this version's rules.")))
-        report.findings.forEach { fi ->
-            add(Block.Bullet("[${fi.severity.label}] ${fi.title} (${fi.ruleId})"))
+        fun finding(fi: Finding) {
+            add(Block.Bullet((if (fi.informational) "" else "[${fi.severity.label}] ") + "${fi.title} (${fi.ruleId})"))
             add(Block.Bullet(fi.description, 1))
             add(Block.Bullet(t("Ne yapmalı: ", "What to do: ") + fi.advice, 1))
             fi.evidence.forEach { e -> add(Block.Bullet(t("Kanıt: ", "Evidence: ") + e.value + (e.detail?.let { " ($it)" } ?: ""), 2)) }
+        }
+        val ind = report.indicators
+        add(Block.Heading(t("Zararlı yazılım belirtileri (${ind.size})", "Signs of malware (${ind.size})")))
+        if (ind.isEmpty()) add(Block.Paragraph(t("Bu sürümün kurallarıyla zararlı yazılım belirtisi bulunmadı.", "No signs of malware with this version's rules.")))
+        ind.forEach { finding(it) }
+        val notes = report.privacyNotes
+        if (notes.isNotEmpty()) {
+            add(Block.Heading(t("Gizlilik notları (${notes.size})", "Privacy notes (${notes.size})")))
+            add(Block.Paragraph(t("Normal uygulamalarda da sık görülür; tek başına zararlı olduğunu göstermez ve puanı az etkiler.",
+                "Common in normal apps too; on their own they don't indicate malware and affect the score only a little.")))
+            notes.forEach { finding(it) }
         }
 
         if (report.trackers.isNotEmpty()) {

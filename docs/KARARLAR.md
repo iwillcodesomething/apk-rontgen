@@ -267,6 +267,34 @@ genel olarak doğru hale getirdik:
   (MalwareBazaar, şifreli arşiv, geçici klasör, yalnız olgu çıkarma, ikili silinir). Hesap ve şartlar Ekrem'in kararı.
 - Gizlilik politikası ve mağaza metinleri docs/play/ altında (TR/EN). Formları doldurmak ve yüklemek Ekrem'in adımı.
 
+## 2026-12-21 — V12: zararlı tespiti odaklı model 2.0 ve arka planda tarama (Ekrem'in cihaz geri bildirimi)
+- Ekrem: "amacımız paranoyak gibi her uygulamanın internetini kesmek değil, zararlı mı değil mi algılamak";
+  Amazon 93, 1000Kitap 86, 112 Acil 74 aldı. Nedenler: (1) sıradan izinler toplanarak "çok yüksek"e çıkıyordu,
+  (2) kütüphane kodu uygulama davranışı sayılıyordu (Sentry RootChecker, React Native geliştirici sunucusu adresleri,
+  Media3 dashif.org şema adresleri, IMA/Dynamite kod yükleme), (3) CALL_PHONE "arama geçmişi" sayılıyordu,
+  (4) Firebase yapılandırma adresi "uzaktan güncelleme kaynağı" sayılıyordu.
+- **Puan modeli 2.0:** puanı zararlı yazılım belirtileri belirler (erişilebilirlik, cihaz yöneticisi, bildirim okuma,
+  SMS, arama geçmişi okuma, uzaktan kurdurma, kod yükleme, paketleyici, imza sorunları, hata ayıklanabilir sürüm…).
+  Sıradan izinler, takipçiler, WebView, şifresiz bağlantı, root denetimi, komut çalıştırma vb. "gizlilik notu":
+  hepsi birlikte en fazla 10 ham puan (tek başına en fazla 17, Düşük). Önem sınırı yalnız belirtilere bakar.
+  CODE_DYNAMIC_LOADING 30 → 20 (büyük uygulamalar kendi ek DEX'lerini yükler); gizli kodla birleşimi (paketleyici,
+  gömülü paket, uzaktan kurdurma) +15.
+- **Bilinen kütüphaneler** (`rules/data/rules/kutuphaneler.json`): libraryAware kurallarda bu paketlerdeki kod
+  sayılmaz. Sınır: zararlı bir uygulama kendi sınıfına bu adları verebilir; belirti kurallarından yalnız kod yükleme
+  ve ekran kaydı libraryAware, uzaktan kurdurma ve SMS gönderme değil.
+- **Şema/şablon adresleri** (dashif.org, w3.org, xmlns, %s geliştirici sunucusu, g.co belge bağlantıları…) şifresiz
+  adres sayılmaz. Firebase yapılandırma adresi yalnız resources.arsc'deyse sayılmaz.
+- **PERM_CALL_PHONE** ayrıldı (arama başlatma, gizlilik notu); PERM_CALL_LOG yalnız arama geçmişini okuma/izleme.
+- **Kurulum kaynağı puanı değiştirmez** (Ekrem: "playden kurulması otomatikman düşürmemeli riski"). Yalnız bilgi
+  satırı ve öneri dili ("kurmayın" yerine "kaldırmanızı öneriyoruz"; mağazadan kurulana "resmi mağazadan kurun" denmez).
+- **Öneriler:** zararlı belirtisi yoksa (Düşük/Orta) "kurmayın", yalıtma, internetsiz çalıştırma ve izin reddi
+  önerilmez. Koruma seçenekleri Yüksek/Çok yüksekte açık, diğerlerinde "Koruma seçeneklerini göster" düğmesinin arkasında.
+- **Arka planda tarama:** toplu tarama süreç boyunca tek örnekte yürür; ön plan hizmeti (dataSync) ilerleme bildirimi ve
+  "Durdur" düğmesi gösterir. Yeni izinler: FOREGROUND_SERVICE, FOREGROUND_SERVICE_DATA_SYNC, POST_NOTIFICATIONS
+  (ağ izni değil). Uygulama kapanırsa, aynı kural sürümüyle ve uygulama güncellenmeden yapılan taramalar geçmişten
+  "tarandı" gelir, kalanlar taranır. Play'e dönülürse dataSync türü için beyan gerekir (şimdilik yalnız GitHub önceliği).
+- Regresyon: `fixtures/gercek/` (Ekrem'in raporlarından yeniden kurulan olgular, ikili dosya yok), RealAppFixtureTest.
+
 ## Lisans envanteri
 | Bileşen | Sürüm | Lisans | Nerede | Not |
 |---|---|---|---|---|

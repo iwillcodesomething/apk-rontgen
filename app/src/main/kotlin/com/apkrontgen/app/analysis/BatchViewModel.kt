@@ -7,13 +7,13 @@ import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.provider.DocumentsContract
-import androidx.lifecycle.AndroidViewModel
-import androidx.lifecycle.viewModelScope
 import com.apkrontgen.core.ApkAnalyzer
 import com.apkrontgen.rules.Report
 import com.apkrontgen.rules.ReportBuilder
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -34,7 +34,8 @@ sealed interface ItemSource {
 sealed interface ItemStatus {
     data object Waiting : ItemStatus
     data object Running : ItemStatus
-    data class Done(val score: Int, val levelLabel: String, val levelOrdinal: Int, val findings: Int, val trackers: Int, val changes: Int = 0) : ItemStatus
+    /** [restored]: önceki (uygulama kapanmadan önceki) taramadan geri yüklendi; raporu bellekte yok, dokununca yeniden taranır. */
+    data class Done(val score: Int, val levelLabel: String, val levelOrdinal: Int, val findings: Int, val trackers: Int, val changes: Int = 0, val restored: Boolean = false) : ItemStatus
     data class Failed(val message: String) : ItemStatus
 }
 
@@ -54,9 +55,25 @@ data class BatchState(
 
 /**
  * Klasör (SAF), çoklu dosya ve kurulu uygulama taramaları. MANAGE_EXTERNAL_STORAGE kullanılmaz.
- * Raporlar yalnızca bellekte tutulur; hiçbir şey cihaz dışına çıkmaz.
+ * Raporlar bellekte, özetleri tarama geçmişinde (cihazda) tutulur; hiçbir şey cihaz dışına çıkmaz.
+ *
+ * V12: süreç boyunca tek örnek (ekranın ömrüne bağlı değil). Tarama ekrandan veya uygulamadan çıkınca sürer;
+ * [BatchScanService] ilerleme bildirimini gösterir ve "Durdur" ile keser. Uygulama kapanırsa, kurulu uygulama
+ * listesi yeniden açıldığında değişmemiş uygulamalar geçmişten "tarandı" olarak gelir; tarama kaldığı yerden sürer.
  */
-class BatchViewModel(app: Application) : AndroidViewModel(app) {
+class BatchViewModel private constructor(private val app: Application) {
+    @Suppress("UNCHECKED_CAST") private fun <T> getApplication(): T = app as T
+    private val viewModelScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+
+    companion object {
+        @Volatile private var instance: BatchViewModel? = null
+        fun get(ctx: android.content.Context): BatchViewModel =
+            instance ?: synchronized(this) { instance ?: BatchViewModel(ctx.applicationContext as Application).also { instance = it } }
+
+        private const val KEY_FOLDER = "klasor"
+        const val APK_MIME = "application/vnd.android.package-archive"
+    }
+
     private val _state = MutableStateFlow(BatchState())
     val state: StateFlow<BatchState> = _state.asStateFlow()
 
@@ -141,9 +158,12 @@ class BatchViewModel(app: Application) : AndroidViewModel(app) {
     fun scan(ids: List<String> = emptyList()) {
         if (_state.value.running) return
         val ruleSet = RuleSets.get(getApplication())
+        val targets = _state.value.items.filter { if (ids.isEmpty()) it.status !is ItemStatus.Done else it.id in ids }
+        if (targets.isEmpty()) return
+        _state.update { it.copy(running = true) }
+        // Birden çok öğe: ön plan hizmeti tarama sürerken uygulamanın kapatılmasını önler ve ilerleme bildirimini gösterir.
+        if (targets.size > 1) BatchScanService.start(app)
         job = viewModelScope.launch {
-            _state.update { it.copy(running = true) }
-            val targets = _state.value.items.filter { if (ids.isEmpty()) it.status !is ItemStatus.Done else it.id in ids }
             for (item in targets) {
                 if (!isActive) break
                 setStatus(item.id, ItemStatus.Running)
@@ -153,7 +173,9 @@ class BatchViewModel(app: Application) : AndroidViewModel(app) {
                             is ItemSource.Installed -> ApkAnalyzer.analyze(File(src.apkPath), item.title).facts
                             is ItemSource.Document -> ApkFiles.withCopy(getApplication(), src.uri) { f -> ApkAnalyzer.analyze(f, item.title).facts }
                         }
-                        val r = ReportBuilder.build(facts, ruleSet)
+                        val ctx = (item.source as? ItemSource.Installed)?.let { com.apkrontgen.rules.ScanContext(true, installerOf(it.packageName)) }
+                            ?: com.apkrontgen.rules.ScanContext()
+                        val r = ReportBuilder.build(facts, ruleSet, ctx)
                         // V8: önceki taramaya göre fark, sonra geçmişe kayıt (yalnızca cihazda).
                         val diff = HistoryStore.diffWithPrevious(getApplication(), r)
                         HistoryStore.record(getApplication(), r, fromInstalled = item.source is ItemSource.Installed)
@@ -168,6 +190,16 @@ class BatchViewModel(app: Application) : AndroidViewModel(app) {
             _state.update { s -> s.copy(running = false, items = s.items.sortedForDisplay()) }
         }
     }
+
+    /** Kuran uygulama (yalnızca bilgi ve öneri dili için; puanı etkilemez). */
+    fun installerOf(pkg: String): String? = runCatching {
+        val pm = app.packageManager
+        if (android.os.Build.VERSION.SDK_INT >= 30) pm.getInstallSourceInfo(pkg).installingPackageName
+        else @Suppress("DEPRECATION") pm.getInstallerPackageName(pkg)
+    }.getOrNull()
+
+    /** Ekrandan çıkarken: tarama sürüyorsa listeye dokunma (arka planda devam eder); bitmişse kapat. */
+    fun leave() { if (!_state.value.running) close() }
 
     private fun List<BatchItem>.sortedForDisplay() = sortedWith(
         compareByDescending<BatchItem> { (it.status as? ItemStatus.Done)?.score ?: -1 }.thenBy { it.title.lowercase() },
@@ -237,16 +269,22 @@ class BatchViewModel(app: Application) : AndroidViewModel(app) {
                     title = label,
                     subtitle = ai.packageName + if (splits > 0) t(" · +$splits parça", " · +$splits parts") else "",
                     source = ItemSource.Installed(ai.packageName, ai.sourceDir),
+                    status = restoredStatus(ai.packageName) ?: ItemStatus.Waiting,
                 )
             }
             .sortedBy { it.title.lowercase() }
             .toList()
     }
 
+    /** Aynı kural sürümüyle ve uygulama güncellenmeden önce yapılmış tarama varsa onu "tarandı" olarak getir (kaldığı yerden sürme). */
+    private fun restoredStatus(pkg: String): ItemStatus.Done? {
+        val last = HistoryStore.scans(app, pkg).maxByOrNull { it.scannedAt } ?: return null
+        val current = RuleSets.get(app).version
+        val updated = HistoryStore.installedUpdateTime(app, pkg)
+        if (!last.fromInstalled || last.rulesVersion != current || last.installedUpdateTime == null || last.installedUpdateTime != updated) return null
+        return ItemStatus.Done(last.score, last.level.label, last.level.ordinal, last.findings.size, last.trackers.size, restored = true)
+    }
+
     private fun displayName(uri: Uri): String? = ApkFiles.displayName(getApplication(), uri)
 
-    companion object {
-        private const val KEY_FOLDER = "klasor"
-        const val APK_MIME = "application/vnd.android.package-archive"
-    }
 }
