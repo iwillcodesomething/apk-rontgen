@@ -232,7 +232,7 @@ private fun InsideProfile(modifier: Modifier) {
                         }) { Text(t("Kaldır", "Uninstall")) }
                         OutlinedButton(onClick = { expanded = if (expanded == app.packageName) null else app.packageName }) { Text(t("İzinler", "Permissions")) }
                     }
-                    SwitchRow(
+                    if (NetBlock.AVAILABLE) SwitchRow(
                         t("İnternetsiz çalıştır", "Run without internet"),
                         if (app.packageName in blockedNet) t("İnternete çıkamaz (yerel VPN trafiğini keser).", "Can't reach the internet (a local VPN cuts its traffic).") else null,
                         app.packageName in blockedNet,

@@ -14,4 +14,9 @@ for p in "${yasak[@]}"; do
     exit 1
   fi
 done
+# V11: Play sürümünde VPN hizmeti olmamalı ("İnternetsiz çalıştır" yalnızca GitHub sürümünde).
+if [ "${2:-}" = "play" ] && "$aapt2" dump xmltree --file AndroidManifest.xml "$apk" | grep -q "android.permission.BIND_VPN_SERVICE"; then
+  echo "HATA: Play sürümünde VPN hizmeti bulundu" >&2
+  exit 1
+fi
 echo "İzin kontrolü geçti (${2:-github}): yasak izin yok."

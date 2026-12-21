@@ -120,15 +120,5 @@
             android:grantUriPermissions="true">
             <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/file_paths" />
         </provider>
-            <!-- V7 "İnternetsiz çalıştır": yalıtılmış alanda seçilen uygulamaların trafiğini alıp atan yerel VPN.
-             Hiçbir paket iletilmez; APK Röntgen'in INTERNET izni yoktur. -->
-        <service
-            android:name=".isolation.BlackholeVpnService"
-            android:exported="true"
-            android:permission="android.permission.BIND_VPN_SERVICE">
-            <intent-filter>
-                <action android:name="android.net.VpnService" />
-            </intent-filter>
-        </service>
     </application>
 </manifest>

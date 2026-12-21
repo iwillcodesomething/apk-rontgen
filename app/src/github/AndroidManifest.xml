@@ -3,4 +3,17 @@
      Play sürümünde bu izin yoktur (Play politikası; bkz. docs/KARARLAR.md). -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
+    <application>
+        <!-- V7 "İnternetsiz çalıştır" (V11: yalnızca GitHub sürümü). Seçilen uygulamaların trafiğini alıp atar;
+             hiçbir paket iletilmez; APK Röntgen'in INTERNET izni yoktur. -->
+        <service
+            android:name=".isolation.BlackholeVpnService"
+            android:exported="true"
+            android:permission="android.permission.BIND_VPN_SERVICE">
+            <intent-filter>
+                <action android:name="android.net.VpnService" />
+            </intent-filter>
+        </service>
+    </application>
 </manifest>

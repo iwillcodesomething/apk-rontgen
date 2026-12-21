@@ -65,6 +65,26 @@ jobs:
           tools/izin-kontrol.sh app/build/outputs/apk/github/release/*.apk
           tools/izin-kontrol.sh app/build/outputs/apk/play/release/*.apk play
 
+      # V11: Play AAB'si yalnızca Ekrem'in yükleme anahtarı sırları tanımlıysa üretilir (docs/ANAHTARLAR.md).
+      # Sır yoksa adım atlanır; anahtar dosyası yalnızca çalıştırıcının geçici klasöründe durur.
+      - name: Play AAB (yükleme anahtarıyla)
+        env:
+          UP_B64: ${{ secrets.APK_RONTGEN_UPLOAD_KEYSTORE_B64 }}
+          APK_RONTGEN_UPLOAD_KEYSTORE_PASSWORD: ${{ secrets.APK_RONTGEN_UPLOAD_KEYSTORE_PASSWORD }}
+          APK_RONTGEN_UPLOAD_KEY_ALIAS: ${{ secrets.APK_RONTGEN_UPLOAD_KEY_ALIAS }}
+        run: |
+          if [ -z "$UP_B64" ]; then echo "Yükleme anahtarı sırrı yok: Play AAB üretilmedi."; exit 0; fi
+          echo "$UP_B64" | base64 -d > "$RUNNER_TEMP/upload.p12"
+          for i in 1 2 3; do
+            APK_RONTGEN_UPLOAD_KEYSTORE="$RUNNER_TEMP/upload.p12" APK_RONTGEN_PLAY_BUNDLE=1 \
+              ./gradlew --no-daemon bundlePlayRelease && break
+            [ "$i" = 3 ] && { rm -f "$RUNNER_TEMP/upload.p12"; exit 1; }
+            sleep 60
+          done
+          rm -f "$RUNNER_TEMP/upload.p12"
+          ver=$(grep '^apkRontgen.versionName=' gradle.properties | cut -d= -f2)
+          cp app/build/outputs/bundle/playRelease/*.aab "apk-rontgen-${ver}-play.aab"
+
       - name: APK adını hazırla
         id: apk
         run: |
@@ -78,8 +98,11 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ steps.apk.outputs.name }}
-          path: apk-rontgen-*-test.apk
+          path: |
+            apk-rontgen-*-test.apk
+            apk-rontgen-*-play.aab
           retention-days: 30
+          if-no-files-found: error
 
       - name: Test raporları
         if: failure()
@@ -118,12 +141,13 @@ jobs:
           tag="test-$VER"
           cp "$NAME" apk-rontgen.apk
           PLAY="apk-rontgen-${VER}-play-test.apk"
-          extra=""; [ -f "$PLAY" ] && extra="$PLAY"
+          AAB="apk-rontgen-${VER}-play.aab"
+          extra=""; [ -f "$PLAY" ] && extra="$PLAY"; [ -f "$AAB" ] && extra="$extra $AAB"
           # Sabit link yalnızca en yüksek sürümü göstersin.
           current=$(gh api "repos/$REPO/releases/latest" --jq .tag_name 2>/dev/null | sed 's/^test-//' || true)
           latest=true
           if [ -n "$current" ] && [ "$(printf '%s\n%s\n' "$current" "$VER" | sort -V | tail -1)" != "$VER" ]; then latest=false; fi
-          notes="Test APK'leri. apk-rontgen.apk ve ...-test.apk: GitHub sürümü (tam izolasyon). ...-play-test.apk: Play sürümü (yönlendirmeli izolasyon). Dal: $BRANCH, commit: $SHA. İmza: yalnızca test anahtarı."
+          notes="Test APK'leri. apk-rontgen.apk ve ...-test.apk: GitHub sürümü (tam izolasyon). ...-play-test.apk: Play sürümü (yönlendirmeli izolasyon). ...-play.aab (varsa): Play'e yüklenecek paket, yükleme anahtarıyla imzalı. Dal: $BRANCH, commit: $SHA. İmza: yalnızca test anahtarı."
           if gh release view "$tag" --repo "$REPO" >/dev/null 2>&1; then
             gh release upload "$tag" "$NAME" apk-rontgen.apk $extra --repo "$REPO" --clobber
             gh release edit "$tag" --repo "$REPO" --notes "$notes" --latest="$latest"

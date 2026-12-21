@@ -15,11 +15,16 @@ fun versionCodeOf(name: String): Int {
 
 // Test imzası: APK_RONTGEN_KEYSTORE ortam değişkeni (CI sırrı) varsa o; yoksa repodaki
 // herkese açık signing/test-imza.p12 (yalnızca test; bkz. signing/README.md, docs/KARARLAR.md).
-// Kalıcı yayın (Play) anahtarı bu dosyada ve repoda YOK; V10'da ayrıca ele alınır.
+// Kalıcı yayın (Play) anahtarı bu dosyada ve repoda YOK (bkz. docs/ANAHTARLAR.md).
 val envKeystore: String? = System.getenv("APK_RONTGEN_KEYSTORE")?.takeIf { it.isNotBlank() }
 val testKeystore = envKeystore?.let { file(it) } ?: rootProject.file("signing/test-imza.p12")
 fun envOr(name: String, fallback: String) =
     if (envKeystore != null) System.getenv(name)?.takeIf { it.isNotBlank() } ?: fallback else fallback
+
+// V11: Play yükleme anahtarı. Yalnızca CI'da, APK_RONTGEN_UPLOAD_KEYSTORE (GitHub sırrından geçici dosya) ve
+// APK_RONTGEN_PLAY_BUNDLE=1 birlikte verildiğinde Play AAB'si bununla imzalanır. Anahtar repoya hiç girmez.
+val uploadKeystore: String? = System.getenv("APK_RONTGEN_UPLOAD_KEYSTORE")?.takeIf { it.isNotBlank() }
+val playBundle = System.getenv("APK_RONTGEN_PLAY_BUNDLE") == "1" && uploadKeystore != null
 
 android {
     namespace = "com.apkrontgen.app"
@@ -43,6 +48,13 @@ android {
             keyAlias = envOr("APK_RONTGEN_KEY_ALIAS", "apkrontgen-test")
             keyPassword = envOr("APK_RONTGEN_KEYSTORE_PASSWORD", "apkrontgen-test")
         }
+        if (uploadKeystore != null) create("upload") {
+            storeFile = file(uploadKeystore)
+            storeType = "PKCS12"
+            storePassword = System.getenv("APK_RONTGEN_UPLOAD_KEYSTORE_PASSWORD")
+            keyAlias = System.getenv("APK_RONTGEN_UPLOAD_KEY_ALIAS")
+            keyPassword = System.getenv("APK_RONTGEN_UPLOAD_KEYSTORE_PASSWORD")
+        }
     }
 
     // Dağıtım çeşitleri (Ekrem'in kararı, 2026-12-20; bkz. docs/KARARLAR.md):
@@ -62,9 +74,12 @@ android {
 
     buildTypes {
         release {
-            // V10'a kadar küçültme kapalı (hata ayıklaması kolay olsun diye).
-            isMinifyEnabled = false
-            signingConfig = signingConfigs.getByName("test")
+            // V11: R8 küçültme açık. Kendi kodumuz ve yansıma kullanabilen kütüphaneler korunur
+            // (app/proguard-rules.pro); yalnızca kullanılmayan AndroidX/Compose/Kotlin kodu atılır.
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            signingConfig = signingConfigs.getByName(if (playBundle) "upload" else "test")
         }
     }
 

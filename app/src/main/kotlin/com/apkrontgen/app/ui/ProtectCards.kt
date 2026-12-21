@@ -20,6 +20,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.apkrontgen.app.isolation.NetBlock
 import com.apkrontgen.app.isolation.PermissionPolicy
 import com.apkrontgen.rules.Report
 import com.apkrontgen.rules.RiskLevel
@@ -35,7 +36,7 @@ fun IsolationCard(report: Report, onIsolate: (List<String>, Boolean) -> Unit, me
     val notBlockable = remember(report) { PermissionPolicy.notBlockable(report) }
     val checked = remember(report) { mutableStateMapOf<String, Boolean>().apply { suggestions.keys.forEach { put(it, true) } } }
     // Yüksek ve çok yüksek riskte internetsiz çalıştırma varsayılan olarak önerilir.
-    var noInternet by remember(report) { mutableStateOf(report.level == RiskLevel.HIGH || report.level == RiskLevel.VERY_HIGH) }
+    var noInternet by remember(report) { mutableStateOf(NetBlock.AVAILABLE && (report.level == RiskLevel.HIGH || report.level == RiskLevel.VERY_HIGH)) }
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(t("Yalıtılmış alanda dene", "Try it in the isolated space"), style = MaterialTheme.typography.titleSmall)
@@ -59,7 +60,7 @@ fun IsolationCard(report: Report, onIsolate: (List<String>, Boolean) -> Unit, me
                     style = MaterialTheme.typography.bodySmall,
                 )
             }
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            if (NetBlock.AVAILABLE) Row(verticalAlignment = Alignment.CenterVertically) {
                 Checkbox(checked = noInternet, onCheckedChange = { noInternet = it })
                 Column {
                     Text(t("İnternetsiz çalıştır", "Run without internet"), style = MaterialTheme.typography.bodyMedium)

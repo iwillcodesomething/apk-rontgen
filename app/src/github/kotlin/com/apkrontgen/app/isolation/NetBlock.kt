@@ -14,8 +14,11 @@ import com.apkrontgen.core.i18n.t
  * uygulamaların trafiğini ona yönlendirir. VPN hiçbir paketi iletmez; okur ve atar. Böylece seçilen
  * uygulama internete hiç çıkamaz (DNS dahil). APK Röntgen'in INTERNET izni yoktur ve gerekmez:
  * hiçbir soket açılmaz, hiçbir veri cihazdan çıkmaz.
+ *
+ * V11: yalnızca GitHub sürümünde. Play sürümünde VpnService yoktur (Play'in VPN politikası; bkz. KARARLAR.md).
  */
 object NetBlock {
+    const val AVAILABLE = true
     private const val PREFS = "internetsiz"
     private const val KEY = "paketler"
 
