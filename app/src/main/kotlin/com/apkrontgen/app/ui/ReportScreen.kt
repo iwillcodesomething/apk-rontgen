@@ -52,11 +52,14 @@ fun ReportScreen(
     onSafeCopy: (() -> Unit)? = null,
     showSafeCopy: Boolean = false,
     diff: com.apkrontgen.rules.VersionDiff? = null,
+    /** V13: ana telefonda koruma (yalnızca GitHub sürümü). */
+    onGuard: (() -> Unit)? = null,
+    guardMessage: String? = null,
 ) {
     Scaffold(topBar = { BackTopBar(t("İnceleme raporu", "Check report"), onBack) }) { pad ->
         // Tablet ve yatay ekranda rapor okunaklı genişlikte ortalanır.
         Box(Modifier.padding(pad).fillMaxSize(), contentAlignment = Alignment.TopCenter) {
-            ReportBody(report, Modifier.widthIn(max = 860.dp), onPickAnother, onIsolate, isolateMessage, onSafeCopy, showSafeCopy, diff = diff)
+            ReportBody(report, Modifier.widthIn(max = 860.dp), onPickAnother, onIsolate, isolateMessage, onSafeCopy, showSafeCopy, diff = diff, onGuard = onGuard, guardMessage = guardMessage)
         }
     }
 }
@@ -73,6 +76,8 @@ fun ReportBody(
     showSafeCopy: Boolean = false,
     extra: (@Composable () -> Unit)? = null,
     diff: com.apkrontgen.rules.VersionDiff? = null,
+    onGuard: (() -> Unit)? = null,
+    guardMessage: String? = null,
 ) {
     val f = report.facts
     run {
@@ -113,13 +118,20 @@ fun ReportBody(
             item { PermissionsCard(report) }
             // V12: koruma seçenekleri (yalıtılmış alan, internetsiz, temizlenmiş kopya) yalnızca şüpheli/zararlı
             // sonuçta öne çıkar; diğerlerinde istenirse açılan tek bir düğmenin arkasında durur.
-            if (onIsolate != null || showSafeCopy) item {
+            if (onIsolate != null || showSafeCopy || onGuard != null) item {
                 var showProtect by rememberSaveable(report.facts.source.sha256) { mutableStateOf(report.level >= RiskLevel.HIGH) }
+                var showProfile by rememberSaveable(report.facts.source.sha256) { mutableStateOf(onGuard == null) }
                 if (!showProtect) OutlinedButton(onClick = { showProtect = true }, modifier = Modifier.fillMaxWidth()) {
-                    Text(t("Koruma seçeneklerini göster (yalıtılmış alan, temiz kopya)", "Show protection options (isolated space, clean copy)"))
+                    Text(t("Koruma seçeneklerini göster", "Show protection options"))
                 } else Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    if (onIsolate != null) IsolationCard(report, onIsolate, isolateMessage)
+                    // V13: önerilen yol ana telefonda koruma (ikinci profil yok). İş profili isteğe bağlı.
+                    if (onGuard != null) GuardCard(report, onGuard, guardMessage)
                     if (showSafeCopy) SafeCopyEntryCard(onSafeCopy)
+                    if (onIsolate != null) {
+                        if (!showProfile) OutlinedButton(onClick = { showProfile = true }, modifier = Modifier.fillMaxWidth()) {
+                            Text(t("İş profiline kur (isteğe bağlı)", "Install in a work profile (optional)"))
+                        } else IsolationCard(report, onIsolate, isolateMessage)
+                    }
                 }
             }
             if (onPickAnother != null) item {
@@ -228,6 +240,27 @@ private fun LimitationsCard(items: List<String>) {
             }
             Text(if (open) t("Daha az göster", "Show less") else t("Sınırları göster", "Show limits"), style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 6.dp))
+        }
+    }
+}
+
+@Composable
+private fun GuardCard(report: Report, onGuard: () -> Unit, message: String?) {
+    val installed = report.context.installed
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(t("Ana telefonda koru", "Protect on the main phone"), style = MaterialTheme.typography.titleSmall)
+            Text(
+                if (installed) t("İkinci profil gerekmez: bu uygulamanın internetini, izinlerini ve arka planda çalışmasını APK Röntgen'den kapatın. Hepsi geri alınabilir.",
+                    "No second profile needed: turn off this app's internet, permissions and background running from APK Röntgen. Everything can be undone.")
+                else t("Uygulamayı ana telefona kurar ve ilk açılıştan önce internetini, izinlerini ve arka planda çalışmasını kapatır. Hepsi geri alınabilir.",
+                    "Installs the app on the main phone and turns off its internet, permissions and background running before first launch. Everything can be undone."),
+                style = MaterialTheme.typography.bodySmall,
+            )
+            Button(onClick = onGuard, modifier = Modifier.fillMaxWidth()) {
+                Text(if (installed) t("Bu uygulamayı koru", "Protect this app") else t("Kur ve koru", "Install and protect"))
+            }
+            message?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
         }
     }
 }

@@ -58,6 +58,13 @@
       "license": "MIT",
       "url": "https://checkerframework.org/",
       "note": "Yalnızca GitHub sürümünde (temizlenmiş kopya). Yalnızca derleme ek açıklamaları."
+    },
+    {
+      "name": "Shizuku API",
+      "artifact": "dev.rikka.shizuku:api, dev.rikka.shizuku:provider (aidl, shared)",
+      "license": "MIT",
+      "url": "https://github.com/RikkaApps/Shizuku-API",
+      "note": "Yalnızca GitHub sürümünde (ana telefonda koruma). Shizuku uygulamasıyla bağlantı; ağ erişimi yok."
     }
   ]
 }

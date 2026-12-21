@@ -1,11 +1,11 @@
-# Galaxy S25+ ve Tab S10+ deneme listesi (V12 / 1.1.0)
+# Galaxy S25+ ve Tab S10+ deneme listesi (V13 / 1.2.0)
 
 Bu liste, bu ortamda emülatör olmadığı için telefonda yapılacak denemeler içindir. Her adımın yanına ✓ / ✗ ve kısa not yazmanız yeterli.
 Sorun çıkan adımda ekran görüntüsü çok yardımcı olur.
 
 **Hangi APK?**
 - GitHub sürümü (tam izolasyon): https://github.com/iwillcodesomething/apk-rontgen/releases/latest/download/apk-rontgen.apk
-- Play sürümü (yönlendirmeli izolasyon): aynı sürümün sayfasındaki `apk-rontgen-1.1.0-play-test.apk`
+- Play sürümü (yönlendirmeli izolasyon): aynı sürümün sayfasındaki `apk-rontgen-1.2.0-play-test.apk`
 - İkisi aynı paket adını kullanır; birini denedikten sonra diğerine geçerken önce kaldırın.
 
 **Ön not:** Telefonda zaten bir iş profili (şirket hesabı, Shelter, Island vb.) varsa ikinci bir iş profili kurulamaz. Güvenli Klasör iş profili sayılmaz.
@@ -104,6 +104,24 @@ Sorun çıkan adımda ekran görüntüsü çok yardımcı olur.
 59. Amazon, 1000Kitap ve 112 Acil yeniden: puanlar Düşük–Orta mı? Raporda "Zararlı yazılım belirtileri" ve ayrı "Gizlilik notları" bölümleri var mı? En üstte "Kurulum kaynağı: Google Play Store. Bu bilgi puanı etkilemez." satırı görünüyor mu?
 60. Bu üç uygulamada "kurmayın", "yalıtılmış alana kurun" veya "internetsiz çalıştır" önerisi çıkmamalı; koruma seçenekleri yalnızca "Koruma seçeneklerini göster" düğmesiyle açılmalı.
 61. Uygulamayı tamamen kapatıp yeniden açın, "Kurulu uygulamaları tara": önceki taranmış uygulamalar "tarandı" olarak geliyor mu? Birine dokununca yeniden taranıp rapor açılıyor mu?
+
+## O. V13 (1.2.0): ana telefonda koruma, ikinci profil yok (10 dakika, bir kez)
+Shizuku kurulumu (bir kez):
+1. Play Store'dan "Shizuku" uygulamasını kurun (APK Röntgen > Ana telefonda koruma ekranındaki düğme de açar).
+2. Ayarlar > Telefon hakkında > Yazılım bilgileri > "Yapım numarası"na 7 kez dokunun (Geliştirici seçenekleri açılır).
+3. Ayarlar > Geliştirici seçenekleri > "Kablosuz hata ayıklama"yı açın (Wi-Fi'ye bağlı olmalısınız).
+4. Shizuku'yu açın > "Kablosuz hata ayıklama ile başlat" > "Eşleştirme" > bildirimi açık tutup Geliştirici seçenekleri > Kablosuz hata ayıklama > "Eşleştirme koduyla cihaz eşleştir"e dokunun, çıkan kodu Shizuku bildirimine yazın. Sonra Shizuku'da "Başlat".
+5. APK Röntgen > "Ana telefonda koruma" > "APK Röntgen'e Shizuku izni ver" > İzin ver.
+Telefon yeniden başlayınca yalnızca 3 ve 4'ün "Başlat" kısmını tekrarlayın.
+
+62. "Ana telefonda koruma" ekranında Shizuku "hazır" görünüyor mu?
+63. "Kurulu bir uygulamayı koru" ile önemsiz bir uygulama seçin (ör. bir oyun). "İnternet kapalı" açıkken uygulama internete çıkamıyor mu (Wi-Fi ve mobil veride)?
+64. "İzinler kapalı" sonrası Ayarlar > Uygulamalar > o uygulama > İzinler: kamera, konum vb. "İzin verilmedi" mi? Uygulama izin isteyince Android yeniden sormadan reddediyor mu?
+65. "Askıda" açınca uygulama simgesi gri mi, açılmıyor mu? APK Röntgen'deki "Aç" onu açıyor mu?
+66. "Korumayı kaldır" sonrası her şey eski hâline dönüyor mu?
+67. Bir APK dosyası seçip raporda "Kur ve koru": kurulum onayından sonra uygulama ilk açılışta internetsiz ve izinsiz mi?
+68. Telefonu yeniden başlatın, Shizuku'yu başlatın, APK Röntgen'i açın: korunan uygulamanın interneti yine kapalı mı?
+69. Shizuku kapalıyken "İnternet kapalı": Android VPN onayı soruyor mu, onaydan sonra internet kesiliyor mu?
 
 ## Geri bildirim
 Sonuçları kanala yazmanız yeterli (ör. "10 ✗: kurulum ekranında 'kuruluş yöneticisi' hatası"). Kanala eklenen Pulsar TV APK'si repoya girmez; yalnızca zararsız fikstür çıkarılır.

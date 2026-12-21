@@ -60,6 +60,12 @@ class InstallResultReceiver : BroadcastReceiver() {
                 confirm?.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)?.let { runCatching { context.startActivity(it) } }
             }
             PackageInstaller.STATUS_SUCCESS -> {
+                if (!Isolation.isInsideIsolatedProfile(context)) {
+                    // V13: "Kur ve koru" (ana profil): koruma ilk açılıştan önce uygulanır.
+                    com.apkrontgen.app.flavor.Flavor.afterInstall(context)
+                    Toast.makeText(context, t("$title kuruldu; koruma uygulanıyor. APK Röntgen > Ana telefonda koruma.", "$title was installed; protection is being applied. APK Röntgen > Protection on the main phone."), Toast.LENGTH_LONG).show()
+                    return
+                }
                 val denied = PermissionPolicy.applyAll(context)
                 NetBlock.refresh(context)
                 restoreInstallBlock(context)

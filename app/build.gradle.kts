@@ -96,6 +96,8 @@ android {
     buildFeatures {
         compose = true
         buildConfig = true
+        // V13: Shizuku kullanıcı hizmeti (yalnızca GitHub sürümü, src/github/aidl).
+        aidl = true
     }
 
     packaging {
@@ -115,6 +117,9 @@ dependencies {
     implementation(project(":rules"))
     // Temizlenmiş kopya (V7 Katman 2) yalnızca GitHub sürümünde: Play sürümü bu kodu hiç içermez.
     "githubImplementation"(project(":cleaner"))
+    // V13: ikinci profil olmadan ana telefonda koruma (Shizuku, MIT). Yalnızca GitHub sürümü.
+    "githubImplementation"(libs.shizuku.api)
+    "githubImplementation"(libs.shizuku.provider)
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)

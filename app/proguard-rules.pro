@@ -20,3 +20,8 @@
 -dontwarn org.checkerframework.**
 
 # kotlinx.serialization: kütüphane kendi kurallarını getirir; @Serializable sınıflarımız yukarıda korunuyor.
+
+# V13: Shizuku API (kullanıcı hizmeti Shizuku tarafından yansımayla oluşturulur; KabukServisi yukarıda korunuyor).
+-keep class rikka.shizuku.** { *; }
+-keep class moe.shizuku.** { *; }
+-dontwarn rikka.shizuku.**

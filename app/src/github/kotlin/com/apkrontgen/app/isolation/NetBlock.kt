@@ -42,7 +42,8 @@ object NetBlock {
     }
 
     fun refresh(ctx: Context): Intent? {
-        if (!Isolation.isInsideIsolatedProfile(ctx)) return null
+        // V13: ana profilde de çalışır (Shizuku yokken "ana telefonda koruma"nın internet katmanı).
+        // Ana profilde profil sahibi olmadığımız için "her zaman açık" ayarlanamaz; Android bir kez VPN onayı ister.
         val installed = blockedPackages(ctx).filter { isInstalled(ctx, it) }
         val dpm = ctx.getSystemService(DevicePolicyManager::class.java)
         val admin = Isolation.adminComponent(ctx)

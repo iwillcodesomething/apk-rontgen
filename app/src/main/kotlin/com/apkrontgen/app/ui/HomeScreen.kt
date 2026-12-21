@@ -47,6 +47,8 @@ fun HomeScreen(
     /** V12: arka planda süren toplu tarama (tarandı, toplam). */
     batchProgress: Pair<Int, Int>? = null,
     onOpenBatch: () -> Unit = {},
+    /** V13: ana telefonda koruma (yalnızca GitHub sürümü). */
+    onGuard: (() -> Unit)? = null,
 ) {
     val running = state as? AnalysisState.Running
     Scaffold(topBar = { TopAppBar(title = { Text("APK Röntgen") }) }) { pad ->
@@ -101,9 +103,14 @@ fun HomeScreen(
             OutlinedButton(onClick = onHistory, modifier = Modifier.fillMaxWidth()) {
                 Text(if (updated > 0) t("Tarama geçmişi ($updated güncelleme)", "Scan history ($updated updates)") else t("Tarama geçmişi ve sürüm farkları", "Scan history and version changes"))
             }
-            Text(t("Yalıtım", "Isolation"), style = MaterialTheme.typography.titleSmall)
+            Text(t("Koruma", "Protection"), style = MaterialTheme.typography.titleSmall)
+            onGuard?.let { g ->
+                Button(onClick = g, modifier = Modifier.fillMaxWidth()) {
+                    Text(t("Ana telefonda koruma (ikinci profil yok)", "Protection on the main phone (no second profile)"))
+                }
+            }
             OutlinedButton(onClick = onIsolation, modifier = Modifier.fillMaxWidth()) {
-                Text(t("APK Röntgen alanı (yalıtılmış alan)", "APK Röntgen space (isolated space)"))
+                Text(if (onGuard != null) t("İş profili alanı (isteğe bağlı)", "Work profile space (optional)") else t("APK Röntgen alanı (yalıtılmış alan)", "APK Röntgen space (isolated space)"))
             }
             Text(
                 t("İpucu: Dosya yöneticisinde veya tarayıcıda bir APK'ye uzun basıp Paylaş > \"APK Röntgen ile incele\" diyebilirsiniz.", "Tip: In a file manager or browser, long-press an APK and choose Share > \"Check with APK Röntgen\"."),

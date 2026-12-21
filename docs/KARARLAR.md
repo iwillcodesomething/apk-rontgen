@@ -295,6 +295,26 @@ genel olarak doğru hale getirdik:
   "tarandı" gelir, kalanlar taranır. Play'e dönülürse dataSync türü için beyan gerekir (şimdilik yalnız GitHub önceliği).
 - Regresyon: `fixtures/gercek/` (Ekrem'in raporlarından yeniden kurulan olgular, ikili dosya yok), RealAppFixtureTest.
 
+## 2026-12-21 — V13: ikinci profil olmadan ana telefonda koruma (Ekrem: "iş profili verimsiz", "EN İYİ yol buysa uygula")
+Karşılaştırma (S25+ / Tab S10+, One UI 7–8, root yok):
+| Yol | Gerçek koruma | Zahmet | Sonuç |
+|---|---|---|---|
+| **Shizuku (kablosuz hata ayıklama, kabuk yetkisi)** | İnternet (Android güvenlik duvarı), izin geri alma + AppOps, arka plan, askıya alma | Shizuku kurulumu bir kez; telefon yeniden başlayınca "Başlat" | **Seçildi** |
+| Dhizuku / profil olmadan cihaz sahibi | En güçlü (politikalar) | Telefonda hesap olmamalı → fiilen sıfırlama | Reddedildi (sıfırlama) |
+| Android 15 Özel Alan | İkinci profil kadar | One UI'da yok (Samsung Güvenli Klasör sunuyor); yine ikinci profil | Reddedildi |
+| Knox SDK | Güçlü | Kurumsal lisans/MDM | Reddedildi |
+| Sanal motor / erişilebilirlik | Zayıf, güvensiz | — | Daha önce reddedildi |
+| Yalnız yerel VPN (Shizuku yoksa) | Yalnız internet | VPN onayı bir kez; kişisel VPN ile çakışır | Yedek katman |
+- Katmanlar (Koruma.kt): internet `cmd connectivity set-chain3-enabled` + `set-package-networking-enabled false`
+  (Android yeniden başlatmada siler; APK Röntgen açılınca Shizuku hazırsa yeniden uygulanır); izinler `pm revoke` +
+  `pm set-permission-flags user-fixed` + AppOps `ignore` (kamera, mikrofon, konum, rehber, SMS, arama kaydı, pano,
+  üstte pencere, uygulama kurdurma, kullanım erişimi); arka plan RUN_IN_BACKGROUND/RUN_ANY_IN_BACKGROUND `ignore` +
+  bekleme grubu `restricted` + durdurma; askıya alma `pm suspend`. Hepsi geri alınabilir ("Korumayı kaldır").
+- "Kur ve koru": dosyadan gelen APK ana profile kurulur, koruma ilk açılıştan önce uygulanır.
+- Kabuk hizmeti yalnızca pm/appops/cmd/am komutlarını çalıştırır ve yalnızca APK Röntgen'in oluşturduğu komutları alır.
+- İş profili kaldırılmadı; isteğe bağlı. Yalnız GitHub sürümü; Play sürümünde Shizuku yok.
+- Sınır: Shizuku kapalıyken (yeniden başlatmadan sonra) internet kuralı silinir; izin, arka plan ve askı ayarları kalıcıdır.
+
 ## Lisans envanteri
 | Bileşen | Sürüm | Lisans | Nerede | Not |
 |---|---|---|---|---|
@@ -308,3 +328,4 @@ genel olarak doğru hale getirdik:
 | Guava + failureaccess | 31.1-android / 1.0.1 | Apache-2.0 | cleaner (GitHub) | dexlib2 bağımlılığı |
 | jsr305, error_prone_annotations, j2objc-annotations | 3.0.2 / 2.11.0 / 1.3 | Apache-2.0 | cleaner (GitHub) | yalnızca ek açıklamalar |
 | checker-qual | 3.12.0 | MIT | cleaner (GitHub) | yalnızca ek açıklamalar |
+| Shizuku API (api, provider, aidl, shared) | 13.1.5 | MIT | app (yalnızca GitHub) | V13: ana telefonda koruma; Shizuku uygulamasıyla bağlantı |
