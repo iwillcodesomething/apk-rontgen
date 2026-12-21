@@ -32,7 +32,7 @@ jobs:
 
       # V11: Compose/Material 3 güncel sürümleri compileSdk 37.2 istiyor.
       - name: Android SDK 37.2
-        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.2" "build-tools;37.0.0" > /dev/null
+        run: (yes || true) | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.2" "build-tools;37.0.0" > /dev/null
 
       # Test imzası: APK_RONTGEN_KEYSTORE_B64 sırrı tanımlıysa o kullanılır, yoksa repodaki
       # signing/test-imza.p12 (herkese açık, yalnızca test). Bkz. docs/KARARLAR.md.
