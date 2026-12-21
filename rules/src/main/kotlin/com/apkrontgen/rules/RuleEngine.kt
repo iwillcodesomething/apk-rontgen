@@ -10,6 +10,7 @@ class RuleEngine(
     private val rules: List<Rule>,
     private val domainLists: Map<String, DomainListFile> = emptyMap(),
     private val trackerList: TrackerListFile? = null,
+    private val libraryPrefixes: List<String> = emptyList(),
 ) {
     private val trackerDetector = TrackerDetector(trackerList)
 
@@ -17,7 +18,7 @@ class RuleEngine(
 
 
     fun evaluate(facts: ApkFacts, trackers: List<DetectedTracker> = detectTrackers(facts)): List<Finding> = rules.mapNotNull { rule ->
-        val evidence = evidenceFor(rule.condition, facts, trackers).distinct()
+        val evidence = evidenceFor(rule.condition, facts, trackers, if (rule.libraryAware) libraryPrefixes else emptyList()).distinct()
         if (evidence.isEmpty()) null else Finding(
             ruleId = rule.id,
             title = rule.localTitle,
@@ -30,7 +31,11 @@ class RuleEngine(
         )
     }.sortedWith(compareByDescending<Finding> { it.weight }.thenBy { it.ruleId })
 
-    private fun evidenceFor(cond: Condition, f: ApkFacts, trackers: List<DetectedTracker>): List<Evidence> = when (val c = cond) {
+    /** Kaynak sınıf bilinen bir kütüphaneye (veya [extra] öneklerine) mi ait. */
+    private fun isLib(src: String, libs: List<String>, extra: List<String> = emptyList()) =
+        libs.any { src.startsWith(it) } || extra.any { src == it || src.startsWith(it) }
+
+    private fun evidenceFor(cond: Condition, f: ApkFacts, trackers: List<DetectedTracker>, libs: List<String> = emptyList()): List<Evidence> = when (val c = cond) {
         is Condition.PermissionAny -> {
             val requested = f.manifest.usesPermissions.associateBy { it.name }
             c.permissions.mapNotNull { p ->
@@ -92,7 +97,7 @@ class RuleEngine(
 
         is Condition.ApiAny -> f.code?.apiCalls.orEmpty().mapNotNull { call ->
             if (c.apis.none { pat -> matchesPattern(call.value, pat) }) return@mapNotNull null
-            val src = call.sources.filter { s -> c.excludeSources.none { s.startsWith(it) } }
+            val src = call.sources.filter { s -> !isLib(s, libs, c.excludeSources) }
             // Kaynakların hepsi dışlanan kütüphanelerdense say(ma); kaynak listesi kesilmişse (5'ten fazla) temkinli davran.
             if (src.isEmpty() && call.sourceCount <= call.sources.size) null
             else Evidence(EvidenceType.API, call.value, t("çağıran: ", "called by: ") + src.ifEmpty { call.sources }.joinToString())
@@ -102,7 +107,11 @@ class RuleEngine(
             val re = c.regex?.let { Regex(it) }
             f.code?.notableStrings.orEmpty()
                 .filter { it.value in c.values || (re != null && re.containsMatchIn(it.value)) }
-                .map { Evidence(EvidenceType.STRING, it.value, t("kullanan: ", "used by: ") + it.sources.joinToString()) }
+                .mapNotNull { ref ->
+                    val src = ref.sources.filter { s -> !isLib(s, libs) }
+                    if (src.isEmpty() && ref.sources.isNotEmpty() && ref.sourceCount <= ref.sources.size) null
+                    else Evidence(EvidenceType.STRING, ref.value, t("kullanan: ", "used by: ") + src.ifEmpty { ref.sources }.joinToString())
+                }
         }
 
         is Condition.StringWithApi -> {
@@ -115,7 +124,7 @@ class RuleEngine(
                 code.notableStrings
                     .filter { it.value in c.values || (re != null && re.containsMatchIn(it.value)) }
                     .flatMap { str ->
-                        str.sources.mapNotNull { src ->
+                        str.sources.filter { s -> !isLib(s, libs) }.mapNotNull { src ->
                             apiByClass[src]?.let { apis -> Evidence(EvidenceType.STRING, str.value, t("$src içinde, birlikte: ${apis.distinct().joinToString()}", "in $src, together with: ${apis.distinct().joinToString()}")) }
                         }
                     }
@@ -127,6 +136,11 @@ class RuleEngine(
             val ex = c.excludeRegex?.let { Regex(it) }
             f.code?.urls.orEmpty()
                 .filter { re.containsMatchIn(it.value) && (ex == null || !ex.containsMatchIn(it.value)) }
+                .mapNotNull { ref ->
+                    // V12: kütüphane sınıflarında veya yok sayılan yerlerde (ör. resources.arsc) geçen adres sayılmaz.
+                    val src = ref.sources.filter { s -> !isLib(s, libs, c.ignoreSources) }
+                    if (src.isEmpty() && ref.sources.isNotEmpty() && ref.sourceCount <= ref.sources.size) null else ref.copy(sources = src.ifEmpty { ref.sources })
+                }
                 .take(c.max)
                 .map { Evidence(EvidenceType.URL, it.value, t("geçtiği yer: ", "found in: ") + it.sources.joinToString()) }
         }
@@ -148,9 +162,9 @@ class RuleEngine(
 
         is Condition.NativeLibs -> {
             val re = c.regex?.let { Regex(it) }
-            val libs = f.archive.nativeLibraries.filter { re == null || re.containsMatchIn(it) }
-            if (re == null) libs.map { it.substringAfterLast('/') }.distinct().take(10).map { Evidence(EvidenceType.STRING, it, t("yerel kütüphane", "native library")) }
-            else libs.take(10).map { Evidence(EvidenceType.STRING, it, t("bilinen paketleyici/koruyucu kütüphanesi", "known packer/protector library")) }
+            val nat = f.archive.nativeLibraries.filter { re == null || re.containsMatchIn(it) }
+            if (re == null) nat.map { it.substringAfterLast('/') }.distinct().take(10).map { Evidence(EvidenceType.STRING, it, t("yerel kütüphane", "native library")) }
+            else nat.take(10).map { Evidence(EvidenceType.STRING, it, t("bilinen paketleyici/koruyucu kütüphanesi", "known packer/protector library")) }
         }
 
         is Condition.PackageAny -> f.code?.packages.orEmpty().keys
@@ -168,11 +182,11 @@ class RuleEngine(
         }
 
         is Condition.AllOf -> {
-            val parts = c.conditions.map { evidenceFor(it, f, trackers) }
+            val parts = c.conditions.map { evidenceFor(it, f, trackers, libs) }
             if (parts.any { it.isEmpty() }) emptyList() else parts.flatten()
         }
 
-        is Condition.AnyOf -> c.conditions.flatMap { evidenceFor(it, f, trackers) }
+        is Condition.AnyOf -> c.conditions.flatMap { evidenceFor(it, f, trackers, libs) }
 
         is Condition.PermissionNone -> {
             val declared = f.manifest.usesPermissions.map { it.name }.toSet()

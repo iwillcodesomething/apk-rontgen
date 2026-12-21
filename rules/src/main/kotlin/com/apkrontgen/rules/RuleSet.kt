@@ -15,6 +15,14 @@ data class DomainListFile(
 @Serializable
 data class DomainEntry(val domain: String, val note: String? = null)
 
+/**
+ * V12: bilinen kütüphane paketleri. Bu öneklerle başlayan sınıflardaki kod (ör. Sentry'nin root denetimi,
+ * React Native'in geliştirici sunucusu adresleri) libraryAware kurallarda uygulamanın davranışı sayılmaz.
+ * Sınır: bir zararlı kendi sınıfına bu adları verebilir (KARARLAR.md).
+ */
+@Serializable
+data class LibraryListFile(val schemaVersion: Int, val prefixes: List<String>)
+
 /** index.json'daki tüm kural dosyalarını ve alan adı listelerini yükler. */
 class RuleSet(
     val version: String,
@@ -22,8 +30,9 @@ class RuleSet(
     val domainLists: Map<String, DomainListFile> = emptyMap(),
     val trackerList: TrackerListFile? = null,
     val scoreModel: ScoreModel? = null,
+    val libraryPrefixes: List<String> = emptyList(),
 ) {
-    val engine: RuleEngine by lazy { RuleEngine(rules, domainLists, trackerList) }
+    val engine: RuleEngine by lazy { RuleEngine(rules, domainLists, trackerList, libraryPrefixes) }
 
     companion object {
         fun load(source: RuleSource): RuleSet {
@@ -39,7 +48,8 @@ class RuleSet(
             }
             val trackers = index.trackers?.let { RuleJson.json.decodeFromString(TrackerListFile.serializer(), source.open(it)) }
             val model = index.scoreModel?.let { ScoreModel(RuleJson.json.decodeFromString(ScoreModelFile.serializer(), source.open(it))) }
-            return RuleSet(index.rulesVersion, rules, lists, trackers, model)
+            val libs = index.libraries?.let { RuleJson.json.decodeFromString(LibraryListFile.serializer(), source.open(it)).prefixes }.orEmpty()
+            return RuleSet(index.rulesVersion, rules, lists, trackers, model, libs)
         }
     }
 }

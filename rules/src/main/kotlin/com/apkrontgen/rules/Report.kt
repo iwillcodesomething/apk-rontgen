@@ -9,6 +9,32 @@ enum class RiskLevel(private val tr: String, private val en: String) {
     val label: String get() = t(tr, en)
 }
 
+/**
+ * V12: Raporun bağlamı. Kurulum kaynağı yalnızca bilgi satırı ve öneri dili için kullanılır;
+ * puanı hiçbir zaman değiştirmez (Ekrem: "playden kurulması otomatikman düşürmemeli riski").
+ */
+data class ScanContext(
+    /** Telefonda kurulu bir uygulama mı (true) yoksa kurulmamış bir APK dosyası mı. */
+    val installed: Boolean = false,
+    /** Kuran uygulamanın paket adı (ör. com.android.vending), bilinmiyorsa null. */
+    val installerPackage: String? = null,
+) {
+    val installerLabel: String?
+        get() = when (installerPackage) {
+            null -> null
+            "com.android.vending" -> "Google Play Store"
+            "com.sec.android.app.samsungapps" -> "Galaxy Store"
+            "com.huawei.appmarket" -> "Huawei AppGallery"
+            "org.fdroid.fdroid" -> "F-Droid"
+            "com.amazon.venezia" -> "Amazon Appstore"
+            "com.google.android.packageinstaller", "com.android.packageinstaller", "com.samsung.android.packageinstaller" ->
+                t("dosyadan kurulum (paket yükleyici)", "installed from a file (package installer)")
+            else -> installerPackage
+        }
+    val fromStore: Boolean
+        get() = installerPackage in setOf("com.android.vending", "com.sec.android.app.samsungapps", "com.huawei.appmarket", "org.fdroid.fdroid", "com.amazon.venezia")
+}
+
 /** "Ne yapmalısın" bölümü: seviyeye ve kritik bulgulara göre somut adımlar. */
 data class Verdict(
     val headline: String,
@@ -35,7 +61,16 @@ data class Report(
     val floorReason: String? = null,
     val verdict: Verdict? = null,
     val scoreModelVersion: String? = null,
-)
+    val context: ScanContext = ScanContext(),
+) {
+    /** Zararlı yazılım belirtileri (puanı belirleyen bulgular). */
+    val indicators: List<Finding> get() = findings.filter { !it.informational }
+    /** Gizlilik notları: sıradan izinler, takipçiler, WebView, şifresiz bağlantı… */
+    val privacyNotes: List<Finding> get() = findings.filter { it.informational }
+    /** Kurulum kaynağı bilgi satırı (puanı etkilemez). */
+    val installSourceNote: String?
+        get() = context.installerLabel?.let { t("Kurulum kaynağı: $it. Bu bilgi puanı etkilemez.", "Install source: $it. This doesn't affect the score.") }
+}
 
 object ReportBuilder {
     /** Statik analizin sınırları: her raporda gösterilir (değişmez kural 3). */
@@ -53,13 +88,15 @@ object ReportBuilder {
                 "No findings doesn't mean the app is definitely safe."),
         )
 
-    fun build(facts: ApkFacts, ruleSet: RuleSet): Report {
+    fun build(facts: ApkFacts, ruleSet: RuleSet, context: ScanContext = ScanContext()): Report {
         val trackers = ruleSet.engine.detectTrackers(facts)
-        val findings = ruleSet.engine.evaluate(facts, trackers)
         val model = ruleSet.scoreModel
+        val findings = ruleSet.engine.evaluate(facts, trackers).map { f ->
+            if (model?.isInformational(f.ruleId) == true) f.copy(informational = true) else f
+        }.sortedWith(compareBy<Finding> { it.informational }.thenByDescending { it.weight }.thenBy { it.ruleId })
         if (model == null) {
             val score = provisionalScore(findings)
-            return Report(facts, findings, trackers, score, levelOf(score), true, ruleSet.version, LIMITATIONS)
+            return Report(facts, findings, trackers, score, levelOf(score), true, ruleSet.version, LIMITATIONS, context = context)
         }
         val r = model.score(findings)
         val level = levelOf(r.score)
@@ -75,8 +112,9 @@ object ReportBuilder {
             contributions = r.contributions,
             combos = r.combos,
             floorReason = r.floorReason,
-            verdict = Advisor.verdict(level, findings, r.combos),
+            verdict = Advisor.verdict(level, findings, r.combos, context),
             scoreModelVersion = model.version,
+            context = context,
         )
     }
 
@@ -113,50 +151,61 @@ object Advisor {
             "CODE_SCREEN_CAPTURE" to t("Ekran kaydı / paylaşımı", "Screen recording / sharing"),
         )
 
-    fun verdict(level: RiskLevel, findings: List<Finding>, combos: List<ComboHit>): Verdict {
+    /**
+     * V12: Öneri zararlı yazılım belirtilerine göre verilir. Belirti yoksa (Düşük/Orta) "kurmayın", yalıtma veya
+     * internetsiz çalıştırma önerilmez; izinler gizlilik notu olarak kısa bir hatırlatmayla geçer.
+     * Kurulu uygulama ile kurulmamış dosya için dil farklıdır; kurulum kaynağı puanı değiştirmez.
+     */
+    fun verdict(level: RiskLevel, findings: List<Finding>, combos: List<ComboHit>, ctx: ScanContext = ScanContext()): Verdict {
         val ids = findings.map { it.ruleId }.toSet()
-        val deny = PERMISSION_NAMES.filterKeys { it in ids }.values.toList()
+        val indicatorIds = findings.filter { !it.informational }.map { it.ruleId }.toSet()
         val integrity = ids.any { it in setOf("SIG_NOT_VERIFIED", "SIG_NONE") }
+        val serious = level >= RiskLevel.HIGH
+        // İzin reddi önerisi yalnızca şüpheli/zararlı durumda; normal uygulamada izinler gizlilik notudur.
+        val deny = if (serious) PERMISSION_NAMES.filterKeys { it in ids }.values.toList() else emptyList()
         val steps = mutableListOf<String>()
+        val inst = ctx.installed
         val (headline, summary, isolate) = when (level) {
             RiskLevel.VERY_HIGH -> Triple(
-                t("Kurmanızı önermiyoruz", "We don't recommend installing it"),
-                t("Bu dosyada ciddi risk işaretleri var. Kurarsanız kişisel verileriniz veya telefonunuzun kontrolü tehlikeye girebilir.", "This file has serious risk signs. If you install it, your personal data or control of your phone could be at risk."),
+                if (inst) t("Kaldırmanızı öneriyoruz", "We recommend uninstalling it") else t("Kurmanızı önermiyoruz", "We don't recommend installing it"),
+                t("Zararlı yazılımlarda görülen güçlü belirtiler var. Kişisel verileriniz veya telefonunuzun kontrolü tehlikeye girebilir.", "It shows strong signs seen in malware. Your personal data or control of your phone could be at risk."),
                 !integrity,
             )
             RiskLevel.HIGH -> Triple(
-                t("Kurmadan önce iyi düşünün", "Think carefully before installing"),
-                t("Bu dosyada önemli risk işaretleri var. Gerçekten ihtiyacınız varsa ana telefon alanınız yerine yalıtılmış bir alanda kullanın.", "This file has significant risk signs. If you really need it, use it in an isolated space instead of your main phone space."),
+                if (inst) t("Şüpheli: gözden geçirin", "Suspicious: review it") else t("Şüpheli: kurmadan önce iyi düşünün", "Suspicious: think carefully before installing"),
+                t("Zararlı yazılımlarda da görülen belirtiler var. Gerçekten ihtiyacınız yoksa kullanmayın; ihtiyacınız varsa yalıtılmış alanda kullanın.", "It shows signs also seen in malware. Don't use it unless you really need it; if you do, use it in the isolated space."),
                 true,
             )
             RiskLevel.MEDIUM -> Triple(
-                t("Dikkatli kurulabilir", "Can be installed with care"),
-                t("Bazı riskli özellikler var. Kurarsanız aşağıdaki adımlara uyun.", "It has some risky features. If you install it, follow the steps below."),
+                t("Belirgin bir zararlı belirtisi yok; birkaç noktaya dikkat", "No clear sign of malware; a few points to note"),
+                t("Aşağıdaki bulgular normal uygulamalarda da görülebilir. Uygulamayı tanıyorsanız ve kaynağına güveniyorsanız kullanabilirsiniz.", "The findings below can also appear in normal apps. If you know the app and trust its source, you can use it."),
                 false,
             )
             RiskLevel.LOW -> Triple(
-                t("Belirgin bir risk işareti görülmedi", "No clear risk signs found"),
-                t("Bu, uygulamanın kesin güvenli olduğu anlamına gelmez; yalnızca bu incelemede önemli bir işaret çıkmadı.", "This doesn't mean the app is definitely safe; only that this check found no significant signs."),
+                t("Zararlı yazılım belirtisi bulunmadı", "No signs of malware found"),
+                t("Bu, uygulamanın kesin güvenli olduğu anlamına gelmez; yalnızca bu incelemede zararlı yazılım belirtisi çıkmadı.", "This doesn't mean the app is definitely safe; only that this check found no signs of malware."),
                 false,
             )
         }
         if (integrity) steps += t("Dosyayı kurmayın; bozuk veya değiştirilmiş olabilir. Resmi kaynaktan yeniden indirin.", "Don't install the file; it may be damaged or modified. Download it again from the official source.")
-        if (level >= RiskLevel.HIGH && !integrity) {
-            steps += t("Uygulamanın resmi mağazada veya geliştiricinin resmi sitesinde olup olmadığını kontrol edin; varsa oradan kurun.", "Check whether the app is in the official store or on the developer's official site; if it is, install it from there.")
+        if (serious && !integrity && !ctx.fromStore) {
+            steps += if (inst) t("Uygulamayı nereden kurduğunuzu hatırlamıyorsanız veya resmi mağaza dışından kurduysanız kaldırmayı düşünün.", "If you don't remember where you installed it from, or it didn't come from an official store, consider uninstalling it.")
+            else t("Uygulamanın resmi mağazada veya geliştiricinin resmi sitesinde olup olmadığını kontrol edin; varsa oradan kurun.", "Check whether the app is in the official store or on the developer's official site; if it is, install it from there.")
         }
-        if (isolate) steps += t("Mutlaka kullanmanız gerekiyorsa yalıtılmış bir profilde (iş profili / Güvenli Klasör) kurun.", "If you really must use it, install it in an isolated profile (work profile / Secure Folder).")
-        if ("CODE_REMOTE_INSTALL" in ids || "PERM_INSTALL_PACKAGES" in ids) {
+        if (isolate) steps += if (inst) t("Kullanmaya devam etmeniz gerekiyorsa kaldırıp yalıtılmış alana (iş profili / Güvenli Klasör) kurun.", "If you need to keep using it, uninstall it and install it in the isolated space (work profile / Secure Folder).")
+        else t("Mutlaka kullanmanız gerekiyorsa yalıtılmış bir profilde (iş profili / Güvenli Klasör) kurun.", "If you really must use it, install it in an isolated profile (work profile / Secure Folder).")
+        if ("CODE_REMOTE_INSTALL" in indicatorIds || "PERM_INSTALL_PACKAGES" in indicatorIds) {
             steps += t("Uygulamanın içinden gelen \"güncelleme\" ve \"kur\" isteklerini onaylamayın.", "Don't approve \"update\" or \"install\" requests coming from inside the app.")
         }
-        if (deny.isNotEmpty()) steps += t("Kurarsanız şu izinleri vermeyin: ${deny.joinToString()}.", "If you install it, don't grant these permissions: ${deny.joinToString()}.")
-        if (ids.any { it.startsWith("NET_") || it == "WEB_JS_BRIDGE" }) {
-            steps += t("Ortak Wi-Fi ağlarında kullanmayın ve uygulamada şifre veya kart bilgisi girmeyin.", "Don't use it on public Wi-Fi networks, and don't enter passwords or card details in the app.")
-        }
-        if (ids.any { it.startsWith("TRK_") || it == "PERM_AD_ID" }) steps += t("Ayarlar > Gizlilik > Reklamlar bölümünden reklam kimliğinizi silin.", "Delete your advertising ID in Settings > Privacy > Ads.")
+        if (deny.isNotEmpty()) steps += if (inst) t("Ayarlar > Uygulamalar'dan şu izinleri kapatın: ${deny.joinToString()}.", "Turn off these permissions in Settings > Apps: ${deny.joinToString()}.")
+        else t("Kurarsanız şu izinleri vermeyin: ${deny.joinToString()}.", "If you install it, don't grant these permissions: ${deny.joinToString()}.")
         if (combos.any { it.id == "COMBO_BANKER" }) {
             steps += t("Bu uygulama kuruluyken bankacılık işlemi yapmayın; şüphelenirseniz kaldırın ve bankanızı arayın.", "Don't do any banking while this app is installed; if you're suspicious, uninstall it and call your bank.")
         }
-        if (level == RiskLevel.LOW) steps += t("İzin isteklerini yine de okuyun; uygulamanın işine yaramayan izinleri vermeyin.", "Still read permission requests; don't grant permissions the app doesn't need.")
+        if (!serious && findings.any { it.informational }) {
+            steps += t("Gizlilik notlarındaki izinleri yalnızca kullandığınız özellik gerçekten istediğinde verin.", "Grant the permissions in the privacy notes only when a feature you use really needs them.")
+        }
+        if (level == RiskLevel.LOW && findings.none { it.informational }) steps += t("İzin isteklerini yine de okuyun; uygulamanın işine yaramayan izinleri vermeyin.", "Still read permission requests; don't grant permissions the app doesn't need.")
         return Verdict(headline, summary, steps.distinct(), deny, isolate)
     }
 }

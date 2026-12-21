@@ -14,6 +14,11 @@ import kotlin.math.roundToInt
  * 3) Ham toplam T doygunluk eğrisiyle 0–100'e çevrilir: 100·(1−e^(−T/k)).
  * 4) Önem sınırı: genel seviye, en ağır bulgunun ötesine yalnızca yeterli sayıda bulgu birikirse çıkar.
  * 5) Taban kuralları (ör. imzası doğrulanamayan dosya en az 75) uygulanır.
+ *
+ * Model 2.0 (V12, Ekrem: "amacımız ... zararlı mı değil mi algılamak"): puanı zararlı yazılım belirtileri belirler.
+ * [ScoreModelFile.informational] listesindeki bulgular (sıradan izinler, takipçiler, WebView, şifresiz bağlantı…)
+ * "gizlilik notu"dur: hepsi birlikte en fazla [ScoreModelFile.informationalCap] ham puan katar, tek başına
+ * Düşük'ün üstüne çıkaramaz. Önem sınırı yalnızca belirti bulgularına bakar.
  */
 @Serializable
 data class ScoreModelFile(
@@ -21,6 +26,8 @@ data class ScoreModelFile(
     val modelVersion: String,
     val saturationK: Double,
     val decay: Double,
+    val informationalCap: Double = 0.0,
+    val informational: List<String> = emptyList(),
     val categoryCaps: Map<String, Double>,
     val floors: List<Floor> = emptyList(),
     val combos: List<Combo> = emptyList(),
@@ -69,11 +76,23 @@ data class ScoreResult(
 
 class ScoreModel(private val m: ScoreModelFile) {
     val version: String get() = m.modelVersion
+    private val info = m.informational.toSet()
+
+    /** Bulgu yalnızca gizlilik notu mu (zararlı yazılım belirtisi değil). */
+    fun isInformational(ruleId: String) = ruleId in info
 
     fun score(findings: List<Finding>): ScoreResult {
         val contributions = mutableListOf<Contribution>()
         var total = 0.0
-        for ((cat, list) in findings.groupBy { it.category }) {
+        val (notes, indicators) = findings.partition { isInformational(it.ruleId) }
+        var noteSum = 0.0
+        notes.sortedByDescending { it.weight }.forEachIndexed { i, f ->
+            val add = (f.weight * m.decay.pow(i)).coerceAtMost((m.informationalCap - noteSum).coerceAtLeast(0.0))
+            noteSum += add
+            if (add > 0) contributions += Contribution(f.ruleId, f.title, add)
+        }
+        total += noteSum
+        for ((cat, list) in indicators.groupBy { it.category }) {
             val cap = m.categoryCaps[cat.name] ?: 30.0
             var catSum = 0.0
             list.sortedByDescending { it.weight }.forEachIndexed { i, f ->
@@ -95,16 +114,17 @@ class ScoreModel(private val m: ScoreModelFile) {
 
         var score = (100 * (1 - exp(-total / m.saturationK))).roundToInt().coerceIn(0, 100)
         if (combos.isEmpty() && findings.isNotEmpty()) {
-            val maxSev = findings.maxOf { it.severity }
+            // Önem sınırı yalnızca belirtilere bakar; hiç belirti yoksa en ağır sınıf "Bilgi" sayılır (Düşük sınırı).
+            val maxSev = indicators.maxOfOrNull { it.severity } ?: Severity.INFO
             m.severityCaps.firstOrNull { it.maxSeverity == maxSev || (maxSev < Severity.LOW && it.maxSeverity == Severity.LOW) }?.let { cap ->
-                val atLeast = findings.count { it.severity >= cap.maxSeverity }
+                val atLeast = indicators.count { it.severity >= cap.maxSeverity }
                 if (atLeast < cap.exceedWhenAtLeast) score = score.coerceAtMost(cap.capScore)
             }
         }
         var floorReason: String? = null
         for (fl in m.floors) {
             val hit = (fl.anyOf.isNotEmpty() && fl.anyOf.any { it in ids }) ||
-                (fl.minWeight != null && findings.any { it.weight >= fl.minWeight })
+                (fl.minWeight != null && indicators.any { it.weight >= fl.minWeight })
             if (hit && score < fl.minScore) {
                 score = fl.minScore
                 floorReason = fl.localReason

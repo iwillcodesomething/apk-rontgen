@@ -1,0 +1,501 @@
+{
+ "schemaVersion": 3,
+ "source": {
+  "fileName": "com.amazon.mShop.android.shopping.apk",
+  "sizeBytes": 0,
+  "sha256": "4f99c21e95dfefae6de0daf2cfeab1d7c7e29a85e976956f58bf9490b7043ae4"
+ },
+ "manifest": {
+  "packageName": "com.amazon.mShop.android.shopping",
+  "versionName": "32.21.0.100",
+  "minSdk": 24,
+  "targetSdk": 35,
+  "label": "Amazon Shopping",
+  "usesPermissions": [
+   {
+    "name": "com.android.launcher.permission.INSTALL_SHORTCUT"
+   },
+   {
+    "name": "com.android.launcher.permission.READ_SETTINGS"
+   },
+   {
+    "name": "amazon.permission.COLLECT_METRICS"
+   },
+   {
+    "name": "android.permission.READ_CONTACTS"
+   },
+   {
+    "name": "android.permission.ACCESS_NETWORK_STATE"
+   },
+   {
+    "name": "android.permission.RECORD_AUDIO"
+   },
+   {
+    "name": "android.permission.INTERNET"
+   },
+   {
+    "name": "android.permission.VIBRATE"
+   },
+   {
+    "name": "com.android.vending.CHECK_LICENSE"
+   },
+   {
+    "name": "android.permission.READ_PHONE_STATE"
+   },
+   {
+    "name": "android.permission.ACCESS_COARSE_LOCATION"
+   },
+   {
+    "name": "android.permission.ACCESS_FINE_LOCATION"
+   },
+   {
+    "name": "android.permission.FOREGROUND_SERVICE"
+   },
+   {
+    "name": "android.permission.FOREGROUND_SERVICE_LOCATION"
+   },
+   {
+    "name": "android.permission.ACCESS_WIFI_STATE"
+   },
+   {
+    "name": "android.permission.WAKE_LOCK"
+   },
+   {
+    "name": "com.google.android.c2dm.permission.RECEIVE"
+   },
+   {
+    "name": "android.permission.POST_NOTIFICATIONS"
+   },
+   {
+    "name": "android.permission.CAMERA"
+   },
+   {
+    "name": "android.permission.FLASHLIGHT"
+   },
+   {
+    "name": "android.permission.READ_BASIC_PHONE_STATE"
+   },
+   {
+    "name": "android.permission.HIGH_SAMPLING_RATE_SENSORS"
+   },
+   {
+    "name": "com.google.android.apps.photos.permission.GOOGLE_PHOTOS"
+   },
+   {
+    "name": "android.permission.DETECT_SCREEN_CAPTURE"
+   },
+   {
+    "name": "android.permission.USE_FINGERPRINT"
+   },
+   {
+    "name": "android.permission.BLUETOOTH"
+   },
+   {
+    "name": "android.permission.BLUETOOTH_SCAN"
+   },
+   {
+    "name": "android.permission.BLUETOOTH_ADVERTISE"
+   },
+   {
+    "name": "android.permission.BLUETOOTH_CONNECT"
+   },
+   {
+    "name": "android.permission.READ_EXTERNAL_STORAGE"
+   },
+   {
+    "name": "android.permission.NEARBY_WIFI_DEVICES"
+   },
+   {
+    "name": "android.permission.ACTIVITY_RECOGNITION"
+   },
+   {
+    "name": "android.permission.health.READ_STEPS"
+   },
+   {
+    "name": "android.permission.health.READ_HEART_RATE"
+   },
+   {
+    "name": "android.permission.health.READ_BLOOD_PRESSURE"
+   },
+   {
+    "name": "android.permission.health.READ_BLOOD_GLUCOSE"
+   },
+   {
+    "name": "android.permission.health.READ_SLEEP"
+   },
+   {
+    "name": "android.permission.health.READ_WEIGHT"
+   },
+   {
+    "name": "android.permission.REQUEST_ADD_QUICK_SETTINGS_TILE"
+   },
+   {
+    "name": "android.permission.BLUETOOTH_ADMIN"
+   },
+   {
+    "name": "android.permission.CHANGE_WIFI_STATE"
+   },
+   {
+    "name": "android.permission.NFC"
+   },
+   {
+    "name": "android.permission.USE_BIOMETRIC"
+   },
+   {
+    "name": "com.sec.android.provider.badge.permission.READ"
+   },
+   {
+    "name": "com.sec.android.provider.badge.permission.WRITE"
+   },
+   {
+    "name": "com.htc.launcher.permission.READ_SETTINGS"
+   },
+   {
+    "name": "com.htc.launcher.permission.UPDATE_SHORTCUT"
+   },
+   {
+    "name": "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"
+   },
+   {
+    "name": "android.permission.WRITE_EXTERNAL_STORAGE"
+   },
+   {
+    "name": "android.permission.MODIFY_AUDIO_SETTINGS"
+   },
+   {
+    "name": "com.amazon.identity.permission.GENERIC_IPC"
+   },
+   {
+    "name": "com.amazon.whisperjoin.deviceprovisioningservice.AllowListPolicyUpdatePermission"
+   },
+   {
+    "name": "com.amazon.whisperjoin.deviceprovisioningservice.ArcusUpdatePermission"
+   },
+   {
+    "name": "com.amazon.whisperjoin.deviceprovisioningservice.FFSServiceActionPermission"
+   },
+   {
+    "name": "com.amazon.identity.permission.CAN_CALL_MAP_INFORMATION_PROVIDER"
+   },
+   {
+    "name": "com.amazon.dcp.metrics.permission.METRICS_PERMISSION"
+   },
+   {
+    "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+   },
+   {
+    "name": "com.google.android.gms.permission.AD_ID"
+   },
+   {
+    "name": "com.amazon.mShop.android.shopping.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+   },
+   {
+    "name": "com.amazon.dcp.config.permission.DYN_CONFIG_VALUES_UPDATED"
+   },
+   {
+    "name": "com.amazon.dcp.settings.permission.READ_SETTINGS"
+   },
+   {
+    "name": "android.permission.GET_ACCOUNTS"
+   },
+   {
+    "name": "android.permission.USE_CREDENTIALS"
+   },
+   {
+    "name": "android.permission.MANAGE_ACCOUNTS"
+   },
+   {
+    "name": "android.permission.AUTHENTICATE_ACCOUNTS"
+   },
+   {
+    "name": "com.amazon.identity.auth.device.perm.AUTH_SDK"
+   },
+   {
+    "name": "com.amazon.dcp.sso.permission.USE_DEVICE_CREDENTIALS"
+   },
+   {
+    "name": "com.amazon.dcp.sso.permission.MANAGE_COR_PFM"
+   },
+   {
+    "name": "com.amazon.dcp.sso.permission.CUSTOMER_ATTRIBUTE_SERVICE"
+   },
+   {
+    "name": "com.amazon.dcp.sso.permission.AmazonAccountPropertyService"
+   },
+   {
+    "name": "com.amazon.identity.permission.CALL_AMAZON_DEVICE_INFORMATION_PROVIDER"
+   },
+   {
+    "name": "com.amazon.appmanager.preload.permission.READ_PRELOAD_DEVICE_INFO_PROVIDER"
+   },
+   {
+    "name": "android.permission.CREDENTIAL_MANAGER_QUERY_CANDIDATE_CREDENTIALS"
+   },
+   {
+    "name": "com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE"
+   },
+   {
+    "name": "com.android.vending.BILLING"
+   }
+  ],
+  "application": {
+   "allowBackup": false,
+   "requestLegacyExternalStorage": true
+  },
+  "components": [
+   {
+    "kind": "ACTIVITY",
+    "name": "MainActivity",
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.MAIN"
+      ],
+      "categories": [
+       "android.intent.category.LAUNCHER"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "PROVIDER",
+    "name": "com.amazon.mShop.marketplace.provider.MarketplaceProvider",
+    "exported": true,
+    "authorities": "com.amazon.mShop.android.shopping.marketplace.provider"
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.amazon.mShop.EDCO.receivers.StaticBroadcastEventReceiver",
+    "exported": true
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.burnweb.rnsendintent.RNSendIntentModule",
+    "exported": true
+   }
+  ]
+ },
+ "signing": {
+  "verified": true,
+  "schemes": [
+   3
+  ],
+  "certificates": [
+   {
+    "subject": "CN=Amazon Services LLC,OU=Java Object Signing,O=Amazon Services LLC,L=Las Vegas,ST=Nevada,C=US",
+    "issuer": "CN=Amazon Services LLC,OU=Java Object Signing,O=Amazon Services LLC,L=Las Vegas,ST=Nevada,C=US",
+    "sha256": "2f19adeb284eb36f7f07786152b9a1d14b21653203ad0b04ebbf9c73ab6d7625",
+    "notBefore": "2010-01-01",
+    "notAfter": "2040-01-01",
+    "signatureAlgorithm": "SHA256withRSA",
+    "publicKeyAlgorithm": "RSA",
+    "publicKeyBits": 2048
+   }
+  ]
+ },
+ "archive": {
+  "entryCount": 0,
+  "dexFiles": [
+   "classes.dex"
+  ]
+ },
+ "code": {
+  "dexFiles": 8,
+  "classCount": 120000,
+  "packages": {
+   "com.amazon.mShop.android.platform.dex": 20,
+   "amazon.android.dexload": 5,
+   "com.amazon.device.ads": 300,
+   "com.google.ads.interactivemedia": 100,
+   "com.google.ads.interactivemedia.omid.library.adsession": 20,
+   "com.google.ads.interactivemedia.pal": 20,
+   "com.google.firebase.analytics.connector": 5,
+   "com.facebook.react": 2000,
+   "com.amazon.mobile.mash": 200
+  },
+  "apiCalls": [
+   {
+    "value": "dalvik.system.DexClassLoader.<init>",
+    "sources": [
+     "com.amazon.mShop.android.platform.dex.SecondDexEntry",
+     "com.google.ads.interactivemedia.v3.internal.zzia",
+     "com.google.ads.interactivemedia.v3.internal.zznr",
+     "com.google.vr.dynamite.client.DynamiteClient"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "dalvik.system.DexFile.loadDex",
+    "sources": [
+     "amazon.android.dexload.SupplementalDexLoader",
+     "com.amazon.mShop.android.platform.dex.DexUtils"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.webkit.WebView.addJavascriptInterface",
+    "sources": [
+     "com.amazon.mShop.share.ingress.WebViewUrlFetcher",
+     "com.amazon.mShop.startup.latency.StartupLatencyLogger",
+     "com.amazon.mobile.mash.MASHWebView",
+     "com.amazon.mobile.mash.SmashBootstrapper",
+     "com.amazon.mshop.amazon3pcontentwebview.Amazon3PContentWebviewCore"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "android.webkit.WebView.loadData",
+    "sources": [
+     "androidx.media3.ui.WebViewSubtitleOutput",
+     "com.amazon.mobile.mash.MASHWebView",
+     "com.google.ads.interactivemedia.v3.impl.zzaf"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.webkit.WebView.loadUrl",
+    "sources": [
+     "com.amazon.mShop.serviceWorker.lightsaber.api.ServiceWorkerWebViewUtil",
+     "com.amazon.mShop.share.ingress.WebViewUrlFetcher",
+     "com.amazon.mobile.i18n.picker.fragments.WebViewFragment",
+     "com.amazon.mobile.mash.MASHWebView",
+     "com.amazon.mobile.mash.SmashBootstrapper"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "java.lang.Runtime.exec",
+    "sources": [
+     "com.a9.fez.utils.DevicePerformanceChecker",
+     "com.amazon.mobile.smash.ext.mobile.deviceValidationUtils.RootCheckerUtil",
+     "com.amazon.mobile.smash.ext.utils.RootChecker",
+     "com.facebook.react.modules.systeminfo.AndroidInfoHelpers",
+     "org.xerial.snappy.OSInfo"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "android.webkit.WebSettings.setAllowFileAccessFromFileURLs",
+    "sources": [
+     "com.amazon.identity.auth.device.WebUIActivity",
+     "com.amazon.mobile.mash.MASHWebView",
+     "com.reactnativecommunity.webview.RNCWebViewManagerImpl"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.pm.PackageManager.setComponentEnabledSetting",
+    "sources": [
+     "com.amazon.mShop.share.ingress.LifecycleListener",
+     "com.amazon.mShop.share.ingress.ShareUtils"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "com.google.android.gms.ads.identifier.AdvertisingIdClient.getAdvertisingIdInfo",
+    "sources": [
+     "com.amazon.device.ads.GooglePlayServicesAdapter",
+     "com.amazon.mShop.adutils.AdvertisingUtils"
+    ],
+    "sourceCount": 2
+   }
+  ],
+  "urls": [
+   {
+    "value": "http://%s/%s",
+    "sources": [
+     "com.facebook.react.devsupport.DevServerHelper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "http://%s/status",
+    "sources": [
+     "com.facebook.react.devsupport.PackagerStatusCheck"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "http://[weinre",
+    "sources": [
+     "resources.arsc"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "http://acs.amazonaws.com/groups/global/AllUsers",
+    "sources": [
+     "com.amazonaws.services.s3.model.GroupGrantee"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "http://your-host.amazon.com:14080",
+    "sources": [
+     "resources.arsc"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "http://your-host.amazon.com:15080",
+    "sources": [
+     "resources.arsc"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://api-project-16912134167.firebaseio.com",
+    "sources": [
+     "resources.arsc"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://googleads.g.doubleclick.net",
+    "sources": [
+     "com.google.android.gms.ads.internal.a"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://imasdk.googleapis.com/native/sdkloader/native_sdk_v3.html",
+    "sources": [
+     "com.google.ads.interactivemedia.v3.internal.a"
+    ],
+    "sourceCount": 1
+   }
+  ],
+  "notableStrings": [
+   {
+    "value": "su",
+    "sources": [
+     "com.amazon.mobile.smash.ext.utils.RootChecker",
+     "com.amazon.mobile.smash.ext.mobile.deviceValidationUtils.RootCheckerUtil"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "/system/app/Superuser.apk",
+    "sources": [
+     "com.amazon.mobile.smash.ext.utils.RootChecker"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "magisk",
+    "sources": [
+     "com.amazon.mobile.smash.ext.mobile.deviceValidationUtils.RootCheckerUtil"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "busybox",
+    "sources": [
+     "com.amazon.mobile.smash.ext.mobile.deviceValidationUtils.RootCheckerUtil"
+    ],
+    "sourceCount": 1
+   }
+  ]
+ }
+}

@@ -30,6 +30,8 @@ data class Rule(
     val condition: Condition,
     /** V9: İngilizce metinler (yoksa Türkçe gösterilir). */
     val en: RuleText? = null,
+    /** V12: true ise bilinen kütüphanelerden (kutuphaneler.json) gelen kanıt bu kuralda sayılmaz. */
+    val libraryAware: Boolean = false,
 ) {
     val localTitle: String get() = if (Tr.isEnglish) en?.title ?: title else title
     val localDescription: String get() = if (Tr.isEnglish) en?.description ?: description else description
@@ -113,7 +115,7 @@ sealed class Condition {
 
     /** Kodda/kaynaklarda geçen adreslerden düzenli ifadeye uyanlar. */
     @Serializable @SerialName("url_match")
-    data class UrlMatch(val regex: String, val excludeRegex: String? = null, val max: Int = 10) : Condition()
+    data class UrlMatch(val regex: String, val excludeRegex: String? = null, val max: Int = 10, val ignoreSources: List<String> = emptyList()) : Condition()
 
     /** Adreslerin alan adı, bir alan adı listesinde (rules/data/domains) geçiyor mu. */
     @Serializable @SerialName("domain_list")

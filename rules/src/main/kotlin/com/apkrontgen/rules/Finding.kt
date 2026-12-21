@@ -39,4 +39,6 @@ data class Finding(
     val severity: Severity,
     val category: Category,
     val evidence: List<Evidence>,
+    /** V12: zararlı yazılım belirtisi değil, gizlilik notu (puana en fazla küçük bir pay katar). */
+    val informational: Boolean = false,
 )

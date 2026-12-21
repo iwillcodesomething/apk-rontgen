@@ -13,6 +13,8 @@ data class RuleIndex(
     val domainLists: List<String> = emptyList(),
     val trackers: String? = null,
     val scoreModel: String? = null,
+    /** V12: bilinen kütüphane paketleri (uygulamanın kendi davranışı sayılmayan kod). */
+    val libraries: String? = null,
 )
 
 /** Kural dosyalarını adla açan kaynak. JVM'de sınıf yolu, Android'de AssetManager. */

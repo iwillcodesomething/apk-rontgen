@@ -27,9 +27,9 @@
     },
     {
       "id": "PERM_CALL_LOG",
-      "title": "Arama geçmişinize ve telefon aramalarına erişebilir",
-      "description": "Kimi aradığınızı, kimin sizi aradığını görebilir; bazı izinlerle arama başlatabilir veya gelen aramayı yanıtlayabilir.",
-      "advice": "Arama veya rehber uygulaması değilse bu izinleri vermeyin.",
+      "title": "Arama geçmişinizi okuyabilir",
+      "description": "Kimi aradığınızı, kimin sizi aradığını ve görüşme sürelerini görebilir; giden aramaları izleyebilir.",
+      "advice": "Arama veya rehber uygulaması değilse bu izni vermeyin.",
       "weight": 25,
       "evidenceType": "PERMISSION",
       "category": "PRIVACY",
@@ -38,16 +38,34 @@
         "permissions": [
           "android.permission.READ_CALL_LOG",
           "android.permission.WRITE_CALL_LOG",
-          "android.permission.PROCESS_OUTGOING_CALLS",
-          "android.permission.CALL_PHONE",
-          "android.permission.ANSWER_PHONE_CALLS",
-          "android.permission.READ_PHONE_NUMBERS"
+          "android.permission.PROCESS_OUTGOING_CALLS"
         ]
       },
       "en": {
-        "title": "Can access your call history and phone calls",
-        "description": "It can see who you call and who calls you. With some permissions, it can start calls or answer incoming calls.",
-        "advice": "Don't grant these permissions unless it is a calling or contacts app."
+        "title": "Can read your call history",
+        "description": "It can see who you called, who called you and how long calls lasted, and can monitor outgoing calls.",
+        "advice": "Don't grant this permission unless it's a phone or contacts app."
+      }
+    },
+    {
+      "id": "PERM_CALL_PHONE",
+      "title": "Telefon araması başlatabilir",
+      "description": "Uygulama bir numarayı doğrudan arayabilir veya gelen aramayı yanıtlayabilir. Acil durum, taksi veya müşteri hizmetleri uygulamalarında olağandır; arama geçmişinizi okuma yetkisi vermez.",
+      "advice": "Uygulamanın arama özelliği yoksa izni vermeyin; ücretli numaraları aramadığından emin olmak için faturanızı izleyin.",
+      "weight": 6,
+      "evidenceType": "PERMISSION",
+      "category": "PRIVACY",
+      "condition": {
+        "type": "permission_any",
+        "permissions": [
+          "android.permission.CALL_PHONE",
+          "android.permission.ANSWER_PHONE_CALLS"
+        ]
+      },
+      "en": {
+        "title": "Can start phone calls",
+        "description": "The app can call a number directly or answer an incoming call. This is normal for emergency, taxi or customer service apps; it doesn't give access to your call history.",
+        "advice": "Don't grant it if the app has no calling feature; watch your bill to be sure it doesn't call paid numbers."
       }
     },
     {
@@ -164,7 +182,8 @@
       "condition": {
         "type": "permission_any",
         "permissions": [
-          "android.permission.READ_PHONE_STATE"
+          "android.permission.READ_PHONE_STATE",
+          "android.permission.READ_PHONE_NUMBERS"
         ]
       },
       "en": {

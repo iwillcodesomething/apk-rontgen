@@ -82,21 +82,34 @@
       "evidenceType": "URL",
       "category": "INSTALL",
       "condition": {
-        "type": "url_match",
-        "regex": "(?i)(firebaseio\\.com|firebasestorage\\.googleapis\\.com|raw\\.githubusercontent\\.com|github\\.com/[^/]+/[^/]+/releases|api\\.github\\.com/repos|gitlab\\.com/.+/raw|pastebin\\.com|gist\\.githubusercontent\\.com|bitbucket\\.org/.+/raw)"
+        "type": "any_of",
+        "conditions": [
+          {
+            "type": "url_match",
+            "regex": "(?i)firebaseio\\.com|firebasestorage\\.googleapis\\.com",
+            "ignoreSources": [
+              "resources.arsc"
+            ]
+          },
+          {
+            "type": "url_match",
+            "regex": "(?i)(raw\\.githubusercontent\\.com|github\\.com/[^/]+/[^/]+/releases|api\\.github\\.com/repos|gitlab\\.com/.+/raw|pastebin\\.com|gist\\.githubusercontent\\.com|bitbucket\\.org/.+/raw)"
+          }
+        ]
       },
       "en": {
         "title": "May be pulling update or settings information from a remote source",
         "description": "The code contains addresses that their owner can change at any time, such as a Firebase database, GitHub or a text-sharing site. If the app learns what to do from these addresses, its behavior can change after you install it.",
         "advice": "Not harmful on its own; be careful if it appears together with the remote install finding."
-      }
+      },
+      "libraryAware": true
     },
     {
       "id": "CODE_DYNAMIC_LOADING",
       "title": "Sonradan kod yükleyip çalıştırabilir",
       "description": "Uygulama, APK'nin içinde olmayan bir kod dosyasını çalışırken yükleyebiliyor. Yüklenen kod bu raporda görülemez; zararlı davranışlar sıklıkla bu yolla gizlenir.",
       "advice": "Statik analizin kör noktasıdır. Kaynağına güvenmiyorsanız kurmayın veya izole profilde kullanın.",
-      "weight": 30,
+      "weight": 20,
       "evidenceType": "API",
       "category": "BLIND_SPOT",
       "condition": {
@@ -120,7 +133,8 @@
         "title": "Can load and run code later",
         "description": "The app can load a code file that is not inside the APK while it is running. The loaded code can't be seen in this report; harmful behavior is often hidden this way.",
         "advice": "This is a blind spot of static analysis. If you don't trust its source, don't install it, or use it in an isolated profile."
-      }
+      },
+      "libraryAware": true
     },
     {
       "id": "CODE_EXEC",
@@ -141,7 +155,8 @@
         "title": "Can run commands on the phone",
         "description": "The code runs system commands. Some libraries do this for harmless reasons, but it is also used to try to get root access or to start hidden processes.",
         "advice": "Don't install it if it appears together with the root search finding."
-      }
+      },
+      "libraryAware": true
     },
     {
       "id": "CODE_ROOT_SEARCH",
@@ -179,7 +194,8 @@
         "title": "Looks for root (full admin) access on the phone",
         "description": "The code actually looks for root tools such as the \"su\" command, Magisk or Superuser, or tries to run them (with a file check or command run in the same place). Banking apps do this to protect themselves; in suspicious apps, it may point to an attempt to take full control.",
         "advice": "Be careful if it appears for a purpose other than banking or game protection."
-      }
+      },
+      "libraryAware": true
     },
     {
       "id": "CODE_SMS_SEND",
@@ -254,7 +270,8 @@
         "title": "Can take screenshots or record the screen",
         "description": "The code includes screen capture (MediaProjection). If you allow it, everything you see on the screen (passwords, messages) can be recorded.",
         "advice": "Unless it is meant for screen recording or casting, decline the \"Start sharing your screen?\" prompt."
-      }
+      },
+      "libraryAware": true
     },
     {
       "id": "CODE_HIDE_ICON",
@@ -279,7 +296,8 @@
         "title": "Can hide its own icon",
         "description": "The code can turn the app's parts on and off. Some malware hides its icon after it is installed to avoid being noticed; normal apps may also use this feature for other reasons.",
         "advice": "If its icon disappears after you install it, uninstall it from Settings > Apps."
-      }
+      },
+      "libraryAware": true
     },
     {
       "id": "WEB_JS_BRIDGE",
@@ -315,7 +333,8 @@
         "title": "Gives web pages a bridge into the app",
         "description": "The app shows a web page and opens a bridge (a JavaScript interface) so that the page can call the app's code. If the page comes from an unencrypted (http) or changeable address, someone who intercepts the connection could use this bridge.",
         "advice": "Don't use it on public Wi-Fi networks; don't enter personal information on pages the app opens."
-      }
+      },
+      "libraryAware": true
     },
     {
       "id": "WEB_FILE_ACCESS",
@@ -339,7 +358,8 @@
         "title": "May let web pages access files on the phone",
         "description": "The code has WebView settings that let pages opened from a local file access other files or the internet.",
         "advice": "For your information; consider it together with the other web findings."
-      }
+      },
+      "libraryAware": true
     },
     {
       "id": "NET_HTTP_URLS",
@@ -352,13 +372,14 @@
       "condition": {
         "type": "url_match",
         "regex": "(?i)^(http|ws|ftp|rtmp|rtsp)://",
-        "excludeRegex": "(?i)^http://(localhost|127\\.0\\.0\\.1|10\\.0\\.2\\.2)([:/]|$)"
+        "excludeRegex": "(?i)^http://(localhost|127\\.0\\.0\\.1|10\\.0\\.2\\.2)([:/]|$)|^[a-z]+://(%|\\[|\\$\\{)|^http://([a-z0-9-]+\\.)*(dashif\\.org|w3\\.org|schemas\\.android\\.com|schemas\\.xmlsoap\\.org|schemas\\.microsoft\\.com|ns\\.adobe\\.com|xmlpull\\.org|purl\\.org|json-schema\\.org|apache\\.org|xml\\.org|example\\.(com|org|net)|g\\.co|goo\\.gl/[a-z]+|filesystem\\.local)([:/]|$)|^http://acs\\.amazonaws\\.com/groups/|^http://your-host\\.|^http://schemas\\.|/xmlns"
       },
       "en": {
         "title": "Has unencrypted (http) addresses in its code",
         "description": "Connections to these addresses are not encrypted; someone on the same network can read or change the traffic.",
         "advice": "Don't use it on public Wi-Fi networks; don't enter account details."
-      }
+      },
+      "libraryAware": true
     },
     {
       "id": "NET_IP_PORT",
@@ -371,13 +392,14 @@
       "condition": {
         "type": "url_match",
         "regex": "(?i)^(?:[a-z]+://)?(?:\\d{1,3}(?:\\.\\d{1,3}){3}|[^/:?#]+:(?!80(?:[/?#]|$)|443(?:[/?#]|$))\\d{2,5}(?:[/?#]|$))",
-        "excludeRegex": "^(?:[a-z]+://)?(127\\.0\\.0\\.1|0\\.0\\.0\\.0|10\\.0\\.2\\.2|localhost)([:/]|$)|^(?:[a-z]+://)?(\\d{1,3}\\.){3}\\d{1,3}$"
+        "excludeRegex": "^(?:[a-z]+://)?(127\\.0\\.0\\.1|0\\.0\\.0\\.0|10\\.0\\.2\\.2|localhost)([:/]|$)|^(?:[a-z]+://)?(\\d{1,3}\\.){3}\\d{1,3}$|^[a-z]+://(%|your-host\\.)"
       },
       "en": {
         "title": "Connects directly to an IP address or a non-standard port",
         "description": "Normal apps usually use domain names and standard ports (80/443). A direct IP address or an unusual port may point to unregistered servers.",
         "advice": "Consider it together with the other findings."
-      }
+      },
+      "libraryAware": true
     },
     {
       "id": "NET_IPTV_PANEL",
