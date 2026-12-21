@@ -242,14 +242,23 @@ genel olarak doğru hale getirdik:
   MalwareBazaar gibi) hesap ve kullanım şartı gerektiriyor; kullanılırsa ikili dosyalar yalnızca yerel/geçici işlenir,
   repoya yalnızca hash ve fikstür girer — **Ekrem'in kararı.**
 
+## 2026-12-21 — V11: araç zinciri geçişi (Ekrem'in onayı: "Önerilerle başla")
+- Gradle 9.9.4, AGP 9.5.3 (yerleşik Kotlin desteği; `org.jetbrains.kotlin.android` eklentisi kaldırıldı),
+  Kotlin 2.5.0, Compose BOM 2026.12.00, kotlinx.serialization 1.13.0, apksig 9.5.3, AndroidX core 1.20 /
+  activity 1.13 / lifecycle 2.11. dexlib2 3.0.10 değişmedi.
+- Güncel Compose/Material 3 sürümleri compileSdk 37.1+ istiyor: `compileSdk = 37.2`. **targetSdk 36'da kaldı:**
+  targetSdk 37 davranış değişiklikleri getirir ve cihazda denenmeden yükseltilmez; Play'in 2027 hedef SDK şartı
+  yaklaştığında ayrı bir ara sürümle yükseltilir.
+- Lisanslar değişmedi (hepsi Apache-2.0); envanterdeki sürümler güncellendi.
+
 ## Lisans envanteri
 | Bileşen | Sürüm | Lisans | Nerede | Not |
 |---|---|---|---|---|
-| Kotlin stdlib | 2.2.21 | Apache-2.0 | tüm modüller | |
-| kotlinx.serialization-json | 1.9.0 | Apache-2.0 | core-analysis, rules, app | |
-| AndroidX core/activity/lifecycle | 1.17 / 1.11 / 2.9 | Apache-2.0 | app | |
-| Jetpack Compose + Material 3 (BOM 2025.10.01) | — | Apache-2.0 | app | |
-| apksig | 8.13.2 | Apache-2.0 | core-analysis | İmza doğrulama (v1–v4), sertifika okuma |
+| Kotlin stdlib | 2.5.0 | Apache-2.0 | tüm modüller | |
+| kotlinx.serialization-json | 1.13.0 | Apache-2.0 | core-analysis, rules, app | |
+| AndroidX core/activity/lifecycle | 1.20 / 1.13 / 2.11 | Apache-2.0 | app | |
+| Jetpack Compose + Material 3 (BOM 2026.12.00, Material 3 1.5.0) | — | Apache-2.0 | app | |
+| apksig | 9.5.3 | Apache-2.0 | core-analysis | İmza doğrulama (v1–v4), sertifika okuma |
 | JUnit 4 | 4.13.2 | EPL-1.0 | yalnızca testler | APK'ye girmez |
 | dexlib2 (smali) | 3.0.10 | BSD-3-Clause | cleaner (yalnızca GitHub sürümü) | DEX okuma/yazma, derin temizlik |
 | Guava + failureaccess | 31.1-android / 1.0.1 | Apache-2.0 | cleaner (GitHub) | dexlib2 bağımlılığı |
