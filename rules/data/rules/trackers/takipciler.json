@@ -1,0 +1,665 @@
+{
+ "schemaVersion": 1,
+ "listVersion": "2026-12-20",
+ "source": "APK Röntgen'in kendi listesi. Paket adları SDK'ların herkese açık belgelerinden derlendi. Exodus Privacy listesi (ODbL) bu ortamdan indirilemediği için kullanılmadı; bkz. docs/KARARLAR.md.",
+ "excludePackages": [
+  "com.google.android.gms.ads.identifier"
+ ],
+ "trackers": [
+  {
+   "id": "firebase_analytics",
+   "name": "Google Firebase Analytics",
+   "category": "analytics",
+   "packages": [
+    "com.google.firebase.analytics",
+    "com.google.android.gms.measurement"
+   ],
+   "hosts": [
+    "app-measurement.com",
+    "firebase-settings.crashlytics.com"
+   ]
+  },
+  {
+   "id": "google_analytics",
+   "name": "Google Analytics",
+   "category": "analytics",
+   "packages": [
+    "com.google.android.gms.analytics"
+   ],
+   "hosts": [
+    "google-analytics.com"
+   ]
+  },
+  {
+   "id": "mixpanel",
+   "name": "Mixpanel",
+   "category": "analytics",
+   "packages": [
+    "com.mixpanel"
+   ],
+   "hosts": [
+    "mixpanel.com"
+   ]
+  },
+  {
+   "id": "amplitude",
+   "name": "Amplitude",
+   "category": "analytics",
+   "packages": [
+    "com.amplitude"
+   ],
+   "hosts": [
+    "amplitude.com"
+   ]
+  },
+  {
+   "id": "flurry",
+   "name": "Flurry",
+   "category": "analytics",
+   "packages": [
+    "com.flurry"
+   ],
+   "hosts": [
+    "flurry.com"
+   ]
+  },
+  {
+   "id": "segment",
+   "name": "Segment",
+   "category": "analytics",
+   "packages": [
+    "com.segment.analytics"
+   ],
+   "hosts": [
+    "segment.io",
+    "segment.com"
+   ]
+  },
+  {
+   "id": "appmetrica",
+   "name": "Yandex AppMetrica",
+   "category": "analytics",
+   "packages": [
+    "com.yandex.metrica",
+    "io.appmetrica"
+   ],
+   "hosts": [
+    "appmetrica.yandex.net"
+   ]
+  },
+  {
+   "id": "appcenter_analytics",
+   "name": "Microsoft App Center Analytics",
+   "category": "analytics",
+   "packages": [
+    "com.microsoft.appcenter.analytics"
+   ],
+   "hosts": []
+  },
+  {
+   "id": "countly",
+   "name": "Countly",
+   "category": "analytics",
+   "packages": [
+    "ly.count.android"
+   ],
+   "hosts": []
+  },
+  {
+   "id": "heap",
+   "name": "Heap",
+   "category": "analytics",
+   "packages": [
+    "com.heapanalytics"
+   ],
+   "hosts": [
+    "heapanalytics.com"
+   ]
+  },
+  {
+   "id": "clevertap",
+   "name": "CleverTap",
+   "category": "analytics",
+   "packages": [
+    "com.clevertap"
+   ],
+   "hosts": [
+    "clevertap-prod.com"
+   ]
+  },
+  {
+   "id": "moengage",
+   "name": "MoEngage",
+   "category": "analytics",
+   "packages": [
+    "com.moengage"
+   ],
+   "hosts": [
+    "moengage.com"
+   ]
+  },
+  {
+   "id": "braze",
+   "name": "Braze (Appboy)",
+   "category": "analytics",
+   "packages": [
+    "com.appboy",
+    "com.braze"
+   ],
+   "hosts": [
+    "braze.com",
+    "appboy.com"
+   ]
+  },
+  {
+   "id": "onesignal",
+   "name": "OneSignal",
+   "category": "analytics",
+   "packages": [
+    "com.onesignal"
+   ],
+   "hosts": [
+    "onesignal.com"
+   ]
+  },
+  {
+   "id": "smartlook",
+   "name": "Smartlook (oturum kaydı)",
+   "category": "analytics",
+   "packages": [
+    "com.smartlook"
+   ],
+   "hosts": [
+    "smartlook.com"
+   ]
+  },
+  {
+   "id": "uxcam",
+   "name": "UXCam (oturum kaydı)",
+   "category": "analytics",
+   "packages": [
+    "com.uxcam"
+   ],
+   "hosts": [
+    "uxcam.com"
+   ]
+  },
+  {
+   "id": "huawei_analytics",
+   "name": "Huawei Analytics",
+   "category": "analytics",
+   "packages": [
+    "com.huawei.hms.analytics"
+   ],
+   "hosts": []
+  },
+  {
+   "id": "umeng",
+   "name": "Umeng",
+   "category": "analytics",
+   "packages": [
+    "com.umeng"
+   ],
+   "hosts": [
+    "umeng.com"
+   ]
+  },
+  {
+   "id": "posthog",
+   "name": "PostHog",
+   "category": "analytics",
+   "packages": [
+    "com.posthog"
+   ],
+   "hosts": [
+    "posthog.com"
+   ]
+  },
+  {
+   "id": "facebook_analytics",
+   "name": "Facebook (Meta) Analytics",
+   "category": "analytics",
+   "packages": [
+    "com.facebook.appevents"
+   ],
+   "hosts": [
+    "graph.facebook.com"
+   ]
+  },
+  {
+   "id": "pushwoosh",
+   "name": "Pushwoosh",
+   "category": "analytics",
+   "packages": [
+    "com.pushwoosh"
+   ],
+   "hosts": [
+    "pushwoosh.com"
+   ]
+  },
+  {
+   "id": "airship",
+   "name": "Airship",
+   "category": "analytics",
+   "packages": [
+    "com.urbanairship"
+   ],
+   "hosts": [
+    "urbanairship.com"
+   ]
+  },
+  {
+   "id": "batch",
+   "name": "Batch",
+   "category": "analytics",
+   "packages": [
+    "com.batch.android"
+   ],
+   "hosts": []
+  },
+  {
+   "id": "crashlytics",
+   "name": "Firebase Crashlytics",
+   "category": "crash",
+   "packages": [
+    "com.google.firebase.crashlytics",
+    "com.crashlytics"
+   ],
+   "hosts": [
+    "crashlytics.com"
+   ]
+  },
+  {
+   "id": "sentry",
+   "name": "Sentry",
+   "category": "crash",
+   "packages": [
+    "io.sentry"
+   ],
+   "hosts": [
+    "sentry.io"
+   ]
+  },
+  {
+   "id": "bugsnag",
+   "name": "Bugsnag",
+   "category": "crash",
+   "packages": [
+    "com.bugsnag"
+   ],
+   "hosts": [
+    "bugsnag.com"
+   ]
+  },
+  {
+   "id": "instabug",
+   "name": "Instabug",
+   "category": "crash",
+   "packages": [
+    "com.instabug"
+   ],
+   "hosts": [
+    "instabug.com"
+   ]
+  },
+  {
+   "id": "appcenter_crashes",
+   "name": "Microsoft App Center Crashes",
+   "category": "crash",
+   "packages": [
+    "com.microsoft.appcenter.crashes"
+   ],
+   "hosts": []
+  },
+  {
+   "id": "appsflyer",
+   "name": "AppsFlyer",
+   "category": "attribution",
+   "packages": [
+    "com.appsflyer"
+   ],
+   "hosts": [
+    "appsflyer.com",
+    "appsflyersdk.com"
+   ]
+  },
+  {
+   "id": "adjust",
+   "name": "Adjust",
+   "category": "attribution",
+   "packages": [
+    "com.adjust.sdk"
+   ],
+   "hosts": [
+    "adjust.com",
+    "adjust.net.in"
+   ]
+  },
+  {
+   "id": "branch",
+   "name": "Branch",
+   "category": "attribution",
+   "packages": [
+    "io.branch"
+   ],
+   "hosts": [
+    "branch.io",
+    "app.link"
+   ]
+  },
+  {
+   "id": "kochava",
+   "name": "Kochava",
+   "category": "attribution",
+   "packages": [
+    "com.kochava"
+   ],
+   "hosts": [
+    "kochava.com"
+   ]
+  },
+  {
+   "id": "singular",
+   "name": "Singular",
+   "category": "attribution",
+   "packages": [
+    "com.singular.sdk"
+   ],
+   "hosts": [
+    "singular.net"
+   ]
+  },
+  {
+   "id": "tenjin",
+   "name": "Tenjin",
+   "category": "attribution",
+   "packages": [
+    "com.tenjin"
+   ],
+   "hosts": [
+    "tenjin.io"
+   ]
+  },
+  {
+   "id": "admob",
+   "name": "Google AdMob",
+   "category": "ads",
+   "packages": [
+    "com.google.android.gms.ads"
+   ],
+   "hosts": [
+    "googleads.g.doubleclick.net",
+    "pagead2.googlesyndication.com"
+   ]
+  },
+  {
+   "id": "google_ima",
+   "name": "Google IMA (video reklam)",
+   "category": "ads",
+   "packages": [
+    "com.google.ads.interactivemedia"
+   ],
+   "hosts": [
+    "imasdk.googleapis.com"
+   ]
+  },
+  {
+   "id": "facebook_ads",
+   "name": "Meta Audience Network",
+   "category": "ads",
+   "packages": [
+    "com.facebook.ads"
+   ],
+   "hosts": []
+  },
+  {
+   "id": "applovin",
+   "name": "AppLovin",
+   "category": "ads",
+   "packages": [
+    "com.applovin"
+   ],
+   "hosts": [
+    "applovin.com"
+   ]
+  },
+  {
+   "id": "unity_ads",
+   "name": "Unity Ads",
+   "category": "ads",
+   "packages": [
+    "com.unity3d.ads",
+    "com.unity3d.services"
+   ],
+   "hosts": [
+    "unityads.unity3d.com"
+   ]
+  },
+  {
+   "id": "ironsource",
+   "name": "ironSource",
+   "category": "ads",
+   "packages": [
+    "com.ironsource"
+   ],
+   "hosts": [
+    "supersonicads.com",
+    "ironsrc.mobi"
+   ]
+  },
+  {
+   "id": "vungle",
+   "name": "Vungle (Liftoff)",
+   "category": "ads",
+   "packages": [
+    "com.vungle"
+   ],
+   "hosts": [
+    "vungle.com"
+   ]
+  },
+  {
+   "id": "chartboost",
+   "name": "Chartboost",
+   "category": "ads",
+   "packages": [
+    "com.chartboost"
+   ],
+   "hosts": [
+    "chartboost.com"
+   ]
+  },
+  {
+   "id": "inmobi",
+   "name": "InMobi",
+   "category": "ads",
+   "packages": [
+    "com.inmobi"
+   ],
+   "hosts": [
+    "inmobi.com"
+   ]
+  },
+  {
+   "id": "mintegral",
+   "name": "Mintegral",
+   "category": "ads",
+   "packages": [
+    "com.mbridge.msdk",
+    "com.mintegral"
+   ],
+   "hosts": [
+    "rayjump.com"
+   ]
+  },
+  {
+   "id": "pangle",
+   "name": "Pangle (ByteDance)",
+   "category": "ads",
+   "packages": [
+    "com.bytedance.sdk.openadsdk"
+   ],
+   "hosts": [
+    "pangle.io"
+   ]
+  },
+  {
+   "id": "startapp",
+   "name": "Start.io (StartApp)",
+   "category": "ads",
+   "packages": [
+    "com.startapp"
+   ],
+   "hosts": [
+    "startappservice.com"
+   ]
+  },
+  {
+   "id": "yandex_ads",
+   "name": "Yandex Ads",
+   "category": "ads",
+   "packages": [
+    "com.yandex.mobile.ads"
+   ],
+   "hosts": []
+  },
+  {
+   "id": "adcolony",
+   "name": "AdColony",
+   "category": "ads",
+   "packages": [
+    "com.adcolony"
+   ],
+   "hosts": [
+    "adcolony.com"
+   ]
+  },
+  {
+   "id": "tapjoy",
+   "name": "Tapjoy",
+   "category": "ads",
+   "packages": [
+    "com.tapjoy"
+   ],
+   "hosts": [
+    "tapjoy.com"
+   ]
+  },
+  {
+   "id": "fyber",
+   "name": "Digital Turbine (Fyber)",
+   "category": "ads",
+   "packages": [
+    "com.fyber"
+   ],
+   "hosts": []
+  },
+  {
+   "id": "mopub",
+   "name": "MoPub",
+   "category": "ads",
+   "packages": [
+    "com.mopub"
+   ],
+   "hosts": [
+    "mopub.com"
+   ]
+  },
+  {
+   "id": "huawei_ads",
+   "name": "Huawei Ads",
+   "category": "ads",
+   "packages": [
+    "com.huawei.hms.ads"
+   ],
+   "hosts": []
+  },
+  {
+   "id": "amazon_ads",
+   "name": "Amazon Ads",
+   "category": "ads",
+   "packages": [
+    "com.amazon.device.ads"
+   ],
+   "hosts": []
+  },
+  {
+   "id": "smaato",
+   "name": "Smaato",
+   "category": "ads",
+   "packages": [
+    "com.smaato"
+   ],
+   "hosts": [
+    "smaato.net"
+   ]
+  },
+  {
+   "id": "ogury",
+   "name": "Ogury",
+   "category": "ads",
+   "packages": [
+    "io.presage",
+    "co.ogury"
+   ],
+   "hosts": [
+    "presage.io",
+    "ogury.io"
+   ]
+  },
+  {
+   "id": "appodeal",
+   "name": "Appodeal",
+   "category": "ads",
+   "packages": [
+    "com.appodeal"
+   ],
+   "hosts": [
+    "appodeal.com"
+   ]
+  },
+  {
+   "id": "foursquare_pilgrim",
+   "name": "Foursquare Pilgrim (konum)",
+   "category": "location",
+   "packages": [
+    "com.foursquare.pilgrim",
+    "com.foursquare.movement"
+   ],
+   "hosts": []
+  },
+  {
+   "id": "radar",
+   "name": "Radar (konum)",
+   "category": "location",
+   "packages": [
+    "io.radar"
+   ],
+   "hosts": [
+    "radar.io"
+   ]
+  },
+  {
+   "id": "huq",
+   "name": "Huq (konum verisi)",
+   "category": "location",
+   "packages": [
+    "io.huq"
+   ],
+   "hosts": [
+    "huq.io"
+   ]
+  },
+  {
+   "id": "cuebiq",
+   "name": "Cuebiq (konum verisi)",
+   "category": "location",
+   "packages": [
+    "com.cuebiq"
+   ],
+   "hosts": [
+    "cuebiq.com"
+   ]
+  }
+ ]
+}

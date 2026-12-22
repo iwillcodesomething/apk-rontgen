@@ -1,0 +1,438 @@
+{
+  "schemaVersion": 1,
+  "rules": [
+    {
+      "id": "COMP_ACCESSIBILITY",
+      "title": "Erişilebilirlik servisi var: ekranı okuyup sizin yerinize dokunabilir",
+      "description": "Erişilebilirlik izni verilirse ekrandaki her şeyi (şifreler, mesajlar, banka bakiyesi) okuyabilir ve sizin yerinize tıklayabilir. Banka truva atlarının ana aracıdır.",
+      "advice": "Engelli kullanıcılara yardım amacı açık değilse kurmayın. Kurduysanız Ayarlar > Erişilebilirlik bölümünde bu uygulamayı açmayın.",
+      "weight": 40,
+      "evidenceType": "COMPONENT",
+      "category": "CONTROL",
+      "condition": {
+        "type": "component_with_permission",
+        "kinds": [
+          "SERVICE"
+        ],
+        "permission": "android.permission.BIND_ACCESSIBILITY_SERVICE"
+      },
+      "en": {
+        "title": "Has an accessibility service: can read the screen and tap for you",
+        "description": "If given accessibility permission, it can read everything on the screen (passwords, messages, bank balance) and tap on your behalf. This is the main tool of banking trojans.",
+        "advice": "Don't install it unless its purpose of helping users with disabilities is clear. If you already installed it, don't turn this app on in Settings > Accessibility."
+      }
+    },
+    {
+      "id": "COMP_DEVICE_ADMIN",
+      "title": "Cihaz yöneticisi olmak istiyor",
+      "description": "Kişisel alanınızda cihaz yöneticisi olmak istiyor. Cihaz yöneticisi olan uygulama ekranı kilitleyebilir, şifre kurallarını değiştirebilir, bazı durumlarda telefonu sıfırlayabilir ve kendini kaldırmayı zorlaştırabilir.",
+      "advice": "Şirket telefonu yönetimi gibi açık bir amacı yoksa yönetici yapma isteğini reddedin.",
+      "weight": 35,
+      "evidenceType": "COMPONENT",
+      "category": "CONTROL",
+      "condition": {
+        "type": "device_admin",
+        "mode": "legacy"
+      },
+      "en": {
+        "title": "Wants to become a device admin",
+        "description": "It wants to become a device admin in your personal space. An app that is a device admin can lock the screen, change password rules, in some cases reset the phone, and make itself harder to uninstall.",
+        "advice": "Deny the request to make it an admin unless it has a clear purpose, such as managing a company phone."
+      }
+    },
+    {
+      "id": "COMP_PROFILE_OWNER",
+      "title": "Ayrı bir iş profili (yalıtılmış alan) kurup yönetebilir",
+      "description": "Uygulama, Android'in iş profili altyapısıyla ayrı bir bölme kurup yalnızca o bölmeyi yönetebiliyor. Kişisel alanınızda yönetici olmaz; profil kurulurken Android sizden açıkça onay ister.",
+      "advice": "Bilmediğiniz bir uygulama iş profili kurmak isterse reddedin.",
+      "weight": 6,
+      "evidenceType": "COMPONENT",
+      "category": "CONTROL",
+      "condition": {
+        "type": "device_admin",
+        "mode": "managed_profile"
+      },
+      "en": {
+        "title": "Can set up and manage a separate work profile (isolated space)",
+        "description": "The app can use Android's work profile system to set up a separate compartment and manage only that compartment. It does not become an admin in your personal space; Android asks for your clear approval when the profile is set up.",
+        "advice": "If an app you don't know wants to set up a work profile, decline."
+      }
+    },
+    {
+      "id": "COMP_NOTIFICATION_LISTENER",
+      "title": "Tüm bildirimlerinizi okuyabilir",
+      "description": "Bildirim erişimi verilirse gelen mesajları, doğrulama kodlarını ve diğer uygulamaların bildirimlerini okuyabilir.",
+      "advice": "Akıllı saat eşleştirme gibi açık bir amacı yoksa bildirim erişimi vermeyin.",
+      "weight": 30,
+      "evidenceType": "COMPONENT",
+      "category": "PRIVACY",
+      "condition": {
+        "type": "component_with_permission",
+        "kinds": [
+          "SERVICE"
+        ],
+        "permission": "android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"
+      },
+      "en": {
+        "title": "Can read all your notifications",
+        "description": "If given notification access, it can read incoming messages, verification codes and other apps' notifications.",
+        "advice": "Don't grant notification access unless it has a clear purpose, such as pairing a smartwatch."
+      }
+    },
+    {
+      "id": "COMP_VPN",
+      "title": "VPN olarak tüm internet trafiğinizden geçebilir",
+      "description": "VPN servisi olan bir uygulama, açtığınızda telefonunuzun tüm internet trafiğini kendi üzerinden geçirebilir.",
+      "advice": "Bilinen ve güvendiğiniz bir VPN değilse VPN bağlantı isteğini onaylamayın.",
+      "weight": 20,
+      "evidenceType": "COMPONENT",
+      "category": "NETWORK",
+      "condition": {
+        "type": "all_of",
+        "conditions": [
+          {
+            "type": "component_with_permission",
+            "kinds": [
+              "SERVICE"
+            ],
+            "permission": "android.permission.BIND_VPN_SERVICE"
+          },
+          {
+            "type": "permission_any",
+            "permissions": [
+              "android.permission.INTERNET"
+            ]
+          }
+        ]
+      },
+      "en": {
+        "title": "Can route all your internet traffic through itself as a VPN",
+        "description": "An app with a VPN service can, when you turn it on, send all of your phone's internet traffic through itself.",
+        "advice": "Don't approve the VPN connection request unless it is a known VPN you trust."
+      }
+    },
+    {
+      "id": "COMP_VPN_LOCAL",
+      "title": "Yerel VPN servisi var (internet izni yok)",
+      "description": "Uygulamanın VPN servisi var ama internet izni yok; bu yüzden trafiği internete iletemez. Bu tür yerel VPN'ler genellikle seçilen uygulamaların bağlantısını kesmek (güvenlik duvarı) için kullanılır. Yine de VPN'e yönlendirilen trafiği cihaz içinde görebilir.",
+      "advice": "VPN onayını yalnızca bu uygulamanın ne için VPN kurduğunu biliyorsanız verin.",
+      "weight": 5,
+      "evidenceType": "COMPONENT",
+      "category": "NETWORK",
+      "condition": {
+        "type": "all_of",
+        "conditions": [
+          {
+            "type": "component_with_permission",
+            "kinds": [
+              "SERVICE"
+            ],
+            "permission": "android.permission.BIND_VPN_SERVICE"
+          },
+          {
+            "type": "permission_none",
+            "permissions": [
+              "android.permission.INTERNET"
+            ]
+          }
+        ]
+      },
+      "en": {
+        "title": "Has a local VPN service (no internet permission)",
+        "description": "The app has a VPN service but no internet permission, so it cannot send traffic to the internet. Local VPNs like this are usually used to cut off the connection of selected apps (as a firewall). Still, it can see the traffic sent to the VPN inside the device.",
+        "advice": "Only approve the VPN request if you know why this app sets up a VPN."
+      }
+    },
+    {
+      "id": "MAN_DEBUGGABLE",
+      "title": "Hata ayıklama modunda derlenmiş (debuggable)",
+      "description": "Mağazaya giden uygulamalarda bu ayar kapalıdır. Açık olması uygulamanın geliştirici/test sürümü olduğunu veya resmi kanaldan gelmediğini gösterir; ayrıca uygulamanın verileri bilgisayara bağlanınca kolayca okunabilir.",
+      "advice": "Resmi mağazadan gelmeyen bir test sürümüdür. Kaynağına güvenmiyorsanız kurmayın.",
+      "weight": 25,
+      "evidenceType": "MANIFEST",
+      "category": "INTEGRITY",
+      "condition": {
+        "type": "manifest_flag",
+        "flag": "debuggable"
+      },
+      "en": {
+        "title": "Built in debug mode (debuggable)",
+        "description": "This setting is off in apps that go to the app store. If it is on, the app is a developer/test version or did not come from an official channel. Also, the app's data can be read easily when the phone is connected to a computer.",
+        "advice": "This is a test version that did not come from the official store. Don't install it if you don't trust its source."
+      }
+    },
+    {
+      "id": "MAN_TEST_ONLY",
+      "title": "Yalnızca test için işaretlenmiş",
+      "description": "Uygulama kendini \"sadece test\" olarak işaretlemiş; normal kullanıcıya dağıtılmak için hazırlanmamış.",
+      "advice": "Resmi kaynaktan alınmış bir sürüm değildir; dikkatli olun.",
+      "weight": 10,
+      "evidenceType": "MANIFEST",
+      "category": "INTEGRITY",
+      "condition": {
+        "type": "manifest_flag",
+        "flag": "testOnly"
+      },
+      "en": {
+        "title": "Marked as test-only",
+        "description": "The app has marked itself as \"test only\"; it was not prepared for distribution to regular users.",
+        "advice": "This is not a version from an official source; be careful."
+      }
+    },
+    {
+      "id": "MAN_ALLOW_BACKUP",
+      "title": "Uygulama verileri yedeklenip başka cihaza aktarılabilir",
+      "description": "Yedekleme açık olduğunda uygulamanın sakladığı veriler (oturum bilgileri dahil) yedekle birlikte dışarı çıkabilir.",
+      "advice": "Tek başına düşük risktir; hassas veri tutan bir uygulamaysa dikkate alın.",
+      "weight": 4,
+      "evidenceType": "MANIFEST",
+      "category": "PRIVACY",
+      "condition": {
+        "type": "manifest_flag",
+        "flag": "allowBackup"
+      },
+      "en": {
+        "title": "App data can be backed up and moved to another device",
+        "description": "When backup is on, the data the app stores (including sign-in session data) can leave the phone along with the backup.",
+        "advice": "Low risk on its own; keep it in mind if the app holds sensitive data."
+      }
+    },
+    {
+      "id": "MAN_LEGACY_STORAGE",
+      "title": "Eski tip geniş depolama erişimi istiyor",
+      "description": "Android 10'da yeni depolama kısıtlamalarını devre dışı bırakmayı istiyor.",
+      "advice": "Düşük risk; bilgi amaçlıdır.",
+      "weight": 2,
+      "evidenceType": "MANIFEST",
+      "category": "PRIVACY",
+      "condition": {
+        "type": "manifest_flag",
+        "flag": "requestLegacyExternalStorage"
+      },
+      "en": {
+        "title": "Asks for old-style broad storage access",
+        "description": "On Android 10, it asks to turn off the new storage restrictions.",
+        "advice": "Low risk; for your information."
+      }
+    },
+    {
+      "id": "NET_CLEARTEXT",
+      "title": "Şifresiz (http) bağlantı kullanabilir",
+      "description": "Şifresiz bağlantıda gönderilen ve alınan veriler aynı ağdaki biri tarafından (ör. ortak Wi-Fi) okunabilir veya değiştirilebilir. Uygulama bu yolla sahte güncelleme dosyası bile alabilir.",
+      "advice": "Ortak Wi-Fi ağlarında kullanmayın; hesap bilgisi girmeyin.",
+      "weight": 15,
+      "evidenceType": "NETWORK_CONFIG",
+      "category": "NETWORK",
+      "condition": {
+        "type": "cleartext_allowed"
+      },
+      "en": {
+        "title": "Can use unencrypted (http) connections",
+        "description": "Data sent and received over an unencrypted connection can be read or changed by someone on the same network (for example, public Wi-Fi). The app could even receive a fake update file this way.",
+        "advice": "Don't use it on public Wi-Fi networks; don't enter account details."
+      }
+    },
+    {
+      "id": "NET_USER_CERTS",
+      "title": "Kullanıcının yüklediği sertifikalara güveniyor",
+      "description": "Telefona sonradan yüklenen sertifikalara güvenmek, şifreli trafiğin araya girilerek okunmasını kolaylaştırır.",
+      "advice": "Bilmediğiniz sertifika yükleme isteklerini kabul etmeyin.",
+      "weight": 6,
+      "evidenceType": "NETWORK_CONFIG",
+      "category": "NETWORK",
+      "condition": {
+        "type": "nsc_trusts_user_certs"
+      },
+      "en": {
+        "title": "Trusts certificates installed by the user",
+        "description": "Trusting certificates added to the phone later makes it easier for someone to intercept and read encrypted traffic.",
+        "advice": "Don't accept requests to install certificates you don't know."
+      }
+    },
+    {
+      "id": "SIG_DEBUG_CERT",
+      "title": "Geliştirici (debug) sertifikasıyla imzalanmış",
+      "description": "Her geliştiricinin bilgisayarında otomatik oluşan test sertifikasıyla imzalanmış. Bu imza kimin yaptığını kanıtlamaz; başkası aynı adla farklı bir uygulama yayınlayabilir.",
+      "advice": "Resmi bir yayın değildir. Uygulamayı geliştiricinin resmi kanalından (mağaza veya resmi site) edinin.",
+      "weight": 25,
+      "evidenceType": "SIGNATURE",
+      "category": "INTEGRITY",
+      "condition": {
+        "type": "signature",
+        "check": "debug_cert"
+      },
+      "en": {
+        "title": "Signed with a developer (debug) certificate",
+        "description": "It is signed with the test certificate that is created automatically on every developer's computer. This signature doesn't prove who made it; someone else could publish a different app under the same name.",
+        "advice": "This is not an official release. Get the app from the developer's official channel (the app store or official website)."
+      }
+    },
+    {
+      "id": "SIG_PUBLIC_TEST_KEY",
+      "title": "Herkese açık test anahtarıyla imzalanmış",
+      "description": "Android'in kaynak kodunda yayınlanan, herkesin elinde olan test anahtarıyla imzalanmış. Kimliği hiçbir şekilde kanıtlamaz.",
+      "advice": "Kurmayın; resmi kaynaktan edinin.",
+      "weight": 30,
+      "evidenceType": "SIGNATURE",
+      "category": "INTEGRITY",
+      "condition": {
+        "type": "signature",
+        "check": "public_test_key"
+      },
+      "en": {
+        "title": "Signed with a public test key",
+        "description": "It is signed with the test key published in Android's source code, which anyone can have. It proves nothing about who made it.",
+        "advice": "Don't install it; get it from an official source."
+      }
+    },
+    {
+      "id": "SIG_NOT_VERIFIED",
+      "title": "İmza doğrulanamadı",
+      "description": "Dosyanın imzası bozuk veya dosya imzalandıktan sonra değiştirilmiş olabilir. Android böyle bir dosyayı genellikle kurmaz.",
+      "advice": "Dosyayı kurmayın; yeniden ve resmi kaynaktan indirin.",
+      "weight": 40,
+      "evidenceType": "SIGNATURE",
+      "category": "INTEGRITY",
+      "condition": {
+        "type": "signature",
+        "check": "not_verified"
+      },
+      "en": {
+        "title": "Signature could not be verified",
+        "description": "The file's signature may be broken, or the file may have been changed after it was signed. Android usually won't install a file like this.",
+        "advice": "Don't install the file; download it again from an official source."
+      }
+    },
+    {
+      "id": "SIG_NONE",
+      "title": "İmzasız dosya",
+      "description": "Dosyada geçerli bir imza/sertifika bulunamadı. Kim tarafından hazırlandığı bilinemez.",
+      "advice": "Kurmayın.",
+      "weight": 40,
+      "evidenceType": "SIGNATURE",
+      "category": "INTEGRITY",
+      "condition": {
+        "type": "signature",
+        "check": "no_certificate"
+      },
+      "en": {
+        "title": "Unsigned file",
+        "description": "No valid signature or certificate was found in the file. There is no way to know who prepared it.",
+        "advice": "Don't install it."
+      }
+    },
+    {
+      "id": "SIG_V1_ONLY",
+      "title": "Yalnızca eski tip (v1) imza kullanıyor",
+      "description": "Eski imza şeması, bazı eski Android sürümlerinde dosyanın fark edilmeden değiştirilmesine açık olabilir. Güncel uygulamalar yeni şemaları da kullanır.",
+      "advice": "Uygulama uzun süredir güncellenmemiş olabilir; güncel sürümünü arayın.",
+      "weight": 8,
+      "evidenceType": "SIGNATURE",
+      "category": "INTEGRITY",
+      "condition": {
+        "type": "signature",
+        "check": "v1_only"
+      },
+      "en": {
+        "title": "Uses only the old (v1) signature",
+        "description": "The old signature scheme may allow the file to be changed without anyone noticing on some older Android versions. Current apps also use the newer schemes.",
+        "advice": "The app may not have been updated for a long time; look for its current version."
+      }
+    },
+    {
+      "id": "SIG_WEAK_KEY",
+      "title": "Zayıf imza anahtarı",
+      "description": "İmza anahtarı günümüz ölçülerine göre kısa; taklit edilmesi teorik olarak kolaylaşır.",
+      "advice": "Bilgi amaçlıdır; diğer bulgularla değerlendirin.",
+      "weight": 6,
+      "evidenceType": "SIGNATURE",
+      "category": "INTEGRITY",
+      "condition": {
+        "type": "signature",
+        "check": "weak_key"
+      },
+      "en": {
+        "title": "Weak signing key",
+        "description": "The signing key is short by today's standards; in theory, this makes it easier to fake.",
+        "advice": "For your information; consider it together with the other findings."
+      }
+    },
+    {
+      "id": "SDK_TARGET_VERY_OLD",
+      "title": "Çok eski Android sürümünü hedefliyor (izinleri sormadan alır)",
+      "description": "Android 6 öncesini hedefleyen uygulamalar kurulumda tüm izinleri baştan alır; izinleri tek tek reddetmeniz zorlaşır.",
+      "advice": "Güncel bir alternatif arayın.",
+      "weight": 15,
+      "evidenceType": "MANIFEST",
+      "category": "INTEGRITY",
+      "condition": {
+        "type": "target_sdk_range",
+        "min": 0,
+        "max": 23
+      },
+      "en": {
+        "title": "Targets a very old Android version (gets permissions without asking)",
+        "description": "Apps that target versions before Android 6 get all permissions up front at install time; this makes it harder for you to deny permissions one by one.",
+        "advice": "Look for an up-to-date alternative."
+      }
+    },
+    {
+      "id": "SDK_TARGET_OLD",
+      "title": "Eski Android sürümünü hedefliyor",
+      "description": "Eski sürümü hedefleyen uygulamalar Android'in yeni güvenlik kısıtlamalarından kaçınabilir. Mağaza dışı dağıtılan uygulamalarda sık görülür.",
+      "advice": "Uygulamanın güncel bir sürümü olup olmadığını kontrol edin.",
+      "weight": 6,
+      "evidenceType": "MANIFEST",
+      "category": "INTEGRITY",
+      "condition": {
+        "type": "target_sdk_range",
+        "min": 23,
+        "max": 30
+      },
+      "en": {
+        "title": "Targets an old Android version",
+        "description": "Apps that target an old version can avoid Android's newer security restrictions. This is common in apps distributed outside the app store.",
+        "advice": "Check whether there is an up-to-date version of the app."
+      }
+    },
+    {
+      "id": "EXP_UNPROTECTED",
+      "title": "Diğer uygulamaların erişebildiği korumasız bileşenler var",
+      "description": "Bazı servisler, alıcılar veya veri sağlayıcılar telefondaki her uygulamaya açık ve izinle korunmuyor. Başka bir uygulama bunları tetikleyebilir veya veriye ulaşabilir.",
+      "advice": "Tek başına düşük-orta risktir; geliştiricinin özensizliğine işaret edebilir.",
+      "weight": 6,
+      "evidenceType": "COMPONENT",
+      "category": "EXPOSURE",
+      "condition": {
+        "type": "exported_unprotected",
+        "kinds": [
+          "SERVICE",
+          "RECEIVER",
+          "PROVIDER"
+        ]
+      },
+      "en": {
+        "title": "Has unprotected parts that other apps can access",
+        "description": "Some services, receivers or data providers are open to every app on the phone and are not protected by a permission. Another app could trigger them or reach the data.",
+        "advice": "Low to medium risk on its own; it may point to carelessness by the developer."
+      }
+    },
+    {
+      "id": "BLIND_EMBEDDED",
+      "title": "İçinde gömülü başka uygulama veya kod dosyası var",
+      "description": "APK'nin içinde ayrı bir APK, DEX veya JAR dosyası taşınıyor. Bunlar sonradan çalıştırılabilir; içerikleri bu raporda ayrıca incelenmez.",
+      "advice": "Statik analizin göremediği bir alan; uygulamaya ekstra dikkatle yaklaşın.",
+      "weight": 12,
+      "evidenceType": "STRING",
+      "category": "BLIND_SPOT",
+      "condition": {
+        "type": "embedded_packages"
+      },
+      "en": {
+        "title": "Contains another app or code file inside it",
+        "description": "The APK carries a separate APK, DEX or JAR file inside it. These could be run later; their contents are not examined separately in this report.",
+        "advice": "This is an area static analysis can't see; approach the app with extra care."
+      }
+    }
+  ]
+}

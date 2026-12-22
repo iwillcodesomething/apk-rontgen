@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Yalnızca GitHub sürümü: yalıtılmış alana (iş profili) tek dokunuşla APK kurmak için.
+     Play sürümünde bu izin yoktur (Play politikası; bkz. docs/KARARLAR.md). -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
+    <application>
+        <!-- V13: Shizuku bağlantısı (ana telefonda koruma). Yalnızca Shizuku'nun kendisi bağlanabilir
+             (INTERACT_ACROSS_USERS_FULL ile korunur); ağ erişimi değildir. -->
+        <provider
+            android:name="rikka.shizuku.ShizukuProvider"
+            android:authorities="${applicationId}.shizuku"
+            android:enabled="true"
+            android:exported="true"
+            android:multiprocess="false"
+            android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
+        <!-- V20: telefon yeniden başlayınca "Shizuku'yu başlatın, korumalar bekliyor" bildirimi. -->
+        <receiver
+            android:name=".guard.AcilisAlicisi"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+        <!-- V7 "İnternetsiz çalıştır" (V11: yalnızca GitHub sürümü). Seçilen uygulamaların trafiğini alıp atar;
+             hiçbir paket iletilmez; APK Röntgen'in INTERNET izni yoktur. -->
+        <service
+            android:name=".isolation.BlackholeVpnService"
+            android:exported="true"
+            android:permission="android.permission.BIND_VPN_SERVICE">
+            <intent-filter>
+                <action android:name="android.net.VpnService" />
+            </intent-filter>
+        </service>
+    </application>
+</manifest>

@@ -1,0 +1,70 @@
+{
+  "components": [
+    {
+      "name": "Kotlin standart kütüphanesi",
+      "artifact": "org.jetbrains.kotlin:kotlin-stdlib",
+      "license": "Apache-2.0",
+      "url": "https://github.com/JetBrains/kotlin"
+    },
+    {
+      "name": "kotlinx.serialization",
+      "artifact": "org.jetbrains.kotlinx:kotlinx-serialization-json",
+      "license": "Apache-2.0",
+      "url": "https://github.com/Kotlin/kotlinx.serialization"
+    },
+    {
+      "name": "apksig",
+      "artifact": "com.android.tools.build:apksig",
+      "license": "Apache-2.0",
+      "url": "https://android.googlesource.com/platform/tools/apksig/",
+      "note": "APK imzasını cihaz içinde doğrulamak için."
+    },
+    {
+      "name": "AndroidX Core / Activity / Lifecycle",
+      "artifact": "androidx.core, androidx.activity, androidx.lifecycle",
+      "license": "Apache-2.0",
+      "url": "https://developer.android.com/jetpack/androidx"
+    },
+    {
+      "name": "Jetpack Compose + Material 3",
+      "artifact": "androidx.compose.*",
+      "license": "Apache-2.0",
+      "url": "https://developer.android.com/jetpack/compose"
+    },
+    {
+      "name": "dexlib2 (smali)",
+      "artifact": "com.android.tools.smali:smali-dexlib2",
+      "license": "BSD-3-Clause",
+      "url": "https://github.com/google/smali",
+      "note": "Yalnızca GitHub sürümünde (temizlenmiş kopya). DEX okuma/yazma."
+    },
+    {
+      "name": "Guava + failureaccess",
+      "artifact": "com.google.guava:guava, com.google.guava:failureaccess",
+      "license": "Apache-2.0",
+      "url": "https://github.com/google/guava",
+      "note": "Yalnızca GitHub sürümünde (temizlenmiş kopya). dexlib2'nin bağımlılığı."
+    },
+    {
+      "name": "JSR-305, Error Prone ve J2ObjC ek açıklamaları",
+      "artifact": "com.google.code.findbugs:jsr305, com.google.errorprone:error_prone_annotations, com.google.j2objc:j2objc-annotations",
+      "license": "Apache-2.0",
+      "url": "https://github.com/google/guava",
+      "note": "Yalnızca GitHub sürümünde (temizlenmiş kopya). Yalnızca derleme ek açıklamaları."
+    },
+    {
+      "name": "Checker Framework ek açıklamaları",
+      "artifact": "org.checkerframework:checker-qual",
+      "license": "MIT",
+      "url": "https://checkerframework.org/",
+      "note": "Yalnızca GitHub sürümünde (temizlenmiş kopya). Yalnızca derleme ek açıklamaları."
+    },
+    {
+      "name": "Shizuku API",
+      "artifact": "dev.rikka.shizuku:api, dev.rikka.shizuku:provider (aidl, shared)",
+      "license": "MIT",
+      "url": "https://github.com/RikkaApps/Shizuku-API",
+      "note": "Yalnızca GitHub sürümünde (ana telefonda koruma). Shizuku uygulamasıyla bağlantı; ağ erişimi yok."
+    }
+  ]
+}

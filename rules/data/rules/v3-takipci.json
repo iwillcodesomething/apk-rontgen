@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "rules": [
+    {
+      "id": "TRK_LOCATION_DATA",
+      "title": "Konum verisi toplayan bir şirketin bileşeni var",
+      "description": "Uygulamada, konum bilgisini toplayıp başka şirketlere satan veya pazarlama için işleyen firmaların yazılım bileşenleri bulundu.",
+      "advice": "Konum iznini vermeyin; zorunlu değilse uygulamayı kurmayın.",
+      "weight": 20,
+      "evidenceType": "TRACKER",
+      "category": "TRACKING",
+      "condition": {
+        "type": "tracker_category",
+        "categories": [
+          "location"
+        ]
+      },
+      "en": {
+        "title": "Has a part from a company that collects location data",
+        "description": "Software parts were found in the app from companies that collect location data and sell it to other companies or process it for marketing.",
+        "advice": "Don't grant location permission; if you don't have to, don't install the app."
+      }
+    },
+    {
+      "id": "TRK_ADS",
+      "title": "Reklam ağlarına bağlı",
+      "description": "Uygulama reklam şirketlerinin bileşenlerini içeriyor. Bu bileşenler cihaz bilgisi, reklam kimliği ve kullanım alışkanlıkları gibi verileri reklam şirketlerine gönderir.",
+      "advice": "Ayarlar > Gizlilik > Reklamlar bölümünden reklam kimliğinizi silin.",
+      "weight": 8,
+      "evidenceType": "TRACKER",
+      "category": "TRACKING",
+      "condition": {
+        "type": "tracker_category",
+        "categories": [
+          "ads"
+        ]
+      },
+      "en": {
+        "title": "Connected to ad networks",
+        "description": "The app contains parts from ad companies. These parts send data such as device information, your advertising ID and usage habits to ad companies.",
+        "advice": "Delete your advertising ID in Settings > Privacy > Ads."
+      }
+    },
+    {
+      "id": "TRK_ATTRIBUTION",
+      "title": "Hangi reklamdan geldiğinizi ölçen takip bileşeni var",
+      "description": "Kurulum ve reklam ölçüm bileşenleri, uygulamayı hangi reklamdan kurduğunuzu ve uygulama içindeki hareketlerinizi pazarlama şirketlerine bildirir.",
+      "advice": "Reklam kimliğinizi silmek bu takibi azaltır.",
+      "weight": 6,
+      "evidenceType": "TRACKER",
+      "category": "TRACKING",
+      "condition": {
+        "type": "tracker_category",
+        "categories": [
+          "attribution"
+        ]
+      },
+      "en": {
+        "title": "Has a tracking part that measures which ad you came from",
+        "description": "Install and ad measurement parts tell marketing companies which ad led you to install the app and what you do inside it.",
+        "advice": "Deleting your advertising ID reduces this tracking."
+      }
+    },
+    {
+      "id": "TRK_ANALYTICS",
+      "title": "Kullanım istatistiği toplayan bileşenler var",
+      "description": "Uygulama hangi ekranları açtığınızı, ne kadar kaldığınızı ve cihaz bilgilerini analiz şirketlerine gönderen bileşenler içeriyor. Bazıları ekranı kaydeden oturum izleme araçlarıdır.",
+      "advice": "Uygulama ayarlarında veri paylaşımını kapatma seçeneği varsa kullanın.",
+      "weight": 5,
+      "evidenceType": "TRACKER",
+      "category": "TRACKING",
+      "condition": {
+        "type": "tracker_category",
+        "categories": [
+          "analytics"
+        ]
+      },
+      "en": {
+        "title": "Has parts that collect usage statistics",
+        "description": "The app contains parts that send which screens you open, how long you stay and device information to analytics companies. Some of them are session-tracking tools that record the screen.",
+        "advice": "If the app's settings have an option to turn off data sharing, use it."
+      }
+    },
+    {
+      "id": "TRK_CRASH",
+      "title": "Hata raporlama bileşeni var",
+      "description": "Uygulama çöktüğünde teknik bilgileri geliştiriciye gönderen bir bileşen var. Genellikle zararsızdır.",
+      "advice": "Bilgi amaçlıdır.",
+      "weight": 1,
+      "evidenceType": "TRACKER",
+      "category": "TRACKING",
+      "condition": {
+        "type": "tracker_category",
+        "categories": [
+          "crash"
+        ]
+      },
+      "en": {
+        "title": "Has a crash reporting part",
+        "description": "There is a part that sends technical information to the developer when the app crashes. It is usually harmless.",
+        "advice": "For your information."
+      }
+    },
+    {
+      "id": "TRK_MANY",
+      "title": "Çok sayıda takip bileşeni var",
+      "description": "Uygulamada beş veya daha fazla farklı takip/reklam şirketinin bileşeni bulundu. Verileriniz birçok şirketle paylaşılıyor olabilir.",
+      "advice": "Aynı işi daha az takipçiyle yapan bir alternatif arayın.",
+      "weight": 8,
+      "evidenceType": "TRACKER",
+      "category": "TRACKING",
+      "condition": {
+        "type": "tracker_count",
+        "min": 5
+      },
+      "en": {
+        "title": "Has many tracking parts",
+        "description": "Parts from five or more different tracking/ad companies were found in the app. Your data may be shared with many companies.",
+        "advice": "Look for an alternative that does the same job with fewer trackers."
+      }
+    },
+    {
+      "id": "TRK_AD_ID_CODE",
+      "title": "Reklam kimliğinizi okuyan kod var",
+      "description": "Kod, cihazınızın reklam kimliğini okuyor. Bu kimlik sizi farklı uygulamalar arasında tanımaya yarar.",
+      "advice": "Ayarlar > Gizlilik > Reklamlar bölümünden reklam kimliğinizi silin.",
+      "weight": 5,
+      "evidenceType": "API",
+      "category": "TRACKING",
+      "condition": {
+        "type": "api_any",
+        "apis": [
+          "com.google.android.gms.ads.identifier.AdvertisingIdClient.getAdvertisingIdInfo",
+          "androidx.ads.identifier.AdvertisingIdClient.getAdvertisingIdInfo"
+        ]
+      },
+      "en": {
+        "title": "Has code that reads your advertising ID",
+        "description": "The code reads your device's advertising ID. This ID is used to recognize you across different apps.",
+        "advice": "Delete your advertising ID in Settings > Privacy > Ads."
+      }
+    }
+  ]
+}

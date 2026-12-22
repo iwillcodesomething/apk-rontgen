@@ -1,0 +1,222 @@
+{
+ "schemaVersion": 3,
+ "source": {
+  "fileName": "com.bakanlik112.mobil.ng112mobil.apk",
+  "sizeBytes": 0,
+  "sha256": "24be32257bafcca4ee967684e84991154b0fa11f61e2b80345053b467e42cef5"
+ },
+ "manifest": {
+  "packageName": "com.bakanlik112.mobil.ng112mobil",
+  "versionName": "1.2.0",
+  "minSdk": 24,
+  "targetSdk": 35,
+  "label": "112 Acil",
+  "usesPermissions": [
+   {
+    "name": "android.permission.READ_CONTACTS"
+   },
+   {
+    "name": "android.permission.ACCESS_FINE_LOCATION"
+   },
+   {
+    "name": "android.permission.ACCESS_COARSE_LOCATION"
+   },
+   {
+    "name": "android.permission.INTERNET"
+   },
+   {
+    "name": "android.permission.CALL_PHONE"
+   },
+   {
+    "name": "android.permission.CAMERA"
+   },
+   {
+    "name": "android.permission.FLASHLIGHT"
+   },
+   {
+    "name": "android.permission.VIBRATE"
+   },
+   {
+    "name": "android.permission.MODIFY_AUDIO_SETTINGS"
+   },
+   {
+    "name": "android.permission.DETECT_SCREEN_CAPTURE"
+   },
+   {
+    "name": "android.permission.DETECT_SCREEN_RECORDING"
+   },
+   {
+    "name": "android.permission.ACCESS_WIFI_STATE"
+   },
+   {
+    "name": "android.permission.ACCESS_NETWORK_STATE"
+   },
+   {
+    "name": "android.permission.POST_NOTIFICATIONS"
+   },
+   {
+    "name": "android.permission.WAKE_LOCK"
+   },
+   {
+    "name": "com.google.android.c2dm.permission.RECEIVE"
+   },
+   {
+    "name": "com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE"
+   },
+   {
+    "name": "com.google.android.gms.permission.AD_ID"
+   },
+   {
+    "name": "android.permission.USE_BIOMETRIC"
+   },
+   {
+    "name": "android.permission.USE_FINGERPRINT"
+   },
+   {
+    "name": "com.google.android.providers.gsf.permission.READ_GSERVICES"
+   },
+   {
+    "name": "android.permission.ACCESS_ADSERVICES_ATTRIBUTION"
+   },
+   {
+    "name": "android.permission.ACCESS_ADSERVICES_AD_ID"
+   },
+   {
+    "name": "com.bakanlik112.mobil.ng112mobil.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+   },
+   {
+    "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+   },
+   {
+    "name": "com.android.vending.CHECK_LICENSE"
+   }
+  ],
+  "application": {
+   "allowBackup": true
+  },
+  "components": [
+   {
+    "kind": "ACTIVITY",
+    "name": "MainActivity",
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.MAIN"
+      ],
+      "categories": [
+       "android.intent.category.LAUNCHER"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "signing": {
+  "verified": true,
+  "schemes": [
+   2,
+   3
+  ],
+  "certificates": [
+   {
+    "subject": "CN=Android,OU=Android,O=Google Inc.,L=Mountain View,ST=California,C=US",
+    "issuer": "CN=Android,OU=Android,O=Google Inc.,L=Mountain View,ST=California,C=US",
+    "sha256": "aa20477e72ecb6dad219eed7de9ff614757a915bfc5ccd60a51e4bbc229fb341",
+    "notBefore": "2010-01-01",
+    "notAfter": "2040-01-01",
+    "signatureAlgorithm": "SHA256withRSA",
+    "publicKeyAlgorithm": "RSA",
+    "publicKeyBits": 2048
+   }
+  ]
+ },
+ "archive": {
+  "entryCount": 0,
+  "dexFiles": [
+   "classes.dex"
+  ]
+ },
+ "code": {
+  "dexFiles": 1,
+  "classCount": 5000,
+  "packages": {
+   "com.bakanlik112.mobil.ng112mobil": 300,
+   "com.google.android.gms.measurement": 50,
+   "com.google.android.gms.measurement.internal": 120,
+   "com.google.firebase.analytics": 10,
+   "com.google.firebase.crashlytics": 40,
+   "com.google.firebase.crashlytics.ndk": 5,
+   "com.google.android.gms.ads": 200
+  },
+  "apiCalls": [
+   {
+    "value": "android.webkit.WebView.addJavascriptInterface",
+    "sources": [
+     "e5.a"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.WebView.loadData",
+    "sources": [
+     "v1.O"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.WebView.loadDataWithBaseURL",
+    "sources": [
+     "e5.a"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.WebView.loadUrl",
+    "sources": [
+     "F4.k",
+     "com.bakanlik112.mobil.ng112mobil.presentation.components.AuthorizationWebViewPageKt"
+    ],
+    "sourceCount": 2
+   }
+  ],
+  "urls": [
+   {
+    "value": "http://g.co/dev/packagevisibility",
+    "sources": [
+     "s0.o"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://acil112mobile-default-rtdb.firebaseio.com",
+    "sources": [
+     "resources.arsc"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://pagead2.googlesyndication.com/pagead/gen_204?id=gmob-apps",
+    "sources": [
+     "com.google.android.gms.ads.internal.a"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://app-measurement.com/a",
+    "sources": [
+     "com.google.android.gms.measurement.internal.a"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://firebase-settings.crashlytics.com/spi/v2/platforms/android/gmp/",
+    "sources": [
+     "com.google.firebase.crashlytics.internal.a"
+    ],
+    "sourceCount": 1
+   }
+  ],
+  "notableStrings": []
+ }
+}

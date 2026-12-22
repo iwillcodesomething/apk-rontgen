@@ -1,0 +1,576 @@
+{
+  "schemaVersion": 1,
+  "rules": [
+    {
+      "id": "CODE_REMOTE_INSTALL",
+      "title": "İnternetten indirdiği APK'leri kurdurabilir (mağaza dışı güncelleme)",
+      "description": "Uygulama hem başka APK kurma izni istiyor hem de kodunda APK dosyası açtırma/kurdurma adımları var. Bu, mağaza denetiminden geçmeyen \"güncellemelerin\" doğrudan telefona kurulmasını sağlar; sunucudaki dosya ileride zararlı bir sürümle değiştirilirse fark etmeniz zordur.",
+      "advice": "Uygulamanın içinden gelen \"güncelleme\" ve \"kur\" isteklerini onaylamayın. Ayarlar > Uygulamalar > Özel erişim > Bilinmeyen uygulamaları yükle bölümünde bu uygulamanın iznini kapalı tutun.",
+      "weight": 35,
+      "evidenceType": "API",
+      "category": "INSTALL",
+      "condition": {
+        "type": "all_of",
+        "conditions": [
+          {
+            "type": "permission_any",
+            "permissions": [
+              "android.permission.REQUEST_INSTALL_PACKAGES"
+            ]
+          },
+          {
+            "type": "permission_any",
+            "permissions": [
+              "android.permission.INTERNET"
+            ]
+          },
+          {
+            "type": "any_of",
+            "conditions": [
+              {
+                "type": "api_any",
+                "apis": [
+                  "android.content.pm.PackageInstaller.createSession",
+                  "android.content.pm.PackageInstaller$Session.commit"
+                ],
+                "excludeSources": [
+                  "com.google.android.play.core.",
+                  "com.google.android.gms."
+                ]
+              },
+              {
+                "type": "string_any",
+                "values": [
+                  "application/vnd.android.package-archive",
+                  "android.intent.action.INSTALL_PACKAGE"
+                ]
+              }
+            ]
+          },
+          {
+            "type": "any_of",
+            "conditions": [
+              {
+                "type": "app_method",
+                "regex": "(?i)(install|download|upgrade).*apk|apk.*(install|download)|selfupdate"
+              },
+              {
+                "type": "api_any",
+                "apis": [
+                  "android.app.DownloadManager.enqueue",
+                  "androidx.core.content.FileProvider.getUriForFile",
+                  "android.content.Intent.setDataAndType",
+                  "android.content.pm.PackageInstaller*"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "en": {
+        "title": "Can get APKs it downloads from the internet installed (updates from outside the app store)",
+        "description": "The app both asks for permission to install other APKs and has steps in its code to open/install APK files. This lets \"updates\" that skip the app store's checks be installed directly on the phone; if the file on the server is later replaced with a harmful version, it is hard for you to notice.",
+        "advice": "Don't approve \"update\" or \"install\" requests that come from inside the app. Keep this app's permission turned off in Settings > Apps > Special access > Install unknown apps."
+      }
+    },
+    {
+      "id": "CODE_UPDATE_SOURCE",
+      "title": "Güncelleme veya ayar bilgisini uzaktaki bir kaynaktan çekiyor olabilir",
+      "description": "Kodda Firebase veritabanı, GitHub veya metin paylaşım sitesi gibi, sahibinin istediği an değiştirebileceği adresler var. Uygulama ne yapacağını bu adreslerden öğreniyorsa davranışı kurulumdan sonra değişebilir.",
+      "advice": "Tek başına zararlı değildir; uzaktan kurdurma bulgusuyla birlikte görülüyorsa dikkatli olun.",
+      "weight": 8,
+      "evidenceType": "URL",
+      "category": "INSTALL",
+      "condition": {
+        "type": "any_of",
+        "conditions": [
+          {
+            "type": "url_match",
+            "regex": "(?i)firebaseio\\.com|firebasestorage\\.googleapis\\.com",
+            "ignoreSources": [
+              "resources.arsc"
+            ]
+          },
+          {
+            "type": "url_match",
+            "regex": "(?i)(raw\\.githubusercontent\\.com|github\\.com/[^/]+/[^/]+/releases|api\\.github\\.com/repos|gitlab\\.com/.+/raw|pastebin\\.com|gist\\.githubusercontent\\.com|bitbucket\\.org/.+/raw)"
+          }
+        ]
+      },
+      "en": {
+        "title": "May be pulling update or settings information from a remote source",
+        "description": "The code contains addresses that their owner can change at any time, such as a Firebase database, GitHub or a text-sharing site. If the app learns what to do from these addresses, its behavior can change after you install it.",
+        "advice": "Not harmful on its own; be careful if it appears together with the remote install finding."
+      },
+      "libraryAware": true
+    },
+    {
+      "id": "CODE_DYNAMIC_LOADING",
+      "title": "Sonradan kod yükleyip çalıştırabilir",
+      "description": "Uygulama, APK'nin içinde olmayan bir kod dosyasını çalışırken yükleyebiliyor. Yüklenen kod bu raporda görülemez; zararlı davranışlar sıklıkla bu yolla gizlenir.",
+      "advice": "Statik analizin kör noktasıdır. Kaynağına güvenmiyorsanız kurmayın veya izole profilde kullanın.",
+      "weight": 20,
+      "evidenceType": "API",
+      "category": "BLIND_SPOT",
+      "condition": {
+        "type": "api_any",
+        "apis": [
+          "dalvik.system.DexClassLoader.<init>",
+          "dalvik.system.InMemoryDexClassLoader.<init>",
+          "dalvik.system.DexFile.loadDex",
+          "dalvik.system.DexFile.<init>",
+          "dalvik.system.BaseDexClassLoader.<init>"
+        ],
+        "excludeSources": [
+          "com.google.android.gms.",
+          "com.google.firebase.",
+          "androidx.",
+          "kotlin.",
+          "com.google.android.play.core."
+        ]
+      },
+      "en": {
+        "title": "Can load and run code later",
+        "description": "The app can load a code file that is not inside the APK while it is running. The loaded code can't be seen in this report; harmful behavior is often hidden this way.",
+        "advice": "This is a blind spot of static analysis. If you don't trust its source, don't install it, or use it in an isolated profile."
+      },
+      "libraryAware": true
+    },
+    {
+      "id": "CODE_EXEC",
+      "title": "Telefonda komut çalıştırabilir",
+      "description": "Kodda sistem komutu çalıştırma var. Bazı kütüphaneler bunu zararsız amaçlarla kullanır, ama root erişimi denemek veya gizli işlem başlatmak için de kullanılır.",
+      "advice": "Root araması bulgusuyla birlikte görülüyorsa kurmayın.",
+      "weight": 12,
+      "evidenceType": "API",
+      "category": "CONTROL",
+      "condition": {
+        "type": "api_any",
+        "apis": [
+          "java.lang.Runtime.exec",
+          "java.lang.ProcessBuilder.start"
+        ]
+      },
+      "en": {
+        "title": "Can run commands on the phone",
+        "description": "The code runs system commands. Some libraries do this for harmless reasons, but it is also used to try to get root access or to start hidden processes.",
+        "advice": "Don't install it if it appears together with the root search finding."
+      },
+      "libraryAware": true
+    },
+    {
+      "id": "CODE_ROOT_SEARCH",
+      "title": "Telefonda root (tam yönetici) erişimi arıyor",
+      "description": "Kod, \"su\" komutu, Magisk veya Superuser gibi root araçlarını gerçekten arıyor ya da çalıştırmayı deniyor (aynı yerde dosya kontrolü veya komut çalıştırma var). Bankacılık uygulamaları bunu korunmak için yapar; şüpheli uygulamalarda ise tam yetki ele geçirme denemesine işaret edebilir.",
+      "advice": "Bankacılık/oyun koruma amacı dışında görülüyorsa dikkatli olun.",
+      "weight": 10,
+      "evidenceType": "STRING",
+      "category": "CONTROL",
+      "condition": {
+        "type": "string_with_api",
+        "values": [
+          "su",
+          "/system/bin/su",
+          "/system/xbin/su",
+          "/sbin/su",
+          "/system/app/Superuser.apk",
+          "which su",
+          "busybox",
+          "magisk",
+          "test-keys"
+        ],
+        "regex": "(?i)/(su|busybox)$|magisk",
+        "apis": [
+          "java.lang.Runtime.exec",
+          "java.lang.ProcessBuilder.<init>",
+          "java.lang.ProcessBuilder.start",
+          "java.io.File.<init>",
+          "java.io.File.exists",
+          "java.io.File.canExecute",
+          "android.os.Build.getRadioVersion"
+        ]
+      },
+      "en": {
+        "title": "Looks for root (full admin) access on the phone",
+        "description": "The code actually looks for root tools such as the \"su\" command, Magisk or Superuser, or tries to run them (with a file check or command run in the same place). Banking apps do this to protect themselves; in suspicious apps, it may point to an attempt to take full control.",
+        "advice": "Be careful if it appears for a purpose other than banking or game protection."
+      },
+      "libraryAware": true
+    },
+    {
+      "id": "CODE_SMS_SEND",
+      "title": "Kodunda SMS gönderme var",
+      "description": "Kod, telefonunuzdan SMS gönderecek şekilde yazılmış. Ücretli numaralara mesaj gönderen zararlılarda görülür.",
+      "advice": "Mesajlaşma uygulaması değilse kurmayın.",
+      "weight": 15,
+      "evidenceType": "API",
+      "category": "PRIVACY",
+      "condition": {
+        "type": "api_any",
+        "apis": [
+          "android.telephony.SmsManager.sendTextMessage",
+          "android.telephony.SmsManager.sendMultipartTextMessage",
+          "android.telephony.SmsManager.sendDataMessage"
+        ]
+      },
+      "en": {
+        "title": "Has code that sends SMS messages",
+        "description": "The code is written to send SMS messages from your phone. This is seen in malware that sends messages to premium-rate numbers.",
+        "advice": "Don't install it unless it is a messaging app."
+      }
+    },
+    {
+      "id": "CODE_DEVICE_LOCK_WIPE",
+      "title": "Ekranı kilitleyebilir veya telefonu sıfırlayabilir",
+      "description": "Kodda cihaz yöneticisi komutları (ekranı kilitle, şifre değiştir, verileri sil) var ve uygulama kişisel alanda cihaz yöneticisi olmak istiyor. Fidye yazılımları bu yolla telefonu kilitler.",
+      "advice": "Cihaz yöneticisi olma isteğini kesinlikle reddedin.",
+      "weight": 25,
+      "evidenceType": "API",
+      "category": "CONTROL",
+      "condition": {
+        "type": "all_of",
+        "conditions": [
+          {
+            "type": "api_any",
+            "apis": [
+              "android.app.admin.DevicePolicyManager.lockNow",
+              "android.app.admin.DevicePolicyManager.wipeData",
+              "android.app.admin.DevicePolicyManager.resetPassword",
+              "android.app.admin.DevicePolicyManager.resetPasswordWithToken"
+            ]
+          },
+          {
+            "type": "device_admin",
+            "mode": "legacy"
+          }
+        ]
+      },
+      "en": {
+        "title": "Can lock the screen or reset the phone",
+        "description": "The code contains device admin commands (lock the screen, change the password, erase data), and the app wants to become a device admin in your personal space. Ransomware locks phones this way.",
+        "advice": "Always deny the request to become a device admin."
+      }
+    },
+    {
+      "id": "CODE_SCREEN_CAPTURE",
+      "title": "Ekran görüntüsü veya kaydı alabilir",
+      "description": "Kodda ekran yakalama (MediaProjection) var. İzin verirseniz ekranda gördüğünüz her şey (şifreler, mesajlar) kaydedilebilir.",
+      "advice": "Ekran kaydı/yansıtma amaçlı değilse \"Ekranınızı paylaşmaya başlansın mı?\" sorusunu reddedin.",
+      "weight": 15,
+      "evidenceType": "API",
+      "category": "PRIVACY",
+      "condition": {
+        "type": "api_any",
+        "apis": [
+          "android.media.projection.MediaProjectionManager.createScreenCaptureIntent",
+          "android.media.projection.MediaProjectionManager.getMediaProjection"
+        ]
+      },
+      "en": {
+        "title": "Can take screenshots or record the screen",
+        "description": "The code includes screen capture (MediaProjection). If you allow it, everything you see on the screen (passwords, messages) can be recorded.",
+        "advice": "Unless it is meant for screen recording or casting, decline the \"Start sharing your screen?\" prompt."
+      },
+      "libraryAware": true
+    },
+    {
+      "id": "CODE_HIDE_ICON",
+      "title": "Kendi simgesini gizleyebilir",
+      "description": "Kod, uygulamanın bileşenlerini açıp kapatabiliyor. Bazı zararlılar kurulduktan sonra simgesini gizleyip fark edilmemeye çalışır; normal uygulamalar da bu özelliği başka amaçlarla kullanabilir.",
+      "advice": "Kurduktan sonra simgesi kaybolursa Ayarlar > Uygulamalar'dan kaldırın.",
+      "weight": 5,
+      "evidenceType": "API",
+      "category": "CONTROL",
+      "condition": {
+        "type": "api_any",
+        "apis": [
+          "android.content.pm.PackageManager.setComponentEnabledSetting"
+        ],
+        "excludeSources": [
+          "androidx.",
+          "com.google.android.gms.",
+          "com.google.firebase."
+        ]
+      },
+      "en": {
+        "title": "Can hide its own icon",
+        "description": "The code can turn the app's parts on and off. Some malware hides its icon after it is installed to avoid being noticed; normal apps may also use this feature for other reasons.",
+        "advice": "If its icon disappears after you install it, uninstall it from Settings > Apps."
+      },
+      "libraryAware": true
+    },
+    {
+      "id": "WEB_JS_BRIDGE",
+      "title": "Web sayfalarına uygulamanın içine açılan bir köprü veriyor",
+      "description": "Uygulama bir web sayfası gösteriyor ve o sayfanın uygulama kodunu çağırabilmesi için köprü (JavaScript arayüzü) açıyor. Sayfa şifresiz (http) veya değiştirilebilir bir adresten geliyorsa, araya giren biri bu köprüyü kullanabilir.",
+      "advice": "Ortak Wi-Fi ağlarında kullanmayın; uygulamanın açtığı sayfalara kişisel bilgi girmeyin.",
+      "weight": 18,
+      "evidenceType": "API",
+      "category": "NETWORK",
+      "condition": {
+        "type": "all_of",
+        "conditions": [
+          {
+            "type": "api_any",
+            "apis": [
+              "android.webkit.WebView.addJavascriptInterface"
+            ],
+            "excludeSources": [
+              "com.google.android.gms."
+            ]
+          },
+          {
+            "type": "api_any",
+            "apis": [
+              "android.webkit.WebView.loadUrl",
+              "android.webkit.WebView.loadDataWithBaseURL",
+              "android.webkit.WebView.loadData"
+            ]
+          }
+        ]
+      },
+      "en": {
+        "title": "Gives web pages a bridge into the app",
+        "description": "The app shows a web page and opens a bridge (a JavaScript interface) so that the page can call the app's code. If the page comes from an unencrypted (http) or changeable address, someone who intercepts the connection could use this bridge.",
+        "advice": "Don't use it on public Wi-Fi networks; don't enter personal information on pages the app opens."
+      },
+      "libraryAware": true
+    },
+    {
+      "id": "WEB_FILE_ACCESS",
+      "title": "Web sayfalarının telefon dosyalarına erişmesine izin verebilir",
+      "description": "Kodda, yerel dosyadan açılan sayfaların başka dosyalara veya internete erişmesine izin veren WebView ayarları var.",
+      "advice": "Bilgi amaçlıdır; diğer web bulgularıyla birlikte değerlendirin.",
+      "weight": 8,
+      "evidenceType": "API",
+      "category": "NETWORK",
+      "condition": {
+        "type": "api_any",
+        "apis": [
+          "android.webkit.WebSettings.setAllowUniversalAccessFromFileURLs",
+          "android.webkit.WebSettings.setAllowFileAccessFromFileURLs"
+        ],
+        "excludeSources": [
+          "com.google.android.gms."
+        ]
+      },
+      "en": {
+        "title": "May let web pages access files on the phone",
+        "description": "The code has WebView settings that let pages opened from a local file access other files or the internet.",
+        "advice": "For your information; consider it together with the other web findings."
+      },
+      "libraryAware": true
+    },
+    {
+      "id": "NET_HTTP_URLS",
+      "title": "Kodunda şifresiz (http) adresler var",
+      "description": "Bu adreslere yapılan bağlantılar şifrelenmez; aynı ağdaki biri trafiği okuyabilir veya değiştirebilir.",
+      "advice": "Ortak Wi-Fi ağlarında kullanmayın; hesap bilgisi girmeyin.",
+      "weight": 10,
+      "evidenceType": "URL",
+      "category": "NETWORK",
+      "condition": {
+        "type": "url_match",
+        "regex": "(?i)^(http|ws|ftp|rtmp|rtsp)://",
+        "excludeRegex": "(?i)^http://(localhost|127\\.0\\.0\\.1|10\\.0\\.2\\.2)([:/]|$)|^[a-z]+://(%|\\[|\\$\\{)|^http://([a-z0-9-]+\\.)*(dashif\\.org|w3\\.org|schemas\\.android\\.com|schemas\\.xmlsoap\\.org|schemas\\.microsoft\\.com|ns\\.adobe\\.com|xmlpull\\.org|purl\\.org|json-schema\\.org|apache\\.org|xml\\.org|example\\.(com|org|net)|g\\.co|goo\\.gl/[a-z]+|filesystem\\.local)([:/]|$)|^http://acs\\.amazonaws\\.com/groups/|^http://your-host\\.|^http://schemas\\.|/xmlns"
+      },
+      "en": {
+        "title": "Has unencrypted (http) addresses in its code",
+        "description": "Connections to these addresses are not encrypted; someone on the same network can read or change the traffic.",
+        "advice": "Don't use it on public Wi-Fi networks; don't enter account details."
+      },
+      "libraryAware": true
+    },
+    {
+      "id": "NET_IP_PORT",
+      "title": "Doğrudan IP adresine veya standart dışı porta bağlanıyor",
+      "description": "Normal uygulamalar genellikle alan adı ve standart portlar (80/443) kullanır. Doğrudan IP veya alışılmadık port, kayıt dışı sunuculara işaret edebilir.",
+      "advice": "Diğer bulgularla birlikte değerlendirin.",
+      "weight": 10,
+      "evidenceType": "URL",
+      "category": "NETWORK",
+      "condition": {
+        "type": "url_match",
+        "regex": "(?i)^(?:[a-z]+://)?(?:\\d{1,3}(?:\\.\\d{1,3}){3}|[^/:?#]+:(?!80(?:[/?#]|$)|443(?:[/?#]|$))\\d{2,5}(?:[/?#]|$))",
+        "excludeRegex": "^(?:[a-z]+://)?(127\\.0\\.0\\.1|0\\.0\\.0\\.0|10\\.0\\.2\\.2|localhost)([:/]|$)|^(?:[a-z]+://)?(\\d{1,3}\\.){3}\\d{1,3}$|^[a-z]+://(%|your-host\\.)"
+      },
+      "en": {
+        "title": "Connects directly to an IP address or a non-standard port",
+        "description": "Normal apps usually use domain names and standard ports (80/443). A direct IP address or an unusual port may point to unregistered servers.",
+        "advice": "Consider it together with the other findings."
+      },
+      "libraryAware": true
+    },
+    {
+      "id": "NET_IPTV_PANEL",
+      "title": "Lisanssız yayın (IPTV paneli) kalıpları içeriyor",
+      "description": "Kodda kaçak TV/film yayınlarında kullanılan panel adres kalıpları var (ör. kullanıcı adı ve şifreyle kanal listesi çeken get.php / player_api.php). Bu tür uygulamalar genellikle resmi mağazada bulunmaz, reklam ve takip yoğundur, sunucuları sık değişir.",
+      "advice": "Lisanssız içerik hem yasal risk taşır hem de bu uygulamalar sıkça zararlı güncellemelerle dağıtılır. Kurmayın; resmi yayın uygulamalarını tercih edin.",
+      "weight": 20,
+      "evidenceType": "URL",
+      "category": "INTEGRITY",
+      "condition": {
+        "type": "any_of",
+        "conditions": [
+          {
+            "type": "url_match",
+            "regex": "(?i)(/get\\.php\\?username=|/player_api\\.php|/xmltv\\.php|/portal\\.php|stalker_portal|type=m3u|/live/[^/]+/[^/]+/\\d+\\.(ts|m3u8))"
+          },
+          {
+            "type": "domain_list",
+            "list": "kacak-yayin"
+          }
+        ]
+      },
+      "en": {
+        "title": "Contains unlicensed streaming (IPTV panel) patterns",
+        "description": "The code contains panel address patterns used for pirated TV/movie streams (e.g. get.php / player_api.php, which fetch a channel list with a username and password). Apps like this are usually not in the official store, are heavy on ads and tracking, and change servers often.",
+        "advice": "Unlicensed content carries legal risk, and these apps are often spread with harmful updates. Don't install it; choose official streaming apps instead."
+      }
+    },
+    {
+      "id": "BLIND_PACKER",
+      "title": "Kodu bir koruyucu/paketleyici ile gizlenmiş",
+      "description": "Uygulama, gerçek kodunu şifreleyip çalışırken açan bir koruyucu kullanıyor. Bu durumda asıl kod bu raporda görülemez. Bazı meşru uygulamalar da kullanır, ama zararlılar incelemeden kaçmak için sıkça başvurur.",
+      "advice": "Statik analizin kör noktasıdır; bulgu az çıksa bile güvenli sayılamaz. Kaynağına güvenmiyorsanız kurmayın.",
+      "weight": 15,
+      "evidenceType": "STRING",
+      "category": "BLIND_SPOT",
+      "condition": {
+        "type": "any_of",
+        "conditions": [
+          {
+            "type": "native_libs",
+            "regex": "(?i)/(libjiagu[^/]*|libsecexe|libsecmain|libSecShell|libDexHelper[^/]*|libprotectClass|libshell[a-z0-9-]*|libtup|libexecmain|libmobisec|libbaiduprotect|libnqshield|libapssec|libx3g|libjgdtc|libedog|libuusafe)\\.so$"
+          },
+          {
+            "type": "package_any",
+            "prefixes": [
+              "com.stub",
+              "com.secneo.apkwrapper",
+              "com.tencent.StubShell",
+              "com.baidu.protect",
+              "com.bangcle",
+              "com.ijiami",
+              "s.h.e.l.l",
+              "com.qihoo.util",
+              "com.shell.superapplication",
+              "com.nqshield"
+            ]
+          }
+        ]
+      },
+      "en": {
+        "title": "Code is hidden by a protector/packer",
+        "description": "The app uses a protector that encrypts its real code and unpacks it while running. In this case, the actual code can't be seen in this report. Some legitimate apps use this too, but malware often uses it to avoid inspection.",
+        "advice": "This is a blind spot of static analysis; even if there are few findings, it can't be considered safe. If you don't trust its source, don't install it."
+      }
+    },
+    {
+      "id": "BLIND_OBFUSCATION",
+      "title": "Sınıf adları büyük ölçüde karartılmış",
+      "description": "Kodun çoğu anlamsız kısa adlarla (a, b, aa…) yazılmış. Bu, uygulamayı küçültmek için yaygın ve çoğunlukla zararsız bir yöntemdir; ama analizi zorlaştırır.",
+      "advice": "Tek başına zararlı sayılmaz; bilgi amaçlıdır.",
+      "weight": 3,
+      "evidenceType": "STRING",
+      "category": "BLIND_SPOT",
+      "condition": {
+        "type": "obfuscation",
+        "minClasses": 300,
+        "minShortRatio": 0.6
+      },
+      "en": {
+        "title": "Class names are heavily obfuscated",
+        "description": "Most of the code is written with meaningless short names (a, b, aa…). This is a common and mostly harmless way to make the app smaller, but it makes analysis harder.",
+        "advice": "Not considered harmful on its own; for your information."
+      }
+    },
+    {
+      "id": "BLIND_NATIVE",
+      "title": "Yerel (C/C++) kod içeriyor",
+      "description": "Uygulamada .so uzantılı yerel kütüphaneler var. Bu kütüphanelerin içi bu raporda incelenmez. Oyunlar ve medya uygulamaları için olağandır.",
+      "advice": "Bilgi amaçlıdır.",
+      "weight": 2,
+      "evidenceType": "STRING",
+      "category": "BLIND_SPOT",
+      "condition": {
+        "type": "native_libs"
+      },
+      "en": {
+        "title": "Contains native (C/C++) code",
+        "description": "The app has native libraries with the .so extension. What's inside these libraries is not examined in this report. This is normal for games and media apps.",
+        "advice": "For your information."
+      }
+    },
+    {
+      "id": "CODE_BANK_TARGETS",
+      "title": "Kodunda banka ve kripto cüzdanı uygulamalarının listesi var",
+      "description": "Uygulama, telefondaki banka veya kripto cüzdanı uygulamalarının paket adlarını içeriyor. Banka truva atları bu listeyle hangi uygulama açılınca sahte giriş ekranı göstereceğini seçer.",
+      "advice": "Bankacılık uygulaması değilse ve erişilebilirlik izni istiyorsa kurmayın.",
+      "weight": 25,
+      "evidenceType": "STRING",
+      "category": "PRIVACY",
+      "condition": {
+        "type": "string_any",
+        "regex": "^(com\\.garanti|com\\.ykb\\.|com\\.akbank|com\\.ziraat|com\\.vakifbank|com\\.pozitron\\.iscep|com\\.teb\\.|com\\.denizbank|finansbank\\.|com\\.finansbank|tr\\.com\\.sekerbilisim|com\\.ingbanktr|com\\.kuveytturk|com\\.magiclick\\.odeabank|com\\.albarakaturk|com\\.paypal\\.android|com\\.chase\\.sig|com\\.wf\\.wellsfargomobile|com\\.binance|com\\.coinbase|piuk\\.blockchain|com\\.revolut|de\\.number26|com\\.wallet\\.crypto\\.trustapp|io\\.metamask)",
+        "minCount": 3
+      },
+      "en": {
+        "title": "Its code contains a list of banking and crypto wallet apps",
+        "description": "The app contains the package names of banking or crypto wallet apps. Banking trojans use such a list to decide which app should get a fake login screen.",
+        "advice": "If it's not a banking app and it asks for accessibility access, don't install it."
+      }
+    },
+    {
+      "id": "CODE_OPERATOR_CHECK",
+      "title": "Mobil operatör bilgisini okuyor",
+      "description": "Kod, SIM kartın operatör adını veya kodunu okuyor. Birçok uygulama bunu ülke seçimi için yapar; abonelik dolandırıcılığı yapan uygulamalar da hangi operatörde ücretli abonelik başlatacağını böyle seçer.",
+      "advice": "Tek başına zararsızdır; SMS gönderme ve web köprüsüyle birlikte görülürse dikkatli olun.",
+      "weight": 3,
+      "evidenceType": "API",
+      "category": "PRIVACY",
+      "libraryAware": true,
+      "condition": {
+        "type": "api_any",
+        "apis": [
+          "android.telephony.TelephonyManager.getSimOperator",
+          "android.telephony.TelephonyManager.getNetworkOperator",
+          "android.telephony.TelephonyManager.getSimOperatorName",
+          "android.telephony.TelephonyManager.getNetworkOperatorName"
+        ]
+      },
+      "en": {
+        "title": "Reads mobile carrier information",
+        "description": "The code reads the SIM card's carrier name or code. Many apps do this to pick a country; subscription-fraud apps also use it to choose where to start a paid subscription.",
+        "advice": "Harmless on its own; be careful if it appears with SMS sending and a web bridge."
+      }
+    },
+    {
+      "id": "ADMIN_DISABLE_RESIST",
+      "title": "Cihaz yöneticisinin kapatılmasına karşı koyuyor",
+      "description": "Uygulama, cihaz yöneticisi yetkisini kapatmaya çalıştığınızda devreye giren kod içeriyor. Fidye ve casus yazılımlar bu yolla kaldırılmayı zorlaştırır.",
+      "advice": "Kurmayın. Kurduysanız Ayarlar > Güvenlik > Cihaz yöneticisi uygulamaları'ndan yetkisini kaldırıp silin.",
+      "weight": 20,
+      "evidenceType": "API",
+      "category": "CONTROL",
+      "condition": {
+        "type": "all_of",
+        "conditions": [
+          {
+            "type": "device_admin",
+            "mode": "legacy"
+          },
+          {
+            "type": "app_method",
+            "regex": "(?i)^onDisableRequested$"
+          }
+        ]
+      },
+      "en": {
+        "title": "Resists having its device admin turned off",
+        "description": "The app contains code that runs when you try to turn off its device admin permission. Ransomware and spyware use this to make removal harder.",
+        "advice": "Don't install it. If you did, remove its permission in Settings > Security > Device admin apps and uninstall it."
+      }
+    }
+  ]
+}

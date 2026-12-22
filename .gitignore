@@ -9,4 +9,5 @@ captures/
 *.jks
 *.keystore
 !fixtures/**/*.keystore
+!signing/test-imza.p12
 /out/

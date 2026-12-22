@@ -1,0 +1,310 @@
+{
+    "schemaVersion": 3,
+    "source": {
+        "fileName": "riskli.apk",
+        "sizeBytes": 12758,
+        "sha256": "f57912747df879446ac0222cf56c86b598f5e0fee33bb69ec866025d6bcf2a6a"
+    },
+    "manifest": {
+        "packageName": "com.example.riskli",
+        "versionCode": 7,
+        "versionName": "1.2.3",
+        "minSdk": 21,
+        "targetSdk": 34,
+        "label": "Sentetik Riskli",
+        "usesPermissions": [
+            {
+                "name": "android.permission.INTERNET"
+            },
+            {
+                "name": "android.permission.ACCESS_NETWORK_STATE"
+            },
+            {
+                "name": "android.permission.REQUEST_INSTALL_PACKAGES"
+            },
+            {
+                "name": "com.google.android.gms.permission.AD_ID"
+            },
+            {
+                "name": "android.permission.WAKE_LOCK"
+            },
+            {
+                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+            }
+        ],
+        "application": {
+            "debuggable": true,
+            "usesCleartextTraffic": true,
+            "networkSecurityConfig": "res/xml/network_security_config.xml",
+            "applicationClass": "com.example.riskli.RiskliApp"
+        },
+        "components": [
+            {
+                "kind": "ACTIVITY",
+                "name": "com.example.riskli.MainActivity",
+                "exportedAttr": true,
+                "exported": true,
+                "intentFilters": [
+                    {
+                        "actions": [
+                            "android.intent.action.MAIN"
+                        ],
+                        "categories": [
+                            "android.intent.category.LAUNCHER"
+                        ]
+                    }
+                ]
+            },
+            {
+                "kind": "SERVICE",
+                "name": "com.example.riskli.GuncellemeServisi",
+                "exportedAttr": true,
+                "exported": true
+            },
+            {
+                "kind": "RECEIVER",
+                "name": "com.example.riskli.AcilisAlici",
+                "exportedAttr": true,
+                "exported": true,
+                "intentFilters": [
+                    {
+                        "actions": [
+                            "android.intent.action.BOOT_COMPLETED"
+                        ]
+                    }
+                ]
+            },
+            {
+                "kind": "PROVIDER",
+                "name": "androidx.core.content.FileProvider",
+                "exportedAttr": false,
+                "exported": false,
+                "authorities": "com.example.riskli.fileprovider"
+            }
+        ]
+    },
+    "networkSecurity": {
+        "path": "res/xml/network_security_config.xml",
+        "baseCleartextPermitted": true,
+        "cleartextDomains": [
+            "ornek-sunucu.invalid"
+        ],
+        "trustsUserCertificates": true
+    },
+    "signing": {
+        "verified": true,
+        "schemes": [
+            1,
+            2
+        ],
+        "certificates": [
+            {
+                "subject": "CN=Android Debug,O=Android,C=US",
+                "issuer": "CN=Android Debug,O=Android,C=US",
+                "sha256": "be166ac059d83fa369ad25c32f17faca3af53480c351ed4743a5b2df713b51b7",
+                "notBefore": "2026-12-20",
+                "notAfter": "2054-05-07",
+                "signatureAlgorithm": "SHA384withRSA",
+                "publicKeyAlgorithm": "RSA",
+                "publicKeyBits": 2048
+            }
+        ]
+    },
+    "archive": {
+        "entryCount": 7,
+        "dexFiles": [
+            "classes.dex"
+        ]
+    },
+    "code": {
+        "dexFiles": 1,
+        "classCount": 9,
+        "packages": {
+            "androidx.core.content": 1,
+            "com.example.riskli": 3,
+            "com.example.riskli.update": 1,
+            "com.google.android.gms.ads.identifier": 1,
+            "com.google.android.gms.dynamite": 1,
+            "com.google.firebase.analytics": 1,
+            "com.mixpanel.android.mpmetrics": 1
+        },
+        "apiCalls": [
+            {
+                "value": "android.app.DownloadManager$Request.<init>",
+                "sources": [
+                    "com.example.riskli.update.AppUpdateManager"
+                ],
+                "sourceCount": 1
+            },
+            {
+                "value": "android.app.DownloadManager$Request.setTitle",
+                "sources": [
+                    "com.example.riskli.update.AppUpdateManager"
+                ],
+                "sourceCount": 1
+            },
+            {
+                "value": "android.app.DownloadManager.enqueue",
+                "sources": [
+                    "com.example.riskli.update.AppUpdateManager"
+                ],
+                "sourceCount": 1
+            },
+            {
+                "value": "android.content.Intent.<init>",
+                "sources": [
+                    "com.example.riskli.update.AppUpdateManager"
+                ],
+                "sourceCount": 1
+            },
+            {
+                "value": "android.content.Intent.addFlags",
+                "sources": [
+                    "com.example.riskli.update.AppUpdateManager"
+                ],
+                "sourceCount": 1
+            },
+            {
+                "value": "android.content.Intent.setDataAndType",
+                "sources": [
+                    "com.example.riskli.update.AppUpdateManager"
+                ],
+                "sourceCount": 1
+            },
+            {
+                "value": "android.webkit.WebSettings.setAllowFileAccess",
+                "sources": [
+                    "com.example.riskli.MainActivity"
+                ],
+                "sourceCount": 1
+            },
+            {
+                "value": "android.webkit.WebSettings.setJavaScriptEnabled",
+                "sources": [
+                    "com.example.riskli.MainActivity"
+                ],
+                "sourceCount": 1
+            },
+            {
+                "value": "android.webkit.WebView.<init>",
+                "sources": [
+                    "com.example.riskli.MainActivity"
+                ],
+                "sourceCount": 1
+            },
+            {
+                "value": "android.webkit.WebView.addJavascriptInterface",
+                "sources": [
+                    "com.example.riskli.MainActivity"
+                ],
+                "sourceCount": 1
+            },
+            {
+                "value": "android.webkit.WebView.getSettings",
+                "sources": [
+                    "com.example.riskli.MainActivity"
+                ],
+                "sourceCount": 1
+            },
+            {
+                "value": "android.webkit.WebView.loadUrl",
+                "sources": [
+                    "com.example.riskli.MainActivity"
+                ],
+                "sourceCount": 1
+            },
+            {
+                "value": "androidx.core.content.FileProvider.getUriForFile",
+                "sources": [
+                    "com.example.riskli.update.AppUpdateManager"
+                ],
+                "sourceCount": 1
+            },
+            {
+                "value": "com.google.android.gms.ads.identifier.AdvertisingIdClient.getAdvertisingIdInfo",
+                "sources": [
+                    "com.example.riskli.MainActivity"
+                ],
+                "sourceCount": 1
+            },
+            {
+                "value": "dalvik.system.DexClassLoader.<init>",
+                "sources": [
+                    "com.google.android.gms.dynamite.DynamiteModule"
+                ],
+                "sourceCount": 1
+            },
+            {
+                "value": "java.io.File.getPath",
+                "sources": [
+                    "com.google.android.gms.dynamite.DynamiteModule"
+                ],
+                "sourceCount": 1
+            },
+            {
+                "value": "java.net.URL.<init>",
+                "sources": [
+                    "com.example.riskli.update.AppUpdateManager"
+                ],
+                "sourceCount": 1
+            },
+            {
+                "value": "java.net.URL.openConnection",
+                "sources": [
+                    "com.example.riskli.update.AppUpdateManager"
+                ],
+                "sourceCount": 1
+            }
+        ],
+        "appMethods": [
+            "com.example.riskli.update.AppUpdateManager.downloadApk",
+            "com.example.riskli.update.AppUpdateManager.installApk"
+        ],
+        "urls": [
+            {
+                "value": "http://iptv.ornek-yayin.invalid:8080/get.php?username=%s&password=%s&type=m3u_plus",
+                "sources": [
+                    "com.example.riskli.MainActivity"
+                ],
+                "sourceCount": 1
+            },
+            {
+                "value": "http://node19.ornek-sunucu.invalid:61151/panel",
+                "sources": [
+                    "com.example.riskli.MainActivity"
+                ],
+                "sourceCount": 1
+            },
+            {
+                "value": "https://ornek-proje.firebaseio.com/guncelleme.json",
+                "sources": [
+                    "com.example.riskli.update.AppUpdateManager"
+                ],
+                "sourceCount": 1
+            },
+            {
+                "value": "https://raw.githubusercontent.com/ornek/ornek/main/surum.json",
+                "sources": [
+                    "com.example.riskli.update.AppUpdateManager"
+                ],
+                "sourceCount": 1
+            }
+        ],
+        "notableStrings": [
+            {
+                "value": "application/vnd.android.package-archive",
+                "sources": [
+                    "com.example.riskli.update.AppUpdateManager"
+                ],
+                "sourceCount": 1
+            },
+            {
+                "value": "guncelleme.apk",
+                "sources": [
+                    "com.example.riskli.update.AppUpdateManager"
+                ],
+                "sourceCount": 1
+            }
+        ]
+    }
+}

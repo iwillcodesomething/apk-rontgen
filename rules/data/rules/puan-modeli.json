@@ -1,0 +1,296 @@
+{
+  "schemaVersion": 1,
+  "modelVersion": "2.1",
+  "saturationK": 55,
+  "decay": 0.5,
+  "informationalCap": 10,
+  "informational": [
+    "PERM_CONTACTS",
+    "PERM_LOCATION",
+    "PERM_BACKGROUND_LOCATION",
+    "PERM_MICROPHONE",
+    "PERM_CAMERA",
+    "PERM_PHONE_STATE",
+    "PERM_SENSORS",
+    "PERM_ALL_FILES",
+    "PERM_STORAGE_LEGACY",
+    "PERM_USAGE_STATS",
+    "PERM_QUERY_ALL_PACKAGES",
+    "PERM_DELETE_PACKAGES",
+    "PERM_OVERLAY",
+    "PERM_WRITE_SETTINGS",
+    "PERM_AD_ID",
+    "PERM_BOOT",
+    "PERM_CALL_PHONE",
+    "COMP_PROFILE_OWNER",
+    "COMP_VPN_LOCAL",
+    "MAN_ALLOW_BACKUP",
+    "MAN_LEGACY_STORAGE",
+    "MAN_TEST_ONLY",
+    "NET_CLEARTEXT",
+    "NET_USER_CERTS",
+    "NET_HTTP_URLS",
+    "NET_IP_PORT",
+    "SIG_V1_ONLY",
+    "SIG_WEAK_KEY",
+    "SDK_TARGET_OLD",
+    "EXP_UNPROTECTED",
+    "CODE_UPDATE_SOURCE",
+    "CODE_EXEC",
+    "CODE_ROOT_SEARCH",
+    "CODE_HIDE_ICON",
+    "WEB_JS_BRIDGE",
+    "WEB_FILE_ACCESS",
+    "BLIND_OBFUSCATION",
+    "BLIND_NATIVE",
+    "TRK_LOCATION_DATA",
+    "TRK_ADS",
+    "TRK_ATTRIBUTION",
+    "TRK_ANALYTICS",
+    "TRK_CRASH",
+    "TRK_MANY",
+    "TRK_AD_ID_CODE",
+    "CODE_OPERATOR_CHECK"
+  ],
+  "categoryCaps": {
+    "CONTROL": 60,
+    "PRIVACY": 50,
+    "INSTALL": 50,
+    "INTEGRITY": 40,
+    "NETWORK": 30,
+    "BLIND_SPOT": 25,
+    "TRACKING": 20,
+    "EXPOSURE": 10
+  },
+  "floors": [
+    {
+      "anyOf": [
+        "SIG_NOT_VERIFIED",
+        "SIG_NONE"
+      ],
+      "minScore": 75,
+      "reason": "İmzası doğrulanamayan dosya",
+      "reasonEn": "File whose signature could not be verified"
+    },
+    {
+      "minWeight": 40,
+      "minScore": 50,
+      "reason": "Çok yüksek önemde en az bir bulgu",
+      "reasonEn": "At least one finding of very high importance"
+    }
+  ],
+  "combos": [
+    {
+      "id": "COMBO_INSTALL_CLEARTEXT",
+      "requires": [
+        "CODE_REMOTE_INSTALL"
+      ],
+      "anyOf": [
+        "NET_HTTP_URLS",
+        "NET_CLEARTEXT"
+      ],
+      "points": 15,
+      "title": "Güncellemeyi şifresiz bağlantıdan alıp kurdurabilir",
+      "description": "Uygulama kendi kendine APK kurdurabiliyor ve şifresiz (http) bağlantı kullanıyor. Aynı ağdaki biri (ör. ortak Wi-Fi) indirilen \"güncellemeyi\" zararlı bir dosyayla değiştirebilir.",
+      "titleEn": "Can download an update over an unencrypted connection and get it installed",
+      "descriptionEn": "The app can get APKs installed on its own and uses unencrypted (http) connections. Someone on the same network (for example, public Wi-Fi) could replace the downloaded \"update\" with a harmful file."
+    },
+    {
+      "id": "COMBO_UNOFFICIAL_SELF_UPDATE",
+      "requires": [
+        "CODE_REMOTE_INSTALL"
+      ],
+      "anyOf": [
+        "SIG_DEBUG_CERT",
+        "SIG_PUBLIC_TEST_KEY",
+        "MAN_DEBUGGABLE"
+      ],
+      "points": 10,
+      "title": "Resmi olmayan sürüm, kendini mağaza dışından güncelliyor",
+      "description": "Geliştirici/test imzalı bir sürüm kendi güncellemelerini doğrudan kurdurabiliyor. Gelecek \"güncellemelerin\" kimden geldiği doğrulanamaz.",
+      "titleEn": "Unofficial version that updates itself from outside the app store",
+      "descriptionEn": "A version signed by a developer/test key can install its own updates directly. There is no way to verify who future \"updates\" come from."
+    },
+    {
+      "id": "COMBO_HIDDEN_CODE",
+      "requires": [
+        "CODE_DYNAMIC_LOADING"
+      ],
+      "anyOf": [
+        "BLIND_PACKER",
+        "BLIND_EMBEDDED",
+        "CODE_REMOTE_INSTALL"
+      ],
+      "points": 15,
+      "title": "Görünmeyen kodu sonradan çalıştırabilir",
+      "description": "Uygulama gizlenmiş veya uzaktan gelen kodu çalışırken yükleyebiliyor. Asıl davranışı bu rapordan görülemez.",
+      "titleEn": "Can run hidden code later",
+      "descriptionEn": "The app can load hidden or remotely delivered code while it is running. Its real behavior can't be seen from this report."
+    }
+  ],
+  "severityCaps": [
+    {
+      "maxSeverity": "LOW",
+      "exceedWhenAtLeast": 4,
+      "capScore": 19
+    },
+    {
+      "maxSeverity": "MEDIUM",
+      "exceedWhenAtLeast": 3,
+      "capScore": 49
+    },
+    {
+      "maxSeverity": "HIGH",
+      "exceedWhenAtLeast": 2,
+      "capScore": 74
+    }
+  ],
+  "patterns": [
+    {
+      "id": "PAT_BANKER",
+      "title": "Banka truva atı kalıbı",
+      "description": "Ekranı okuma ve dokunma yetkisi (erişilebilirlik), sahte pencere açma, SMS veya bildirim okuma birlikte. Banka şifresini ve doğrulama kodlarını çalan zararlıların tipik davranışı.",
+      "titleEn": "Banking trojan pattern",
+      "descriptionEn": "Screen reading and tapping (accessibility) together with opening fake windows and reading SMS or notifications. Typical of malware that steals bank passwords and verification codes.",
+      "groups": [
+        {
+          "anyOf": [
+            "COMP_ACCESSIBILITY"
+          ],
+          "min": 1
+        },
+        {
+          "anyOf": [
+            "PERM_OVERLAY",
+            "PERM_SMS",
+            "COMP_NOTIFICATION_LISTENER",
+            "CODE_BANK_TARGETS"
+          ],
+          "min": 2
+        }
+      ],
+      "points": 25,
+      "minScore": 80
+    },
+    {
+      "id": "PAT_DROPPER",
+      "title": "Yükleyici (dropper) kalıbı",
+      "description": "Uygulama kendi içinden başka APK kurdurabiliyor ve kurulacak kodu gizli tutuyor (gömülü paket, sonradan kod yükleme, paketleyici) veya şifresiz/doğrudan IP adresinden indiriyor. Zararlılar asıl yükü sonradan böyle kurar.",
+      "titleEn": "Dropper pattern",
+      "descriptionEn": "The app can get other APKs installed from inside itself and keeps the code to install hidden (embedded package, code loaded later, packer) or downloads it over unencrypted/direct IP addresses. Malware installs its real payload this way.",
+      "groups": [
+        {
+          "anyOf": [
+            "CODE_REMOTE_INSTALL"
+          ],
+          "min": 1
+        },
+        {
+          "anyOf": [
+            "BLIND_EMBEDDED",
+            "CODE_DYNAMIC_LOADING",
+            "BLIND_PACKER",
+            "NET_IP_PORT",
+            "NET_HTTP_URLS"
+          ],
+          "min": 2
+        }
+      ],
+      "points": 20,
+      "minScore": 60
+    },
+    {
+      "id": "PAT_SPYWARE",
+      "title": "Casus yazılım kalıbı",
+      "description": "SMS, arama geçmişi, arka planda konum, bildirimler veya ekran kaydı gibi yoğun gözetim yetkileri; mikrofon, rehber veya konumla birlikte ve kendini gizleyen veya telefon açılınca başlayan kodla.",
+      "titleEn": "Spyware pattern",
+      "descriptionEn": "Heavy surveillance powers such as SMS, call history, background location, notifications or screen recording, together with microphone, contacts or location, and code that hides itself or starts when the phone boots.",
+      "groups": [
+        {
+          "anyOf": [
+            "PERM_SMS",
+            "PERM_CALL_LOG",
+            "PERM_BACKGROUND_LOCATION",
+            "COMP_NOTIFICATION_LISTENER",
+            "CODE_SCREEN_CAPTURE",
+            "COMP_ACCESSIBILITY"
+          ],
+          "min": 2
+        },
+        {
+          "anyOf": [
+            "PERM_MICROPHONE",
+            "PERM_CONTACTS",
+            "PERM_LOCATION"
+          ],
+          "min": 1
+        },
+        {
+          "anyOf": [
+            "CODE_HIDE_ICON",
+            "PERM_BOOT"
+          ],
+          "min": 1
+        }
+      ],
+      "points": 20,
+      "minScore": 60
+    },
+    {
+      "id": "PAT_SUBSCRIPTION",
+      "title": "Abonelik dolandırıcılığı kalıbı",
+      "description": "SMS gönderme veya gelen SMS/bildirimleri okuma, web sayfasına uygulama içi köprü ve operatör bilgisini okuma birlikte. Sizden habersiz ücretli abonelik başlatan uygulamaların tipik davranışı.",
+      "titleEn": "Subscription fraud pattern",
+      "descriptionEn": "Sending SMS or reading incoming SMS/notifications, a web page bridge into the app and reading carrier information together. Typical of apps that start paid subscriptions without you knowing.",
+      "groups": [
+        {
+          "anyOf": [
+            "CODE_SMS_SEND",
+            "PERM_SMS",
+            "COMP_NOTIFICATION_LISTENER"
+          ],
+          "min": 1
+        },
+        {
+          "anyOf": [
+            "WEB_JS_BRIDGE"
+          ],
+          "min": 1
+        },
+        {
+          "anyOf": [
+            "CODE_OPERATOR_CHECK"
+          ],
+          "min": 1
+        }
+      ],
+      "points": 20,
+      "minScore": 60
+    },
+    {
+      "id": "PAT_ADMIN_ABUSE",
+      "title": "Cihaz yöneticisi kötüye kullanımı (fidye) kalıbı",
+      "description": "Cihaz yöneticisi yetkisi; telefonu kilitleme/silme kodu, ekranı kaplayan pencere veya yetkinin kapatılmasına karşı koyan kodla birlikte. Fidye yazılımlarında görülür.",
+      "titleEn": "Device admin abuse (ransomware) pattern",
+      "descriptionEn": "Device admin permission together with lock/erase code, a screen-covering window or code that resists turning the permission off. Seen in ransomware.",
+      "groups": [
+        {
+          "anyOf": [
+            "COMP_DEVICE_ADMIN"
+          ],
+          "min": 1
+        },
+        {
+          "anyOf": [
+            "CODE_DEVICE_LOCK_WIPE",
+            "PERM_OVERLAY",
+            "ADMIN_DISABLE_RESIST"
+          ],
+          "min": 2
+        }
+      ],
+      "points": 25,
+      "minScore": 80
+    }
+  ]
+}

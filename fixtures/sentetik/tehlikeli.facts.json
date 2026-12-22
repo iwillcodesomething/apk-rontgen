@@ -1,0 +1,230 @@
+{
+    "schemaVersion": 3,
+    "source": {
+        "fileName": "tehlikeli.apk",
+        "sizeBytes": 5547,
+        "sha256": "5e16be009420b75a649d94b7ef883a1bc4d6fb0b0a4938191c1445467179dbac"
+    },
+    "manifest": {
+        "packageName": "com.example.tehlikeli",
+        "versionCode": 7,
+        "versionName": "1.2.3",
+        "minSdk": 21,
+        "targetSdk": 22,
+        "label": "Sentetik Tehlikeli",
+        "usesPermissions": [
+            {
+                "name": "android.permission.READ_SMS"
+            },
+            {
+                "name": "android.permission.RECEIVE_SMS"
+            },
+            {
+                "name": "android.permission.READ_CONTACTS"
+            },
+            {
+                "name": "android.permission.ACCESS_FINE_LOCATION"
+            },
+            {
+                "name": "android.permission.RECORD_AUDIO"
+            },
+            {
+                "name": "android.permission.CAMERA"
+            },
+            {
+                "name": "android.permission.SYSTEM_ALERT_WINDOW"
+            },
+            {
+                "name": "android.permission.READ_CALL_LOG"
+            }
+        ],
+        "components": [
+            {
+                "kind": "ACTIVITY",
+                "name": "com.example.tehlikeli.MainActivity",
+                "exported": true,
+                "intentFilters": [
+                    {
+                        "actions": [
+                            "android.intent.action.MAIN"
+                        ],
+                        "categories": [
+                            "android.intent.category.LAUNCHER"
+                        ]
+                    }
+                ]
+            },
+            {
+                "kind": "SERVICE",
+                "name": "com.example.tehlikeli.ErisimServisi",
+                "exportedAttr": true,
+                "exported": true,
+                "permission": "android.permission.BIND_ACCESSIBILITY_SERVICE",
+                "intentFilters": [
+                    {
+                        "actions": [
+                            "android.accessibilityservice.AccessibilityService"
+                        ]
+                    }
+                ]
+            },
+            {
+                "kind": "SERVICE",
+                "name": "com.example.tehlikeli.BildirimDinleyici",
+                "exportedAttr": true,
+                "exported": true,
+                "permission": "android.permission.BIND_NOTIFICATION_LISTENER_SERVICE",
+                "intentFilters": [
+                    {
+                        "actions": [
+                            "android.service.notification.NotificationListenerService"
+                        ]
+                    }
+                ]
+            },
+            {
+                "kind": "RECEIVER",
+                "name": "com.example.tehlikeli.YoneticiAlici",
+                "exportedAttr": true,
+                "exported": true,
+                "permission": "android.permission.BIND_DEVICE_ADMIN",
+                "intentFilters": [
+                    {
+                        "actions": [
+                            "android.app.action.DEVICE_ADMIN_ENABLED"
+                        ]
+                    }
+                ]
+            },
+            {
+                "kind": "PROVIDER",
+                "name": "com.example.tehlikeli.AcikSaglayici",
+                "exported": false,
+                "authorities": "com.example.tehlikeli.veri"
+            }
+        ]
+    },
+    "signing": {
+        "verified": true,
+        "schemes": [
+            1
+        ],
+        "certificates": [
+            {
+                "subject": "CN=Sentetik Temiz,O=APK Rontgen Test,C=TR",
+                "issuer": "CN=Sentetik Temiz,O=APK Rontgen Test,C=TR",
+                "sha256": "64ca6ebdeaea8a37c4bda1bebd03c6aa9eede4466c68b6f2889c5f899205eef0",
+                "notBefore": "2026-12-20",
+                "notAfter": "2054-05-07",
+                "signatureAlgorithm": "SHA384withRSA",
+                "publicKeyAlgorithm": "RSA",
+                "publicKeyBits": 2048
+            }
+        ]
+    },
+    "archive": {
+        "entryCount": 7,
+        "dexFiles": [
+            "classes.dex"
+        ],
+        "nativeLibraries": [
+            "lib/arm64-v8a/libjiagu.so"
+        ]
+    },
+    "code": {
+        "dexFiles": 1,
+        "classCount": 1,
+        "packages": {
+            "com.example.tehlikeli": 1
+        },
+        "apiCalls": [
+            {
+                "value": "android.telephony.SmsManager.getDefault",
+                "sources": [
+                    "com.example.tehlikeli.Casus"
+                ],
+                "sourceCount": 1
+            },
+            {
+                "value": "android.telephony.SmsManager.sendTextMessage",
+                "sources": [
+                    "com.example.tehlikeli.Casus"
+                ],
+                "sourceCount": 1
+            },
+            {
+                "value": "dalvik.system.DexClassLoader.<init>",
+                "sources": [
+                    "com.example.tehlikeli.Casus"
+                ],
+                "sourceCount": 1
+            },
+            {
+                "value": "java.io.File.<init>",
+                "sources": [
+                    "com.example.tehlikeli.Casus"
+                ],
+                "sourceCount": 1
+            },
+            {
+                "value": "java.io.File.exists",
+                "sources": [
+                    "com.example.tehlikeli.Casus"
+                ],
+                "sourceCount": 1
+            },
+            {
+                "value": "java.io.File.getPath",
+                "sources": [
+                    "com.example.tehlikeli.Casus"
+                ],
+                "sourceCount": 1
+            },
+            {
+                "value": "java.lang.Runtime.exec",
+                "sources": [
+                    "com.example.tehlikeli.Casus"
+                ],
+                "sourceCount": 1
+            },
+            {
+                "value": "java.lang.Runtime.getRuntime",
+                "sources": [
+                    "com.example.tehlikeli.Casus"
+                ],
+                "sourceCount": 1
+            }
+        ],
+        "appMethods": [
+            "com.example.tehlikeli.Casus.root"
+        ],
+        "notableStrings": [
+            {
+                "value": "/data/local/tmp/ek.dex",
+                "sources": [
+                    "com.example.tehlikeli.Casus"
+                ],
+                "sourceCount": 1
+            },
+            {
+                "value": "/system/xbin/su",
+                "sources": [
+                    "com.example.tehlikeli.Casus"
+                ],
+                "sourceCount": 1
+            },
+            {
+                "value": "su",
+                "sources": [
+                    "com.example.tehlikeli.Casus"
+                ],
+                "sourceCount": 1
+            }
+        ]
+    },
+    "deviceAdmins": [
+        {
+            "receiver": "com.example.tehlikeli.YoneticiAlici"
+        }
+    ]
+}

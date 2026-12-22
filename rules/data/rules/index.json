@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "rulesVersion": "0.8.0",
+  "files": [
+    "v1-izinler.json",
+    "v1-manifest-imza.json",
+    "v2-kod.json",
+    "v3-takipci.json"
+  ],
+  "domainLists": [
+    "domains/kacak-yayin.json"
+  ],
+  "trackers": "trackers/takipciler.json",
+  "scoreModel": "puan-modeli.json",
+  "libraries": "kutuphaneler.json"
+}

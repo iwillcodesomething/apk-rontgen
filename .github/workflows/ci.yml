@@ -1,0 +1,181 @@
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      version: ${{ steps.apk.outputs.version }}
+      name: ${{ steps.apk.outputs.name }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      # V11: Compose/Material 3 güncel sürümleri compileSdk 37.2 istiyor.
+      - name: Android SDK 37.2
+        run: (yes || true) | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.2" "build-tools;37.0.0" > /dev/null
+
+      # Test imzası: APK_RONTGEN_KEYSTORE_B64 sırrı tanımlıysa o kullanılır, yoksa repodaki
+      # signing/test-imza.p12 (herkese açık, yalnızca test). Bkz. docs/KARARLAR.md.
+      - name: Test imza anahtarı (sır varsa)
+        env:
+          KS_B64: ${{ secrets.APK_RONTGEN_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KS_B64" ]; then
+            echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/test.p12"
+            echo "APK_RONTGEN_KEYSTORE=$RUNNER_TEMP/test.p12" >> "$GITHUB_ENV"
+            echo "Sırdaki test anahtarı kullanılıyor."
+          else
+            echo "Sır yok: repodaki herkese açık test anahtarı kullanılıyor."
+          fi
+
+      # V18: kural paketi anahtarı. Sır varsa açık anahtar APK'ye gömülür ve paket bununla imzalanır;
+      # yoksa repodaki test anahtarı kullanılır. Özel anahtar yalnızca çalıştırıcının geçici klasöründe durur.
+      - name: Kural paketi anahtarı (sır varsa)
+        env:
+          RP_KEY: ${{ secrets.APK_RONTGEN_RULEPACK_KEY }}
+        run: |
+          if [ -n "$RP_KEY" ]; then
+            printf '%s\n' "$RP_KEY" > "$RUNNER_TEMP/kural.pem"
+            echo "APK_RONTGEN_RULEPACK_PUB=$(openssl pkey -in "$RUNNER_TEMP/kural.pem" -pubout -outform DER | base64 -w0)" >> "$GITHUB_ENV"
+            echo "RP_PEM=$RUNNER_TEMP/kural.pem" >> "$GITHUB_ENV"
+            echo "Sırdaki kural paketi anahtarı kullanılıyor."
+          else
+            echo "RP_PEM=signing/kural-paketi-test.pem" >> "$GITHUB_ENV"
+            echo "Sır yok: kural paketi test anahtarıyla imzalanacak."
+          fi
+
+      - name: Testler ve test APK'si
+        env:
+          APK_RONTGEN_KEYSTORE_PASSWORD: ${{ secrets.APK_RONTGEN_KEYSTORE_PASSWORD }}
+          APK_RONTGEN_KEY_ALIAS: ${{ secrets.APK_RONTGEN_KEY_ALIAS }}
+        # Maven Central zaman zaman "429 Too Many Requests" döndürüyor; geçici hatada iki kez daha dene.
+        run: |
+          for i in 1 2 3; do
+            ./gradlew --no-daemon test assembleGithubRelease assemblePlayRelease && exit 0
+            echo "Derleme başarısız (deneme $i); 60 sn sonra yeniden denenecek."; sleep 60
+          done
+          exit 1
+
+      - name: İzin kontrolü (internet yok; Play sürümünde kurma izni yok)
+        run: |
+          tools/izin-kontrol.sh app/build/outputs/apk/github/release/*.apk
+          tools/izin-kontrol.sh app/build/outputs/apk/play/release/*.apk play
+
+      - name: Kural paketi (.arpack)
+        run: |
+          ver=$(grep '^apkRontgen.versionName=' gradle.properties | cut -d= -f2)
+          ./gradlew --no-daemon -q :rules:pack --args="$PWD/apk-rontgen-kurallar-${ver}.arpack ${{ github.run_number }} $RP_PEM"
+          case "$RP_PEM" in "$RUNNER_TEMP"*) rm -f "$RP_PEM" ;; esac
+
+      # V11: Play AAB'si yalnızca Ekrem'in yükleme anahtarı sırları tanımlıysa üretilir (docs/ANAHTARLAR.md).
+      # Sır yoksa adım atlanır; anahtar dosyası yalnızca çalıştırıcının geçici klasöründe durur.
+      - name: Play AAB (yükleme anahtarıyla)
+        env:
+          UP_B64: ${{ secrets.APK_RONTGEN_UPLOAD_KEYSTORE_B64 }}
+          APK_RONTGEN_UPLOAD_KEYSTORE_PASSWORD: ${{ secrets.APK_RONTGEN_UPLOAD_KEYSTORE_PASSWORD }}
+          APK_RONTGEN_UPLOAD_KEY_ALIAS: ${{ secrets.APK_RONTGEN_UPLOAD_KEY_ALIAS }}
+        run: |
+          if [ -z "$UP_B64" ]; then echo "Yükleme anahtarı sırrı yok: Play AAB üretilmedi."; exit 0; fi
+          echo "$UP_B64" | base64 -d > "$RUNNER_TEMP/upload.p12"
+          for i in 1 2 3; do
+            APK_RONTGEN_UPLOAD_KEYSTORE="$RUNNER_TEMP/upload.p12" APK_RONTGEN_PLAY_BUNDLE=1 \
+              ./gradlew --no-daemon bundlePlayRelease && break
+            [ "$i" = 3 ] && { rm -f "$RUNNER_TEMP/upload.p12"; exit 1; }
+            sleep 60
+          done
+          rm -f "$RUNNER_TEMP/upload.p12"
+          ver=$(grep '^apkRontgen.versionName=' gradle.properties | cut -d= -f2)
+          cp app/build/outputs/bundle/playRelease/*.aab "apk-rontgen-${ver}-play.aab"
+
+      - name: APK adını hazırla
+        id: apk
+        run: |
+          ver=$(grep '^apkRontgen.versionName=' gradle.properties | cut -d= -f2)
+          dst="apk-rontgen-${ver}-test.apk"
+          cp app/build/outputs/apk/github/release/*.apk "$dst"
+          cp app/build/outputs/apk/play/release/*.apk "apk-rontgen-${ver}-play-test.apk"
+          echo "version=$ver" >> "$GITHUB_OUTPUT"
+          echo "name=$dst" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.apk.outputs.name }}
+          path: |
+            apk-rontgen-*-test.apk
+            apk-rontgen-*-play.aab
+            apk-rontgen-kurallar-*.arpack
+          retention-days: 30
+          if-no-files-found: error
+
+      - name: Test raporları
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-raporlari
+          path: "**/build/reports/tests/**"
+          retention-days: 7
+
+  # Sürüm dallarına (vN-...) her push'ta test APK'si GitHub Releases'a konur:
+  #  - sürüme özel: releases/download/test-<sürüm>/apk-rontgen-<sürüm>-test.apk
+  #  - sabit link (en yüksek sürüm, GitHub sürümü): releases/latest/download/apk-rontgen.apk
+  release:
+    needs: build
+    if: github.event_name == 'push' && startsWith(github.ref_name, 'v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: release
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.build.outputs.name }}
+
+      - name: Release oluştur / güncelle
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          VER: ${{ needs.build.outputs.version }}
+          NAME: ${{ needs.build.outputs.name }}
+          SHA: ${{ github.sha }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          tag="test-$VER"
+          cp "$NAME" apk-rontgen.apk
+          PLAY="apk-rontgen-${VER}-play-test.apk"
+          AAB="apk-rontgen-${VER}-play.aab"
+          RP="apk-rontgen-kurallar-${VER}.arpack"
+          extra=""; [ -f "$PLAY" ] && extra="$PLAY"; [ -f "$AAB" ] && extra="$extra $AAB"; [ -f "$RP" ] && extra="$extra $RP"
+          # Sabit link yalnızca en yüksek sürümü göstersin.
+          current=$(gh api "repos/$REPO/releases/latest" --jq .tag_name 2>/dev/null | sed 's/^test-//' || true)
+          latest=true
+          if [ -n "$current" ] && [ "$(printf '%s\n%s\n' "$current" "$VER" | sort -V | tail -1)" != "$VER" ]; then latest=false; fi
+          notes="Test APK'leri. apk-rontgen.apk ve ...-test.apk: GitHub sürümü (tam izolasyon). ...-play-test.apk: Play sürümü (yönlendirmeli izolasyon). ...-play.aab (varsa): Play'e yüklenecek paket, yükleme anahtarıyla imzalı. ...-kurallar-...arpack: imzalı kural paketi (Hakkında > Kural paketi ile içe aktarılır). Dal: $BRANCH, commit: $SHA. İmza: yalnızca test anahtarı."
+          if gh release view "$tag" --repo "$REPO" >/dev/null 2>&1; then
+            gh release upload "$tag" "$NAME" apk-rontgen.apk $extra --repo "$REPO" --clobber
+            gh release edit "$tag" --repo "$REPO" --notes "$notes" --latest="$latest"
+          else
+            gh release create "$tag" "$NAME" apk-rontgen.apk $extra --repo "$REPO" --target "$SHA" \
+              --title "APK Röntgen $VER (test)" --notes "$notes" --latest="$latest"
+          fi

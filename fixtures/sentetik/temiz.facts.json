@@ -1,0 +1,80 @@
+{
+    "schemaVersion": 3,
+    "source": {
+        "fileName": "temiz.apk",
+        "sizeBytes": 8396,
+        "sha256": "e295c25e9206d3f9e6be8ad1f6a3e83fd5f9596786e7e36dfde8e24f0d9a1bc1"
+    },
+    "manifest": {
+        "packageName": "com.example.temiz",
+        "versionCode": 7,
+        "versionName": "1.2.3",
+        "minSdk": 26,
+        "targetSdk": 35,
+        "label": "Sentetik Temiz",
+        "usesPermissions": [
+            {
+                "name": "android.permission.VIBRATE"
+            }
+        ],
+        "application": {
+            "allowBackup": false
+        },
+        "components": [
+            {
+                "kind": "ACTIVITY",
+                "name": "com.example.temiz.MainActivity",
+                "exportedAttr": true,
+                "exported": true,
+                "intentFilters": [
+                    {
+                        "actions": [
+                            "android.intent.action.MAIN"
+                        ],
+                        "categories": [
+                            "android.intent.category.LAUNCHER"
+                        ]
+                    }
+                ]
+            },
+            {
+                "kind": "SERVICE",
+                "name": "com.example.temiz.IcServis",
+                "exportedAttr": false,
+                "exported": false
+            }
+        ]
+    },
+    "signing": {
+        "verified": true,
+        "schemes": [
+            2,
+            3
+        ],
+        "certificates": [
+            {
+                "subject": "CN=Sentetik Temiz,O=APK Rontgen Test,C=TR",
+                "issuer": "CN=Sentetik Temiz,O=APK Rontgen Test,C=TR",
+                "sha256": "64ca6ebdeaea8a37c4bda1bebd03c6aa9eede4466c68b6f2889c5f899205eef0",
+                "notBefore": "2026-12-20",
+                "notAfter": "2054-05-07",
+                "signatureAlgorithm": "SHA384withRSA",
+                "publicKeyAlgorithm": "RSA",
+                "publicKeyBits": 2048
+            }
+        ]
+    },
+    "archive": {
+        "entryCount": 3,
+        "dexFiles": [
+            "classes.dex"
+        ]
+    },
+    "code": {
+        "dexFiles": 1,
+        "classCount": 1,
+        "packages": {
+            "com.example.temiz": 1
+        }
+    }
+}

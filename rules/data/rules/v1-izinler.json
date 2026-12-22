@@ -1,0 +1,420 @@
+{
+  "schemaVersion": 1,
+  "rules": [
+    {
+      "id": "PERM_SMS",
+      "title": "SMS mesajlarınızı okuyabilir veya gönderebilir",
+      "description": "Gelen SMS'leri, bankanızın gönderdiği tek kullanımlık doğrulama kodları dahil, okuyabilir ve sizin adınıza (ücretli numaralara da) SMS gönderebilir. Banka dolandırıcılığı yapan uygulamaların en sık istediği izindir.",
+      "advice": "Bu uygulama bir mesajlaşma uygulaması değilse kurmayın. Kurduysanız bu izni verme isteğini reddedin.",
+      "weight": 35,
+      "evidenceType": "PERMISSION",
+      "category": "PRIVACY",
+      "condition": {
+        "type": "permission_any",
+        "permissions": [
+          "android.permission.READ_SMS",
+          "android.permission.RECEIVE_SMS",
+          "android.permission.SEND_SMS",
+          "android.permission.RECEIVE_MMS",
+          "android.permission.RECEIVE_WAP_PUSH"
+        ]
+      },
+      "en": {
+        "title": "Can read or send your SMS messages",
+        "description": "It can read incoming SMS messages, including the one-time verification codes your bank sends, and send SMS messages on your behalf (including to premium-rate numbers). This is the permission most often requested by apps that commit bank fraud.",
+        "advice": "Don't install it unless it is a messaging app. If you already installed it, deny the request to grant this permission."
+      }
+    },
+    {
+      "id": "PERM_CALL_LOG",
+      "title": "Arama geçmişinizi okuyabilir",
+      "description": "Kimi aradığınızı, kimin sizi aradığını ve görüşme sürelerini görebilir; giden aramaları izleyebilir.",
+      "advice": "Arama veya rehber uygulaması değilse bu izni vermeyin.",
+      "weight": 25,
+      "evidenceType": "PERMISSION",
+      "category": "PRIVACY",
+      "condition": {
+        "type": "permission_any",
+        "permissions": [
+          "android.permission.READ_CALL_LOG",
+          "android.permission.WRITE_CALL_LOG",
+          "android.permission.PROCESS_OUTGOING_CALLS"
+        ]
+      },
+      "en": {
+        "title": "Can read your call history",
+        "description": "It can see who you called, who called you and how long calls lasted, and can monitor outgoing calls.",
+        "advice": "Don't grant this permission unless it's a phone or contacts app."
+      }
+    },
+    {
+      "id": "PERM_CALL_PHONE",
+      "title": "Telefon araması başlatabilir",
+      "description": "Uygulama bir numarayı doğrudan arayabilir veya gelen aramayı yanıtlayabilir. Acil durum, taksi veya müşteri hizmetleri uygulamalarında olağandır; arama geçmişinizi okuma yetkisi vermez.",
+      "advice": "Uygulamanın arama özelliği yoksa izni vermeyin; ücretli numaraları aramadığından emin olmak için faturanızı izleyin.",
+      "weight": 6,
+      "evidenceType": "PERMISSION",
+      "category": "PRIVACY",
+      "condition": {
+        "type": "permission_any",
+        "permissions": [
+          "android.permission.CALL_PHONE",
+          "android.permission.ANSWER_PHONE_CALLS"
+        ]
+      },
+      "en": {
+        "title": "Can start phone calls",
+        "description": "The app can call a number directly or answer an incoming call. This is normal for emergency, taxi or customer service apps; it doesn't give access to your call history.",
+        "advice": "Don't grant it if the app has no calling feature; watch your bill to be sure it doesn't call paid numbers."
+      }
+    },
+    {
+      "id": "PERM_CONTACTS",
+      "title": "Rehberinizi okuyabilir",
+      "description": "Kayıtlı kişilerinizin adlarını, numaralarını ve e-postalarını okuyabilir. Bu bilgiler sizin değil, tanıdıklarınızın da kişisel verisidir.",
+      "advice": "Uygulamanın rehbere neden ihtiyacı olduğu açık değilse izni vermeyin.",
+      "weight": 20,
+      "evidenceType": "PERMISSION",
+      "category": "PRIVACY",
+      "condition": {
+        "type": "permission_any",
+        "permissions": [
+          "android.permission.READ_CONTACTS",
+          "android.permission.WRITE_CONTACTS",
+          "android.permission.GET_ACCOUNTS"
+        ]
+      },
+      "en": {
+        "title": "Can read your contacts",
+        "description": "It can read the names, phone numbers and email addresses of your saved contacts. This is personal data not only about you but also about the people you know.",
+        "advice": "Don't grant the permission unless it is clear why the app needs your contacts."
+      }
+    },
+    {
+      "id": "PERM_LOCATION",
+      "title": "Konumunuzu öğrenebilir",
+      "description": "Telefonunuzun yaklaşık veya tam konumunu alabilir.",
+      "advice": "Harita, hava durumu gibi konuma gerçekten ihtiyaç duyan bir uygulama değilse izni vermeyin; verirseniz \"yalnızca kullanırken\" seçin.",
+      "weight": 15,
+      "evidenceType": "PERMISSION",
+      "category": "PRIVACY",
+      "condition": {
+        "type": "permission_any",
+        "permissions": [
+          "android.permission.ACCESS_FINE_LOCATION",
+          "android.permission.ACCESS_COARSE_LOCATION"
+        ]
+      },
+      "en": {
+        "title": "Can find out your location",
+        "description": "It can get the approximate or exact location of your phone.",
+        "advice": "Don't grant the permission unless the app truly needs your location, like a map or weather app. If you do grant it, choose \"Only while using the app\"."
+      }
+    },
+    {
+      "id": "PERM_BACKGROUND_LOCATION",
+      "title": "Uygulama kapalıyken bile konumunuzu izleyebilir",
+      "description": "Arka plan konum izni, uygulamayı kullanmadığınız anlarda da konumunuzun kaydedilmesine izin verir.",
+      "advice": "Bu izni yalnızca gerçekten güvendiğiniz ve buna ihtiyacı olan uygulamalara verin.",
+      "weight": 20,
+      "evidenceType": "PERMISSION",
+      "category": "PRIVACY",
+      "condition": {
+        "type": "permission_any",
+        "permissions": [
+          "android.permission.ACCESS_BACKGROUND_LOCATION"
+        ]
+      },
+      "en": {
+        "title": "Can track your location even when the app is closed",
+        "description": "Background location permission lets your location be recorded even when you are not using the app.",
+        "advice": "Only grant this permission to apps you really trust that actually need it."
+      }
+    },
+    {
+      "id": "PERM_MICROPHONE",
+      "title": "Mikrofonla ses kaydedebilir",
+      "description": "Mikrofonu kullanarak ortam sesini veya konuşmalarınızı kaydedebilir.",
+      "advice": "Sesli mesaj, arama veya kayıt özelliği yoksa bu izni vermeyin.",
+      "weight": 20,
+      "evidenceType": "PERMISSION",
+      "category": "PRIVACY",
+      "condition": {
+        "type": "permission_any",
+        "permissions": [
+          "android.permission.RECORD_AUDIO"
+        ]
+      },
+      "en": {
+        "title": "Can record audio with the microphone",
+        "description": "It can use the microphone to record sounds around you or your conversations.",
+        "advice": "Don't grant this permission if the app has no voice message, calling or recording feature."
+      }
+    },
+    {
+      "id": "PERM_CAMERA",
+      "title": "Kamerayı kullanabilir",
+      "description": "Fotoğraf ve video çekebilir.",
+      "advice": "Kamera özelliği olmayan bir uygulama istiyorsa vermeyin.",
+      "weight": 12,
+      "evidenceType": "PERMISSION",
+      "category": "PRIVACY",
+      "condition": {
+        "type": "permission_any",
+        "permissions": [
+          "android.permission.CAMERA"
+        ]
+      },
+      "en": {
+        "title": "Can use the camera",
+        "description": "It can take photos and videos.",
+        "advice": "Don't grant it if an app without a camera feature asks for it."
+      }
+    },
+    {
+      "id": "PERM_PHONE_STATE",
+      "title": "Telefon durumunu ve kimlik bilgilerini okuyabilir",
+      "description": "Operatör bilgisi, arama durumu ve eski Android sürümlerinde cihaz kimlikleri (IMEI gibi) okunabilir.",
+      "advice": "Arama özelliği olmayan uygulamalar için gereksizdir; izni vermeyin.",
+      "weight": 10,
+      "evidenceType": "PERMISSION",
+      "category": "PRIVACY",
+      "condition": {
+        "type": "permission_any",
+        "permissions": [
+          "android.permission.READ_PHONE_STATE",
+          "android.permission.READ_PHONE_NUMBERS"
+        ]
+      },
+      "en": {
+        "title": "Can read phone status and identity information",
+        "description": "It can read carrier information and call status, and on older Android versions, device identifiers (such as the IMEI).",
+        "advice": "Apps without a calling feature don't need this; don't grant the permission."
+      }
+    },
+    {
+      "id": "PERM_SENSORS",
+      "title": "Vücut sensörlerine ve hareket bilgisine erişebilir",
+      "description": "Nabız gibi vücut sensörü verilerini veya yürüme, araç kullanma gibi hareketlerinizi okuyabilir.",
+      "advice": "Spor/sağlık uygulaması değilse izni vermeyin.",
+      "weight": 10,
+      "evidenceType": "PERMISSION",
+      "category": "PRIVACY",
+      "condition": {
+        "type": "permission_any",
+        "permissions": [
+          "android.permission.BODY_SENSORS",
+          "android.permission.BODY_SENSORS_BACKGROUND",
+          "android.permission.ACTIVITY_RECOGNITION"
+        ]
+      },
+      "en": {
+        "title": "Can access body sensors and motion data",
+        "description": "It can read body sensor data such as your heart rate, or your activities such as walking or driving.",
+        "advice": "Don't grant the permission unless it is a fitness or health app."
+      }
+    },
+    {
+      "id": "PERM_ALL_FILES",
+      "title": "Telefondaki tüm dosyalara erişmek istiyor",
+      "description": "\"Tüm dosyalara erişim\" izniyle fotoğraflarınız, belgeleriniz ve indirdiğiniz her dosya okunup değiştirilebilir.",
+      "advice": "Dosya yöneticisi değilse bu izni vermeyin.",
+      "weight": 20,
+      "evidenceType": "PERMISSION",
+      "category": "PRIVACY",
+      "condition": {
+        "type": "permission_any",
+        "permissions": [
+          "android.permission.MANAGE_EXTERNAL_STORAGE"
+        ]
+      },
+      "en": {
+        "title": "Wants access to all files on the phone",
+        "description": "With the \"All files access\" permission, your photos, documents and every file you have downloaded can be read and changed.",
+        "advice": "Don't grant this permission unless it is a file manager."
+      }
+    },
+    {
+      "id": "PERM_STORAGE_LEGACY",
+      "title": "Paylaşılan depolamayı okuyup yazabilir",
+      "description": "Eski Android sürümlerinde ortak klasörlerdeki (fotoğraflar, indirilenler) dosyalara erişebilir.",
+      "advice": "Genellikle düşük risklidir; fotoğraf erişimi istediğinde yalnızca seçtiğiniz fotoğraflara izin verin.",
+      "weight": 4,
+      "evidenceType": "PERMISSION",
+      "category": "PRIVACY",
+      "condition": {
+        "type": "permission_any",
+        "permissions": [
+          "android.permission.READ_EXTERNAL_STORAGE",
+          "android.permission.WRITE_EXTERNAL_STORAGE"
+        ]
+      },
+      "en": {
+        "title": "Can read and write shared storage",
+        "description": "On older Android versions, it can access files in shared folders (photos, downloads).",
+        "advice": "Usually low risk. When it asks for photo access, allow only the photos you select."
+      }
+    },
+    {
+      "id": "PERM_USAGE_STATS",
+      "title": "Hangi uygulamaları ne zaman kullandığınızı görebilir",
+      "description": "Kullanım istatistikleri izniyle diğer uygulamaları ne zaman açtığınızı izleyebilir.",
+      "advice": "Ekran süresi gibi açık bir amacı yoksa ayarlardan bu erişimi vermeyin.",
+      "weight": 15,
+      "evidenceType": "PERMISSION",
+      "category": "PRIVACY",
+      "condition": {
+        "type": "permission_any",
+        "permissions": [
+          "android.permission.PACKAGE_USAGE_STATS"
+        ]
+      },
+      "en": {
+        "title": "Can see which apps you use and when",
+        "description": "With the usage statistics permission, it can track when you open other apps.",
+        "advice": "Don't grant this access in Settings unless it has a clear purpose, such as screen time."
+      }
+    },
+    {
+      "id": "PERM_QUERY_ALL_PACKAGES",
+      "title": "Telefonunuzdaki tüm uygulamaların listesini görebilir",
+      "description": "Hangi bankacılık, sağlık veya mesajlaşma uygulamalarını kullandığınız bu listeden anlaşılabilir.",
+      "advice": "Antivirüs, başlatıcı gibi bir uygulama değilse gereksizdir.",
+      "weight": 8,
+      "evidenceType": "PERMISSION",
+      "category": "PRIVACY",
+      "condition": {
+        "type": "permission_any",
+        "permissions": [
+          "android.permission.QUERY_ALL_PACKAGES"
+        ]
+      },
+      "en": {
+        "title": "Can see the list of all apps on your phone",
+        "description": "This list can reveal which banking, health or messaging apps you use.",
+        "advice": "Not needed unless it is an app like an antivirus or a launcher."
+      }
+    },
+    {
+      "id": "PERM_INSTALL_PACKAGES",
+      "title": "Başka uygulamalar kurdurabilir",
+      "description": "Bu izinle uygulama, internetten indirdiği başka APK dosyalarını kurmanızı isteyebilir. Mağaza denetiminden geçmeyen \"güncellemeler\" bu yolla gelir; sonradan zararlı bir sürüm gelirse fark etmek zordur.",
+      "advice": "Uygulama mağaza veya dosya yöneticisi değilse, içinden gelen kurulum isteklerini onaylamayın; Ayarlar > \"Bilinmeyen uygulamaları yükle\" iznini kapalı tutun.",
+      "weight": 18,
+      "evidenceType": "PERMISSION",
+      "category": "INSTALL",
+      "condition": {
+        "type": "permission_any",
+        "permissions": [
+          "android.permission.REQUEST_INSTALL_PACKAGES"
+        ]
+      },
+      "en": {
+        "title": "Can get other apps installed",
+        "description": "With this permission, the app can ask you to install other APK files it downloads from the internet. \"Updates\" that skip the app store's checks come this way; if a harmful version arrives later, it is hard to notice.",
+        "advice": "Unless the app is an app store or a file manager, don't approve install requests that come from it. Keep the Settings > \"Install unknown apps\" permission turned off."
+      }
+    },
+    {
+      "id": "PERM_DELETE_PACKAGES",
+      "title": "Uygulama kaldırma isteği gösterebilir",
+      "description": "Diğer uygulamaları kaldırmanızı isteyebilir. Bazı zararlılar güvenlik uygulamalarını kaldırtmak için kullanır.",
+      "advice": "Uygulamanın gösterdiği kaldırma isteklerini dikkatle okuyun.",
+      "weight": 8,
+      "evidenceType": "PERMISSION",
+      "category": "INSTALL",
+      "condition": {
+        "type": "permission_any",
+        "permissions": [
+          "android.permission.REQUEST_DELETE_PACKAGES"
+        ]
+      },
+      "en": {
+        "title": "Can show requests to uninstall apps",
+        "description": "It can ask you to uninstall other apps. Some malware uses this to get security apps removed.",
+        "advice": "Read any uninstall requests the app shows carefully."
+      }
+    },
+    {
+      "id": "PERM_OVERLAY",
+      "title": "Diğer uygulamaların üzerinde pencere açabilir",
+      "description": "Ekranda başka uygulamaların üstüne çizebilir. Sahte giriş ekranlarıyla banka şifresi çalmak için kullanılabilir.",
+      "advice": "Bu izni yalnızca baloncuk/yüzen pencere gibi açık bir ihtiyacı olan uygulamalara verin.",
+      "weight": 20,
+      "evidenceType": "PERMISSION",
+      "category": "CONTROL",
+      "condition": {
+        "type": "permission_any",
+        "permissions": [
+          "android.permission.SYSTEM_ALERT_WINDOW"
+        ]
+      },
+      "en": {
+        "title": "Can open windows on top of other apps",
+        "description": "It can draw on the screen over other apps. This can be used to steal bank passwords with fake login screens.",
+        "advice": "Only grant this permission to apps with a clear need, such as chat bubbles or floating windows."
+      }
+    },
+    {
+      "id": "PERM_WRITE_SETTINGS",
+      "title": "Sistem ayarlarını değiştirebilir",
+      "description": "Parlaklık, zil sesi gibi sistem ayarlarını değiştirebilir; korumalı ayarlar izni ise normalde yalnızca sistem uygulamalarına verilir.",
+      "advice": "Gerekmiyorsa bu erişimi vermeyin.",
+      "weight": 10,
+      "evidenceType": "PERMISSION",
+      "category": "CONTROL",
+      "condition": {
+        "type": "permission_any",
+        "permissions": [
+          "android.permission.WRITE_SETTINGS",
+          "android.permission.WRITE_SECURE_SETTINGS"
+        ]
+      },
+      "en": {
+        "title": "Can change system settings",
+        "description": "It can change system settings such as brightness and ringtone. The permission for protected settings is normally given only to system apps.",
+        "advice": "Don't grant this access if it isn't needed."
+      }
+    },
+    {
+      "id": "PERM_AD_ID",
+      "title": "Reklam kimliğinizi okuyabilir",
+      "description": "Reklam kimliği, sizi farklı uygulamalar arasında tanıyıp reklam ve takip için profil çıkarmaya yarar.",
+      "advice": "Ayarlar > Gizlilik > Reklamlar bölümünden reklam kimliğinizi silebilirsiniz.",
+      "weight": 8,
+      "evidenceType": "PERMISSION",
+      "category": "TRACKING",
+      "condition": {
+        "type": "permission_any",
+        "permissions": [
+          "com.google.android.gms.permission.AD_ID"
+        ]
+      },
+      "en": {
+        "title": "Can read your advertising ID",
+        "description": "The advertising ID is used to recognize you across different apps and build a profile for ads and tracking.",
+        "advice": "You can delete your advertising ID in Settings > Privacy > Ads."
+      }
+    },
+    {
+      "id": "PERM_BOOT",
+      "title": "Telefon açılınca kendiliğinden başlayabilir",
+      "description": "Siz uygulamayı açmasanız da telefon her açıldığında arka planda çalışmaya başlayabilir.",
+      "advice": "Tek başına tehlikeli değildir; diğer bulgularla birlikte değerlendirin.",
+      "weight": 3,
+      "evidenceType": "PERMISSION",
+      "category": "CONTROL",
+      "condition": {
+        "type": "permission_any",
+        "permissions": [
+          "android.permission.RECEIVE_BOOT_COMPLETED"
+        ]
+      },
+      "en": {
+        "title": "Can start by itself when the phone turns on",
+        "description": "Even if you don't open the app, it can start running in the background every time the phone turns on.",
+        "advice": "Not dangerous on its own; consider it together with the other findings."
+      }
+    }
+  ]
+}

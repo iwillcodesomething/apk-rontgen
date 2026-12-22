@@ -1,0 +1,344 @@
+{
+ "schemaVersion": 3,
+ "source": {
+  "fileName": "com.binkitap.android.apk",
+  "sizeBytes": 0,
+  "sha256": "27f5a223c4036ed5543d2928053532d0bb5672da5535cbb2f82a6989c6fd7046"
+ },
+ "manifest": {
+  "packageName": "com.binkitap.android",
+  "versionName": "2.47.3",
+  "minSdk": 24,
+  "targetSdk": 35,
+  "label": "1000Kitap",
+  "usesPermissions": [
+   {
+    "name": "android.permission.CAMERA"
+   },
+   {
+    "name": "android.permission.CAMERA_ROLL"
+   },
+   {
+    "name": "android.permission.INTERNET"
+   },
+   {
+    "name": "android.permission.MODIFY_AUDIO_SETTINGS"
+   },
+   {
+    "name": "android.permission.READ_EXTERNAL_STORAGE"
+   },
+   {
+    "name": "android.permission.READ_INTERNAL_STORAGE"
+   },
+   {
+    "name": "android.permission.READ_MEDIA_VISUAL_USER_SELECTED"
+   },
+   {
+    "name": "android.permission.RECORD_AUDIO"
+   },
+   {
+    "name": "android.permission.SYSTEM_ALERT_WINDOW"
+   },
+   {
+    "name": "android.permission.VIBRATE"
+   },
+   {
+    "name": "android.permission.WRITE_EXTERNAL_STORAGE"
+   },
+   {
+    "name": "android.permission.WRITE_INTERNAL_STORAGE"
+   },
+   {
+    "name": "android.permission.WAKE_LOCK"
+   },
+   {
+    "name": "android.permission.ACCESS_NETWORK_STATE"
+   },
+   {
+    "name": "android.permission.ACCESS_WIFI_STATE"
+   },
+   {
+    "name": "android.permission.FOREGROUND_SERVICE"
+   },
+   {
+    "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+   },
+   {
+    "name": "android.permission.POST_NOTIFICATIONS"
+   },
+   {
+    "name": "android.permission.DETECT_SCREEN_CAPTURE"
+   },
+   {
+    "name": "com.google.android.c2dm.permission.RECEIVE"
+   },
+   {
+    "name": "com.android.vending.BILLING"
+   },
+   {
+    "name": "com.google.android.gms.permission.AD_ID"
+   },
+   {
+    "name": "android.permission.ACCESS_ADSERVICES_AD_ID"
+   },
+   {
+    "name": "android.permission.ACCESS_ADSERVICES_ATTRIBUTION"
+   },
+   {
+    "name": "android.permission.ACCESS_ADSERVICES_TOPICS"
+   },
+   {
+    "name": "com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE"
+   },
+   {
+    "name": "android.permission.USE_BIOMETRIC"
+   },
+   {
+    "name": "android.permission.USE_FINGERPRINT"
+   },
+   {
+    "name": "com.binkitap.android.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+   },
+   {
+    "name": "com.sec.android.provider.badge.permission.READ"
+   },
+   {
+    "name": "com.sec.android.provider.badge.permission.WRITE"
+   },
+   {
+    "name": "com.htc.launcher.permission.READ_SETTINGS"
+   },
+   {
+    "name": "com.htc.launcher.permission.UPDATE_SHORTCUT"
+   },
+   {
+    "name": "com.sonyericsson.home.permission.BROADCAST_BADGE"
+   },
+   {
+    "name": "com.sonymobile.home.permission.PROVIDER_INSERT_BADGE"
+   },
+   {
+    "name": "com.anddoes.launcher.permission.UPDATE_COUNT"
+   },
+   {
+    "name": "com.majeur.launcher.permission.UPDATE_BADGE"
+   },
+   {
+    "name": "com.huawei.android.launcher.permission.CHANGE_BADGE"
+   },
+   {
+    "name": "com.huawei.android.launcher.permission.READ_SETTINGS"
+   },
+   {
+    "name": "com.huawei.android.launcher.permission.WRITE_SETTINGS"
+   },
+   {
+    "name": "android.permission.READ_APP_BADGE"
+   },
+   {
+    "name": "com.oppo.launcher.permission.READ_SETTINGS"
+   },
+   {
+    "name": "com.oppo.launcher.permission.WRITE_SETTINGS"
+   },
+   {
+    "name": "me.everything.badger.permission.BADGE_COUNT_READ"
+   },
+   {
+    "name": "me.everything.badger.permission.BADGE_COUNT_WRITE"
+   }
+  ],
+  "application": {
+   "allowBackup": true,
+   "usesCleartextTraffic": true
+  },
+  "components": [
+   {
+    "kind": "ACTIVITY",
+    "name": "MainActivity",
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.MAIN"
+      ],
+      "categories": [
+       "android.intent.category.LAUNCHER"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "PROVIDER",
+    "name": "expo.modules.clipboard.ClipboardFileProvider",
+    "exported": true,
+    "authorities": "com.binkitap.android.ClipboardFileProvider"
+   }
+  ]
+ },
+ "signing": {
+  "verified": true,
+  "schemes": [
+   2,
+   3
+  ],
+  "certificates": [
+   {
+    "subject": "CN=1000Kitap",
+    "issuer": "CN=1000Kitap",
+    "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+    "notBefore": "2010-01-01",
+    "notAfter": "2040-01-01",
+    "signatureAlgorithm": "SHA256withRSA",
+    "publicKeyAlgorithm": "RSA",
+    "publicKeyBits": 2048
+   }
+  ]
+ },
+ "archive": {
+  "entryCount": 0,
+  "dexFiles": [
+   "classes.dex"
+  ]
+ },
+ "code": {
+  "dexFiles": 4,
+  "classCount": 60000,
+  "packages": {
+   "com.binkitap.android": 50,
+   "io.sentry": 300,
+   "com.google.android.gms.ads": 200,
+   "com.google.android.gms.ads.admanager": 10,
+   "com.google.android.gms.ads.appopen": 5,
+   "com.google.android.gms.measurement": 50,
+   "com.google.android.gms.measurement.api": 10,
+   "com.google.android.gms.measurement.internal": 120,
+   "com.google.firebase.crashlytics": 40,
+   "com.facebook.react": 2000,
+   "expo.modules": 500
+  },
+  "apiCalls": [
+   {
+    "value": "java.lang.Runtime.exec",
+    "sources": [
+     "com.amazon.a.a",
+     "com.facebook.react.modules.systeminfo.AndroidInfoHelpers",
+     "io.sentry.android.core.internal.util.RootChecker",
+     "org.apache.commons.io.FileSystemUtils"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "java.io.File.exists",
+    "sources": [
+     "io.sentry.android.core.internal.util.RootChecker"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.WebSettings.setAllowFileAccessFromFileURLs",
+    "sources": [
+     "com.reactnativecommunity.webview.RNCWebViewManagerImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "com.google.android.gms.ads.identifier.AdvertisingIdClient.getAdvertisingIdInfo",
+    "sources": [
+     "com.google.android.gms.internal.ads.zzbym",
+     "com.google.android.gms.measurement.internal.zzhh",
+     "com.revenuecat.purchases.google.attribution.GoogleDeviceIdentifiersFetcher"
+    ],
+    "sourceCount": 3
+   }
+  ],
+  "urls": [
+   {
+    "value": "http://%s/%s",
+    "sources": [
+     "com.facebook.react.devsupport.DevServerHelper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "http://%s/status",
+    "sources": [
+     "com.facebook.react.devsupport.PackagerStatusCheck"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "http://dashif.org/guidelines/trickmode",
+    "sources": [
+     "androidx.media3.exoplayer.dash.manifest.DashManifestParser"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "http://dashif.org/thumbnail_tile",
+    "sources": [
+     "androidx.media3.exoplayer.dash.manifest.DashManifestParser"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "http://filesystem.local",
+    "sources": [
+     "expo.modules.fetch.OkHttpFileUrlInterceptor"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://kitap-eu.firebaseio.com",
+    "sources": [
+     "resources.arsc"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://googleads.g.doubleclick.net",
+    "sources": [
+     "com.google.android.gms.ads.internal.a"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://imasdk.googleapis.com/admob/sdkloader/native_video.html",
+    "sources": [
+     "com.google.android.gms.ads.internal.b"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://app-measurement.com/a",
+    "sources": [
+     "com.google.android.gms.measurement.internal.a"
+    ],
+    "sourceCount": 1
+   }
+  ],
+  "notableStrings": [
+   {
+    "value": "su",
+    "sources": [
+     "io.sentry.android.core.internal.util.RootChecker"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "/system/xbin/su",
+    "sources": [
+     "io.sentry.android.core.internal.util.RootChecker"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "/system/app/Superuser.apk",
+    "sources": [
+     "io.sentry.android.core.internal.util.RootChecker"
+    ],
+    "sourceCount": 1
+   }
+  ]
+ }
+}
