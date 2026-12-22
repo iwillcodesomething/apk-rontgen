@@ -97,7 +97,7 @@ class CodeExtractor {
         private const val MAX_PACKAGES = 5000
 
         private val INTERESTING_METHOD =
-            Regex("(?i)install|apk|upgrade|selfupdate|download|exec|root|inject|hook|payload|loaddex|decrypt")
+            Regex("(?i)install|apk|upgrade|selfupdate|download|exec|root|inject|hook|payload|loaddex|decrypt|ondisablerequested")
 
         private val FRAMEWORK = listOf(
             "android.", "java.", "javax.", "dalvik.", "kotlin.", "kotlinx.", "androidx.",
@@ -148,6 +148,10 @@ object StringClassifier {
     private val NOTABLE_REGEX =
         Regex("""(?i)(\.apk$|frida|xposed|substrate|magisk|/data/local/tmp|libjiagu|stubapp|secneo|ijiami|bangcle)""")
 
+    /** V15: banka/cüzdan uygulamalarının paket adları (banka truva atlarının hedef listesi bu adları içerir). */
+    val BANK_PACKAGE_REGEX =
+        Regex("""^(com\.garanti|com\.ykb\.|com\.akbank|com\.ziraat|com\.vakifbank|com\.pozitron\.iscep|com\.teb\.|com\.denizbank|finansbank\.|com\.finansbank|tr\.com\.sekerbilisim|com\.ingbanktr|com\.kuveytturk|com\.magiclick\.odeabank|com\.albarakaturk|com\.paypal\.android|com\.chase\.sig|com\.wf\.wellsfargomobile|com\.binance|com\.coinbase|piuk\.blockchain|com\.revolut|de\.number26|com\.wallet\.crypto\.trustapp|io\.metamask)""")
+
     fun urls(s: String): List<String> {
         if (s.length < 7) return emptyList()
         val out = ArrayList<String>(1)
@@ -166,5 +170,5 @@ object StringClassifier {
         return out
     }
 
-    fun isNotable(s: String): Boolean = s in NOTABLE_EXACT || (s.length in 3..200 && NOTABLE_REGEX.containsMatchIn(s))
+    fun isNotable(s: String): Boolean = s in NOTABLE_EXACT || (s.length in 3..200 && (NOTABLE_REGEX.containsMatchIn(s) || BANK_PACKAGE_REGEX.containsMatchIn(s)))
 }

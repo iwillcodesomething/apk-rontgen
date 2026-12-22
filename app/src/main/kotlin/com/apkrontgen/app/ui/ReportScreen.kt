@@ -92,6 +92,8 @@ fun ReportBody(
             item { ScoreCard(report) }
             // V8: aynı uygulamanın önceki taramasına göre fark (imza değişimi en üstte).
             diff?.let { d -> item { DiffCard(d) } }
+            // V15: eşleşen zararlı davranış kalıpları kararın hemen altında.
+            if (report.patterns.isNotEmpty()) item { PatternsCard(report) }
             report.verdict?.let { v -> item { VerdictCard(v) } }
             if (report.contributions.isNotEmpty() || report.combos.isNotEmpty()) item { ScoreExplanationCard(report) }
             item { LimitationsCard(report.limitations) }
@@ -240,6 +242,22 @@ private fun LimitationsCard(items: List<String>) {
             }
             Text(if (open) t("Daha az göster", "Show less") else t("Sınırları göster", "Show limits"), style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 6.dp))
+        }
+    }
+}
+
+@Composable
+private fun PatternsCard(report: Report) {
+    val titles = report.findings.associate { it.ruleId to it.title }
+    Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer)) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(t("Zararlı davranış kalıbı", "Malicious behaviour pattern"), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onErrorContainer)
+            report.patterns.forEach { p ->
+                Text(p.title, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onErrorContainer)
+                Text(p.description, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onErrorContainer)
+                Text(t("Dayandığı bulgular:", "Based on these findings:"), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onErrorContainer)
+                p.ruleIds.forEach { id -> Text("• " + (titles[id] ?: id), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onErrorContainer) }
+            }
         }
     }
 }

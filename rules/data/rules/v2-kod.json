@@ -501,6 +501,76 @@
         "description": "The app has native libraries with the .so extension. What's inside these libraries is not examined in this report. This is normal for games and media apps.",
         "advice": "For your information."
       }
+    },
+    {
+      "id": "CODE_BANK_TARGETS",
+      "title": "Kodunda banka ve kripto cüzdanı uygulamalarının listesi var",
+      "description": "Uygulama, telefondaki banka veya kripto cüzdanı uygulamalarının paket adlarını içeriyor. Banka truva atları bu listeyle hangi uygulama açılınca sahte giriş ekranı göstereceğini seçer.",
+      "advice": "Bankacılık uygulaması değilse ve erişilebilirlik izni istiyorsa kurmayın.",
+      "weight": 25,
+      "evidenceType": "STRING",
+      "category": "PRIVACY",
+      "condition": {
+        "type": "string_any",
+        "regex": "^(com\\.garanti|com\\.ykb\\.|com\\.akbank|com\\.ziraat|com\\.vakifbank|com\\.pozitron\\.iscep|com\\.teb\\.|com\\.denizbank|finansbank\\.|com\\.finansbank|tr\\.com\\.sekerbilisim|com\\.ingbanktr|com\\.kuveytturk|com\\.magiclick\\.odeabank|com\\.albarakaturk|com\\.paypal\\.android|com\\.chase\\.sig|com\\.wf\\.wellsfargomobile|com\\.binance|com\\.coinbase|piuk\\.blockchain|com\\.revolut|de\\.number26|com\\.wallet\\.crypto\\.trustapp|io\\.metamask)",
+        "minCount": 3
+      },
+      "en": {
+        "title": "Its code contains a list of banking and crypto wallet apps",
+        "description": "The app contains the package names of banking or crypto wallet apps. Banking trojans use such a list to decide which app should get a fake login screen.",
+        "advice": "If it's not a banking app and it asks for accessibility access, don't install it."
+      }
+    },
+    {
+      "id": "CODE_OPERATOR_CHECK",
+      "title": "Mobil operatör bilgisini okuyor",
+      "description": "Kod, SIM kartın operatör adını veya kodunu okuyor. Birçok uygulama bunu ülke seçimi için yapar; abonelik dolandırıcılığı yapan uygulamalar da hangi operatörde ücretli abonelik başlatacağını böyle seçer.",
+      "advice": "Tek başına zararsızdır; SMS gönderme ve web köprüsüyle birlikte görülürse dikkatli olun.",
+      "weight": 3,
+      "evidenceType": "API",
+      "category": "PRIVACY",
+      "libraryAware": true,
+      "condition": {
+        "type": "api_any",
+        "apis": [
+          "android.telephony.TelephonyManager.getSimOperator",
+          "android.telephony.TelephonyManager.getNetworkOperator",
+          "android.telephony.TelephonyManager.getSimOperatorName",
+          "android.telephony.TelephonyManager.getNetworkOperatorName"
+        ]
+      },
+      "en": {
+        "title": "Reads mobile carrier information",
+        "description": "The code reads the SIM card's carrier name or code. Many apps do this to pick a country; subscription-fraud apps also use it to choose where to start a paid subscription.",
+        "advice": "Harmless on its own; be careful if it appears with SMS sending and a web bridge."
+      }
+    },
+    {
+      "id": "ADMIN_DISABLE_RESIST",
+      "title": "Cihaz yöneticisinin kapatılmasına karşı koyuyor",
+      "description": "Uygulama, cihaz yöneticisi yetkisini kapatmaya çalıştığınızda devreye giren kod içeriyor. Fidye ve casus yazılımlar bu yolla kaldırılmayı zorlaştırır.",
+      "advice": "Kurmayın. Kurduysanız Ayarlar > Güvenlik > Cihaz yöneticisi uygulamaları'ndan yetkisini kaldırıp silin.",
+      "weight": 20,
+      "evidenceType": "API",
+      "category": "CONTROL",
+      "condition": {
+        "type": "all_of",
+        "conditions": [
+          {
+            "type": "device_admin",
+            "mode": "legacy"
+          },
+          {
+            "type": "app_method",
+            "regex": "(?i)^onDisableRequested$"
+          }
+        ]
+      },
+      "en": {
+        "title": "Resists having its device admin turned off",
+        "description": "The app contains code that runs when you try to turn off its device admin permission. Ransomware and spyware use this to make removal harder.",
+        "advice": "Don't install it. If you did, remove its permission in Settings > Security > Device admin apps and uninstall it."
+      }
     }
   ]
 }

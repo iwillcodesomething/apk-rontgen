@@ -112,6 +112,8 @@ class RuleEngine(
                     if (src.isEmpty() && ref.sources.isNotEmpty() && ref.sourceCount <= ref.sources.size) null
                     else Evidence(EvidenceType.STRING, ref.value, t("kullanan: ", "used by: ") + src.ifEmpty { ref.sources }.joinToString())
                 }
+                // V15: en az minCount farklı değer gerekir (ör. 3 farklı banka uygulaması adı).
+                .let { ev -> if (ev.map { it.value }.distinct().size >= c.minCount) ev else emptyList() }
         }
 
         is Condition.StringWithApi -> {

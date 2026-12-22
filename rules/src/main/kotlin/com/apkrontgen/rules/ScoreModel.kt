@@ -32,7 +32,26 @@ data class ScoreModelFile(
     val floors: List<Floor> = emptyList(),
     val combos: List<Combo> = emptyList(),
     val severityCaps: List<SeverityCap> = emptyList(),
+    /** V15: zararlı davranış kalıpları (banka truva atı, dropper, casus, abonelik dolandırıcılığı, cihaz yöneticisi). */
+    val patterns: List<Pattern> = emptyList(),
 ) {
+    /** Kalıp: her grubun [Group.anyOf] listesinden en az [Group.min] bulgu bulunmalı. Eşleşince [points] eklenir ve puan en az [minScore] olur. */
+    @Serializable
+    data class Pattern(
+        val id: String,
+        val title: String,
+        val description: String,
+        val titleEn: String? = null,
+        val descriptionEn: String? = null,
+        val groups: List<Group>,
+        val points: Double,
+        val minScore: Int,
+    ) {
+        @Serializable data class Group(val anyOf: List<String>, val min: Int = 1)
+        val localTitle: String get() = if (com.apkrontgen.core.i18n.Tr.isEnglish) titleEn ?: title else title
+        val localDescription: String get() = if (com.apkrontgen.core.i18n.Tr.isEnglish) descriptionEn ?: description else description
+    }
+
     /** En ağır bulgu [maxSeverity] ise (ve birleşim/alt sınır yoksa) puan [capScore]'u aşamaz;
      *  [maxSeverity] veya üstü önemde en az [exceedWhenAtLeast] bulgu varsa sınır uygulanmaz. */
     @Serializable
@@ -63,6 +82,10 @@ data class ScoreModelFile(
 @Serializable
 data class Contribution(val ruleId: String, val title: String, val points: Double)
 
+/** V15: eşleşen zararlı davranış kalıbı ve onu oluşturan bulgular (gruplara göre). */
+@Serializable
+data class PatternHit(val id: String, val title: String, val description: String, val points: Double, val ruleIds: List<String>, val groups: List<List<String>> = emptyList())
+
 @Serializable
 data class ComboHit(val id: String, val title: String, val description: String, val points: Double, val ruleIds: List<String>)
 
@@ -72,6 +95,7 @@ data class ScoreResult(
     val contributions: List<Contribution>,
     val combos: List<ComboHit>,
     val floorReason: String?,
+    val patterns: List<PatternHit> = emptyList(),
 )
 
 class ScoreModel(private val m: ScoreModelFile) {
@@ -111,9 +135,15 @@ class ScoreModel(private val m: ScoreModelFile) {
             ComboHit(c.id, c.localTitle, c.localDescription, c.points, c.requires + extra)
         }
         total += combos.sumOf { it.points }
+        val patterns = m.patterns.mapNotNull { p ->
+            val hits = p.groups.map { g -> g.anyOf.filter { it in ids } }
+            if (p.groups.zip(hits).any { (g, h) -> h.size < g.min }) null
+            else PatternHit(p.id, p.localTitle, p.localDescription, p.points, hits.flatten().distinct(), hits)
+        }
+        total += patterns.sumOf { it.points }
 
         var score = (100 * (1 - exp(-total / m.saturationK))).roundToInt().coerceIn(0, 100)
-        if (combos.isEmpty() && findings.isNotEmpty()) {
+        if (combos.isEmpty() && patterns.isEmpty() && findings.isNotEmpty()) {
             // Önem sınırı yalnızca belirtilere bakar; hiç belirti yoksa en ağır sınıf "Bilgi" sayılır (Düşük sınırı).
             val maxSev = indicators.maxOfOrNull { it.severity } ?: Severity.INFO
             m.severityCaps.firstOrNull { it.maxSeverity == maxSev || (maxSev < Severity.LOW && it.maxSeverity == Severity.LOW) }?.let { cap ->
@@ -130,6 +160,10 @@ class ScoreModel(private val m: ScoreModelFile) {
                 floorReason = fl.localReason
             }
         }
-        return ScoreResult(score, total, contributions.sortedByDescending { it.points }, combos, floorReason)
+        for (p in patterns) {
+            val min = m.patterns.first { it.id == p.id }.minScore
+            if (score < min) { score = min; floorReason = com.apkrontgen.core.i18n.t("Zararlı davranış kalıbı: ${p.title}", "Malicious behaviour pattern: ${p.title}") }
+        }
+        return ScoreResult(score, total, contributions.sortedByDescending { it.points }, combos, floorReason, patterns)
     }
 }

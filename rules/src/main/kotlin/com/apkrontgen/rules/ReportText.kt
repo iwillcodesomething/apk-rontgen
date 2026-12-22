@@ -34,6 +34,15 @@ object ReportText {
             v.steps.forEach { add(Block.Bullet(it)) }
         }
         report.floorReason?.let { add(Block.Paragraph(t("Alt sınır: $it", "Minimum score applied: $it"))) }
+        if (report.patterns.isNotEmpty()) {
+            val titles = report.findings.associate { it.ruleId to it.title }
+            add(Block.Heading(t("Zararlı davranış kalıpları (${report.patterns.size})", "Malicious behaviour patterns (${report.patterns.size})")))
+            report.patterns.forEach { p ->
+                add(Block.Bullet("${p.title} (${p.id})"))
+                add(Block.Bullet(p.description, 1))
+                p.ruleIds.forEach { id -> add(Block.Bullet(t("Dayanak: ", "Based on: ") + (titles[id] ?: id) + " ($id)", 2)) }
+            }
+        }
         report.installSourceNote?.let { add(Block.Paragraph(it)) }
 
         diff?.takeIf { it.hasChanges }?.let { d ->

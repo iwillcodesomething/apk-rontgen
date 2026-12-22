@@ -16,8 +16,8 @@
 | V12 | 1.1.0 | Zararlı tespiti odaklı puan (model 2.0), arka planda tarama | cihaz denemesi bekliyor |
 | V13 | 1.2.0 | İkinci profil olmadan ana telefonda koruma (Shizuku), iş profili isteğe bağlı | cihaz denemesi bekliyor |
 | V11 | 1.0.0 | Play Store hazırlığı, kalıcı yayın imzası | yayın adayı hazır; anahtarlar, Play yüklemesi ve cihaz denemesi Ekrem'de |
-| V14 | 1.3.0 | Cihaz geri bildirim turu, main'e geçiş planı | sürüyor |
-| V15 | 1.4.0 | Zararlı davranış kalıpları (banka truva atı, dropper, casus, abonelik dolandırıcılığı, cihaz yöneticisi) | planlandı |
+| V14 | 1.3.0 | Cihaz geri bildirim turu, main'e geçiş planı | tamam (PR #15); cihaz sonuçları bekleniyor |
+| V15 | 1.4.0 | Zararlı davranış kalıpları (banka truva atı, dropper, casus, abonelik dolandırıcılığı, cihaz yöneticisi) | tamam |
 | V16 | 1.5.0 | Ölçüm kümesi ve ağırlık ayarı | cihaz verisini bekliyor |
 | V17 | 1.6.0 | Kurulum/güncellemede otomatik tarama | planlandı |
 | V18 | 1.7.0 | İmzalı çevrimdışı kural paketi | planlandı |

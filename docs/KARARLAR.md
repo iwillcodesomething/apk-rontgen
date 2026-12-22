@@ -315,6 +315,18 @@ Karşılaştırma (S25+ / Tab S10+, One UI 7–8, root yok):
 - İş profili kaldırılmadı; isteğe bağlı. Yalnız GitHub sürümü; Play sürümünde Shizuku yok.
 - Sınır: Shizuku kapalıyken (yeniden başlatmadan sonra) internet kuralı silinir; izin, arka plan ve askı ayarları kalıcıdır.
 
+## 2026-12-22 — V15: zararlı davranış kalıpları (model 2.1)
+- Tek tek bulgular yerine aile davranışları: banka truva atı, dropper, casus yazılım, abonelik dolandırıcılığı,
+  cihaz yöneticisi kötüye kullanımı (fidye). Her kalıp gruplardan oluşur; her grupta en az N bulgu gerekir.
+  Kalıp eşleşince ek puan ve alt sınır (banka/fidye 80, diğerleri 60). COMBO_BANKER ve COMBO_RANSOM kalıplara taşındı.
+- Kalıplar gizlilik notlarını da kullanır (ör. casus: SMS/arama kaydı + mikrofon/rehber + gizlenme). Tek başına
+  bir izin puanı yükseltmez; yalnız birleşim yükseltir.
+- Yeni kurallar: CODE_BANK_TARGETS (en az 3 banka/cüzdan paket adı; DEX çıkarıcı bu adları artık topluyor),
+  CODE_OPERATOR_CHECK (operatör okuma, gizlilik notu), ADMIN_DISABLE_RESIST (onDisableRequested).
+- Bilinen sınır: casus kalıbı, arama kaydı ve SMS okuyan meşru arayan-kimliği uygulamalarında (ör. Truecaller benzeri)
+  tetiklenebilir; rapor bunu kalıp olarak gösterir, karar kullanıcıdadır. Uygulama mağazaları dropper kalıbına uyabilir.
+- Sentetik fikstürler: fixtures/kalip/ (ikili dosya yok). Temiz kümede (gerçek uygulamalar dahil) hiçbir kalıp tetiklenmiyor.
+
 ## Lisans envanteri
 | Bileşen | Sürüm | Lisans | Nerede | Not |
 |---|---|---|---|---|

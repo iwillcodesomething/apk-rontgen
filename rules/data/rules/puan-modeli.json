@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "modelVersion": "2.0",
+  "modelVersion": "2.1",
   "saturationK": 55,
   "decay": 0.5,
   "informationalCap": 10,
@@ -49,7 +49,8 @@
     "TRK_ANALYTICS",
     "TRK_CRASH",
     "TRK_MANY",
-    "TRK_AD_ID_CODE"
+    "TRK_AD_ID_CODE",
+    "CODE_OPERATOR_CHECK"
   ],
   "categoryCaps": {
     "CONTROL": 60,
@@ -111,37 +112,6 @@
       "descriptionEn": "A version signed by a developer/test key can install its own updates directly. There is no way to verify who future \"updates\" come from."
     },
     {
-      "id": "COMBO_BANKER",
-      "requires": [
-        "COMP_ACCESSIBILITY"
-      ],
-      "anyOf": [
-        "PERM_OVERLAY",
-        "PERM_SMS",
-        "COMP_NOTIFICATION_LISTENER"
-      ],
-      "points": 20,
-      "title": "Banka truva atlarına benzer izin birleşimi",
-      "description": "Ekranı okuma/dokunma (erişilebilirlik) ile sahte pencere açma, SMS veya bildirim okuma birlikte isteniyor. Bu birleşim banka şifresi ve doğrulama kodu çalan zararlılarda tipiktir.",
-      "titleEn": "Permission combination similar to banking trojans",
-      "descriptionEn": "It asks for reading/tapping the screen (accessibility) together with opening fake windows, reading SMS or reading notifications. This combination is typical of malware that steals bank passwords and verification codes."
-    },
-    {
-      "id": "COMBO_RANSOM",
-      "requires": [
-        "COMP_DEVICE_ADMIN"
-      ],
-      "anyOf": [
-        "CODE_DEVICE_LOCK_WIPE",
-        "PERM_OVERLAY"
-      ],
-      "points": 15,
-      "title": "Telefonu kilitleyip kontrolü ele geçirebilir",
-      "description": "Cihaz yöneticisi isteği, kilitleme/silme kodu veya ekranı kaplayan pencere ile birlikte görülüyor. Fidye yazılımlarında görülen bir birleşimdir.",
-      "titleEn": "Can lock the phone and take control",
-      "descriptionEn": "A device admin request appears together with lock/erase code or a window that covers the screen. This combination is seen in ransomware."
-    },
-    {
       "id": "COMBO_HIDDEN_CODE",
       "requires": [
         "CODE_DYNAMIC_LOADING"
@@ -173,6 +143,154 @@
       "maxSeverity": "HIGH",
       "exceedWhenAtLeast": 2,
       "capScore": 74
+    }
+  ],
+  "patterns": [
+    {
+      "id": "PAT_BANKER",
+      "title": "Banka truva atı kalıbı",
+      "description": "Ekranı okuma ve dokunma yetkisi (erişilebilirlik), sahte pencere açma, SMS veya bildirim okuma birlikte. Banka şifresini ve doğrulama kodlarını çalan zararlıların tipik davranışı.",
+      "titleEn": "Banking trojan pattern",
+      "descriptionEn": "Screen reading and tapping (accessibility) together with opening fake windows and reading SMS or notifications. Typical of malware that steals bank passwords and verification codes.",
+      "groups": [
+        {
+          "anyOf": [
+            "COMP_ACCESSIBILITY"
+          ],
+          "min": 1
+        },
+        {
+          "anyOf": [
+            "PERM_OVERLAY",
+            "PERM_SMS",
+            "COMP_NOTIFICATION_LISTENER",
+            "CODE_BANK_TARGETS"
+          ],
+          "min": 2
+        }
+      ],
+      "points": 25,
+      "minScore": 80
+    },
+    {
+      "id": "PAT_DROPPER",
+      "title": "Yükleyici (dropper) kalıbı",
+      "description": "Uygulama kendi içinden başka APK kurdurabiliyor ve kurulacak kodu gizli tutuyor (gömülü paket, sonradan kod yükleme, paketleyici) veya şifresiz/doğrudan IP adresinden indiriyor. Zararlılar asıl yükü sonradan böyle kurar.",
+      "titleEn": "Dropper pattern",
+      "descriptionEn": "The app can get other APKs installed from inside itself and keeps the code to install hidden (embedded package, code loaded later, packer) or downloads it over unencrypted/direct IP addresses. Malware installs its real payload this way.",
+      "groups": [
+        {
+          "anyOf": [
+            "CODE_REMOTE_INSTALL"
+          ],
+          "min": 1
+        },
+        {
+          "anyOf": [
+            "BLIND_EMBEDDED",
+            "CODE_DYNAMIC_LOADING",
+            "BLIND_PACKER",
+            "NET_IP_PORT",
+            "NET_HTTP_URLS"
+          ],
+          "min": 2
+        }
+      ],
+      "points": 20,
+      "minScore": 60
+    },
+    {
+      "id": "PAT_SPYWARE",
+      "title": "Casus yazılım kalıbı",
+      "description": "SMS, arama geçmişi, arka planda konum, bildirimler veya ekran kaydı gibi yoğun gözetim yetkileri; mikrofon, rehber veya konumla birlikte ve kendini gizleyen veya telefon açılınca başlayan kodla.",
+      "titleEn": "Spyware pattern",
+      "descriptionEn": "Heavy surveillance powers such as SMS, call history, background location, notifications or screen recording, together with microphone, contacts or location, and code that hides itself or starts when the phone boots.",
+      "groups": [
+        {
+          "anyOf": [
+            "PERM_SMS",
+            "PERM_CALL_LOG",
+            "PERM_BACKGROUND_LOCATION",
+            "COMP_NOTIFICATION_LISTENER",
+            "CODE_SCREEN_CAPTURE",
+            "COMP_ACCESSIBILITY"
+          ],
+          "min": 2
+        },
+        {
+          "anyOf": [
+            "PERM_MICROPHONE",
+            "PERM_CONTACTS",
+            "PERM_LOCATION"
+          ],
+          "min": 1
+        },
+        {
+          "anyOf": [
+            "CODE_HIDE_ICON",
+            "PERM_BOOT"
+          ],
+          "min": 1
+        }
+      ],
+      "points": 20,
+      "minScore": 60
+    },
+    {
+      "id": "PAT_SUBSCRIPTION",
+      "title": "Abonelik dolandırıcılığı kalıbı",
+      "description": "SMS gönderme veya gelen SMS/bildirimleri okuma, web sayfasına uygulama içi köprü ve operatör bilgisini okuma birlikte. Sizden habersiz ücretli abonelik başlatan uygulamaların tipik davranışı.",
+      "titleEn": "Subscription fraud pattern",
+      "descriptionEn": "Sending SMS or reading incoming SMS/notifications, a web page bridge into the app and reading carrier information together. Typical of apps that start paid subscriptions without you knowing.",
+      "groups": [
+        {
+          "anyOf": [
+            "CODE_SMS_SEND",
+            "PERM_SMS",
+            "COMP_NOTIFICATION_LISTENER"
+          ],
+          "min": 1
+        },
+        {
+          "anyOf": [
+            "WEB_JS_BRIDGE"
+          ],
+          "min": 1
+        },
+        {
+          "anyOf": [
+            "CODE_OPERATOR_CHECK"
+          ],
+          "min": 1
+        }
+      ],
+      "points": 20,
+      "minScore": 60
+    },
+    {
+      "id": "PAT_ADMIN_ABUSE",
+      "title": "Cihaz yöneticisi kötüye kullanımı (fidye) kalıbı",
+      "description": "Cihaz yöneticisi yetkisi; telefonu kilitleme/silme kodu, ekranı kaplayan pencere veya yetkinin kapatılmasına karşı koyan kodla birlikte. Fidye yazılımlarında görülür.",
+      "titleEn": "Device admin abuse (ransomware) pattern",
+      "descriptionEn": "Device admin permission together with lock/erase code, a screen-covering window or code that resists turning the permission off. Seen in ransomware.",
+      "groups": [
+        {
+          "anyOf": [
+            "COMP_DEVICE_ADMIN"
+          ],
+          "min": 1
+        },
+        {
+          "anyOf": [
+            "CODE_DEVICE_LOCK_WIPE",
+            "PERM_OVERLAY",
+            "ADMIN_DISABLE_RESIST"
+          ],
+          "min": 2
+        }
+      ],
+      "points": 25,
+      "minScore": 80
     }
   ]
 }

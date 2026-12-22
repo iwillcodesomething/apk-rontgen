@@ -62,6 +62,8 @@ data class Report(
     val verdict: Verdict? = null,
     val scoreModelVersion: String? = null,
     val context: ScanContext = ScanContext(),
+    /** V15: eşleşen zararlı davranış kalıpları. */
+    val patterns: List<PatternHit> = emptyList(),
 ) {
     /** Zararlı yazılım belirtileri (puanı belirleyen bulgular). */
     val indicators: List<Finding> get() = findings.filter { !it.informational }
@@ -112,9 +114,10 @@ object ReportBuilder {
             contributions = r.contributions,
             combos = r.combos,
             floorReason = r.floorReason,
-            verdict = Advisor.verdict(level, findings, r.combos, context),
+            verdict = Advisor.verdict(level, findings, r.combos, context, r.patterns),
             scoreModelVersion = model.version,
             context = context,
+            patterns = r.patterns,
         )
     }
 
@@ -156,7 +159,7 @@ object Advisor {
      * internetsiz çalıştırma önerilmez; izinler gizlilik notu olarak kısa bir hatırlatmayla geçer.
      * Kurulu uygulama ile kurulmamış dosya için dil farklıdır; kurulum kaynağı puanı değiştirmez.
      */
-    fun verdict(level: RiskLevel, findings: List<Finding>, combos: List<ComboHit>, ctx: ScanContext = ScanContext()): Verdict {
+    fun verdict(level: RiskLevel, findings: List<Finding>, combos: List<ComboHit>, ctx: ScanContext = ScanContext(), patterns: List<PatternHit> = emptyList()): Verdict {
         val ids = findings.map { it.ruleId }.toSet()
         val indicatorIds = findings.filter { !it.informational }.map { it.ruleId }.toSet()
         val integrity = ids.any { it in setOf("SIG_NOT_VERIFIED", "SIG_NONE") }
@@ -187,6 +190,7 @@ object Advisor {
                 false,
             )
         }
+        patterns.forEach { p -> steps += t("Bulunan kalıp: ${p.title}.", "Pattern found: ${p.title}.") }
         if (integrity) steps += t("Dosyayı kurmayın; bozuk veya değiştirilmiş olabilir. Resmi kaynaktan yeniden indirin.", "Don't install the file; it may be damaged or modified. Download it again from the official source.")
         if (serious && !integrity && !ctx.fromStore) {
             steps += if (inst) t("Uygulamayı nereden kurduğunuzu hatırlamıyorsanız veya resmi mağaza dışından kurduysanız kaldırmayı düşünün.", "If you don't remember where you installed it from, or it didn't come from an official store, consider uninstalling it.")
@@ -199,7 +203,7 @@ object Advisor {
         }
         if (deny.isNotEmpty()) steps += if (inst) t("Ayarlar > Uygulamalar'dan şu izinleri kapatın: ${deny.joinToString()}.", "Turn off these permissions in Settings > Apps: ${deny.joinToString()}.")
         else t("Kurarsanız şu izinleri vermeyin: ${deny.joinToString()}.", "If you install it, don't grant these permissions: ${deny.joinToString()}.")
-        if (combos.any { it.id == "COMBO_BANKER" }) {
+        if (patterns.any { it.id == "PAT_BANKER" }) {
             steps += t("Bu uygulama kuruluyken bankacılık işlemi yapmayın; şüphelenirseniz kaldırın ve bankanızı arayın.", "Don't do any banking while this app is installed; if you're suspicious, uninstall it and call your bank.")
         }
         if (!serious && findings.any { it.informational }) {

@@ -1,6 +1,6 @@
 # Yanlış pozitif ölçümü (V10)
 
-**Son ölçüm:** 2026-12-21 · araç: `./gradlew :rules:measure --args="fixtures/sentetik fixtures/olcum fixtures/gercek --labels fixtures/olcum/etiketler.json"`
+**Son ölçüm:** 2026-12-21 · araç: `./gradlew :rules:measure --args="fixtures/sentetik fixtures/olcum fixtures/gercek fixtures/kalip --labels fixtures/olcum/etiketler.json"`
 
 ## Küme ve sınırları
 - **Temiz küme (şu an 5 örnek):** sentetik temiz örnek + APK Röntgen'in kendi GitHub/Play derlemeleri (0.6.0, 0.9.0).
@@ -40,7 +40,7 @@ sınıfları, adresler ve imza raporla aynı). Model 1.1 bu olgulardan aynı pua
 
 Temiz kümede yüksek+ oranı model 1.1 ile %37,5 (8'de 3), model 2.0 ile %0.
 
-## Mevcut model (2.0, kurallar 0.8.0)
+## Mevcut model (2.1, kurallar 0.8.0)
 
 | Örnek | Kaynak | Beklenen | Puan | Seviye | En çok katkı |
 |---|---|---|---|---|---|
@@ -52,9 +52,14 @@ Temiz kümede yüksek+ oranı model 1.1 ile %37,5 (8'de 3), model 2.0 ile %0.
 | apk-rontgen-0.6.0-play | fikstür | CLEAN | 17 | LOW | PERM_DELETE_PACKAGES (8), PERM_QUERY_ALL_PACKAGES (2) |
 | apk-rontgen-0.9.0-play | fikstür | CLEAN | 17 | LOW | PERM_DELETE_PACKAGES (8), PERM_QUERY_ALL_PACKAGES (2) |
 | temiz | fikstür | CLEAN | 0 | LOW |  |
-| riskli | fikstür | RISKY | 89 | VERY_HIGH | CODE_REMOTE_INSTALL (35), MAN_DEBUGGABLE (25), SIG_DEBUG_CERT (13) |
-| tehlikeli | fikstür | MALICIOUS | 98 | VERY_HIGH | COMP_ACCESSIBILITY (40), PERM_SMS (35), CODE_DYNAMIC_LOADING (20) |
+| riskli | fikstür | RISKY | 92 | VERY_HIGH | CODE_REMOTE_INSTALL (35), MAN_DEBUGGABLE (25), SIG_DEBUG_CERT (13) |
+| tehlikeli | fikstür | MALICIOUS | 97 | VERY_HIGH | COMP_ACCESSIBILITY (40), PERM_SMS (35), CODE_DYNAMIC_LOADING (20) |
+| dropper | fikstür | MALICIOUS | 90 | VERY_HIGH | CODE_REMOTE_INSTALL (35), CODE_DYNAMIC_LOADING (20), NET_HTTP_URLS (10) |
+| banka-truva | fikstür | MALICIOUS | 89 | VERY_HIGH | COMP_ACCESSIBILITY (40), PERM_SMS (35), CODE_BANK_TARGETS (13) |
+| yonetici-fidye | fikstür | MALICIOUS | 80 | VERY_HIGH | COMP_DEVICE_ADMIN (35), CODE_DEVICE_LOCK_WIPE (13), PERM_OVERLAY (10) |
+| abonelik | fikstür | MALICIOUS | 77 | VERY_HIGH | PERM_SMS (35), COMP_NOTIFICATION_LISTENER (15), WEB_JS_BRIDGE (10) |
+| casus | fikstür | MALICIOUS | 76 | VERY_HIGH | PERM_SMS (35), PERM_CALL_LOG (13), PERM_BACKGROUND_LOCATION (10) |
 
 - Temiz küme: 8 örnek, yüksek/çok yüksek oranı **%0.0** (hedef < %5)
-- Zararlı küme: 1 örnek, orta altı oranı **%0.0** (hedef < %10)
+- Zararlı küme: 6 örnek, orta altı oranı **%0.0** (hedef < %10)
 - Temiz kümede en çok puan getiren kurallar: PERM_INSTALL_PACKAGES (36), PERM_DELETE_PACKAGES (32), PERM_CONTACTS (20), CODE_DYNAMIC_LOADING (20), PERM_MICROPHONE (10), PERM_QUERY_ALL_PACKAGES (8)

@@ -41,12 +41,14 @@ class ScoreModelTest {
     }
 
     @Test
-    fun comboRequiresAllParts() {
-        val only = model.score(listOf(f("COMP_ACCESSIBILITY", 40, Category.CONTROL)))
-        assertTrue(only.combos.isEmpty())
-        val both = model.score(listOf(f("COMP_ACCESSIBILITY", 40, Category.CONTROL), f("PERM_OVERLAY", 20, Category.CONTROL)))
-        assertEquals(listOf("COMBO_BANKER"), both.combos.map { it.id })
-        assertTrue(both.score > only.score)
+    fun patternRequiresAllGroups() {
+        // V15: banka truva atı kalıbı = erişilebilirlik + (üstte pencere, SMS, bildirim okuma, banka listesi)'nden en az ikisi.
+        val acc = f("COMP_ACCESSIBILITY", 40, Category.CONTROL)
+        val partial = model.score(listOf(acc, f("PERM_OVERLAY", 20, Category.CONTROL)))
+        assertTrue(partial.patterns.isEmpty())
+        val full = model.score(listOf(acc, f("PERM_OVERLAY", 20, Category.CONTROL), f("PERM_SMS", 35, Category.PRIVACY)))
+        assertEquals(listOf("PAT_BANKER"), full.patterns.map { it.id })
+        assertTrue(full.score >= 80 && full.score > partial.score)
     }
 
     @Test
