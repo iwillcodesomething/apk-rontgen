@@ -3,18 +3,19 @@
 **Son güncelleme:** 2026-12-22
 
 ## Şu an
-- Tüm sürümler zincirleme taslak PR'larda (#1 V0 … #14 V13, ve sonrakiler). main'e birleştirme planı: docs/BIRLESTIRME.md (Ekrem'in onayıyla).
-- Son kararlı özellik seti 1.2.0 (V13): zararlı tespiti odaklı puan (model 2.0), arka planda toplu tarama, ikinci profil olmadan ana telefonda koruma (Shizuku; yoksa VPN), iş profili isteğe bağlı, temizlenmiş kopya (GitHub sürümü).
-- Yol haritası V14–V21: docs/yol-haritasi/README.md. Sıra: V14 → V15 → V18 → V19 → V17 → V20 → V16 (veri gelince) → V21.
+- Tüm sürümler zincirleme taslak PR'larda (#1 V0 … #21 V21). main'e birleştirme planı: docs/BIRLESTIRME.md (Ekrem'in onayıyla; önerilen #21).
+- 2.0.0 (V21) aday: özellikler docs/SURUM-NOTLARI-2.0.0.md. GitHub'da taslak sürüm "v2.0.0" hazır, yayımlanmadı.
+- Yol haritası V14–V21 tamam; yalnızca V16 (ağırlık ayarı) cihaz verisini bekliyor.
 - Öncelik GitHub sürümü (Ekrem, 2026-12-21). Play bekleyebilir; yükleme anahtarı sırları tanımlı, CI Play AAB üretiyor.
 
 ## Ekrem'den beklenen (cihaz)
-- Shizuku kurulumu ve S25-DENEME.md başındaki "öncelikli 10 adım" (sonra isterse tüm liste 52–69).
+- Shizuku kurulumu ve S25-DENEME.md başındaki "öncelikli 10 adım" (sonra isterse 52–84).
+- İsteğe bağlı: kural paketi anahtarı sırrı (ANAHTARLAR.md).
 - Pulsar TV APK'si (gelirse fikstür çıkarılır; ikili repoya girmez).
 - İsteğe bağlı: "Ölçüm için dışa aktar" dosyası (V16 ağırlık ayarı için).
 
 ## Ekrem'in kararı
-- main'e birleştirme ve sürüm yayımlama.
+- main'e birleştirme ve taslak 2.0.0 sürümünü yayımlama.
 - abuse.ch (MalwareBazaar) hesabı, Play Console yüklemesi.
 
 ## Değişmez kurallar

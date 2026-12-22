@@ -18,11 +18,17 @@
 | #12 | v11-yayin | v10-olcum | 1.0.0 |
 | #13 | v12-algilama | v11-yayin | 1.1.0 |
 | #14 | v13-koruma | v12-algilama | 1.2.0 |
-| (sonrakiler) | v14-… | bir önceki | 1.3.0 … |
+| #15 | v14-yol-haritasi | v13-koruma | 1.3.0 |
+| #16 | v15-kaliplar | v14-yol-haritasi | 1.4.0 |
+| #17 | v18-kural-paketi | v15-kaliplar | 1.7.0 |
+| #18 | v19-aciklanabilir-rapor | v18-kural-paketi | 1.8.0 |
+| #19 | v17-otomatik-tarama | v19-aciklanabilir-rapor | 1.9.0 |
+| #20 | v20-koruma-iyilestirme | v17-otomatik-tarama | 1.10.0 |
+| #21 | v21-kararli | v20-koruma-iyilestirme | 2.0.0 |
 
 ## Önerilen yol: tek birleştirme
 Ara dallar ayrı ayrı birleştirilmez; hepsi en son dalın içinde.
-1. Ekrem, birleştirilecek son sürümü seçer (ör. cihazda denediği en son sürüm).
+1. Ekrem, birleştirilecek son sürümü seçer (önerim: #21, 2.0.0; hepsini içerir).
 2. O sürümün PR'ının tabanı `main` yapılır; CI yeşil olunca "Squash and merge" yerine **"Create a merge commit"** (geçmiş korunur).
 3. Aradaki PR'lar "bu sürüme dahil edildi" notuyla kapatılır.
 4. Sonraki sürümlerin PR'ları main'e göre yeniden tabanlanır.

@@ -23,7 +23,7 @@
 | V18 | 1.7.0 | İmzalı çevrimdışı kural paketi | tamam |
 | V19 | 1.8.0 | Açıklanabilir rapor (karar → kalıp → kanıt) | tamam |
 | V20 | 1.10.0 | Koruma iyileştirmeleri, tablet düzeni | tamam |
-| V21 | 2.0.0 | Kararlı GitHub sürümü (taslak) | planlandı |
+| V21 | 2.0.0 | Kararlı GitHub sürümü (taslak) | taslak sürüm hazır; cihaz denemeleri ve yayımlama Ekrem'de |
 
 Sıra: V14 → V15 → V18 → V19 → V17 → V20 → V16 (veri gelince) → V21. Cihaz verisi gerektirmeyenler önce. Sürüm numaraları yapım sırasına göre artar (telefona eski numaralı sürüm üstüne kurulamaz): V17 1.9.0, V20 1.10.0, V16 1.11.0, V21 2.0.0.
 
