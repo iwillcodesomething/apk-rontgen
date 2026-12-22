@@ -18,14 +18,14 @@
 | V11 | 1.0.0 | Play Store hazırlığı, kalıcı yayın imzası | yayın adayı hazır; anahtarlar, Play yüklemesi ve cihaz denemesi Ekrem'de |
 | V14 | 1.3.0 | Cihaz geri bildirim turu, main'e geçiş planı | tamam (PR #15); cihaz sonuçları bekleniyor |
 | V15 | 1.4.0 | Zararlı davranış kalıpları (banka truva atı, dropper, casus, abonelik dolandırıcılığı, cihaz yöneticisi) | tamam |
-| V16 | 1.5.0 | Ölçüm kümesi ve ağırlık ayarı | cihaz verisini bekliyor |
-| V17 | 1.6.0 | Kurulum/güncellemede otomatik tarama | planlandı |
+| V16 | 1.11.0 | Ölçüm kümesi ve ağırlık ayarı | cihaz verisini bekliyor |
+| V17 | 1.9.0 | Kurulum/güncellemede otomatik tarama | tamam |
 | V18 | 1.7.0 | İmzalı çevrimdışı kural paketi | tamam |
 | V19 | 1.8.0 | Açıklanabilir rapor (karar → kalıp → kanıt) | tamam |
-| V20 | 1.9.0 | Koruma iyileştirmeleri, tablet düzeni | planlandı |
+| V20 | 1.10.0 | Koruma iyileştirmeleri, tablet düzeni | planlandı |
 | V21 | 2.0.0 | Kararlı GitHub sürümü (taslak) | planlandı |
 
-Sıra: V14 → V15 → V18 → V19 → V17 → V20 → V16 (veri gelince) → V21. Cihaz verisi gerektirmeyenler önce.
+Sıra: V14 → V15 → V18 → V19 → V17 → V20 → V16 (veri gelince) → V21. Cihaz verisi gerektirmeyenler önce. Sürüm numaraları yapım sırasına göre artar (telefona eski numaralı sürüm üstüne kurulamaz): V17 1.9.0, V20 1.10.0, V16 1.11.0, V21 2.0.0.
 
 ## Ortak kurallar (her sürüm)
 - Her sürüm kendi dalında (`vN-...`) ve taslak PR olarak gelir; main'e birleştirme Ekrem'in açık onayıyla.

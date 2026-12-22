@@ -13,6 +13,9 @@ class ApkRontgenApp : Application() {
     override fun onCreate() {
         super.onCreate()
         applyLanguage(resources.configuration)
+        // V17: kurulum/güncellemede otomatik tarama (ayardan kapatılabilir).
+        runCatching { com.apkrontgen.app.otomatik.AutoScan.schedule(this) }
+        runCatching { com.apkrontgen.app.otomatik.AutoScan.listenWhileRunning(this) }
     }
 
     override fun onConfigurationChanged(newConfig: Configuration) {

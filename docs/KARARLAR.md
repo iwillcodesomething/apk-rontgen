@@ -348,6 +348,20 @@ Karşılaştırma (S25+ / Tab S10+, One UI 7–8, root yok):
   hem üretilen raporları hem kaynak koddaki kullanıcı metinlerini tarar. Eski "kesin güvenli demez" cümleleri
   "güvenlik garantisi vermez / zararsız olduğunu kanıtlamaz" olarak değiştirildi.
 
+## 2026-12-22 — V17: kurulum ve güncellemede otomatik tarama
+- Android 8+ kurulum yayınlarını uyuyan uygulamalara iletmez; sürekli çalışan servis pil ve bildirim maliyeti yüzünden reddedildi.
+  Seçilen yol: sistemin değişen paket listesi (`getChangedPackages`, API 26+) tek bir periyodik işle (JobScheduler, en sık
+  15 dakikada bir) okunur. Uygulama açıkken kurulum yayını da dinlenir ve tarama hemen başlar. Ek kütüphane yok.
+- İş yeniden başlatmada korunsun diye `RECEIVE_BOOT_COMPLETED` izni eklendi (Android'in JobScheduler için şartı).
+  Uygulamanın kendi taramasında bu izin gizlilik notu olarak görünür.
+- İlk açılışta mevcut uygulamalar taranmaz (taban çizgisi); yalnızca sonradan kurulan/güncellenenler. Dokunulmamış sistem
+  uygulamaları, APK Röntgen'in kendisi ve aynı kural sürümüyle zaten taranmış güncellemeler atlanır. Tek çalıştırmada en çok
+  12 uygulama; kalanlar kuyrukta bekler.
+- Bildirim: kalıp eşleşen veya Yüksek/Çok yüksek → "Zararlı görünüyor"; Orta → "Şüpheli" (ikisi sesli, uygulama başına);
+  diğerleri tek sessiz özet bildirimde "zararlı belirtisi yok … zararsız olduğunu kanıtlamaz". Dokununca rapor açılır.
+- Hakkında ekranında açılıp kapatılır; varsayılan açık.
+- Sürüm numaraları yapım sırasına göre artar: V17 1.9.0 (yol haritasında 1.6.0 yazıyordu; 1.8.0'ın üstüne kurulabilsin diye).
+
 ## Lisans envanteri
 | Bileşen | Sürüm | Lisans | Nerede | Not |
 |---|---|---|---|---|

@@ -27,6 +27,7 @@ fun AboutScreen(onBack: () -> Unit) {
             Section(t("Gizlilik", "Privacy"), t("Uygulamanın internet izni yoktur. İncelediğiniz dosya, özeti (hash) veya rapor " +
                 "telefonunuzdan dışarı gönderilmez. Takip, analitik veya reklam bileşeni yoktur. Tarama geçmişi " +
                 "(izinler, takipçiler, adresler ve puanın özeti) yalnızca bu telefonda tutulur, yedeklenmez; Geçmiş ekranından silinebilir.", "The app has no internet permission. The file you check, its hash and the report never leave your phone. There are no tracking, analytics or ad components. Scan history (a summary of permissions, trackers, addresses and the score) is kept only on this phone, is not backed up, and can be deleted from the History screen."))
+            AutoScanSection()
             RulePackSection()
             Section(t("Sınırlar", "Limits"), t("Bu bir statik analizdir: uygulama çalıştırılmaz. Sonradan internetten indirilen kod " +
                 "veya şifrelenmiş/paketlenmiş kod görülemez. Rapor hiçbir zaman güvenlik garantisi vermez; " +
@@ -36,6 +37,27 @@ fun AboutScreen(onBack: () -> Unit) {
 }
 
 /** V18: kural paketi durumu, dosyadan içe aktarma ve yerleşik kurallara dönüş. İnternet gerekmez. */
+@Composable
+private fun AutoScanSection() {
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    var on by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(com.apkrontgen.app.otomatik.AutoScan.isEnabled(ctx)) }
+    val notifPerm = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.RequestPermission()) { }
+    androidx.compose.foundation.layout.Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+        Column(Modifier.weight(1f)) {
+            Text(t("Yeni uygulamaları otomatik tara", "Scan new apps automatically"), style = MaterialTheme.typography.titleMedium)
+            Text(t("Kurulan veya güncellenen uygulama telefonda taranır, sonuç bildirimle gelir. Şüpheli veya zararlı görünenler " +
+                "ayrı ve sesli bildirimle; belirti çıkmayanlar tek sessiz bildirimde. Android, tarama sıklığını en çok 15 dakikada bire " +
+                "sınırlar; uygulama açıksa hemen taranır.", "Installed or updated apps are scanned on the phone and the result comes as a notification. Suspicious or malicious ones get their own alerting notification; apps with no signs share one silent notification. Android limits this to at most every 15 minutes; if the app is open, scanning starts right away."),
+                style = MaterialTheme.typography.bodySmall)
+        }
+        androidx.compose.material3.Switch(checked = on, onCheckedChange = { v ->
+            on = v
+            com.apkrontgen.app.otomatik.AutoScan.setEnabled(ctx, v)
+            if (v && android.os.Build.VERSION.SDK_INT >= 33) notifPerm.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+        })
+    }
+}
+
 @Composable
 private fun RulePackSection() {
     val ctx = androidx.compose.ui.platform.LocalContext.current

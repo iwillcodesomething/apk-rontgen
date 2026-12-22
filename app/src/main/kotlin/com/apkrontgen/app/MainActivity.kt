@@ -31,6 +31,12 @@ class MainActivity : ComponentActivity() {
 
     /** Paylaş menüsü ("APK Röntgen ile incele") ve "Birlikte aç" ile gelen APK. */
     private fun handleIntent(intent: Intent?) {
+        // V17: otomatik tarama bildirimi: tek uygulamaysa raporu, birden fazlaysa geçmişi aç.
+        if (intent?.action == com.apkrontgen.app.otomatik.AutoScan.ACTION_OPEN_REPORT) {
+            val pkg = intent.getStringExtra(com.apkrontgen.app.otomatik.AutoScan.EXTRA_PACKAGE)
+            if (pkg != null) analysis.analyzeInstalled(pkg) else analysis.requestHistory()
+            return
+        }
         val uri: Uri? = when (intent?.action) {
             Intent.ACTION_SEND -> if (Build.VERSION.SDK_INT >= 33) intent.getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java)
             else @Suppress("DEPRECATION") intent.getParcelableExtra(Intent.EXTRA_STREAM)

@@ -13,6 +13,8 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- V17: otomatik tarama işi telefon yeniden başlayınca da sürsün (JobScheduler setPersisted). -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
     <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"
         tools:ignore="QueryAllPackagesPermission" />
@@ -119,6 +121,10 @@
         <receiver
             android:name=".isolation.InstallResultReceiver"
             android:exported="false" />
+        <service
+            android:name=".otomatik.AutoScanJob"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
         <service
             android:name=".analysis.BatchScanService"
             android:exported="false"

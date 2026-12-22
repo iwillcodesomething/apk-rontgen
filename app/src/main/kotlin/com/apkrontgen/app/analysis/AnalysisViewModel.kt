@@ -62,6 +62,41 @@ class AnalysisViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    /** V17: bildirimden açılan "geçmişi göster" isteği (birden fazla uygulama tarandıysa). */
+    private val _historyRequest = MutableStateFlow(false)
+    val historyRequest: StateFlow<Boolean> = _historyRequest.asStateFlow()
+    fun requestHistory() { _historyRequest.value = true }
+    fun historyShown() { _historyRequest.value = false }
+
+    /** V17: kurulu bir uygulamayı inceler (otomatik tarama bildiriminden). */
+    fun analyzeInstalled(pkg: String) {
+        if (_state.value is AnalysisState.Running) return
+        viewModelScope.launch {
+            _state.value = AnalysisState.Running(t("Uygulama inceleniyor…", "Checking the app…"))
+            val ctx = getApplication<Application>()
+            val result = withContext(Dispatchers.IO) {
+                runCatching {
+                    val pm = ctx.packageManager
+                    val ai = pm.getApplicationInfo(pkg, 0)
+                    val name = pm.getApplicationLabel(ai).toString()
+                    val facts = ApkAnalyzer.analyze(java.io.File(ai.sourceDir), name).facts
+                    val installer = runCatching {
+                        if (android.os.Build.VERSION.SDK_INT >= 30) pm.getInstallSourceInfo(pkg).installingPackageName
+                        else @Suppress("DEPRECATION") pm.getInstallerPackageName(pkg)
+                    }.getOrNull()
+                    val report = ReportBuilder.build(facts, RuleSets.get(ctx), com.apkrontgen.rules.ScanContext(true, installer))
+                    val diff = HistoryStore.diffWithPrevious(ctx, report)
+                    HistoryStore.record(ctx, report, fromInstalled = true)
+                    report to diff
+                }
+            }
+            _state.value = result.fold(
+                onSuccess = { (r, d) -> AnalysisState.Done(r, null, d?.takeIf { it.hasChanges }) },
+                onFailure = { AnalysisState.Failed(ApkFiles.friendlyError(it)) },
+            )
+        }
+    }
+
     /** Toplu taramadan açılan hazır rapor. */
     fun show(report: Report, source: Uri? = null) {
         _state.value = AnalysisState.Done(report, source, HistoryStore.diffWithPrevious(getApplication(), report)?.takeIf { it.hasChanges })

@@ -146,5 +146,11 @@ Telefon yeniden başlayınca yalnızca 3 ve 4'ün "Başlat" kısmını tekrarlay
 74. Karta dokunun: her gerekçenin altında kanıtlar (ör. "Manifest izni: …", "Koddaki sınıf/yöntem: …") açılıyor mu?
 75. Raporu metin veya PDF olarak paylaşın: en üstte "Karar ve gerekçesi" bölümü var mı?
 
+## S. V17 (1.9.0): kurulumda otomatik tarama (5 dakika)
+76. 1.9.0'ı kurup APK Röntgen'i bir kez açın. Hakkında ekranında "Yeni uygulamaları otomatik tara" açık mı? (Bildirim izni sorulursa izin verin.)
+77. APK Röntgen açıkken Play'den küçük bir uygulama kurun: bir dakika içinde "Zararlı belirtisi yok: …" sessiz bildirimi geliyor mu?
+78. APK Röntgen'i kapatın, bir uygulamayı güncelleyin; 15–30 dakika içinde bildirim geliyor mu? Bildirime dokununca rapor açılıyor mu?
+79. Telefonu yeniden başlatın, bir uygulama kurun: bildirim yine geliyor mu?
+
 ## Geri bildirim
 Sonuçları kanala yazmanız yeterli (ör. "10 ✗: kurulum ekranında 'kuruluş yöneticisi' hatası"). Kanala eklenen Pulsar TV APK'si repoya girmez; yalnızca zararsız fikstür çıkarılır.

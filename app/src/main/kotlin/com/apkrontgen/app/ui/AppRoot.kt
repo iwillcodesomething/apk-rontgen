@@ -32,6 +32,9 @@ fun AppRoot(vm: AnalysisViewModel = viewModel(), batch: BatchViewModel = BatchVi
     var screen by rememberSaveable { mutableStateOf(Screen.Home) }
     val state by vm.state.collectAsStateWithLifecycle()
     val batchState by batch.state.collectAsStateWithLifecycle()
+    // V17: otomatik tarama bildiriminden "geçmişi göster".
+    val historyReq by vm.historyRequest.collectAsStateWithLifecycle()
+    androidx.compose.runtime.LaunchedEffect(historyReq) { if (historyReq) { vm.reset(); screen = Screen.History; vm.historyShown() } }
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) vm.analyze(uri)
     }
