@@ -1,4 +1,4 @@
-# Yol haritası (V0 → V11)
+# Yol haritası (V0 → V21)
 
 | Sürüm | Sürüm adı | Konu | Durum |
 |---|---|---|---|
@@ -13,13 +13,23 @@
 | V8 | 0.8.x | Güncelleme farkı, tarama geçmişi | tamam (telefonda deneme bekleniyor) |
 | V9 | 0.9.x | Arayüz cilası, PDF/metin paylaşım, İngilizce | tamam (telefonda deneme bekleniyor) |
 | V10 | 0.10.x | Yanlış pozitif ölçümü ve ayarı | ölçüm aracı tamam; ayar cihaz verisini bekliyor |
-| V13 | 1.2.0 | İkinci profil olmadan ana telefonda koruma (Shizuku), iş profili isteğe bağlı | cihaz denemesi bekliyor |
 | V12 | 1.1.0 | Zararlı tespiti odaklı puan (model 2.0), arka planda tarama | cihaz denemesi bekliyor |
+| V13 | 1.2.0 | İkinci profil olmadan ana telefonda koruma (Shizuku), iş profili isteğe bağlı | cihaz denemesi bekliyor |
 | V11 | 1.0.0 | Play Store hazırlığı, kalıcı yayın imzası | yayın adayı hazır; anahtarlar, Play yüklemesi ve cihaz denemesi Ekrem'de |
+| V14 | 1.3.0 | Cihaz geri bildirim turu, main'e geçiş planı | sürüyor |
+| V15 | 1.4.0 | Zararlı davranış kalıpları (banka truva atı, dropper, casus, abonelik dolandırıcılığı, cihaz yöneticisi) | planlandı |
+| V16 | 1.5.0 | Ölçüm kümesi ve ağırlık ayarı | cihaz verisini bekliyor |
+| V17 | 1.6.0 | Kurulum/güncellemede otomatik tarama | planlandı |
+| V18 | 1.7.0 | İmzalı çevrimdışı kural paketi | planlandı |
+| V19 | 1.8.0 | Açıklanabilir rapor (karar → kalıp → kanıt) | planlandı |
+| V20 | 1.9.0 | Koruma iyileştirmeleri, tablet düzeni | planlandı |
+| V21 | 2.0.0 | Kararlı GitHub sürümü (taslak) | planlandı |
+
+Sıra: V14 → V15 → V18 → V19 → V17 → V20 → V16 (veri gelince) → V21. Cihaz verisi gerektirmeyenler önce.
 
 ## Ortak kurallar (her sürüm)
 - Her sürüm kendi dalında (`vN-...`) ve taslak PR olarak gelir; main'e birleştirme Ekrem'in açık onayıyla.
-- Sürüm numarası: VN → `0.N.k`, ara düzeltmeler `k` artırır. `versionCode = ana*10000 + N*100 + k`.
+- Sürüm numarası: V0–V10 `0.N.k`, V11'den sonra `1.(N-11).k`, V21 `2.0.0`; ara düzeltmeler `k` artırır. `versionCode = ana*10000 + N*100 + k`.
 - Her sürüm ve her ara düzeltme: GitHub Actions'ta test + imzalı test APK'si (`apk-rontgen-<sürüm>-test.apk`).
 - Kabul ölçütü olarak her sürümün testleri yeşil olmalı; Pulsar TV fikstür testi geldiği andan itibaren her sürümde koşar.
 - INTERNET izni yok: CI, derlenen APK'nin izin listesini kontrol eder, INTERNET görürse kırmızıya düşer.

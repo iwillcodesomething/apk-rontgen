@@ -1,11 +1,24 @@
-# Galaxy S25+ ve Tab S10+ deneme listesi (V13 / 1.2.0)
+# Galaxy S25+ ve Tab S10+ deneme listesi (V14 / 1.3.0)
+
+## Öncelikli 10 adım (yaklaşık 15 dakika; yalnız bunlar da yeterli)
+Bunlar yalnızca telefonda doğrulanabilen ve sonraki sürümleri etkileyen noktalar. Tam liste aşağıda.
+1. (57) Kurulu uygulamaları tarat, geri tuşuyla ana ekrana dön: "Tarama sürüyor" görünüyor mu?
+2. (58) Uygulamadan çık: bildirimde ilerleme ve "Durdur" çalışıyor mu? Sonunda "Tarama bitti" bildirimi geliyor mu?
+3. (59) Amazon, 1000Kitap, 112 Acil: puanlar Düşük–Orta mı?
+4. (62) Shizuku kurulduktan sonra "Ana telefonda koruma"da Shizuku "hazır" mı?
+5. (63) Bir oyunu koru, "İnternet kapalı": Wi-Fi ve mobil veride internete çıkamıyor mu?
+6. (64) "İzinler kapalı": Ayarlar > Uygulamalar > İzinler'de kamera/konum "İzin verilmedi" mi?
+7. (65) "Askıda": simge gri mi, APK Röntgen'deki "Aç" açıyor mu?
+8. (66) "Korumayı kaldır" her şeyi geri alıyor mu?
+9. (68) Yeniden başlat, Shizuku'yu başlat, APK Röntgen'i aç: internet yine kapalı mı?
+10. (52) Genel: uygulama açılıyor, rapor ve PDF paylaşımı çalışıyor mu?
 
 Bu liste, bu ortamda emülatör olmadığı için telefonda yapılacak denemeler içindir. Her adımın yanına ✓ / ✗ ve kısa not yazmanız yeterli.
 Sorun çıkan adımda ekran görüntüsü çok yardımcı olur.
 
 **Hangi APK?**
 - GitHub sürümü (tam izolasyon): https://github.com/iwillcodesomething/apk-rontgen/releases/latest/download/apk-rontgen.apk
-- Play sürümü (yönlendirmeli izolasyon): aynı sürümün sayfasındaki `apk-rontgen-1.2.0-play-test.apk`
+- Play sürümü (yönlendirmeli izolasyon): aynı sürümün sayfasındaki `apk-rontgen-1.3.0-play-test.apk`
 - İkisi aynı paket adını kullanır; birini denedikten sonra diğerine geçerken önce kaldırın.
 
 **Ön not:** Telefonda zaten bir iş profili (şirket hesabı, Shelter, Island vb.) varsa ikinci bir iş profili kurulamaz. Güvenli Klasör iş profili sayılmaz.
