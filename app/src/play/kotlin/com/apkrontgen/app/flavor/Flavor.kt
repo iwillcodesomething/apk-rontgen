@@ -23,4 +23,8 @@ object Flavor {
     fun installAndGuard(ctx: Context, apk: Uri, pkg: String, title: String): Intent? = null
 
     fun afterInstall(ctx: Context) = Unit
+
+    fun onAppStart(ctx: Context) = Unit
+
+    const val GUARD_ACTION = "com.apkrontgen.app.KORUMA_AC"
 }

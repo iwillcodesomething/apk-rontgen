@@ -37,6 +37,7 @@ class MainActivity : ComponentActivity() {
             if (pkg != null) analysis.analyzeInstalled(pkg) else analysis.requestHistory()
             return
         }
+        if (intent?.action == com.apkrontgen.app.flavor.Flavor.GUARD_ACTION) { analysis.requestGuard(); return }
         val uri: Uri? = when (intent?.action) {
             Intent.ACTION_SEND -> if (Build.VERSION.SDK_INT >= 33) intent.getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java)
             else @Suppress("DEPRECATION") intent.getParcelableExtra(Intent.EXTRA_STREAM)

@@ -16,6 +16,7 @@ class ApkRontgenApp : Application() {
         // V17: kurulum/güncellemede otomatik tarama (ayardan kapatılabilir).
         runCatching { com.apkrontgen.app.otomatik.AutoScan.schedule(this) }
         runCatching { com.apkrontgen.app.otomatik.AutoScan.listenWhileRunning(this) }
+        runCatching { com.apkrontgen.app.flavor.Flavor.onAppStart(this) }
     }
 
     override fun onConfigurationChanged(newConfig: Configuration) {

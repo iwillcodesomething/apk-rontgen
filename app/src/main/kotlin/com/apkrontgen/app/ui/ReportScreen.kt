@@ -58,11 +58,19 @@ fun ReportScreen(
 ) {
     Scaffold(topBar = { BackTopBar(t("İnceleme raporu", "Check report"), onBack) }) { pad ->
         // Tablet ve yatay ekranda rapor okunaklı genişlikte ortalanır.
-        Box(Modifier.padding(pad).fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+        // V20: geniş ekranda (Tab S10+ yatay) iki bölme: solda karar, gerekçe ve öneriler; sağda bulgular ve ayrıntılar.
+        val wide = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp >= 1000
+        if (wide) androidx.compose.foundation.layout.Row(Modifier.padding(pad).fillMaxSize()) {
+            ReportBody(report, Modifier.weight(0.46f), onPickAnother, onIsolate, isolateMessage, onSafeCopy, showSafeCopy, diff = diff, onGuard = onGuard, guardMessage = guardMessage, part = ReportPart.SUMMARY)
+            ReportBody(report, Modifier.weight(0.54f), part = ReportPart.DETAILS)
+        } else Box(Modifier.padding(pad).fillMaxSize(), contentAlignment = Alignment.TopCenter) {
             ReportBody(report, Modifier.widthIn(max = 860.dp), onPickAnother, onIsolate, isolateMessage, onSafeCopy, showSafeCopy, diff = diff, onGuard = onGuard, guardMessage = guardMessage)
         }
     }
 }
+
+/** V20: geniş ekranda raporun hangi bölümü gösterilir. */
+enum class ReportPart { ALL, SUMMARY, DETAILS }
 
 /** Raporun gövdesi: tam ekranda ve tabletteki iki bölmeli düzende ortak kullanılır. */
 @Composable
@@ -78,13 +86,17 @@ fun ReportBody(
     diff: com.apkrontgen.rules.VersionDiff? = null,
     onGuard: (() -> Unit)? = null,
     guardMessage: String? = null,
+    part: ReportPart = ReportPart.ALL,
 ) {
     val f = report.facts
+    val sum = part != ReportPart.DETAILS
+    val det = part != ReportPart.SUMMARY
     run {
         LazyColumn(
             modifier.padding(horizontal = 16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
+            if (sum) {
             extra?.let { e -> item { e() } }
             item { AppHeader(report) }
             report.installSourceNote?.let { n -> item { Text(n, style = MaterialTheme.typography.bodySmall) } }
@@ -101,7 +113,9 @@ fun ReportBody(
                 InfoCard(t("Okunamayan kısımlar", "Parts that couldn't be read"), f.extractionWarnings.joinToString("\n• ", prefix = "• ") +
                     t("\nBu kısımlar rapora dahil edilemedi; bu da bir uyarı işaretidir.", "\nThese parts couldn't be included in the report; this is a warning sign in itself."))
             }
+            }
             // V12: zararlı yazılım belirtileri ve gizlilik notları ayrı (Ekrem: amaç zararlı mı değil mi algılamak).
+            if (det) {
             val indicators = report.indicators
             val notes = report.privacyNotes
             item {
@@ -118,6 +132,8 @@ fun ReportBody(
             item { SignatureCard(report) }
             report.facts.code?.let { code -> item { CodeCard(code) } }
             item { PermissionsCard(report) }
+            }
+            if (sum) {
             // V12: koruma seçenekleri (yalıtılmış alan, internetsiz, temizlenmiş kopya) yalnızca şüpheli/zararlı
             // sonuçta öne çıkar; diğerlerinde istenirse açılan tek bir düğmenin arkasında durur.
             if (onIsolate != null || showSafeCopy || onGuard != null) item {
@@ -141,6 +157,8 @@ fun ReportBody(
                     Text(t("Başka bir APK incele", "Check another APK"))
                 }
             } else item { Spacer(Modifier.padding(12.dp)) }
+            }
+            if (part == ReportPart.DETAILS) item { Spacer(Modifier.padding(12.dp)) }
         }
     }
 }

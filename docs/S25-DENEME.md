@@ -152,5 +152,12 @@ Telefon yeniden başlayınca yalnızca 3 ve 4'ün "Başlat" kısmını tekrarlay
 78. APK Röntgen'i kapatın, bir uygulamayı güncelleyin; 15–30 dakika içinde bildirim geliyor mu? Bildirime dokununca rapor açılıyor mu?
 79. Telefonu yeniden başlatın, bir uygulama kurun: bildirim yine geliyor mu?
 
+## T. V20 (1.10.0): koruma iyileştirmeleri ve tablet (5 dakika)
+80. Bir uygulamayı internet korumasıyla koruyun, telefonu yeniden başlatın: "Shizuku'yu başlatın, korumalar bekliyor" bildirimi geliyor mu?
+81. Shizuku'yu başlatıp APK Röntgen'i açın: bildirim kalkıyor mu, korunan uygulamanın interneti yine kapalı mı?
+82. Koruma ekranında "Tüm korumaları kaldır" > onay, sonra "Toplu kaldırmayı geri al": korumalar geri geliyor mu?
+83. İki uygulamayı kutularla seçip "Seçilenleri askıya al": ikisi de askıya alınıyor mu?
+84. Tab S10+ yatayda bir rapor ve koruma ekranı açın: iki bölmeli görünüyor mu, okunuyor mu?
+
 ## Geri bildirim
 Sonuçları kanala yazmanız yeterli (ör. "10 ✗: kurulum ekranında 'kuruluş yöneticisi' hatası"). Kanala eklenen Pulsar TV APK'si repoya girmez; yalnızca zararsız fikstür çıkarılır.

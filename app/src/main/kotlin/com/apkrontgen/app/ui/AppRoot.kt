@@ -32,9 +32,6 @@ fun AppRoot(vm: AnalysisViewModel = viewModel(), batch: BatchViewModel = BatchVi
     var screen by rememberSaveable { mutableStateOf(Screen.Home) }
     val state by vm.state.collectAsStateWithLifecycle()
     val batchState by batch.state.collectAsStateWithLifecycle()
-    // V17: otomatik tarama bildiriminden "geçmişi göster".
-    val historyReq by vm.historyRequest.collectAsStateWithLifecycle()
-    androidx.compose.runtime.LaunchedEffect(historyReq) { if (historyReq) { vm.reset(); screen = Screen.History; vm.historyShown() } }
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) vm.analyze(uri)
     }
@@ -48,6 +45,16 @@ fun AppRoot(vm: AnalysisViewModel = viewModel(), batch: BatchViewModel = BatchVi
     var isolateMessage by remember { mutableStateOf<String?>(null) }
     var guardMessage by remember { mutableStateOf<String?>(null) }
     var guardPkg by rememberSaveable { mutableStateOf<String?>(null) }
+    // V17: otomatik tarama bildiriminden "geçmişi göster".
+    val navReq by vm.navRequest.collectAsStateWithLifecycle()
+    androidx.compose.runtime.LaunchedEffect(navReq) {
+        when (navReq) {
+            com.apkrontgen.app.analysis.AnalysisViewModel.Nav.HISTORY -> { vm.reset(); screen = Screen.History }
+            com.apkrontgen.app.analysis.AnalysisViewModel.Nav.GUARD -> if (Flavor.GUARD_AVAILABLE) { vm.reset(); guardPkg = null; screen = Screen.Guard }
+            null -> return@LaunchedEffect
+        }
+        vm.navHandled()
+    }
     val ctx = androidx.compose.ui.platform.LocalContext.current
     var safeCopy by rememberSaveable { mutableStateOf(false) }
     val done = state as? AnalysisState.Done

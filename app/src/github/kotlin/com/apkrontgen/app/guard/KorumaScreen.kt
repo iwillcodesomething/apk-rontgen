@@ -86,35 +86,87 @@ fun KorumaScreen(initialPackage: String?, onBack: () -> Unit) {
         if (initialPackage != null && Koruma.ayar(ctx, initialPackage) == null && Koruma.kurulu(ctx, initialPackage)) uygula(initialPackage, Koruma.Ayar())
     }
 
-    Scaffold(topBar = { BackTopBar(t("Ana telefonda koruma", "Protection on the main phone"), onBack) }) { pad ->
-        Box(Modifier.padding(pad).fillMaxSize(), contentAlignment = Alignment.TopCenter) {
-            LazyColumn(Modifier.widthIn(max = 760.dp).fillMaxSize().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                item {
-                    Text(
-                        t("İkinci profil gerekmez. Şüpheli uygulama telefonunuzda kalır; internetini, izinlerini ve arka planda çalışmasını buradan kapatırsınız. Hepsi geri alınabilir.",
-                            "No second profile needed. The suspicious app stays on your phone; you turn off its internet, permissions and background running here. Everything can be undone."),
-                        style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 8.dp),
-                    )
-                }
-                item { ShizukuCard(durum, onGrant = { Kabuk.izinIste { durum = Kabuk.durum(ctx) } }) }
-                mesaj?.let { m -> item { Card(Modifier.fillMaxWidth()) { Text(m, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(12.dp)) } } }
-                if (korunan.isEmpty()) item {
-                    Text(t("Henüz korunan uygulama yok.", "No protected apps yet."), style = MaterialTheme.typography.bodyMedium)
-                }
-                items(korunan.entries.sortedBy { it.key }.toList(), key = { it.key }) { (pkg, a) ->
-                    AppCard(pkg, a, shizuku = durum == Kabuk.Durum.HAZIR, enabled = !calisiyor,
-                        onChange = { uygula(pkg, it) },
-                        onOpen = { scope.launch { if (!Koruma.ac(ctx, pkg)) mesaj = t("Uygulama açılamadı.", "Couldn't open the app."); refresh++ } },
-                        onRemove = { calisiyor = true; scope.launch { Koruma.kaldir(ctx, pkg).vpnOnayi?.let { vpnOnay.launch(it) }; mesaj = t("Koruma kaldırıldı: $pkg", "Protection removed: $pkg"); calisiyor = false; refresh++ } },
-                    )
-                }
-                item {
-                    OutlinedButton(onClick = { ekle = !ekle }, modifier = Modifier.fillMaxWidth()) {
-                        Text(if (ekle) t("Listeyi kapat", "Close the list") else t("Kurulu bir uygulamayı koru", "Protect an installed app"))
+    var secili by remember { mutableStateOf(emptySet<String>()) }
+    var onayKaldir by remember { mutableStateOf(false) }
+    var geriAl by remember { mutableIntStateOf(Koruma.geriAlinabilir(ctx)) }
+    LaunchedEffect(refresh) { geriAl = Koruma.geriAlinabilir(ctx); secili = secili.filter { it in korunan.keys }.toSet() }
+    val wide = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp >= 840
+
+    if (onayKaldir) androidx.compose.material3.AlertDialog(
+        onDismissRequest = { onayKaldir = false },
+        title = { Text(t("Tüm korumalar kaldırılsın mı?", "Remove all protection?")) },
+        text = { Text(t("${korunan.size} uygulamanın interneti, izinleri ve arka planı eski haline döner. \"Geri al\" ile aynı korumalar yeniden uygulanabilir.",
+            "Internet, permissions and background for ${korunan.size} app(s) go back to normal. \"Undo\" applies the same protection again.")) },
+        confirmButton = { androidx.compose.material3.TextButton(onClick = {
+            onayKaldir = false; calisiyor = true
+            scope.launch { val n = Koruma.topluKaldir(ctx); mesaj = t("$n uygulamanın koruması kaldırıldı.", "Protection removed from $n app(s)."); calisiyor = false; refresh++ }
+        }) { Text(t("Hepsini kaldır", "Remove all")) } },
+        dismissButton = { androidx.compose.material3.TextButton(onClick = { onayKaldir = false }) { Text(t("Vazgeç", "Cancel")) } },
+    )
+
+    val ust: androidx.compose.foundation.lazy.LazyListScope.() -> Unit = {
+        item {
+            Text(
+                t("İkinci profil gerekmez. Şüpheli uygulama telefonunuzda kalır; internetini, izinlerini ve arka planda çalışmasını buradan kapatırsınız. Hepsi geri alınabilir.",
+                    "No second profile needed. The suspicious app stays on your phone; you turn off its internet, permissions and background running here. Everything can be undone."),
+                style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 8.dp),
+            )
+        }
+        item { ShizukuCard(durum, onGrant = { Kabuk.izinIste { durum = Kabuk.durum(ctx) } }) }
+        mesaj?.let { m -> item { Card(Modifier.fillMaxWidth()) { Text(m, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(12.dp)) } } }
+        if (korunan.isNotEmpty() || geriAl > 0) item {
+            Card(Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(t("Toplu işlemler", "Bulk actions"), style = MaterialTheme.typography.titleSmall)
+                    if (korunan.isNotEmpty()) Text(t("Uygulamaların yanındaki kutularla seçin.", "Select apps with the boxes next to them."), style = MaterialTheme.typography.bodySmall)
+                    OutlinedButton(onClick = {
+                        calisiyor = true
+                        scope.launch { val n = Koruma.topluAskiya(ctx, secili); mesaj = t("$n uygulama askıya alındı.", "$n app(s) suspended."); secili = emptySet(); calisiyor = false; refresh++ }
+                    }, enabled = !calisiyor && secili.isNotEmpty() && durum == Kabuk.Durum.HAZIR, modifier = Modifier.fillMaxWidth()) {
+                        Text(t("Seçilenleri askıya al (${secili.size})", "Suspend selected (${secili.size})"))
+                    }
+                    if (korunan.isNotEmpty()) OutlinedButton(onClick = { onayKaldir = true }, enabled = !calisiyor, modifier = Modifier.fillMaxWidth()) {
+                        Text(t("Tüm korumaları kaldır", "Remove all protection"))
+                    }
+                    if (geriAl > 0) Button(onClick = {
+                        calisiyor = true
+                        scope.launch { val (n, vpn) = Koruma.geriAl(ctx); vpn?.let { vpnOnay.launch(it) }; mesaj = t("$n uygulamanın koruması geri geldi.", "Protection restored for $n app(s)."); calisiyor = false; refresh++ }
+                    }, enabled = !calisiyor, modifier = Modifier.fillMaxWidth()) {
+                        Text(t("Toplu kaldırmayı geri al ($geriAl uygulama)", "Undo bulk removal ($geriAl apps)"))
                     }
                 }
-                if (ekle) item { AppPicker(exclude = korunan.keys) { pkg -> ekle = false; uygula(pkg, Koruma.Ayar()) } }
-                item { Spacer(Modifier.padding(16.dp)) }
+            }
+        }
+        item {
+            OutlinedButton(onClick = { ekle = !ekle }, modifier = Modifier.fillMaxWidth()) {
+                Text(if (ekle) t("Listeyi kapat", "Close the list") else t("Kurulu bir uygulamayı koru", "Protect an installed app"))
+            }
+        }
+        if (ekle) item { AppPicker(exclude = korunan.keys) { pkg -> ekle = false; uygula(pkg, Koruma.Ayar()) } }
+    }
+    val liste: androidx.compose.foundation.lazy.LazyListScope.() -> Unit = {
+        if (korunan.isEmpty()) item {
+            Text(t("Henüz korunan uygulama yok.", "No protected apps yet."), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 8.dp))
+        }
+        items(korunan.entries.sortedBy { it.key }.toList(), key = { it.key }) { (pkg, a) ->
+            AppCard(pkg, a, shizuku = durum == Kabuk.Durum.HAZIR, enabled = !calisiyor,
+                selected = pkg in secili, onSelect = { v -> secili = if (v) secili + pkg else secili - pkg },
+                onChange = { uygula(pkg, it) },
+                onOpen = { scope.launch { if (!Koruma.ac(ctx, pkg)) mesaj = t("Uygulama açılamadı.", "Couldn't open the app."); refresh++ } },
+                onRemove = { calisiyor = true; scope.launch { Koruma.kaldir(ctx, pkg).vpnOnayi?.let { vpnOnay.launch(it) }; mesaj = t("Koruma kaldırıldı: $pkg", "Protection removed: $pkg"); calisiyor = false; refresh++ } },
+            )
+        }
+        item { Spacer(Modifier.padding(16.dp)) }
+    }
+
+    Scaffold(topBar = { BackTopBar(t("Ana telefonda koruma", "Protection on the main phone"), onBack) }) { pad ->
+        // V20: tablette (geniş ekran) iki bölme: solda Shizuku ve toplu işlemler, sağda korunan uygulamalar.
+        if (wide) Row(Modifier.padding(pad).fillMaxSize().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+            LazyColumn(Modifier.weight(0.42f).fillMaxSize(), verticalArrangement = Arrangement.spacedBy(12.dp), content = ust)
+            LazyColumn(Modifier.weight(0.58f).fillMaxSize(), verticalArrangement = Arrangement.spacedBy(12.dp), content = liste)
+        } else Box(Modifier.padding(pad).fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+            LazyColumn(Modifier.widthIn(max = 760.dp).fillMaxSize().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                ust(); liste()
             }
         }
     }
@@ -165,13 +217,16 @@ private fun ShizukuCard(durum: Kabuk.Durum, onGrant: () -> Unit) {
 }
 
 @Composable
-private fun AppCard(pkg: String, a: Koruma.Ayar, shizuku: Boolean, enabled: Boolean, onChange: (Koruma.Ayar) -> Unit, onOpen: () -> Unit, onRemove: () -> Unit) {
+private fun AppCard(pkg: String, a: Koruma.Ayar, shizuku: Boolean, enabled: Boolean, selected: Boolean, onSelect: (Boolean) -> Unit, onChange: (Koruma.Ayar) -> Unit, onOpen: () -> Unit, onRemove: () -> Unit) {
     val ctx = LocalContext.current
     val label = remember(pkg) { runCatching { ctx.packageManager.getApplicationLabel(ctx.packageManager.getApplicationInfo(pkg, 0)).toString() }.getOrDefault(pkg) }
     val installed = remember(pkg) { Koruma.kurulu(ctx, pkg) }
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(label, style = MaterialTheme.typography.titleSmall)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(label, style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+                androidx.compose.material3.Checkbox(checked = selected, onCheckedChange = onSelect, enabled = enabled)
+            }
             Text(pkg + if (!installed) t(" · kurulu değil", " · not installed") else "", style = MaterialTheme.typography.bodySmall)
             Toggle(t("İnternet kapalı", "Internet off"), a.internet, enabled) { onChange(a.copy(internet = it)) }
             Toggle(t("İzinler kapalı (kamera, mikrofon, konum, rehber, SMS, pano…)", "Permissions off (camera, mic, location, contacts, SMS, clipboard…)"), a.izinler, enabled && shizuku) { onChange(a.copy(izinler = it)) }

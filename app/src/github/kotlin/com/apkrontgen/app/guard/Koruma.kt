@@ -169,6 +169,40 @@ object Koruma {
         return runCatching { ctx.startActivity(launch); true }.getOrDefault(false)
     }
 
+    /** V20: tüm korumaları kaldırır; önceki ayarlar "Geri al" için saklanır. Kaldırılan uygulama sayısını döndürür. */
+    suspend fun topluKaldir(ctx: Context): Int {
+        val hepsi = korunanlar(ctx)
+        if (hepsi.isEmpty()) return 0
+        val yedek = JSONObject().apply { hepsi.forEach { (p, a) -> put(p, a.json()) } }.toString()
+        prefs(ctx).edit().putString(GERI_AL, yedek).apply()
+        hepsi.keys.forEach { kaldir(ctx, it) }
+        return hepsi.size
+    }
+
+    fun geriAlinabilir(ctx: Context): Int = runCatching { JSONObject(prefs(ctx).getString(GERI_AL, null) ?: return 0).length() }.getOrDefault(0)
+
+    /** V20: son toplu kaldırmayı geri alır (kurulu olan uygulamalara aynı korumaları yeniden uygular). */
+    suspend fun geriAl(ctx: Context): Pair<Int, Intent?> {
+        val o = runCatching { JSONObject(prefs(ctx).getString(GERI_AL, null) ?: return 0 to null) }.getOrNull() ?: return 0 to null
+        var n = 0
+        var vpn: Intent? = null
+        o.keys().forEach { p -> val a = Ayar.of(o.optString(p)) ?: Ayar(); if (kurulu(ctx, p)) { vpn = uygula(ctx, p, a).vpnOnayi ?: vpn; n++ } }
+        prefs(ctx).edit().remove(GERI_AL).apply()
+        return n to vpn
+    }
+
+    /** V20: seçilen uygulamaları askıya alır (diğer ayarları korunur; korunmayanlara varsayılan koruma + askı). */
+    suspend fun topluAskiya(ctx: Context, paketler: Collection<String>): Int {
+        var n = 0
+        paketler.filter { kurulu(ctx, it) }.forEach { p -> uygula(ctx, p, (ayar(ctx, p) ?: Ayar()).copy(askida = true)); n++ }
+        return n
+    }
+
+    /** İnternet engeli yeniden başlatmada silinen, kurulu korunan uygulamalar. */
+    fun internetiBekleyen(ctx: Context): List<String> = korunanlar(ctx).filter { (p, a) -> a.internet && kurulu(ctx, p) }.keys.sorted()
+
+    private const val GERI_AL = "geri_al"
+
     /** APK Röntgen açılınca: yeniden başlatmada silinen internet kurallarını ve bekleyen "kur ve koru" ayarlarını uygula. */
     suspend fun yenidenUygula(ctx: Context): Int {
         var n = 0

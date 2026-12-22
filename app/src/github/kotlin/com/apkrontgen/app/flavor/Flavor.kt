@@ -41,6 +41,11 @@ object Flavor {
         return null
     }
 
+    /** V20: uygulama süreci başlarken (Shizuku bağlanınca korumaları yeniden uygula). */
+    fun onAppStart(ctx: Context) = com.apkrontgen.app.guard.YenidenBaslatma.dinle(ctx)
+
+    const val GUARD_ACTION = com.apkrontgen.app.guard.YenidenBaslatma.ACTION_KORUMA
+
     /** Kurulum sonucu alıcısından: bekleyen korumaları uygula. */
     fun afterInstall(ctx: Context) { val app = ctx.applicationContext; scope.launch { Koruma.yenidenUygula(app) } }
 }

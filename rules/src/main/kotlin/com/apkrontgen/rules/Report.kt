@@ -178,7 +178,7 @@ object Advisor {
             )
             RiskLevel.HIGH -> Triple(
                 if (inst) t("Şüpheli: gözden geçirin", "Suspicious: review it") else t("Şüpheli: kurmadan önce iyi düşünün", "Suspicious: think carefully before installing"),
-                t("Zararlı yazılımlarda da görülen belirtiler var. Gerçekten ihtiyacınız yoksa kullanmayın; ihtiyacınız varsa yalıtılmış alanda kullanın.", "It shows signs also seen in malware. Don't use it unless you really need it; if you do, use it in the isolated space."),
+                t("Zararlı yazılımlarda da görülen belirtiler var. Gerçekten ihtiyacınız yoksa kullanmayın; ihtiyacınız varsa koruma seçenekleriyle kısıtlayarak kullanın.", "It shows signs also seen in malware. Don't use it unless you really need it; if you do, restrict it with the protection options."),
                 true,
             )
             RiskLevel.MEDIUM -> Triple(
@@ -198,8 +198,8 @@ object Advisor {
             steps += if (inst) t("Uygulamayı nereden kurduğunuzu hatırlamıyorsanız veya resmi mağaza dışından kurduysanız kaldırmayı düşünün.", "If you don't remember where you installed it from, or it didn't come from an official store, consider uninstalling it.")
             else t("Uygulamanın resmi mağazada veya geliştiricinin resmi sitesinde olup olmadığını kontrol edin; varsa oradan kurun.", "Check whether the app is in the official store or on the developer's official site; if it is, install it from there.")
         }
-        if (isolate) steps += if (inst) t("Kullanmaya devam etmeniz gerekiyorsa kaldırıp yalıtılmış alana (iş profili / Güvenli Klasör) kurun.", "If you need to keep using it, uninstall it and install it in the isolated space (work profile / Secure Folder).")
-        else t("Mutlaka kullanmanız gerekiyorsa yalıtılmış bir profilde (iş profili / Güvenli Klasör) kurun.", "If you really must use it, install it in an isolated profile (work profile / Secure Folder).")
+        if (isolate) steps += if (inst) t("Kullanmaya devam etmeniz gerekiyorsa raporun altındaki koruma seçenekleriyle internetini, izinlerini ve arka planda çalışmasını kapatın.", "If you need to keep using it, use the protection options under the report to turn off its internet, permissions and background running.")
+        else t("Mutlaka kullanmanız gerekiyorsa raporun altındaki koruma seçenekleriyle (internet, izinler, arka plan) kısıtlayarak kurun.", "If you really must use it, install it with the protection options under the report (internet, permissions, background).")
         if ("CODE_REMOTE_INSTALL" in indicatorIds || "PERM_INSTALL_PACKAGES" in indicatorIds) {
             steps += t("Uygulamanın içinden gelen \"güncelleme\" ve \"kur\" isteklerini onaylamayın.", "Don't approve \"update\" or \"install\" requests coming from inside the app.")
         }

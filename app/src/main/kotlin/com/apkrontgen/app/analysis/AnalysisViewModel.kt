@@ -63,10 +63,13 @@ class AnalysisViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     /** V17: bildirimden açılan "geçmişi göster" isteği (birden fazla uygulama tarandıysa). */
-    private val _historyRequest = MutableStateFlow(false)
-    val historyRequest: StateFlow<Boolean> = _historyRequest.asStateFlow()
-    fun requestHistory() { _historyRequest.value = true }
-    fun historyShown() { _historyRequest.value = false }
+    enum class Nav { HISTORY, GUARD }
+    private val _nav = MutableStateFlow<Nav?>(null)
+    /** V17/V20: bildirimden gelen ekran isteği (geçmiş veya koruma). */
+    val navRequest: StateFlow<Nav?> = _nav.asStateFlow()
+    fun requestHistory() { _nav.value = Nav.HISTORY }
+    fun requestGuard() { _nav.value = Nav.GUARD }
+    fun navHandled() { _nav.value = null }
 
     /** V17: kurulu bir uygulamayı inceler (otomatik tarama bildiriminden). */
     fun analyzeInstalled(pkg: String) {

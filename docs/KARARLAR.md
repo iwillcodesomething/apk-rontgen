@@ -362,6 +362,17 @@ Karşılaştırma (S25+ / Tab S10+, One UI 7–8, root yok):
 - Hakkında ekranında açılıp kapatılır; varsayılan açık.
 - Sürüm numaraları yapım sırasına göre artar: V17 1.9.0 (yol haritasında 1.6.0 yazıyordu; 1.8.0'ın üstüne kurulabilsin diye).
 
+## 2026-12-22 — V20: koruma iyileştirmeleri ve tablet düzeni
+- Yeniden başlatma: Android internet engelini siler ve Shizuku kapanır. Açılışta (BOOT_COMPLETED, yalnızca GitHub sürümü)
+  internet korumalı uygulama varsa "Shizuku'yu başlatın, korumalar bekliyor" bildirimi ("Shizuku'yu aç" düğmesiyle).
+  APK Röntgen süreci açıkken Shizuku bağlanınca korumalar kendiliğinden yeniden uygulanır ve bildirim kalkar.
+  İzin kilitleri, arka plan kısıtı ve askıya alma yeniden başlatmada kalıcıdır.
+- Toplu işlemler: "Tüm korumaları kaldır" (onaylı; önceki ayarlar saklanır, "Toplu kaldırmayı geri al" aynısını yeniden
+  uygular) ve "Seçilenleri askıya al" (onay kutularıyla).
+- Tablet: koruma ekranı ≥840 dp'de iki bölme; rapor ≥1000 dp'de iki bölme (solda karar/gerekçe/öneri, sağda bulgular).
+  Toplu tarama zaten iki bölmeliydi.
+- Öneri metinlerinde "iş profili / Güvenli Klasör" yerine raporun altındaki koruma seçenekleri önerilir (Ekrem: iş profili verimsiz).
+
 ## Lisans envanteri
 | Bileşen | Sürüm | Lisans | Nerede | Not |
 |---|---|---|---|---|
