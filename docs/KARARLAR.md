@@ -327,6 +327,17 @@ Karşılaştırma (S25+ / Tab S10+, One UI 7–8, root yok):
   tetiklenebilir; rapor bunu kalıp olarak gösterir, karar kullanıcıdadır. Uygulama mağazaları dropper kalıbına uyabilir.
 - Sentetik fikstürler: fixtures/kalip/ (ikili dosya yok). Temiz kümede (gerçek uygulamalar dahil) hiçbir kalıp tetiklenmiyor.
 
+## 2026-12-22 — V18: imzalı çevrimdışı kural paketi
+- Kurallar, alan adı/takipçi/kütüphane listeleri ve puan modeli tek `.arpack` dosyasında; ECDSA P-256 (SHA-256) imzalı.
+  Ed25519 yerine ECDSA: Android 8+ (minSdk 26) dahil her sürümde yerleşik.
+- İnternet yok: paket GitHub sürüm sayfasından elle indirilir, Hakkında > Kural paketi ile (dosya seçici) içe aktarılır.
+- Uygulama yalnızca APK'ye gömülü açık anahtarla doğrulanan paketi kabul eder; değiştirilmiş, başka anahtarla imzalanmış
+  veya bozuk paket reddedilir (testli). Paket her yüklemede yeniden doğrulanır; doğrulanamazsa yerleşik kurallar kullanılır.
+- Geri alma koruması: kullanılan paketten eski veya aynı sürümlü paket reddedilir; "Yerleşik kurallara dön" her zaman var.
+- Paket sürümü = CI çalıştırma numarası (artan). Rapordaki kural sürümü yazısına "· paket N" eklenir.
+- Anahtar: `APK_RONTGEN_RULEPACK_KEY` sırrı (Ekrem, ANAHTARLAR.md); yoksa repodaki test anahtarı (herkese açık).
+  Test anahtarıyla derlenen APK bunu Hakkında ekranında belirtir.
+
 ## Lisans envanteri
 | Bileşen | Sürüm | Lisans | Nerede | Not |
 |---|---|---|---|---|

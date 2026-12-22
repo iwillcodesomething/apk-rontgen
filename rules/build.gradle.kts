@@ -51,3 +51,12 @@ tasks.register<JavaExec>("fixture") {
     jvmArgs("-Dfile.encoding=UTF-8", "-Dstdout.encoding=UTF-8")
     workingDir = rootProject.projectDir
 }
+
+tasks.register<JavaExec>("pack") {
+    group = "apk-rontgen"
+    description = "V18: imzalı çevrimdışı kural paketi (.arpack) üretir."
+    classpath = sourceSets["main"].runtimeClasspath
+    mainClass.set("com.apkrontgen.rules.tools.PackCliKt")
+    jvmArgs("-Dfile.encoding=UTF-8", "-Dstdout.encoding=UTF-8")
+    workingDir = rootProject.projectDir
+}

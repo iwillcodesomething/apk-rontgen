@@ -26,6 +26,12 @@ fun envOr(name: String, fallback: String) =
 val uploadKeystore: String? = System.getenv("APK_RONTGEN_UPLOAD_KEYSTORE")?.takeIf { it.isNotBlank() }
 val playBundle = System.getenv("APK_RONTGEN_PLAY_BUNDLE") == "1" && uploadKeystore != null
 
+// V18: kural paketlerini doğrulayan açık anahtar. CI'da sırdaki özel anahtardan türetilir (APK_RONTGEN_RULEPACK_PUB);
+// yoksa repodaki test anahtarı (herkese açık, yalnızca test). Özel anahtar uygulamaya hiç girmez.
+val rulePackPub: String = System.getenv("APK_RONTGEN_RULEPACK_PUB")?.takeIf { it.isNotBlank() }
+    ?: rootProject.file("signing/kural-paketi-test.pub").readText().trim()
+val rulePackTestKey = System.getenv("APK_RONTGEN_RULEPACK_PUB").isNullOrBlank()
+
 android {
     namespace = "com.apkrontgen.app"
     compileSdk {
@@ -38,6 +44,8 @@ android {
         targetSdk = 36
         versionCode = versionCodeOf(appVersionName)
         versionName = appVersionName
+        buildConfigField("String", "RULEPACK_PUB", "\"$rulePackPub\"")
+        buildConfigField("boolean", "RULEPACK_TEST_KEY", "$rulePackTestKey")
     }
 
     signingConfigs {

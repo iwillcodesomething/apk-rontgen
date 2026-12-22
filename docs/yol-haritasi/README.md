@@ -20,7 +20,7 @@
 | V15 | 1.4.0 | Zararlı davranış kalıpları (banka truva atı, dropper, casus, abonelik dolandırıcılığı, cihaz yöneticisi) | tamam |
 | V16 | 1.5.0 | Ölçüm kümesi ve ağırlık ayarı | cihaz verisini bekliyor |
 | V17 | 1.6.0 | Kurulum/güncellemede otomatik tarama | planlandı |
-| V18 | 1.7.0 | İmzalı çevrimdışı kural paketi | planlandı |
+| V18 | 1.7.0 | İmzalı çevrimdışı kural paketi | tamam |
 | V19 | 1.8.0 | Açıklanabilir rapor (karar → kalıp → kanıt) | planlandı |
 | V20 | 1.9.0 | Koruma iyileştirmeleri, tablet düzeni | planlandı |
 | V21 | 2.0.0 | Kararlı GitHub sürümü (taslak) | planlandı |

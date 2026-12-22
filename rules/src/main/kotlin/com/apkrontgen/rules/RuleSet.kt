@@ -35,7 +35,8 @@ class RuleSet(
     val engine: RuleEngine by lazy { RuleEngine(rules, domainLists, trackerList, libraryPrefixes) }
 
     companion object {
-        fun load(source: RuleSource): RuleSet {
+        /** [versionLabel]: V18 kural paketi kullanılıyorsa sürüm yazısına eklenir (ör. " · paket 12"). */
+        fun load(source: RuleSource, versionLabel: String = ""): RuleSet {
             val index = RuleJson.parseIndex(source.open("index.json"))
             val rules = index.files.flatMap { name ->
                 RuleJson.json.decodeFromString(RuleFile.serializer(), source.open(name)).rules
@@ -49,7 +50,7 @@ class RuleSet(
             val trackers = index.trackers?.let { RuleJson.json.decodeFromString(TrackerListFile.serializer(), source.open(it)) }
             val model = index.scoreModel?.let { ScoreModel(RuleJson.json.decodeFromString(ScoreModelFile.serializer(), source.open(it))) }
             val libs = index.libraries?.let { RuleJson.json.decodeFromString(LibraryListFile.serializer(), source.open(it)).prefixes }.orEmpty()
-            return RuleSet(index.rulesVersion, rules, lists, trackers, model, libs)
+            return RuleSet(index.rulesVersion + versionLabel, rules, lists, trackers, model, libs)
         }
     }
 }

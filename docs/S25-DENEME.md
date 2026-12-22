@@ -136,5 +136,10 @@ Telefon yeniden başlayınca yalnızca 3 ve 4'ün "Başlat" kısmını tekrarlay
 68. Telefonu yeniden başlatın, Shizuku'yu başlatın, APK Röntgen'i açın: korunan uygulamanın interneti yine kapalı mı?
 69. Shizuku kapalıyken "İnternet kapalı": Android VPN onayı soruyor mu, onaydan sonra internet kesiliyor mu?
 
+## P. V18 (1.7.0): kural paketi (3 dakika)
+70. Sürüm sayfasından `apk-rontgen-kurallar-1.7.0.arpack` dosyasını indirin. APK Röntgen > Hakkında ve gizlilik > "Kural paketini dosyadan içe aktar" > dosyayı seçin: "Kural paketi N etkin" yazıyor mu?
+71. Bir APK inceleyin: raporda kural sürümünün yanında "paket N" görünüyor mu?
+72. "Yerleşik kurallara dön" ile geri dönülüyor mu?
+
 ## Geri bildirim
 Sonuçları kanala yazmanız yeterli (ör. "10 ✗: kurulum ekranında 'kuruluş yöneticisi' hatası"). Kanala eklenen Pulsar TV APK'si repoya girmez; yalnızca zararsız fikstür çıkarılır.

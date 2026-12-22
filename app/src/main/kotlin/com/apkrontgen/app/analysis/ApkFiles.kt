@@ -10,13 +10,62 @@ import java.util.zip.ZipException
 import com.apkrontgen.core.i18n.t
 
 /** Kural seti tek sefer yüklenir (assets/rules). */
+/**
+ * Kural kümesi: yerleşik (assets) veya V18 içe aktarılmış imzalı kural paketi (files/kurallar/aktif.arpack).
+ * Paket her yüklemede yeniden doğrulanır; doğrulanamazsa yerleşik kurallar kullanılır.
+ */
 object RuleSets {
     @Volatile private var cached: RuleSet? = null
 
+    data class Info(val fromPack: Boolean, val rulesVersion: String, val packVersion: Int?, val createdAt: String?, val digest: String?, val testKey: Boolean)
+
+    private fun packFile(ctx: Context) = File(ctx.applicationContext.filesDir, "kurallar/aktif.arpack")
+    private fun publicKey() = com.apkrontgen.rules.RulePack.publicKey(com.apkrontgen.app.BuildConfig.RULEPACK_PUB)
+
+    private fun builtin(ctx: Context): RuleSet = RuleSet.load(RuleSource { name ->
+        ctx.applicationContext.assets.open("rules/$name").bufferedReader().use { it.readText() }
+    })
+
+    private fun activePack(ctx: Context): com.apkrontgen.rules.RulePack.Payload? = packFile(ctx).takeIf { it.isFile }?.let { f ->
+        runCatching { com.apkrontgen.rules.RulePack.verify(f.readText(), publicKey()) }.getOrNull()
+    }
+
     fun get(ctx: Context): RuleSet = cached ?: synchronized(this) {
-        cached ?: RuleSet.load(RuleSource { name ->
-            ctx.applicationContext.assets.open("rules/$name").bufferedReader().use { it.readText() }
-        }).also { cached = it }
+        cached ?: (activePack(ctx)?.let { p ->
+            runCatching { RuleSet.load(com.apkrontgen.rules.RulePack.source(p), t(" · paket ${p.packVersion}", " · pack ${p.packVersion}")) }.getOrNull()
+        } ?: builtin(ctx)).also { cached = it }
+    }
+
+    fun info(ctx: Context): Info {
+        val p = activePack(ctx)
+        return if (p != null) Info(true, p.rulesVersion, p.packVersion, p.createdAt, com.apkrontgen.rules.RulePack.digest(p), com.apkrontgen.app.BuildConfig.RULEPACK_TEST_KEY)
+        else Info(false, builtin(ctx).version, null, null, null, com.apkrontgen.app.BuildConfig.RULEPACK_TEST_KEY)
+    }
+
+    /**
+     * Seçilen .arpack dosyasını doğrular ve etkinleştirir. Daha eski bir paket (geri alma saldırısı) reddedilir.
+     * Başarıda kısa açıklama, hatada okunur bir neden döner.
+     */
+    fun import(ctx: Context, uri: Uri): Result<String> = runCatching {
+        val text = ctx.contentResolver.openInputStream(uri).use { input ->
+            requireNotNull(input) { t("Dosya açılamadı", "Couldn't open the file") }
+            val bytes = input.readBytes()
+            if (bytes.size > 8 * 1024 * 1024) throw com.apkrontgen.rules.RulePack.InvalidPack(t("Dosya kural paketi için çok büyük.", "The file is too large for a rule pack."))
+            bytes.decodeToString()
+        }
+        val p = com.apkrontgen.rules.RulePack.verify(text, publicKey())
+        val current = activePack(ctx)
+        if (current != null && p.packVersion <= current.packVersion) throw com.apkrontgen.rules.RulePack.InvalidPack(
+            t("Bu paket (sürüm ${p.packVersion}) kullanılan paketten (sürüm ${current.packVersion}) eski veya aynı.",
+                "This pack (version ${p.packVersion}) is older than or the same as the one in use (version ${current.packVersion})."))
+        packFile(ctx).apply { parentFile?.mkdirs() }.writeText(text)
+        synchronized(this) { cached = null }
+        t("Kural paketi ${p.packVersion} etkin (kurallar ${p.rulesVersion}).", "Rule pack ${p.packVersion} is active (rules ${p.rulesVersion}).")
+    }
+
+    fun resetToBuiltin(ctx: Context) {
+        packFile(ctx).delete()
+        synchronized(this) { cached = null }
     }
 }
 

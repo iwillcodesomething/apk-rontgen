@@ -58,3 +58,19 @@ Yeni test anahtarıyla imzalanan APK eskisinin üzerine kurulamaz (Android imza 
 1. APK Röntgen > APK Röntgen alanı > Alanı yönet > "Yalıtılmış alanı tamamen sil" (alandaki uygulamalar silinir).
 2. Kişisel alandaki APK Röntgen'i kaldırın.
 3. Sabit linkten yeni APK'yi kurun.
+
+
+## Kural paketi anahtarı (V18, isteğe bağlı)
+Kural paketleri (`.arpack`) bu anahtarla imzalanır; uygulama yalnızca bu anahtarla imzalı paketi kabul eder.
+Sır tanımlı değilken CI repodaki **test** anahtarını kullanır (herkese açık; yalnızca deneme için).
+
+Termux'ta (bir kez, yaklaşık 2 dakika):
+```
+pkg install -y openssl-tool gh
+openssl genpkey -algorithm EC -pkeyopt ec_paramgen_curve:P-256 -out kural.pem
+gh secret set APK_RONTGEN_RULEPACK_KEY -R iwillcodesomething/apk-rontgen < kural.pem
+termux-setup-storage && cp kural.pem ~/storage/downloads/apk-rontgen-kural-anahtari.pem
+rm kural.pem
+```
+İndirilenler'e kopyalanan dosyayı parola yöneticisine veya USB belleğe yedekleyip telefondan silin.
+Sır eklendikten sonraki APK'ler yalnızca bu anahtarla imzalı paketleri kabul eder (test anahtarlı paketler reddedilir).
