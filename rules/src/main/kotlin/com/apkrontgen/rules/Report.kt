@@ -69,6 +69,8 @@ data class Report(
     val indicators: List<Finding> get() = findings.filter { !it.informational }
     /** Gizlilik notları: sıradan izinler, takipçiler, WebView, şifresiz bağlantı… */
     val privacyNotes: List<Finding> get() = findings.filter { it.informational }
+    /** V19: karar → gerekçe → bulgu → kanıt zinciri (ekran ve paylaşılan rapor aynı zinciri kullanır). */
+    val explanation: Explanation get() = Explainer.explain(this)
     /** Kurulum kaynağı bilgi satırı (puanı etkilemez). */
     val installSourceNote: String?
         get() = context.installerLabel?.let { t("Kurulum kaynağı: $it. Bu bilgi puanı etkilemez.", "Install source: $it. This doesn't affect the score.") }
@@ -86,8 +88,8 @@ object ReportBuilder {
                 "Encrypted or packed (hidden) code can't be seen."),
             t("Yerel (C/C++) kütüphanelerin ve APK içine gömülü ek dosyaların içi incelenmez.",
                 "Native (C/C++) libraries and extra files embedded in the APK aren't inspected."),
-            t("Bulgu çıkmaması uygulamanın kesin güvenli olduğu anlamına gelmez.",
-                "No findings doesn't mean the app is definitely safe."),
+            t("Bulgu çıkmaması uygulamanın zararsız olduğunu kanıtlamaz.",
+                "No findings doesn't prove the app is harmless."),
         )
 
     fun build(facts: ApkFacts, ruleSet: RuleSet, context: ScanContext = ScanContext()): Report {
@@ -186,7 +188,7 @@ object Advisor {
             )
             RiskLevel.LOW -> Triple(
                 t("Zararlı yazılım belirtisi bulunmadı", "No signs of malware found"),
-                t("Bu, uygulamanın kesin güvenli olduğu anlamına gelmez; yalnızca bu incelemede zararlı yazılım belirtisi çıkmadı.", "This doesn't mean the app is definitely safe; only that this check found no signs of malware."),
+                t("Bu, uygulamanın zararsız olduğunu kanıtlamaz; yalnızca bu incelemede zararlı yazılım belirtisi çıkmadı.", "This doesn't prove the app is harmless; only that this check found no signs of malware."),
                 false,
             )
         }

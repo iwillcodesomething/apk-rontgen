@@ -29,8 +29,8 @@ fun AboutScreen(onBack: () -> Unit) {
                 "(izinler, takipçiler, adresler ve puanın özeti) yalnızca bu telefonda tutulur, yedeklenmez; Geçmiş ekranından silinebilir.", "The app has no internet permission. The file you check, its hash and the report never leave your phone. There are no tracking, analytics or ad components. Scan history (a summary of permissions, trackers, addresses and the score) is kept only on this phone, is not backed up, and can be deleted from the History screen."))
             RulePackSection()
             Section(t("Sınırlar", "Limits"), t("Bu bir statik analizdir: uygulama çalıştırılmaz. Sonradan internetten indirilen kod " +
-                "veya şifrelenmiş/paketlenmiş kod görülemez. Rapor hiçbir zaman \"kesin güvenli\" demez; " +
-                "risk seviyesini ve gerekçesini gösterir.", "This is a static analysis: the app is not run. Code downloaded from the internet later, or encrypted/packed code, cannot be seen. The report never says \"completely safe\"; it shows the risk level and the reasons."))
+                "veya şifrelenmiş/paketlenmiş kod görülemez. Rapor hiçbir zaman güvenlik garantisi vermez; " +
+                "risk seviyesini ve gerekçesini gösterir.", "This is a static analysis: the app is not run. Code downloaded from the internet later, or encrypted/packed code, cannot be seen. The report never gives a safety guarantee; it shows the risk level and the reasons."))
         }
     }
 }

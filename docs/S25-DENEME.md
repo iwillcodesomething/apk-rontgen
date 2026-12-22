@@ -141,5 +141,10 @@ Telefon yeniden başlayınca yalnızca 3 ve 4'ün "Başlat" kısmını tekrarlay
 71. Bir APK inceleyin: raporda kural sürümünün yanında "paket N" görünüyor mu?
 72. "Yerleşik kurallara dön" ile geri dönülüyor mu?
 
+## R. V19 (1.8.0): açıklanabilir rapor (2 dakika)
+73. Herhangi bir uygulamayı inceleyin: puanın hemen altında "Neden bu sonuç?" kartı var mı, karar cümlesi anlaşılır mı?
+74. Karta dokunun: her gerekçenin altında kanıtlar (ör. "Manifest izni: …", "Koddaki sınıf/yöntem: …") açılıyor mu?
+75. Raporu metin veya PDF olarak paylaşın: en üstte "Karar ve gerekçesi" bölümü var mı?
+
 ## Geri bildirim
 Sonuçları kanala yazmanız yeterli (ör. "10 ✗: kurulum ekranında 'kuruluş yöneticisi' hatası"). Kanala eklenen Pulsar TV APK'si repoya girmez; yalnızca zararsız fikstür çıkarılır.

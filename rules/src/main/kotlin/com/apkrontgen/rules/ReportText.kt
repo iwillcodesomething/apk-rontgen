@@ -27,6 +27,26 @@ object ReportText {
         add(Block.Paragraph(t("Oluşturuldu: $generatedAt · APK Röntgen $appVersion · kurallar ${report.rulesVersion}",
             "Generated: $generatedAt · APK Röntgen $appVersion · rules ${report.rulesVersion}")))
 
+        // V19: raporun başında karar → gerekçe → bulgu → kanıt zinciri.
+        val ex = report.explanation
+        add(Block.Heading(t("Karar ve gerekçesi", "Verdict and reasons")))
+        add(Block.Paragraph(ex.verdictLine))
+        ex.reasons.forEachIndexed { i, r ->
+            val kind = when (r.kind) {
+                Explanation.Basis.PATTERN -> t("Kalıp", "Pattern")
+                Explanation.Basis.COMBINATION -> t("Birleşim", "Combination")
+                else -> t("Belirti", "Sign")
+            }
+            add(Block.Bullet("${i + 1}. $kind: ${r.title} (+${r.points})"))
+            add(Block.Bullet(r.why, 1))
+            r.steps.forEach { s ->
+                add(Block.Bullet("${s.title} (${s.ruleId})", 1))
+                if (r.kind != Explanation.Basis.INDICATORS) add(Block.Bullet(t("Neden önemli: ", "Why it matters: ") + s.why, 2))
+                s.evidence.forEach { e -> add(Block.Bullet("${e.source}: ${e.value}" + (e.detail?.let { " ($it)" } ?: ""), 2)) }
+            }
+        }
+        add(Block.Paragraph(ex.caveat))
+
         add(Block.Heading(t("Risk puanı: ${report.score}/100 (${report.level.label})", "Risk score: ${report.score}/100 (${report.level.label})")))
         report.verdict?.let { v ->
             add(Block.Paragraph(v.headline))
@@ -34,15 +54,6 @@ object ReportText {
             v.steps.forEach { add(Block.Bullet(it)) }
         }
         report.floorReason?.let { add(Block.Paragraph(t("Alt sınır: $it", "Minimum score applied: $it"))) }
-        if (report.patterns.isNotEmpty()) {
-            val titles = report.findings.associate { it.ruleId to it.title }
-            add(Block.Heading(t("Zararlı davranış kalıpları (${report.patterns.size})", "Malicious behaviour patterns (${report.patterns.size})")))
-            report.patterns.forEach { p ->
-                add(Block.Bullet("${p.title} (${p.id})"))
-                add(Block.Bullet(p.description, 1))
-                p.ruleIds.forEach { id -> add(Block.Bullet(t("Dayanak: ", "Based on: ") + (titles[id] ?: id) + " ($id)", 2)) }
-            }
-        }
         report.installSourceNote?.let { add(Block.Paragraph(it)) }
 
         diff?.takeIf { it.hasChanges }?.let { d ->
@@ -93,8 +104,8 @@ object ReportText {
         add(Block.Heading(t("Bu raporun sınırları", "Limits of this report")))
         report.limitations.forEach { add(Block.Bullet(it)) }
         add(Block.Paragraph(t(
-            "Bu rapor telefonda, internet bağlantısı olmadan hazırlandı. Hiçbir zaman \"kesin güvenli\" demez; risk seviyesini ve gerekçesini gösterir.",
-            "This report was produced on the phone without an internet connection. It never says \"definitely safe\"; it shows the risk level and the reasons.",
+            "Bu rapor telefonda, internet bağlantısı olmadan hazırlandı. Güvenlik garantisi vermez; risk seviyesini ve gerekçesini gösterir.",
+            "This report was produced on the phone without an internet connection. It gives no safety guarantee; it shows the risk level and the reasons.",
         )))
     }
 

@@ -73,6 +73,6 @@ class SyntheticFixtureTest {
     @Test
     fun reportAlwaysCarriesLimitations() {
         val report = ReportBuilder.build(Fixtures.load("sentetik/temiz.facts.json"), Fixtures.ruleSet)
-        assertTrue(report.limitations.any { "kesin güvenli olduğu anlamına gelmez" in it })
+        assertTrue(report.limitations.any { "zararsız olduğunu kanıtlamaz" in it })
     }
 }

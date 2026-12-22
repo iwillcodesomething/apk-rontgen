@@ -338,6 +338,16 @@ Karşılaştırma (S25+ / Tab S10+, One UI 7–8, root yok):
 - Anahtar: `APK_RONTGEN_RULEPACK_KEY` sırrı (Ekrem, ANAHTARLAR.md); yoksa repodaki test anahtarı (herkese açık).
   Test anahtarıyla derlenen APK bunu Hakkında ekranında belirtir.
 
+## 2026-12-22 — V19: açıklanabilir rapor
+- Raporun başında tek zincir: karar cümlesi → gerekçe → bulgu → kanıt. Gerekçe önceliği: zararlı davranış kalıbı,
+  yoksa "birlikte daha tehlikeli" birleşimi, yoksa en ağır 3 belirti; hiçbiri yoksa "belirti bulunmadı" ve sınır cümlesi.
+- Her kanıtın kaynağı yazılır (manifest izni, manifest ayarı, koddaki sınıf/yöntem, koddaki metin, adres, sertifika, bileşen,
+  takipçi) ve "neden önemli" açıklaması bulgunun kendi açıklamasıdır. Gerekçe başına en çok 4 kanıt; tam liste aşağıda.
+- Ekran, metin ve PDF aynı `Explanation` nesnesinden üretilir (tek kaynak).
+- "Kesin güvenli", "definitely/completely safe", "virüs yok" gibi ifadeler raporda ve uygulama metinlerinde yasak; test
+  hem üretilen raporları hem kaynak koddaki kullanıcı metinlerini tarar. Eski "kesin güvenli demez" cümleleri
+  "güvenlik garantisi vermez / zararsız olduğunu kanıtlamaz" olarak değiştirildi.
+
 ## Lisans envanteri
 | Bileşen | Sürüm | Lisans | Nerede | Not |
 |---|---|---|---|---|

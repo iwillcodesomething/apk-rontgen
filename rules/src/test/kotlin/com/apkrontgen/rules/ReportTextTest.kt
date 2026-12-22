@@ -12,7 +12,8 @@ class ReportTextTest {
         r.findings.forEach { f -> assertTrue(f.title in txt, "Eksik bulgu: ${f.ruleId}") }
         assertTrue("com.example.riskli.update.AppUpdateManager.installApk" in txt)
         ReportBuilder.LIMITATIONS.forEach { assertTrue(it in txt) }
-        assertTrue("kesin güvenli" in txt)
+        assertTrue("kesin güvenli" !in txt && "Güvenlik garantisi vermez" in txt)
+        assertTrue("Karar ve gerekçesi" in txt)
     }
 
     @Test

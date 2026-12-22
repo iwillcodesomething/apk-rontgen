@@ -5,14 +5,16 @@ import com.apkrontgen.core.model.FactsJson
 import com.apkrontgen.rules.ClasspathRuleSource
 import com.apkrontgen.rules.ReportBuilder
 import com.apkrontgen.rules.RuleSet
+import com.apkrontgen.rules.ReportText
 import java.io.File
 import kotlin.system.exitProcess
 
-/** Geliştirici aracı: bir APK'yi veya fikstür JSON'unu raporlar. ./gradlew :rules:report --args="<apk|facts.json>" */
+/** Geliştirici aracı: bir APK'yi veya fikstür JSON'unu raporlar. ./gradlew :rules:report --args="<apk|facts.json> [--metin]" */
 fun main(args: Array<String>) {
     val f = File(args.firstOrNull() ?: run { System.err.println("Kullanım: report <apk|facts.json>"); exitProcess(2) })
     val facts = if (f.name.endsWith(".json")) FactsJson.decode(f.readText()) else ApkAnalyzer.analyze(f).facts
     val report = ReportBuilder.build(facts, RuleSet.load(ClasspathRuleSource))
+    if ("--metin" in args) { print(ReportText.plain(report, "-", "cli")); return }
     println("${facts.manifest.label ?: "?"} (${facts.manifest.packageName}) — puan ${report.score}/100, ${report.level.label}")
     facts.extractionWarnings.forEach { println("  ! $it") }
     report.verdict?.let { v -> println("Öneri: ${v.headline}"); v.steps.forEach { println("  * $it") } }

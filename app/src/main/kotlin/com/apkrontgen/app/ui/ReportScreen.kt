@@ -92,8 +92,8 @@ fun ReportBody(
             item { ScoreCard(report) }
             // V8: aynı uygulamanın önceki taramasına göre fark (imza değişimi en üstte).
             diff?.let { d -> item { DiffCard(d) } }
-            // V15: eşleşen zararlı davranış kalıpları kararın hemen altında.
-            if (report.patterns.isNotEmpty()) item { PatternsCard(report) }
+            // V19: karar → gerekçe (kalıp/birleşim/belirti) → bulgu → kanıt zinciri, puanın hemen altında.
+            item { ExplanationCard(report) }
             report.verdict?.let { v -> item { VerdictCard(v) } }
             if (report.contributions.isNotEmpty() || report.combos.isNotEmpty()) item { ScoreExplanationCard(report) }
             item { LimitationsCard(report.limitations) }
@@ -234,7 +234,7 @@ private fun LimitationsCard(items: List<String>) {
     var open by rememberSaveable { mutableStateOf(false) }
     Card(Modifier.fillMaxWidth().clickable { open = !open }) {
         Column(Modifier.padding(16.dp)) {
-            Text(t("Bu rapor \"kesin güvenli\" demez", "This report never says \"completely safe\""), style = MaterialTheme.typography.titleSmall)
+            Text(t("Bu rapor güvenlik garantisi vermez", "This report gives no safety guarantee"), style = MaterialTheme.typography.titleSmall)
             Text(items.first(), style = MaterialTheme.typography.bodySmall)
             AnimatedVisibility(open) {
                 Text(items.drop(1).joinToString("\n• ", prefix = "• "), style = MaterialTheme.typography.bodySmall,
@@ -247,17 +247,38 @@ private fun LimitationsCard(items: List<String>) {
 }
 
 @Composable
-private fun PatternsCard(report: Report) {
-    val titles = report.findings.associate { it.ruleId to it.title }
-    Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer)) {
+private fun ExplanationCard(report: Report) {
+    val ex = report.explanation
+    val alarm = ex.basis == com.apkrontgen.rules.Explanation.Basis.PATTERN
+    val fg = if (alarm) MaterialTheme.colorScheme.onErrorContainer else MaterialTheme.colorScheme.onSurfaceVariant
+    var open by rememberSaveable(report.facts.source.sha256) { mutableStateOf(alarm) }
+    Card(
+        Modifier.fillMaxWidth().clickable { open = !open },
+        colors = CardDefaults.cardColors(containerColor = if (alarm) MaterialTheme.colorScheme.errorContainer else MaterialTheme.colorScheme.surfaceVariant),
+    ) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text(t("Zararlı davranış kalıbı", "Malicious behaviour pattern"), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onErrorContainer)
-            report.patterns.forEach { p ->
-                Text(p.title, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onErrorContainer)
-                Text(p.description, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onErrorContainer)
-                Text(t("Dayandığı bulgular:", "Based on these findings:"), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onErrorContainer)
-                p.ruleIds.forEach { id -> Text("• " + (titles[id] ?: id), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onErrorContainer) }
+            Text(t("Neden bu sonuç?", "Why this result?"), style = MaterialTheme.typography.labelLarge, color = fg)
+            Text(ex.verdictLine, style = MaterialTheme.typography.titleMedium, color = fg)
+            ex.reasons.forEachIndexed { i, r ->
+                Text("${i + 1}. ${r.title}", style = MaterialTheme.typography.titleSmall, color = fg, modifier = Modifier.padding(top = 4.dp))
+                Text(r.why, style = MaterialTheme.typography.bodyMedium, color = fg)
+                AnimatedVisibility(open) {
+                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        r.steps.forEach { s ->
+                            Text("• ${s.title}", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium, color = fg)
+                            if (r.kind != com.apkrontgen.rules.Explanation.Basis.INDICATORS)
+                                Text(s.why, style = MaterialTheme.typography.bodySmall, color = fg, modifier = Modifier.padding(start = 12.dp))
+                            s.evidence.forEach { e ->
+                                Text("${e.source}: ${e.value}" + (e.detail?.let { " ($it)" } ?: ""), style = MaterialTheme.typography.bodySmall,
+                                    color = fg, modifier = Modifier.padding(start = 12.dp))
+                            }
+                        }
+                    }
+                }
             }
+            Text(ex.caveat, style = MaterialTheme.typography.labelSmall, color = fg)
+            if (ex.reasons.isNotEmpty()) Text(if (open) t("Kanıtları gizle", "Hide evidence") else t("Kanıtları göster", "Show evidence"),
+                style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
         }
     }
 }

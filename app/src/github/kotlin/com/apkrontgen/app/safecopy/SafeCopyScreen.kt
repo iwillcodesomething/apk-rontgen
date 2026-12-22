@@ -99,7 +99,7 @@ fun SafeCopyScreen(report: Report, source: Uri, onBack: () -> Unit, vm: SafeCopy
                         Card(Modifier.fillMaxWidth()) {
                             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                                 Text(t("Kopyada kalan bulgular (${s.after.findings.size})", "Findings left in the copy (${s.after.findings.size})"), style = MaterialTheme.typography.titleSmall)
-                                if (s.after.findings.isEmpty()) Text(t("Kural setiyle bulgu kalmadı; bu yine de kesin güvenli olduğu anlamına gelmez.", "No findings left with the rule set; this still doesn't mean it is completely safe."), style = MaterialTheme.typography.bodySmall)
+                                if (s.after.findings.isEmpty()) Text(t("Kural setiyle bulgu kalmadı; bu yine de zararsız olduğunu kanıtlamaz.", "No findings left with the rule set; this still doesn't prove it is harmless."), style = MaterialTheme.typography.bodySmall)
                                 s.after.findings.forEach { Text("• ${it.title}", style = MaterialTheme.typography.bodySmall) }
                                 Text(
                                     t("Kalan bulguların çoğu ağ bağlantısıyla ilgiliyse, kopyayı yalıtılmış alanda \"internetsiz\" çalıştırmak bunları da etkisiz bırakır. " +
