@@ -33,6 +33,7 @@ val rulePackPub: String = System.getenv("APK_RONTGEN_RULEPACK_PUB")?.takeIf { it
 val rulePackTestKey = System.getenv("APK_RONTGEN_RULEPACK_PUB").isNullOrBlank()
 
 android {
+    testOptions { unitTests { isIncludeAndroidResources = true } }
     namespace = "com.apkrontgen.app"
     compileSdk {
         version = release(37) { minorApiLevel = 2 }
@@ -141,8 +142,22 @@ dependencies {
     debugImplementation(libs.compose.ui.tooling)
     testImplementation(libs.junit)
     testImplementation(libs.kotlin.test)
+    // V28: uygulama katmanı testleri (Robolectric, MIT; yalnızca testler, APK'ye girmez).
+    testImplementation(libs.robolectric)
+    testImplementation(platform(libs.compose.bom))
+    testImplementation(libs.compose.ui.test.junit4)
+    // Test etkinliği yalnızca hata ayıklama derlemesine girer; yayın APK'sinde yok.
+    debugImplementation(libs.compose.ui.test.manifest)
 }
 
 tasks.withType<Test>().configureEach {
     systemProperty("fixtures.dir", rootProject.file("fixtures").absolutePath)
+    // Robolectric Android çerçevesini ilk çalıştırmada indirir; Maven Central bu büyük dosyalarda IP başına sınır
+    // uyguladığı için Google aynasından alınır.
+    systemProperty("robolectric.dependency.repo.url", "https://maven-central.storage-download.googleapis.com/maven2")
+    maxHeapSize = "2g"
+    // Kural paketi içe aktarma testi, uygulamaya gömülü açık anahtarın eşi olan özel anahtarla imzalar
+    // (CI'da sırdan türetilen geçici dosya, yerelde repodaki test anahtarı).
+    systemProperty("rulepack.pem", System.getenv("RP_PEM")?.takeIf { it.isNotBlank() }?.let { rootProject.file(it).absolutePath }
+        ?: rootProject.file("signing/kural-paketi-test.pem").absolutePath)
 }

@@ -450,6 +450,19 @@ Karşılaştırma (S25+ / Tab S10+, One UI 7–8, root yok):
   Bedeli: kendi kodunu da karartan zararlı kalıba girmeyebilir (olcum.md'de sınır olarak yazıldı).
 - Ölçüm: temiz 20 örnekte Yüksek+ %0 (reklamlı okuyucu 44, Orta), zararlı 18 örnekte Orta altı %0.
 
+## 2026-12-23 — V28 (2.7.0): uygulama katmanı testleri
+- Robolectric (MIT) ve Compose UI test kütüphaneleri (Apache-2.0) yalnızca testlerde; yayın APK'lerine girmez
+  (ui-test-manifest yalnızca hata ayıklama derlemesinde). V26'da indirilemeyen Robolectric, Android çerçevesini
+  Maven Central'ın Google aynasından alacak şekilde ayarlandı (`robolectric.dependency.repo.url`).
+- Yeni testler (her iki sürüm): tarama geçmişi uygulama klasöründe kalır; kural paketi uçtan uca içe aktarma, geri alma
+  reddi, bozuk paketin etkin paketi bozmaması, yerleşik kurallara dönüş; dışarıdan gelen APK'nin geçici kopyasının
+  hata olsa da silinmesi; okunur hata cümleleri; paylaşılan metin raporu ("kesin güvenli" yok, önbellekte birikmez);
+  izin önerileri yalnızca bildirilmiş çalışma anı izinleri; rapor ekranı telefon ve tablet (iki bölme) düzeni.
+  GitHub sürümüne özel: koruma ayarlarının saklanma biçimi.
+- Kural paketi testi, CI'da sır varsa gerçek kural anahtarıyla (geçici dosya), yoksa repodaki test anahtarıyla imzalar.
+- Düzeltme: PDF rapor üretiminde hata olursa yerel PDF belleği artık her durumda bırakılıyor.
+- PDF çizimi Robolectric'te desteklenmiyor; PDF yalnızca cihazda denenebilir (S25-DENEME'deki paylaşım adımı).
+
 ## Lisans envanteri
 | Bileşen | Sürüm | Lisans | Nerede | Not |
 |---|---|---|---|---|
@@ -460,6 +473,8 @@ Karşılaştırma (S25+ / Tab S10+, One UI 7–8, root yok):
 | apksig | 9.5.3 | Apache-2.0 | core-analysis | İmza doğrulama (v1–v4), sertifika okuma |
 | JUnit 4 | 4.13.2 | EPL-1.0 | yalnızca testler | APK'ye girmez |
 | JaCoCo | 0.8.14 | EPL-2.0 | yalnızca derleme (test kapsamı) | APK'ye girmez |
+| Robolectric | 4.18.1 | MIT | yalnızca testler (app) | APK'ye girmez |
+| Compose UI Test (ui-test-junit4, ui-test-manifest) | BOM 2026.12.00 | Apache-2.0 | yalnızca testler / hata ayıklama derlemesi | Yayın APK'sine girmez |
 | dexlib2 (smali) | 3.0.10 | BSD-3-Clause | cleaner (yalnızca GitHub sürümü) | DEX okuma/yazma, derin temizlik |
 | Guava + failureaccess | 31.1-android / 1.0.1 | Apache-2.0 | cleaner (GitHub) | dexlib2 bağımlılığı |
 | jsr305, error_prone_annotations, j2objc-annotations | 3.0.2 / 2.11.0 / 1.3 | Apache-2.0 | cleaner (GitHub) | yalnızca ek açıklamalar |
