@@ -1,0 +1,152 @@
+{
+ "schemaVersion": 3,
+ "source": {
+  "fileName": "com.ornek.kargotakip.apk",
+  "sizeBytes": 1000,
+  "sha256": "480b7234c28bd8616d12b2f8e4655b407a5dd25bee4f10506bc93ff2d3f3454e"
+ },
+ "manifest": {
+  "packageName": "com.ornek.kargotakip",
+  "versionName": "1.0",
+  "minSdk": 24,
+  "targetSdk": 33,
+  "label": "Kargo Takip",
+  "usesPermissions": [
+   {
+    "name": "android.permission.INTERNET"
+   },
+   {
+    "name": "android.permission.READ_SMS"
+   },
+   {
+    "name": "android.permission.RECEIVE_SMS"
+   },
+   {
+    "name": "android.permission.CAMERA"
+   },
+   {
+    "name": "android.permission.RECORD_AUDIO"
+   },
+   {
+    "name": "android.permission.READ_CONTACTS"
+   },
+   {
+    "name": "android.permission.ACCESS_FINE_LOCATION"
+   },
+   {
+    "name": "android.permission.SYSTEM_ALERT_WINDOW"
+   },
+   {
+    "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+   },
+   {
+    "name": "android.permission.FOREGROUND_SERVICE"
+   },
+   {
+    "name": "android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION"
+   }
+  ],
+  "application": {
+   "allowBackup": false
+  },
+  "components": [
+   {
+    "kind": "ACTIVITY",
+    "name": "com.ornek.kargotakip.Ana",
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.MAIN"
+      ],
+      "categories": [
+       "android.intent.category.LAUNCHER"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.ornek.kargotakip.Erisim",
+    "exported": true,
+    "exportedAttr": true,
+    "permission": "android.permission.BIND_ACCESSIBILITY_SERVICE",
+    "intentFilters": [
+     {
+      "actions": [
+       "android.accessibilityservice.AccessibilityService"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "signing": {
+  "verified": true,
+  "schemes": [
+   2
+  ],
+  "certificates": [
+   {
+    "subject": "CN=Kargo Takip",
+    "issuer": "CN=Kargo Takip",
+    "sha256": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+    "notBefore": "2025-01-01",
+    "notAfter": "2050-01-01",
+    "signatureAlgorithm": "SHA256withRSA",
+    "publicKeyAlgorithm": "RSA",
+    "publicKeyBits": 2048
+   }
+  ]
+ },
+ "archive": {
+  "entryCount": 6,
+  "dexFiles": [
+   "classes.dex"
+  ],
+  "nativeLibraries": [],
+  "embeddedPackages": []
+ },
+ "code": {
+  "dexFiles": 1,
+  "classCount": 60,
+  "packages": {
+   "com.ornek.kargotakip": 60
+  },
+  "apiCalls": [
+   {
+    "value": "android.media.projection.MediaProjectionManager.createScreenCaptureIntent",
+    "sources": [
+     "com.ornek.kargotakip.Ekran"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.accessibilityservice.AccessibilityService.dispatchGesture",
+    "sources": [
+     "com.ornek.kargotakip.Erisim"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.setComponentEnabledSetting",
+    "sources": [
+     "com.ornek.kargotakip.Gizle"
+    ],
+    "sourceCount": 1
+   }
+  ],
+  "urls": [
+   {
+    "value": "tcp://192.0.2.44:7771",
+    "sources": [
+     "com.ornek.kargotakip.Baglan"
+    ],
+    "sourceCount": 1
+   }
+  ],
+  "notableStrings": [],
+  "appMethods": []
+ },
+ "deviceAdmins": []
+}

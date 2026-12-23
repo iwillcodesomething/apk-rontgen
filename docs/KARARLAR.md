@@ -373,6 +373,14 @@ Karşılaştırma (S25+ / Tab S10+, One UI 7–8, root yok):
   Toplu tarama zaten iki bölmeliydi.
 - Öneri metinlerinde "iş profili / Güvenli Klasör" yerine raporun altındaki koruma seçenekleri önerilir (Ekrem: iş profili verimsiz).
 
+## 2026-12-23 — V22 (2.1.0): ölçüm kümesi ve ayar (V16'nın cihazsız kısmı)
+- Temiz küme için üçüncü taraf APK'lara erişim kapalı (F-Droid, GitHub depoları; bir depoyu oturuma ekleme isteği de
+  reddedildi). Yerine gerçek SDK'larla derlenen 10 meşru örnek uygulama: ebeveyn denetimi ve uygulama deposu tasarımı
+  gereği "riskli" etiketli. Uygulamalar dağıtılmaz; repoda kaynak ve çıkarılmış olgular var.
+- Zararlı küme: kamuya açık raporlardaki davranışlara göre sentetik fikstür üreteci (gerçek örnekten kod veya ikili yok).
+- Karartılmış kaynak kuralı, SMS varsayılan uygulama istisnası, ağırlık ve kalıp değişiklikleri: docs/olcum.md (V22).
+- Asıl doğrulama hâlâ Ekrem'in telefonundaki gerçek uygulamalarla yapılacak (V16'nın cihaz kısmı).
+
 ## Lisans envanteri
 | Bileşen | Sürüm | Lisans | Nerede | Not |
 |---|---|---|---|---|

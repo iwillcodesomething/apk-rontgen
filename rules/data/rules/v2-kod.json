@@ -6,7 +6,7 @@
       "title": "İnternetten indirdiği APK'leri kurdurabilir (mağaza dışı güncelleme)",
       "description": "Uygulama hem başka APK kurma izni istiyor hem de kodunda APK dosyası açtırma/kurdurma adımları var. Bu, mağaza denetiminden geçmeyen \"güncellemelerin\" doğrudan telefona kurulmasını sağlar; sunucudaki dosya ileride zararlı bir sürümle değiştirilirse fark etmeniz zordur.",
       "advice": "Uygulamanın içinden gelen \"güncelleme\" ve \"kur\" isteklerini onaylamayın. Ayarlar > Uygulamalar > Özel erişim > Bilinmeyen uygulamaları yükle bölümünde bu uygulamanın iznini kapalı tutun.",
-      "weight": 35,
+      "weight": 25,
       "evidenceType": "API",
       "category": "INSTALL",
       "condition": {
@@ -133,6 +133,46 @@
         "title": "Can load and run code later",
         "description": "The app can load a code file that is not inside the APK while it is running. The loaded code can't be seen in this report; harmful behavior is often hidden this way.",
         "advice": "This is a blind spot of static analysis. If you don't trust its source, don't install it, or use it in an isolated profile."
+      },
+      "libraryAware": true
+    },
+    {
+      "id": "CODE_CODE_FROM_PASTE",
+      "title": "Kod dosyası paylaşım sitesinden veya doğrudan bir IP adresinden indiriliyor olabilir",
+      "description": "Uygulama, kurulduktan sonra çalıştırılabilir kod (dex/jar/apk) yüklüyor ve kodunda GitHub ham dosya, metin paylaşım sitesi veya doğrudan IP adresi gibi, sahibinin istediği an değiştirebileceği bir indirme adresi var. Mağaza denetiminden geçip zararlı kodu sonradan indiren yükleyiciler bu yolu kullanır.",
+      "advice": "Uygulama bunu neden yaptığını açıkça söylemiyorsa kurmayın; kuruluysa internetini kesin veya kaldırın.",
+      "weight": 15,
+      "evidenceType": "URL",
+      "category": "INSTALL",
+      "condition": {
+        "type": "all_of",
+        "conditions": [
+          {
+            "type": "api_any",
+            "apis": [
+              "dalvik.system.DexClassLoader.<init>",
+              "dalvik.system.InMemoryDexClassLoader.<init>",
+              "dalvik.system.DexFile.loadDex",
+              "dalvik.system.PathClassLoader.<init>"
+            ],
+            "excludeSources": [
+              "com.google.android.gms.",
+              "com.google.firebase.",
+              "androidx.",
+              "kotlin.",
+              "com.google.android.play.core."
+            ]
+          },
+          {
+            "type": "url_match",
+            "regex": "(?i)(raw\\.githubusercontent\\.com|gist\\.githubusercontent\\.com|pastebin\\.com/raw|gitlab\\.com/.+/raw|bitbucket\\.org/.+/raw|^[a-z]+://\\d{1,3}(\\.\\d{1,3}){3}(:\\d+)?/|\\.(dex|jar|apk)([?#]|$))"
+          }
+        ]
+      },
+      "en": {
+        "title": "Code file may be downloaded from a paste site or a bare IP address",
+        "description": "The app loads executable code (dex/jar/apk) after install, and its code contains a download address its owner can change at any time, such as a raw GitHub file, a text-sharing site or a bare IP address. Loaders that pass store review and fetch malicious code later use this route.",
+        "advice": "Don't install it unless the app clearly explains why it does this; if installed, cut its internet or uninstall it."
       },
       "libraryAware": true
     },

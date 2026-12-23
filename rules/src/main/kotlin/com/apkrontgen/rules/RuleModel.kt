@@ -32,6 +32,8 @@ data class Rule(
     val en: RuleText? = null,
     /** V12: true ise bilinen kütüphanelerden (kutuphaneler.json) gelen kanıt bu kuralda sayılmaz. */
     val libraryAware: Boolean = false,
+    /** V22: bu koşul sağlanırsa kural tetiklenmez (ör. varsayılan SMS uygulaması rolüne uygun uygulamada SMS izni). */
+    val unless: Condition? = null,
 ) {
     val localTitle: String get() = if (Tr.isEnglish) en?.title ?: title else title
     val localDescription: String get() = if (Tr.isEnglish) en?.description ?: description else description

@@ -1,0 +1,132 @@
+{
+ "schemaVersion": 3,
+ "source": {
+  "fileName": "com.ornek.duvarkagidi.apk",
+  "sizeBytes": 1000,
+  "sha256": "e912cec6033b123e0e6fd931f4ff19f83f4cfd3940c8d44cef3a7662eb85acdd"
+ },
+ "manifest": {
+  "packageName": "com.ornek.duvarkagidi",
+  "versionName": "1.0",
+  "minSdk": 24,
+  "targetSdk": 33,
+  "label": "HD Duvar Kağıtları",
+  "usesPermissions": [
+   {
+    "name": "android.permission.INTERNET"
+   },
+   {
+    "name": "android.permission.READ_PHONE_STATE"
+   }
+  ],
+  "application": {
+   "allowBackup": false
+  },
+  "components": [
+   {
+    "kind": "ACTIVITY",
+    "name": "com.ornek.duvarkagidi.Ana",
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.MAIN"
+      ],
+      "categories": [
+       "android.intent.category.LAUNCHER"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.ornek.duvarkagidi.Bildirim",
+    "exported": true,
+    "exportedAttr": true,
+    "permission": "android.permission.BIND_NOTIFICATION_LISTENER_SERVICE",
+    "intentFilters": [
+     {
+      "actions": [
+       "android.service.notification.NotificationListenerService"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "signing": {
+  "verified": true,
+  "schemes": [
+   2
+  ],
+  "certificates": [
+   {
+    "subject": "CN=HD Duvar Kağıtları",
+    "issuer": "CN=HD Duvar Kağıtları",
+    "sha256": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+    "notBefore": "2025-01-01",
+    "notAfter": "2050-01-01",
+    "signatureAlgorithm": "SHA256withRSA",
+    "publicKeyAlgorithm": "RSA",
+    "publicKeyBits": 2048
+   }
+  ]
+ },
+ "archive": {
+  "entryCount": 6,
+  "dexFiles": [
+   "classes.dex"
+  ],
+  "nativeLibraries": [],
+  "embeddedPackages": []
+ },
+ "code": {
+  "dexFiles": 1,
+  "classCount": 60,
+  "packages": {
+   "com.ornek.duvarkagidi": 60
+  },
+  "apiCalls": [
+   {
+    "value": "android.telephony.TelephonyManager.getSimOperator",
+    "sources": [
+     "com.ornek.duvarkagidi.Op"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "dalvik.system.DexClassLoader.<init>",
+    "sources": [
+     "com.ornek.duvarkagidi.Yukle"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.WebView.addJavascriptInterface",
+    "sources": [
+     "com.ornek.duvarkagidi.Web"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.WebView.loadUrl",
+    "sources": [
+     "com.ornek.duvarkagidi.Web"
+    ],
+    "sourceCount": 1
+   }
+  ],
+  "urls": [
+   {
+    "value": "https://abone.ornek.invalid/sub?op=",
+    "sources": [
+     "com.ornek.duvarkagidi.Web"
+    ],
+    "sourceCount": 1
+   }
+  ],
+  "notableStrings": [],
+  "appMethods": []
+ },
+ "deviceAdmins": []
+}

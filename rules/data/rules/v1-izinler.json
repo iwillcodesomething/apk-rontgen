@@ -23,6 +23,49 @@
         "title": "Can read or send your SMS messages",
         "description": "It can read incoming SMS messages, including the one-time verification codes your bank sends, and send SMS messages on your behalf (including to premium-rate numbers). This is the permission most often requested by apps that commit bank fraud.",
         "advice": "Don't install it unless it is a messaging app. If you already installed it, deny the request to grant this permission."
+      },
+      "unless": {
+        "type": "component_with_permission",
+        "kinds": [
+          "RECEIVER"
+        ],
+        "permission": "android.permission.BROADCAST_SMS"
+      }
+    },
+    {
+      "id": "PERM_SMS_DEFAULT_APP",
+      "title": "Varsayılan SMS uygulaması olabilir; SMS'lerinizi okuyup gönderebilir",
+      "description": "Uygulama, Android'in varsayılan mesajlaşma uygulaması olarak SMS teslim alabilecek şekilde kurulmuş (SMS_DELIVER alıcısı). Mesajlaşma uygulamaları için normaldir; bu durumda SMS izni zararlı belirtisi sayılmaz. Varsayılan SMS uygulaması yapmadığınız sürece SMS'leri yalnızca izin verirseniz okuyabilir.",
+      "advice": "Bunu mesajlaşma uygulamanız olarak kullanmayacaksanız SMS iznini vermeyin ve varsayılan SMS uygulaması yapmayın.",
+      "weight": 15,
+      "evidenceType": "PERMISSION",
+      "category": "PRIVACY",
+      "condition": {
+        "type": "all_of",
+        "conditions": [
+          {
+            "type": "permission_any",
+            "permissions": [
+              "android.permission.READ_SMS",
+              "android.permission.RECEIVE_SMS",
+              "android.permission.SEND_SMS",
+              "android.permission.RECEIVE_MMS",
+              "android.permission.RECEIVE_WAP_PUSH"
+            ]
+          },
+          {
+            "type": "component_with_permission",
+            "kinds": [
+              "RECEIVER"
+            ],
+            "permission": "android.permission.BROADCAST_SMS"
+          }
+        ]
+      },
+      "en": {
+        "title": "May be a default SMS app; can read and send your SMS messages",
+        "description": "The app is set up to receive SMS as Android's default messaging app (SMS_DELIVER receiver). That's normal for messaging apps, so the SMS permission isn't counted as a sign of malware here. Unless you make it your default SMS app, it can read SMS only if you grant the permission.",
+        "advice": "If you won't use it as your messaging app, don't grant the SMS permission and don't make it your default SMS app."
       }
     },
     {

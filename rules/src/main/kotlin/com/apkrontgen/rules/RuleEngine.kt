@@ -17,19 +17,40 @@ class RuleEngine(
     fun detectTrackers(facts: ApkFacts): List<DetectedTracker> = trackerDetector.detect(facts)
 
 
-    fun evaluate(facts: ApkFacts, trackers: List<DetectedTracker> = detectTrackers(facts)): List<Finding> = rules.mapNotNull { rule ->
-        val evidence = evidenceFor(rule.condition, facts, trackers, if (rule.libraryAware) libraryPrefixes else emptyList()).distinct()
-        if (evidence.isEmpty()) null else Finding(
-            ruleId = rule.id,
-            title = rule.localTitle,
-            description = rule.localDescription,
-            advice = rule.localAdvice,
-            weight = rule.weight,
-            severity = Severity.fromWeight(rule.weight),
-            category = rule.category,
-            evidence = evidence,
-        )
-    }.sortedWith(compareByDescending<Finding> { it.weight }.thenBy { it.ruleId })
+    fun evaluate(facts: ApkFacts, trackers: List<DetectedTracker> = detectTrackers(facts)): List<Finding> {
+        val sdk = hasSdkFootprint(facts, trackers)
+        return rules.mapNotNull { rule ->
+            val libs = if (rule.libraryAware) libraryPrefixes else emptyList()
+            val evidence = evidenceFor(rule.condition, facts, trackers, libs).distinct()
+            if (evidence.isEmpty()) return@mapNotNull null
+            if (rule.unless != null && evidenceFor(rule.unless, facts, trackers, libs).isNotEmpty()) return@mapNotNull null
+            // V22: küçültülmüş (R8) uygulamalarda kütüphane sınıfları da kısa adlar alır; önek listesi onları tanıyamaz.
+            val code = evidence.filter { it.sources != null }
+            val uncertain = rule.libraryAware && sdk && code.isNotEmpty() && code.size == evidence.size &&
+                code.all { e -> e.sources!!.isNotEmpty() && e.sources.all(::isObfuscatedName) }
+            val weight = if (uncertain) (rule.weight + 1) / 2 else rule.weight
+            Finding(
+                ruleId = rule.id,
+                title = rule.localTitle,
+                description = rule.localDescription,
+                advice = rule.localAdvice,
+                weight = weight,
+                severity = Severity.fromWeight(weight),
+                category = rule.category,
+                evidence = if (!uncertain) evidence else evidence.map { e ->
+                    e.copy(detail = listOfNotNull(e.detail, t("karartılmış sınıf; uygulamadaki bir kütüphaneye ait olabilir", "obfuscated class; may belong to a library in the app")).joinToString(" · "))
+                },
+                uncertainOrigin = uncertain,
+            )
+        }.sortedWith(compareByDescending<Finding> { it.weight }.thenBy { it.ruleId })
+    }
+
+    /** Uygulamada bilinen bir kütüphane veya takip bileşeni izi var mı (karartılmış kanıtın kütüphaneden gelme olasılığı). */
+    private fun hasSdkFootprint(f: ApkFacts, trackers: List<DetectedTracker>): Boolean =
+        trackers.isNotEmpty() || f.code?.packages.orEmpty().keys.any { p -> libraryPrefixes.any { lib -> "$p.".startsWith(lib) && !lib.startsWith("kotlin") && !lib.startsWith("androidx.") } }
+
+    /** R8/ProGuard ile kısaltılmış sınıf adı mı (ör. "o51", "a.b.c"): her parça en çok 3 karakter. */
+    fun isObfuscatedName(cls: String): Boolean = cls.split('.', '$').all { it.length in 1..3 }
 
     /** Kaynak sınıf bilinen bir kütüphaneye (veya [extra] öneklerine) mi ait. */
     private fun isLib(src: String, libs: List<String>, extra: List<String> = emptyList()) =
@@ -100,7 +121,7 @@ class RuleEngine(
             val src = call.sources.filter { s -> !isLib(s, libs, c.excludeSources) }
             // Kaynakların hepsi dışlanan kütüphanelerdense say(ma); kaynak listesi kesilmişse (5'ten fazla) temkinli davran.
             if (src.isEmpty() && call.sourceCount <= call.sources.size) null
-            else Evidence(EvidenceType.API, call.value, t("çağıran: ", "called by: ") + src.ifEmpty { call.sources }.joinToString())
+            else src.ifEmpty { call.sources }.let { s -> Evidence(EvidenceType.API, call.value, t("çağıran: ", "called by: ") + s.joinToString(), sources = if (call.sourceCount <= call.sources.size) s else null) }
         }
 
         is Condition.StringAny -> {
@@ -110,7 +131,7 @@ class RuleEngine(
                 .mapNotNull { ref ->
                     val src = ref.sources.filter { s -> !isLib(s, libs) }
                     if (src.isEmpty() && ref.sources.isNotEmpty() && ref.sourceCount <= ref.sources.size) null
-                    else Evidence(EvidenceType.STRING, ref.value, t("kullanan: ", "used by: ") + src.ifEmpty { ref.sources }.joinToString())
+                    else src.ifEmpty { ref.sources }.let { s -> Evidence(EvidenceType.STRING, ref.value, t("kullanan: ", "used by: ") + s.joinToString(), sources = s.takeIf { ref.sourceCount <= ref.sources.size }) }
                 }
                 // V15: en az minCount farklı değer gerekir (ör. 3 farklı banka uygulaması adı).
                 .let { ev -> if (ev.map { it.value }.distinct().size >= c.minCount) ev else emptyList() }
@@ -144,7 +165,7 @@ class RuleEngine(
                     if (src.isEmpty() && ref.sources.isNotEmpty() && ref.sourceCount <= ref.sources.size) null else ref.copy(sources = src.ifEmpty { ref.sources })
                 }
                 .take(c.max)
-                .map { Evidence(EvidenceType.URL, it.value, t("geçtiği yer: ", "found in: ") + it.sources.joinToString()) }
+                .map { Evidence(EvidenceType.URL, it.value, t("geçtiği yer: ", "found in: ") + it.sources.joinToString(), sources = it.sources.takeIf { s -> it.sourceCount <= s.size && s.none { x -> '/' in x || x.endsWith(".arsc") } }) }
         }
 
         is Condition.DomainList -> {
