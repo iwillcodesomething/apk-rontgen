@@ -140,4 +140,9 @@ dependencies {
     implementation(libs.compose.material.icons)
     debugImplementation(libs.compose.ui.tooling)
     testImplementation(libs.junit)
+    testImplementation(libs.kotlin.test)
+}
+
+tasks.withType<Test>().configureEach {
+    systemProperty("fixtures.dir", rootProject.file("fixtures").absolutePath)
 }
