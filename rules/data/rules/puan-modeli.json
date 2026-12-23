@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "modelVersion": "2.3",
+  "modelVersion": "2.4",
   "saturationK": 55,
   "decay": 0.5,
   "informationalCap": 10,
@@ -415,6 +415,39 @@
       ],
       "points": 20,
       "minScore": 70
+    },
+    {
+      "id": "PAT_AD_FRAUD",
+      "title": "Reklam dolandırıcılığı kalıbı",
+      "description": "Kendi kendine dokunma üretebiliyor, reklam veya web sayfası gösteriyor ve simgesini gizleyebiliyor ya da başka uygulamaların üstünde pencere açabiliyor. Arka planda görünmez reklamlara tıklayıp pilinizi ve verinizi tüketen zararlıların yapısı. Reklam kütüphanesinin kendi kodundan gelen işaretler bu kalıba sayılmaz.",
+      "titleEn": "Ad fraud pattern",
+      "descriptionEn": "It can generate touches by itself, shows ads or web pages, and can hide its icon or open windows over other apps. The structure of malware that taps invisible ads in the background and drains your battery and data. Signs that come from the ad library's own code don't count toward this pattern.",
+      "groups": [
+        {
+          "anyOf": [
+            "CODE_TOUCH_INJECTION"
+          ],
+          "min": 1,
+          "certainOnly": true
+        },
+        {
+          "anyOf": [
+            "TRK_ADS",
+            "WEB_JS_BRIDGE"
+          ],
+          "min": 1
+        },
+        {
+          "anyOf": [
+            "CODE_HIDE_ICON",
+            "PERM_OVERLAY"
+          ],
+          "min": 1,
+          "certainOnly": true
+        }
+      ],
+      "points": 15,
+      "minScore": 55
     }
   ]
 }

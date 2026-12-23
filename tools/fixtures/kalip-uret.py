@@ -91,6 +91,13 @@ samples = {
   "arama-korsani": facts("com.ornek.krediteklif", "Kredi Teklifi", ["CALL_PHONE", "READ_CALL_LOG", "SYSTEM_ALERT_WINDOW", "READ_PHONE_STATE"],
       comps=[("SERVICE", "Arama", "android.permission.BIND_INCALL_SERVICE", "android.telecom.InCallService"), ACC],
       apis=[HIDE, ("android.telecom.TelecomManager.placeCall", "Arama")]),
+  # V27 — Reklam dolandırıcılığı (HiddenAds / tıklama dolandırıcılığı): simgesini gizler, görünmez web görünümünde
+  # reklam açar ve sahte dokunmayla kendi kendine tıklar.
+  "reklam-tiklayici": facts("com.ornek.duvarkagidi4k", "4K Duvar Kağıtları", ["RECEIVE_BOOT_COMPLETED", "FOREGROUND_SERVICE", "WAKE_LOCK"],
+      apis=[HIDE, ("android.view.MotionEvent.obtain", "Tikla"), ("android.webkit.WebView.dispatchTouchEvent", "Tikla"),
+            ("android.webkit.WebView.loadUrl", "Tikla"), ("android.webkit.WebView.addJavascriptInterface", "Tikla")],
+      urls=[("https://reklam.ornek.invalid/gorev", "Tikla")],
+      packages={"com.ornek.duvarkagidi4k": 40, "com.google.android.gms.ads": 20}),
 }
 os.makedirs(OUT, exist_ok=True)
 for name, f in samples.items():

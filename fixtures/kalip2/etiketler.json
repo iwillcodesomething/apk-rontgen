@@ -1,13 +1,14 @@
 {
- "sahte-guncelleme": "MALICIOUS",
- "sms-solucani": "MALICIOUS",
  "abonelik-joker": "MALICIOUS",
- "kilitleyici": "MALICIOUS",
- "uzaktan-kontrol": "MALICIOUS",
- "kurtarma-ifadesi-hirsizi": "MALICIOUS",
- "takip-yazilimi": "MALICIOUS",
- "nfc-aktarma": "MALICIOUS",
  "arama-korsani": "MALICIOUS",
  "gizli-yukleyici": "MALICIOUS",
- "pano-korsani": "MALICIOUS"
+ "kilitleyici": "MALICIOUS",
+ "kurtarma-ifadesi-hirsizi": "MALICIOUS",
+ "nfc-aktarma": "MALICIOUS",
+ "pano-korsani": "MALICIOUS",
+ "reklam-tiklayici": "MALICIOUS",
+ "sahte-guncelleme": "MALICIOUS",
+ "sms-solucani": "MALICIOUS",
+ "takip-yazilimi": "MALICIOUS",
+ "uzaktan-kontrol": "MALICIOUS"
 }

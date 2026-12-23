@@ -1,6 +1,7 @@
 {
  "arama-uygulamasi": "CLEAN",
  "banka": "CLEAN",
+ "e-okuyucu": "CLEAN",
  "ebeveyn-denetimi": "RISKY",
  "kimlik-okuyucu": "CLEAN",
  "kripto-cuzdan": "CLEAN",

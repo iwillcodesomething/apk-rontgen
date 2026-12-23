@@ -47,7 +47,8 @@ data class ScoreModelFile(
         val points: Double,
         val minScore: Int,
     ) {
-        @Serializable data class Group(val anyOf: List<String>, val min: Int = 1)
+        /** [certainOnly]: yalnızca kaynağı belirsiz olmayan (kütüphaneye ait olabileceği düşünülmeyen) bulgular sayılır. */
+        @Serializable data class Group(val anyOf: List<String>, val min: Int = 1, val certainOnly: Boolean = false)
         val localTitle: String get() = if (com.apkrontgen.core.i18n.Tr.isEnglish) titleEn ?: title else title
         val localDescription: String get() = if (com.apkrontgen.core.i18n.Tr.isEnglish) descriptionEn ?: description else description
     }
@@ -128,6 +129,7 @@ class ScoreModel(private val m: ScoreModelFile) {
             total += catSum
         }
         val ids = findings.map { it.ruleId }.toSet()
+        val certainIds = findings.filterNot { it.uncertainOrigin }.map { it.ruleId }.toSet()
         val combos = m.combos.mapNotNull { c ->
             if (!ids.containsAll(c.requires)) return@mapNotNull null
             val extra = c.anyOf.filter { it in ids }
@@ -136,7 +138,7 @@ class ScoreModel(private val m: ScoreModelFile) {
         }
         total += combos.sumOf { it.points }
         val patterns = m.patterns.mapNotNull { p ->
-            val hits = p.groups.map { g -> g.anyOf.filter { it in ids } }
+            val hits = p.groups.map { g -> g.anyOf.filter { if (g.certainOnly) it in certainIds else it in ids } }
             if (p.groups.zip(hits).any { (g, h) -> h.size < g.min }) null
             else PatternHit(p.id, p.localTitle, p.localDescription, p.points, hits.flatten().distinct(), hits)
         }
