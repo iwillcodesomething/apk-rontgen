@@ -434,6 +434,9 @@ Karşılaştırma (S25+ / Tab S10+, One UI 7–8, root yok):
     aynı milisaniyedeki ikinci tarama ilkinin üzerine yazıyordu.
   - Kural paketi içe aktarma kararı → `RulePack.acceptImport` (boyut, imza, geri alma koruması).
   - Sınırlı dosya kopyalama → `core/io/BoundedCopy` (sonsuz akışta durma).
+- Maven Central hem bu ortamda hem GitHub Actions'ta zaman zaman 429 döndürüyor (V26'nın ilk CI'ı bu yüzden kırmızı).
+  Depolara Maven Central'ın Google aynası (maven-central.storage-download.googleapis.com) eklendi; Maven Central yedek
+  olarak kalıyor. Aynı paketler, aynı sürümler; Gradle'ın sağlama denetimi değişmedi.
 - Yeni testler: İngilizce rapor kapsamı (her fikstürde kural, kalıp ve birleşim metinleri İngilizce), temiz kopyanın
   hata yolları (manifest yok, ZIP değil, bozuk manifest; yarım dosya kalmaz), iki dilde uyarılar.
 
