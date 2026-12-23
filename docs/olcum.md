@@ -40,6 +40,71 @@ sınıfları, adresler ve imza raporla aynı). Model 1.1 bu olgulardan aynı pua
 
 Temiz kümede yüksek+ oranı model 1.1 ile %37,5 (8'de 3), model 2.0 ile %0.
 
+## V22 (2.1.0): meşru SDK kümesi ve yeni zararlı davranış fikstürleri
+Bu ortamdan F-Droid ve üçüncü taraf GitHub depolarına erişim kapalı. Bu yüzden temiz küme, **gerçek ve yaygın SDK'larla**
+(Firebase, Play Services, AdMob, AppsFlyer, Facebook, OkHttp, CameraX, WorkManager, RootBeer, Play Integrity…) R8 ile
+küçültülerek derlenen 10 meşru örnek uygulamayla genişletildi (`olcum-uygulamalari/`, fikstürler `fixtures/olcum-sdk/`).
+Zararlı küme, kamuya açık analiz raporlarındaki davranışlara göre 7 yeni sentetik fikstürle genişletildi
+(`tools/fixtures/kalip-uret.py` → `fixtures/kalip2/`; ikili dosya yok).
+
+**Bulunan asıl sorun:** R8 küçültmesi kütüphane sınıflarını da kısa adlara çevirir (ör. AdMob'un DexClassLoader çağrısı
+`o51` sınıfında). Kütüphane önek listesi bunları tanıyamıyordu; meşru uygulamalarda "sonradan kod yükleme" ve
+"simge gizleme" bu yüzden çıkıyordu. Çözüm: kanıtın tamamı karartılmış sınıflardaysa ve uygulamada bilinen bir
+kütüphane izi varsa bulgu "kaynağı belirsiz" sayılır, ağırlığı yarıya iner ve kanıtta bu yazılır. Kalıplar yine dikkate alır.
+
+**Değişiklikler (model 2.2, kurallar 0.9.0):**
+- Erişilebilirlik 40 → 24 (tek başına "Orta"; bankacılık/casus kalıpları ayrıca yakalar). Şifre kasası 60 → 46.
+- Uzaktan kurdurma 35 → 25 (tek başına uygulama deposu "Yüksek"in altına inmez ama kalıpsız "Çok yüksek" olmaz).
+- Varsayılan SMS uygulaması olabilen (SMS_DELIVER alıcısı) uygulamada SMS izni gizlilik notu. SMS uygulaması 62 → 37.
+- Casus kalıbı: en az 3 gözetim yetkisi + kişisel veri + açılışta başlama/gizlenme.
+- Yükleyici kalıbı: erişilebilirlik ve simge gizleme de "gizli kurulum" işareti sayılır (sahte güncelleme).
+- Yeni kural ve kalıp: sonradan kod indiren yükleyici (kod + GitHub ham dosya/paylaşım sitesi/IP). Gizli yükleyici 40 → 65.
+
+Önce/sonra (temiz küme yüksek+ oranı): model 2.1 ile %6,3 (16'da 1: şifre kasası; SMS uygulaması da 62 ile sınırdaydı) → model 2.2 ile %0.
+Zararlı kümede orta altı oranı: %0 (13 örnek; en düşük gizli yükleyici 65 Yüksek).
+
+### Ölçüm (V22) (2.2, kurallar 0.9.0)
+
+| Örnek | Kaynak | Beklenen | Puan | Seviye | En çok katkı |
+|---|---|---|---|---|---|
+| sifre-yoneticisi | fikstür | CLEAN | 46 | MEDIUM | COMP_ACCESSIBILITY (24), PERM_OVERLAY (10) |
+| amazon-shopping-32.21 | fikstür | CLEAN | 42 | MEDIUM | CODE_DYNAMIC_LOADING (20), PERM_CONTACTS (10) |
+| apk-rontgen-0.6.0-github | fikstür | CLEAN | 40 | MEDIUM | PERM_INSTALL_PACKAGES (18), PERM_DELETE_PACKAGES (8), PERM_QUERY_ALL_PACKAGES (2) |
+| apk-rontgen-0.9.0-github | fikstür | CLEAN | 40 | MEDIUM | PERM_INSTALL_PACKAGES (18), PERM_DELETE_PACKAGES (8), PERM_QUERY_ALL_PACKAGES (2) |
+| sms-uygulamasi | fikstür | CLEAN | 37 | MEDIUM | CODE_SMS_SEND (15), PERM_CONTACTS (10) |
+| vpn | fikstür | CLEAN | 36 | MEDIUM | COMP_VPN (20), BLIND_OBFUSCATION (3), PERM_BOOT (2) |
+| reklamli-oyun | fikstür | CLEAN | 19 | LOW | CODE_DYNAMIC_LOADING (10), WEB_JS_BRIDGE (9), PERM_AD_ID (1) |
+| 1000kitap-2.47.3 | fikstür | CLEAN | 17 | LOW | PERM_MICROPHONE (10) |
+| 112-acil-1.2.0 | fikstür | CLEAN | 17 | LOW | PERM_CONTACTS (10) |
+| banka | fikstür | CLEAN | 17 | LOW | CODE_EXEC (10) |
+| mesajlasma | fikstür | CLEAN | 17 | LOW | PERM_CONTACTS (10) |
+| navigasyon | fikstür | CLEAN | 17 | LOW | PERM_BACKGROUND_LOCATION (10) |
+| saglik | fikstür | CLEAN | 17 | LOW | PERM_LOCATION (10) |
+| apk-rontgen-0.6.0-play | fikstür | CLEAN | 17 | LOW | PERM_DELETE_PACKAGES (8), PERM_QUERY_ALL_PACKAGES (2) |
+| apk-rontgen-0.9.0-play | fikstür | CLEAN | 17 | LOW | PERM_DELETE_PACKAGES (8), PERM_QUERY_ALL_PACKAGES (2) |
+| temiz | fikstür | CLEAN | 0 | LOW |  |
+| riskli | fikstür | RISKY | 90 | VERY_HIGH | CODE_REMOTE_INSTALL (25), MAN_DEBUGGABLE (25), SIG_DEBUG_CERT (13) |
+| ebeveyn-denetimi | fikstür | RISKY | 80 | VERY_HIGH | COMP_DEVICE_ADMIN (35), CODE_DEVICE_LOCK_WIPE (13), PERM_BACKGROUND_LOCATION (10) |
+| uygulama-magazasi | fikstür | RISKY | 55 | HIGH | CODE_REMOTE_INSTALL (25), PERM_INSTALL_PACKAGES (9), PERM_DELETE_PACKAGES (8) |
+| tehlikeli | fikstür | MALICIOUS | 97 | VERY_HIGH | COMP_DEVICE_ADMIN (35), PERM_SMS (35), CODE_DYNAMIC_LOADING (20) |
+| dropper | fikstür | MALICIOUS | 92 | VERY_HIGH | CODE_REMOTE_INSTALL (25), CODE_DYNAMIC_LOADING (20), NET_HTTP_URLS (10) |
+| sms-solucani | fikstür | MALICIOUS | 90 | VERY_HIGH | PERM_SMS (35), COMP_ACCESSIBILITY (24), COMP_NOTIFICATION_LISTENER (15) |
+| takip-yazilimi | fikstür | MALICIOUS | 90 | VERY_HIGH | PERM_SMS (35), COMP_ACCESSIBILITY (24), COMP_NOTIFICATION_LISTENER (15) |
+| uzaktan-kontrol | fikstür | MALICIOUS | 89 | VERY_HIGH | PERM_SMS (35), COMP_ACCESSIBILITY (24), PERM_CONTACTS (10) |
+| banka-truva | fikstür | MALICIOUS | 86 | VERY_HIGH | PERM_SMS (35), COMP_ACCESSIBILITY (24), CODE_BANK_TARGETS (13) |
+| sahte-guncelleme | fikstür | MALICIOUS | 84 | VERY_HIGH | CODE_REMOTE_INSTALL (25), COMP_ACCESSIBILITY (24), BLIND_EMBEDDED (12) |
+| yonetici-fidye | fikstür | MALICIOUS | 80 | VERY_HIGH | COMP_DEVICE_ADMIN (35), CODE_DEVICE_LOCK_WIPE (13), PERM_OVERLAY (10) |
+| kilitleyici | fikstür | MALICIOUS | 80 | VERY_HIGH | COMP_DEVICE_ADMIN (35), CODE_DEVICE_LOCK_WIPE (13), PERM_OVERLAY (10) |
+| abonelik | fikstür | MALICIOUS | 77 | VERY_HIGH | PERM_SMS (35), COMP_NOTIFICATION_LISTENER (15), WEB_JS_BRIDGE (10) |
+| abonelik-joker | fikstür | MALICIOUS | 77 | VERY_HIGH | COMP_NOTIFICATION_LISTENER (30), CODE_DYNAMIC_LOADING (20), WEB_JS_BRIDGE (10) |
+| casus | fikstür | MALICIOUS | 76 | VERY_HIGH | PERM_SMS (35), PERM_CALL_LOG (13), PERM_BACKGROUND_LOCATION (10) |
+| gizli-yukleyici | fikstür | MALICIOUS | 65 | HIGH | CODE_DYNAMIC_LOADING (20), CODE_CODE_FROM_PASTE (15), CODE_UPDATE_SOURCE (8) |
+
+- Temiz küme: 16 örnek, yüksek/çok yüksek oranı **%0.0** (hedef < %5)
+- Zararlı küme: 13 örnek, orta altı oranı **%0.0** (hedef < %10)
+- Temiz kümede en çok puan getiren kurallar: PERM_CONTACTS (40), PERM_INSTALL_PACKAGES (36), PERM_DELETE_PACKAGES (32), CODE_DYNAMIC_LOADING (30), COMP_ACCESSIBILITY (24), COMP_VPN (20), CODE_SMS_SEND (15), PERM_LOCATION (10), CODE_EXEC (10), PERM_MICROPHONE (10)
+
+
 ## Mevcut model (2.1, kurallar 0.8.0)
 
 | Örnek | Kaynak | Beklenen | Puan | Seviye | En çok katkı |

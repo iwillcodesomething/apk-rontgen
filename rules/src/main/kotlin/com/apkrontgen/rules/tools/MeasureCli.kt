@@ -46,12 +46,12 @@ fun main(args: Array<String>) {
             f.name.endsWith(".facts.json") -> {
                 val name = f.name.removeSuffix(".facts.json")
                 val report = ReportBuilder.build(FactsJson.decode(f.readText()), rs)
-                samples += Measurement.Sample(name, labelMap[name] ?: Measurement.Expected.UNKNOWN, report.findings.map { it.ruleId }.toSet(), "fikstür")
+                samples += Measurement.Sample(name, labelMap[name] ?: Measurement.Expected.UNKNOWN, report.findings.map { it.ruleId }.toSet(), "fikstür", report.findings.filter { it.uncertainOrigin }.map { it.ruleId }.toSet())
             }
             f.name.endsWith(".jsonl") -> f.readLines().filter { it.isNotBlank() }.forEach { line ->
                 val r = RuleJson.json.decodeFromString(Measurement.DeviceRecord.serializer(), line)
                 val name = r.summary.label ?: r.summary.packageName
-                samples += Measurement.Sample(name, labelMap[r.summary.packageName] ?: Measurement.expectedOf(r), r.summary.findings.keys, "cihaz")
+                samples += Measurement.Sample(name, labelMap[r.summary.packageName] ?: Measurement.expectedOf(r), r.summary.findings.keys, "cihaz", r.summary.uncertain.toSet())
             }
         }
     }

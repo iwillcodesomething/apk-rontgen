@@ -1,0 +1,12 @@
+{
+ "mesajlasma": "CLEAN",
+ "navigasyon": "CLEAN",
+ "banka": "CLEAN",
+ "sifre-yoneticisi": "CLEAN",
+ "ebeveyn-denetimi": "RISKY",
+ "reklamli-oyun": "CLEAN",
+ "uygulama-magazasi": "RISKY",
+ "vpn": "CLEAN",
+ "saglik": "CLEAN",
+ "sms-uygulamasi": "CLEAN"
+}

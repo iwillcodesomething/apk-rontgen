@@ -27,6 +27,8 @@ data class Evidence(
     val type: EvidenceType,
     val value: String,
     val detail: String? = null,
+    /** V22: kanıtın geçtiği sınıflar (kod kanıtlarında). Kaynağı karartılmış mı diye bakmak için. */
+    val sources: List<String>? = null,
 )
 
 @Serializable
@@ -41,4 +43,7 @@ data class Finding(
     val evidence: List<Evidence>,
     /** V12: zararlı yazılım belirtisi değil, gizlilik notu (puana en fazla küçük bir pay katar). */
     val informational: Boolean = false,
+    /** V22: kanıtın tamamı karartılmış (adı kısaltılmış) sınıflardan ve uygulamada bilinen kütüphaneler var:
+     *  bulgu bir reklam/analiz kütüphanesine ait olabilir; ağırlığı yarıya indirilir. Kalıplar yine dikkate alır. */
+    val uncertainOrigin: Boolean = false,
 )

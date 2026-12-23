@@ -1,0 +1,3168 @@
+{
+ "schemaVersion": 3,
+ "source": {
+  "fileName": "mesajlasma.apk",
+  "sizeBytes": 1550571,
+  "sha256": "79d3fe70622a64b3fafb9e79f9b0355e615a82d7b7f6a59706d62fc483a7f97f"
+ },
+ "manifest": {
+  "packageName": "org.ornek.mesaj",
+  "versionCode": 1,
+  "versionName": "1.0",
+  "minSdk": 26,
+  "targetSdk": 36,
+  "label": "Örnek Mesajlaşma",
+  "usesPermissions": [
+   {
+    "name": "android.permission.INTERNET"
+   },
+   {
+    "name": "android.permission.CAMERA"
+   },
+   {
+    "name": "android.permission.RECORD_AUDIO"
+   },
+   {
+    "name": "android.permission.READ_CONTACTS"
+   },
+   {
+    "name": "android.permission.POST_NOTIFICATIONS"
+   },
+   {
+    "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+   },
+   {
+    "name": "android.permission.FOREGROUND_SERVICE"
+   },
+   {
+    "name": "android.permission.FOREGROUND_SERVICE_DATA_SYNC"
+   },
+   {
+    "name": "android.permission.VIBRATE"
+   },
+   {
+    "name": "android.permission.READ_MEDIA_IMAGES"
+   },
+   {
+    "name": "android.permission.ACCESS_FINE_LOCATION"
+   },
+   {
+    "name": "android.permission.ACCESS_NETWORK_STATE"
+   },
+   {
+    "name": "android.permission.WAKE_LOCK"
+   },
+   {
+    "name": "com.google.android.c2dm.permission.RECEIVE"
+   },
+   {
+    "name": "org.ornek.mesaj.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+   }
+  ],
+  "declaredPermissions": [
+   {
+    "name": "org.ornek.mesaj.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+    "protectionLevel": 2
+   }
+  ],
+  "application": {
+   "allowBackup": false
+  },
+  "components": [
+   {
+    "kind": "ACTIVITY",
+    "name": "ornek.Ana",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.MAIN"
+      ],
+      "categories": [
+       "android.intent.category.LAUNCHER"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "SERVICE",
+    "name": "ornek.Push",
+    "exportedAttr": false,
+    "exported": false,
+    "intentFilters": [
+     {
+      "actions": [
+       "com.google.firebase.MESSAGING_EVENT"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "ornek.Acilis",
+    "exportedAttr": false,
+    "exported": false,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.BOOT_COMPLETED"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.google.firebase.iid.FirebaseInstanceIdReceiver",
+    "exportedAttr": true,
+    "exported": true,
+    "permission": "com.google.android.c2dm.permission.SEND",
+    "intentFilters": [
+     {
+      "actions": [
+       "com.google.android.c2dm.intent.RECEIVE"
+      ]
+     }
+    ],
+    "metaData": {
+     "com.google.android.gms.cloudmessaging.FINISHED_AFTER_HANDLED": "true"
+    }
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.google.firebase.messaging.FirebaseMessagingService",
+    "exportedAttr": false,
+    "exported": false,
+    "intentFilters": [
+     {
+      "actions": [
+       "com.google.firebase.MESSAGING_EVENT"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.google.firebase.components.ComponentDiscoveryService",
+    "exportedAttr": false,
+    "exported": false,
+    "metaData": {
+     "com.google.firebase.components:com.google.firebase.messaging.FirebaseMessagingKtxRegistrar": "com.google.firebase.components.ComponentRegistrar",
+     "com.google.firebase.components:com.google.firebase.messaging.FirebaseMessagingRegistrar": "com.google.firebase.components.ComponentRegistrar",
+     "com.google.firebase.components:com.google.firebase.installations.FirebaseInstallationsKtxRegistrar": "com.google.firebase.components.ComponentRegistrar",
+     "com.google.firebase.components:com.google.firebase.installations.FirebaseInstallationsRegistrar": "com.google.firebase.components.ComponentRegistrar",
+     "com.google.firebase.components:com.google.firebase.ktx.FirebaseCommonLegacyRegistrar": "com.google.firebase.components.ComponentRegistrar",
+     "com.google.firebase.components:com.google.firebase.FirebaseCommonKtxRegistrar": "com.google.firebase.components.ComponentRegistrar",
+     "com.google.firebase.components:com.google.firebase.datatransport.TransportRegistrar": "com.google.firebase.components.ComponentRegistrar"
+    }
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.google.android.gms.common.api.GoogleApiActivity",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "PROVIDER",
+    "name": "com.google.firebase.provider.FirebaseInitProvider",
+    "exportedAttr": false,
+    "exported": false,
+    "authorities": "org.ornek.mesaj.firebaseinitprovider"
+   },
+   {
+    "kind": "SERVICE",
+    "name": "androidx.camera.core.impl.MetadataHolderService",
+    "exportedAttr": false,
+    "exported": false,
+    "enabled": false,
+    "metaData": {
+     "androidx.camera.core.impl.MetadataHolderService.DEFAULT_CONFIG_PROVIDER": "androidx.camera.camera2.Camera2Config$DefaultProvider"
+    }
+   },
+   {
+    "kind": "PROVIDER",
+    "name": "androidx.startup.InitializationProvider",
+    "exportedAttr": false,
+    "exported": false,
+    "authorities": "org.ornek.mesaj.androidx-startup",
+    "metaData": {
+     "androidx.work.WorkManagerInitializer": "androidx.startup",
+     "androidx.emoji2.text.EmojiCompatInitializer": "androidx.startup",
+     "androidx.lifecycle.ProcessLifecycleInitializer": "androidx.startup",
+     "androidx.profileinstaller.ProfileInstallerInitializer": "androidx.startup"
+    }
+   },
+   {
+    "kind": "SERVICE",
+    "name": "androidx.work.impl.background.systemalarm.SystemAlarmService",
+    "exportedAttr": false,
+    "exported": false,
+    "enabled": false
+   },
+   {
+    "kind": "SERVICE",
+    "name": "androidx.work.impl.background.systemjob.SystemJobService",
+    "exportedAttr": true,
+    "exported": true,
+    "permission": "android.permission.BIND_JOB_SERVICE",
+    "enabled": true
+   },
+   {
+    "kind": "SERVICE",
+    "name": "androidx.work.impl.foreground.SystemForegroundService",
+    "exportedAttr": false,
+    "exported": false,
+    "enabled": true
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "androidx.work.impl.utils.ForceStopRunnable$BroadcastReceiver",
+    "exportedAttr": false,
+    "exported": false,
+    "enabled": true
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy",
+    "exportedAttr": false,
+    "exported": false,
+    "enabled": false,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.ACTION_POWER_CONNECTED",
+       "android.intent.action.ACTION_POWER_DISCONNECTED"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy",
+    "exportedAttr": false,
+    "exported": false,
+    "enabled": false,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.BATTERY_OKAY",
+       "android.intent.action.BATTERY_LOW"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy",
+    "exportedAttr": false,
+    "exported": false,
+    "enabled": false,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.DEVICE_STORAGE_LOW",
+       "android.intent.action.DEVICE_STORAGE_OK"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy",
+    "exportedAttr": false,
+    "exported": false,
+    "enabled": false,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.net.conn.CONNECTIVITY_CHANGE"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "androidx.work.impl.background.systemalarm.RescheduleReceiver",
+    "exportedAttr": false,
+    "exported": false,
+    "enabled": false,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.BOOT_COMPLETED",
+       "android.intent.action.TIME_SET",
+       "android.intent.action.TIMEZONE_CHANGED"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver",
+    "exportedAttr": false,
+    "exported": false,
+    "enabled": false,
+    "intentFilters": [
+     {
+      "actions": [
+       "androidx.work.impl.background.systemalarm.UpdateProxies"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "androidx.work.impl.diagnostics.DiagnosticsReceiver",
+    "exportedAttr": true,
+    "exported": true,
+    "permission": "android.permission.DUMP",
+    "enabled": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "androidx.work.diagnostics.REQUEST_DIAGNOSTICS"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "SERVICE",
+    "name": "androidx.room.MultiInstanceInvalidationService",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "androidx.profileinstaller.ProfileInstallReceiver",
+    "exportedAttr": true,
+    "exported": true,
+    "permission": "android.permission.DUMP",
+    "enabled": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "androidx.profileinstaller.action.INSTALL_PROFILE"
+      ]
+     },
+     {
+      "actions": [
+       "androidx.profileinstaller.action.SKIP_FILE"
+      ]
+     },
+     {
+      "actions": [
+       "androidx.profileinstaller.action.SAVE_PROFILE"
+      ]
+     },
+     {
+      "actions": [
+       "androidx.profileinstaller.action.BENCHMARK_OPERATION"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.google.android.datatransport.runtime.backends.TransportBackendDiscovery",
+    "exportedAttr": false,
+    "exported": false,
+    "metaData": {
+     "backend:com.google.android.datatransport.cct.CctBackendFactory": "cct"
+    }
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService",
+    "exportedAttr": false,
+    "exported": false,
+    "permission": "android.permission.BIND_JOB_SERVICE"
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver",
+    "exportedAttr": false,
+    "exported": false
+   }
+  ]
+ },
+ "signing": {
+  "verified": true,
+  "schemes": [
+   2
+  ],
+  "certificates": [
+   {
+    "subject": "CN=Olcum",
+    "issuer": "CN=Olcum",
+    "sha256": "4adc18e3f670da9d33b291d9d9d5e7869843447de347d55fdaaa4158ea64bb1f",
+    "notBefore": "2026-12-22",
+    "notAfter": "2036-12-19",
+    "signatureAlgorithm": "SHA384withRSA",
+    "publicKeyAlgorithm": "RSA",
+    "publicKeyBits": 3072
+   }
+  ]
+ },
+ "archive": {
+  "entryCount": 508,
+  "dexFiles": [
+   "classes.dex"
+  ],
+  "nativeLibraries": [
+   "lib/arm64-v8a/libimage_processing_util_jni.so",
+   "lib/arm64-v8a/libsurface_util_jni.so",
+   "lib/armeabi-v7a/libimage_processing_util_jni.so",
+   "lib/armeabi-v7a/libsurface_util_jni.so",
+   "lib/x86/libimage_processing_util_jni.so",
+   "lib/x86/libsurface_util_jni.so",
+   "lib/x86_64/libimage_processing_util_jni.so",
+   "lib/x86_64/libsurface_util_jni.so"
+  ]
+ },
+ "code": {
+  "dexFiles": 1,
+  "classCount": 1657,
+  "packages": {
+   "": 1481,
+   "android.app": 3,
+   "android.support.v4.app": 1,
+   "android.support.v4.graphics.drawable": 1,
+   "androidx.activity": 5,
+   "androidx.activity.result": 1,
+   "androidx.annotation": 1,
+   "androidx.appcompat.app": 1,
+   "androidx.appcompat.view.menu": 3,
+   "androidx.appcompat.widget": 14,
+   "androidx.camera.camera2": 1,
+   "androidx.camera.camera2.internal.compat.quirk": 47,
+   "androidx.camera.core.impl": 1,
+   "androidx.camera.core.impl.utils": 1,
+   "androidx.camera.core.internal.compat.quirk": 6,
+   "androidx.camera.lifecycle": 2,
+   "androidx.core.app": 3,
+   "androidx.core.graphics.drawable": 2,
+   "androidx.core.widget": 1,
+   "androidx.emoji2.text": 2,
+   "androidx.fragment.app": 2,
+   "androidx.lifecycle": 12,
+   "androidx.profileinstaller": 2,
+   "androidx.room": 1,
+   "androidx.savedstate": 1,
+   "androidx.startup": 1,
+   "androidx.versionedparcelable": 2,
+   "androidx.work": 4,
+   "androidx.work.impl": 2,
+   "androidx.work.impl.background.systemalarm": 7,
+   "androidx.work.impl.background.systemjob": 1,
+   "androidx.work.impl.diagnostics": 1,
+   "androidx.work.impl.foreground": 1,
+   "androidx.work.impl.utils": 1,
+   "androidx.work.impl.workers": 1,
+   "com.google.android.datatransport.cct": 1,
+   "com.google.android.datatransport.runtime.backends": 1,
+   "com.google.android.datatransport.runtime.scheduling.jobscheduling": 2,
+   "com.google.android.gms.common": 3,
+   "com.google.android.gms.common.annotation": 1,
+   "com.google.android.gms.common.api": 3,
+   "com.google.android.gms.common.api.internal": 1,
+   "com.google.android.gms.common.internal": 2,
+   "com.google.android.gms.common.util": 1,
+   "com.google.android.gms.dynamite": 1,
+   "com.google.firebase": 2,
+   "com.google.firebase.components": 2,
+   "com.google.firebase.concurrent": 1,
+   "com.google.firebase.datatransport": 1,
+   "com.google.firebase.iid": 1,
+   "com.google.firebase.installations": 2,
+   "com.google.firebase.installations.ktx": 1,
+   "com.google.firebase.ktx": 2,
+   "com.google.firebase.messaging": 4,
+   "com.google.firebase.messaging.ktx": 1,
+   "com.google.firebase.provider": 1,
+   "okhttp3.internal.publicsuffix": 1,
+   "ornek": 6
+  },
+  "apiCalls": [
+   {
+    "value": "android.app.ActivityManager$RunningAppProcessInfo.<init>",
+    "sources": [
+     "aq"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.app.ActivityManager.getMyMemoryState",
+    "sources": [
+     "aq"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.app.ActivityManager.getRunningAppProcesses",
+    "sources": [
+     "e20",
+     "y2"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.app.ActivityManager.isLowRamDevice",
+    "sources": [
+     "ft"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.<init>",
+    "sources": [
+     "ak0",
+     "aq",
+     "com.google.firebase.iid.FirebaseInstanceIdReceiver",
+     "dy",
+     "je"
+    ],
+    "sourceCount": 23
+   },
+   {
+    "value": "android.content.Intent.addFlags",
+    "sources": [
+     "xp",
+     "y2"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.Intent.getAction",
+    "sources": [
+     "androidx.profileinstaller.ProfileInstallReceiver",
+     "androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver",
+     "androidx.work.impl.foreground.SystemForegroundService",
+     "androidx.work.impl.utils.ForceStopRunnable",
+     "com.google.firebase.iid.FirebaseInstanceIdReceiver"
+    ],
+    "sourceCount": 16
+   },
+   {
+    "value": "android.content.Intent.getBooleanExtra",
+    "sources": [
+     "com.google.android.gms.common.api.GoogleApiActivity",
+     "ft",
+     "ke",
+     "vl"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.content.Intent.getComponent",
+    "sources": [
+     "sp"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.getData",
+    "sources": [
+     "com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver",
+     "yh0"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.Intent.getExtras",
+    "sources": [
+     "androidx.profileinstaller.ProfileInstallReceiver",
+     "com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver",
+     "com.google.android.gms.common.api.GoogleApiActivity",
+     "com.google.firebase.iid.FirebaseInstanceIdReceiver",
+     "com.google.firebase.messaging.FirebaseMessagingService"
+    ],
+    "sourceCount": 11
+   },
+   {
+    "value": "android.content.Intent.getFlags",
+    "sources": [
+     "vl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.getIntExtra",
+    "sources": [
+     "com.google.android.gms.common.api.GoogleApiActivity",
+     "com.google.firebase.messaging.FirebaseMessagingService",
+     "g6",
+     "gd0",
+     "ke"
+    ],
+    "sourceCount": 8
+   },
+   {
+    "value": "android.content.Intent.getParcelableExtra",
+    "sources": [
+     "com.google.firebase.iid.FirebaseInstanceIdReceiver",
+     "jj0",
+     "na0",
+     "ui0"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.content.Intent.getStringExtra",
+    "sources": [
+     "androidx.work.impl.foreground.SystemForegroundService",
+     "com.google.firebase.messaging.FirebaseMessagingService",
+     "ke",
+     "na0",
+     "vl"
+    ],
+    "sourceCount": 7
+   },
+   {
+    "value": "android.content.Intent.hasExtra",
+    "sources": [
+     "com.google.firebase.messaging.FirebaseMessagingService",
+     "ke",
+     "ui0"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.Intent.putExtra",
+    "sources": [
+     "aq",
+     "ft",
+     "ma0",
+     "na0",
+     "vl"
+    ],
+    "sourceCount": 20
+   },
+   {
+    "value": "android.content.Intent.putExtras",
+    "sources": [
+     "com.google.firebase.iid.FirebaseInstanceIdReceiver",
+     "x50",
+     "y2"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.Intent.removeExtra",
+    "sources": [
+     "vl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.setAction",
+    "sources": [
+     "je",
+     "mh",
+     "na0",
+     "nh",
+     "on"
+    ],
+    "sourceCount": 8
+   },
+   {
+    "value": "android.content.Intent.setClassName",
+    "sources": [
+     "sb0",
+     "tl"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.Intent.setComponent",
+    "sources": [
+     "hx",
+     "on",
+     "rj0",
+     "wc"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.content.Intent.setData",
+    "sources": [
+     "xp",
+     "y2"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.Intent.setExtrasClassLoader",
+    "sources": [
+     "ui0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.setFlags",
+    "sources": [
+     "y2"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.setPackage",
+    "sources": [
+     "ak0",
+     "dy",
+     "kg0",
+     "rj0",
+     "tj0"
+    ],
+    "sourceCount": 9
+   },
+   {
+    "value": "android.content.Intent.setType",
+    "sources": [
+     "sb0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.IntentFilter.<init>",
+    "sources": [
+     "cm",
+     "g6",
+     "q6",
+     "uc0"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "android.content.IntentFilter.addAction",
+    "sources": [
+     "g6"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageInstaller$SessionInfo.getAppPackageName",
+    "sources": [
+     "xp"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageInstaller.getAllSessions",
+    "sources": [
+     "xp"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager$NameNotFoundException.<init>",
+    "sources": [
+     "o30"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager$PackageInfoFlags.of",
+    "sources": [
+     "o20"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.checkPermission",
+    "sources": [
+     "ak0",
+     "dy"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.PackageManager.getApplicationInfo",
+    "sources": [
+     "ai0",
+     "gd0",
+     "kd",
+     "lm",
+     "sp"
+    ],
+    "sourceCount": 9
+   },
+   {
+    "value": "android.content.pm.PackageManager.getApplicationLabel",
+    "sources": [
+     "ai0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.getComponentEnabledSetting",
+    "sources": [
+     "j10"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.getInstallerPackageName",
+    "sources": [
+     "b8"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.getLaunchIntentForPackage",
+    "sources": [
+     "y2"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.getPackageInfo",
+    "sources": [
+     "ab",
+     "ak0",
+     "androidx.profileinstaller.ProfileInstallReceiver",
+     "cq",
+     "o30"
+    ],
+    "sourceCount": 12
+   },
+   {
+    "value": "android.content.pm.PackageManager.getPackageInstaller",
+    "sources": [
+     "xp"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.getPackagesForUid",
+    "sources": [
+     "ze"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.getProviderInfo",
+    "sources": [
+     "androidx.startup.InitializationProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.getResourcesForApplication",
+    "sources": [
+     "ai0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.getServiceInfo",
+    "sources": [
+     "cm",
+     "ha",
+     "vl"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.pm.PackageManager.hasSystemFeature",
+    "sources": [
+     "aa0",
+     "aq",
+     "b8",
+     "fa",
+     "oh0"
+    ],
+    "sourceCount": 7
+   },
+   {
+    "value": "android.content.pm.PackageManager.isInstantApp",
+    "sources": [
+     "aq"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.queryBroadcastReceivers",
+    "sources": [
+     "ak0",
+     "dy"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.PackageManager.queryIntentActivities",
+    "sources": [
+     "sb0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.queryIntentActivityOptions",
+    "sources": [
+     "hx"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.queryIntentContentProviders",
+    "sources": [
+     "vg0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.resolveContentProvider",
+    "sources": [
+     "o30"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.resolveService",
+    "sources": [
+     "tl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.setComponentEnabledSetting",
+    "sources": [
+     "j10"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ResolveInfo.loadIcon",
+    "sources": [
+     "hx"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ResolveInfo.loadLabel",
+    "sources": [
+     "hx",
+     "sb0"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.Signature.equals",
+    "sources": [
+     "xp"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.Signature.toByteArray",
+    "sources": [
+     "cq",
+     "dm",
+     "o30",
+     "vg0"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.hardware.camera2.CameraAccessException.<init>",
+    "sources": [
+     "s8"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.camera2.CameraAccessException.getReason",
+    "sources": [
+     "s8"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.camera2.CameraCaptureSession$CaptureCallback.<init>",
+    "sources": [
+     "m8",
+     "w7"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.hardware.camera2.CameraCaptureSession$CaptureCallback.onCaptureBufferLost",
+    "sources": [
+     "m8",
+     "w7",
+     "x8"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.hardware.camera2.CameraCaptureSession$CaptureCallback.onCaptureCompleted",
+    "sources": [
+     "m8",
+     "v8",
+     "w7"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.hardware.camera2.CameraCaptureSession$CaptureCallback.onCaptureFailed",
+    "sources": [
+     "m8",
+     "v8",
+     "w7"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.hardware.camera2.CameraCaptureSession$CaptureCallback.onCaptureProgressed",
+    "sources": [
+     "m8",
+     "v8",
+     "w7"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.hardware.camera2.CameraCaptureSession$CaptureCallback.onCaptureSequenceAborted",
+    "sources": [
+     "m8",
+     "s7",
+     "w7"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.hardware.camera2.CameraCaptureSession$CaptureCallback.onCaptureSequenceCompleted",
+    "sources": [
+     "m8",
+     "w7",
+     "w8"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.hardware.camera2.CameraCaptureSession$CaptureCallback.onCaptureStarted",
+    "sources": [
+     "m8",
+     "u8",
+     "w7"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.hardware.camera2.CameraCaptureSession$StateCallback.<init>",
+    "sources": [
+     "a9",
+     "d9",
+     "sa"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.hardware.camera2.CameraCaptureSession$StateCallback.onActive",
+    "sources": [
+     "d9",
+     "sa",
+     "y8"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.hardware.camera2.CameraCaptureSession$StateCallback.onCaptureQueueEmpty",
+    "sources": [
+     "d9",
+     "sa",
+     "y8"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.hardware.camera2.CameraCaptureSession$StateCallback.onClosed",
+    "sources": [
+     "d9",
+     "sa",
+     "y8"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.hardware.camera2.CameraCaptureSession$StateCallback.onConfigureFailed",
+    "sources": [
+     "d9",
+     "sa",
+     "y8"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.hardware.camera2.CameraCaptureSession$StateCallback.onConfigured",
+    "sources": [
+     "d9",
+     "sa",
+     "y8"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.hardware.camera2.CameraCaptureSession$StateCallback.onReady",
+    "sources": [
+     "d9",
+     "sa",
+     "y8"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.hardware.camera2.CameraCaptureSession$StateCallback.onSurfacePrepared",
+    "sources": [
+     "d9",
+     "sa",
+     "z8"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.hardware.camera2.CameraCaptureSession.abortCaptures",
+    "sources": [
+     "ja0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.camera2.CameraCaptureSession.captureBurst",
+    "sources": [
+     "vl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.camera2.CameraCaptureSession.captureBurstRequests",
+    "sources": [
+     "b9"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.camera2.CameraCaptureSession.close",
+    "sources": [
+     "ha0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.camera2.CameraCaptureSession.getDevice",
+    "sources": [
+     "ta"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.camera2.CameraCaptureSession.stopRepeating",
+    "sources": [
+     "ta"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.camera2.CameraCharacteristics$Key.equals",
+    "sources": [
+     "h9"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.camera2.CameraCharacteristics.get",
+    "sources": [
+     "h9",
+     "sp"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.hardware.camera2.CameraDevice$StateCallback.<init>",
+    "sources": [
+     "c8",
+     "ft",
+     "i8",
+     "k9"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.hardware.camera2.CameraDevice$StateCallback.onClosed",
+    "sources": [
+     "i9",
+     "k9"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.hardware.camera2.CameraDevice$StateCallback.onDisconnected",
+    "sources": [
+     "i9",
+     "k9"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.hardware.camera2.CameraDevice$StateCallback.onError",
+    "sources": [
+     "k9",
+     "s7"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.hardware.camera2.CameraDevice$StateCallback.onOpened",
+    "sources": [
+     "i9",
+     "k9"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.hardware.camera2.CameraDevice.close",
+    "sources": [
+     "d8",
+     "i8",
+     "z7"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.hardware.camera2.CameraDevice.createCaptureRequest",
+    "sources": [
+     "at"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.camera2.CameraDevice.createCaptureSession",
+    "sources": [
+     "j9"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.camera2.CameraDevice.createCaptureSessionByOutputConfigurations",
+    "sources": [
+     "vl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.camera2.CameraDevice.createConstrainedHighSpeedCaptureSession",
+    "sources": [
+     "vl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.camera2.CameraDevice.createReprocessableCaptureSessionByConfigurations",
+    "sources": [
+     "vl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.camera2.CameraDevice.getId",
+    "sources": [
+     "i8",
+     "vl"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.hardware.camera2.CameraManager$AvailabilityCallback.<init>",
+    "sources": [
+     "e8",
+     "r9"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.hardware.camera2.CameraManager$AvailabilityCallback.onCameraAccessPrioritiesChanged",
+    "sources": [
+     "y"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.camera2.CameraManager.getCameraCharacteristics",
+    "sources": [
+     "u9",
+     "vl"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.hardware.camera2.CameraManager.getCameraIdList",
+    "sources": [
+     "y7"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.camera2.CameraManager.getConcurrentCameraIds",
+    "sources": [
+     "v9"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.camera2.CameraManager.openCamera",
+    "sources": [
+     "t9",
+     "u9",
+     "vl"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.hardware.camera2.CameraManager.registerAvailabilityCallback",
+    "sources": [
+     "t9",
+     "vl"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.hardware.camera2.CameraManager.unregisterAvailabilityCallback",
+    "sources": [
+     "t9",
+     "vl"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.hardware.camera2.CaptureRequest$Builder.addTarget",
+    "sources": [
+     "at"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.camera2.CaptureRequest$Builder.build",
+    "sources": [
+     "at"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.camera2.CaptureRequest$Builder.set",
+    "sources": [
+     "at"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.camera2.CaptureRequest$Builder.setTag",
+    "sources": [
+     "at"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.camera2.CaptureRequest.get",
+    "sources": [
+     "oj"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.camera2.CaptureRequest.getTag",
+    "sources": [
+     "m8"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.camera2.params.DynamicRangeProfiles.getSupportedProfiles",
+    "sources": [
+     "a0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.camera2.params.InputConfiguration.hashCode",
+    "sources": [
+     "us",
+     "ws",
+     "y70"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.hardware.camera2.params.InputConfiguration.toString",
+    "sources": [
+     "us",
+     "ws"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.hardware.camera2.params.OutputConfiguration.<init>",
+    "sources": [
+     "d10"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.camera2.params.OutputConfiguration.addSurface",
+    "sources": [
+     "ta"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.camera2.params.OutputConfiguration.enableSurfaceSharing",
+    "sources": [
+     "ta"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.camera2.params.OutputConfiguration.getSurface",
+    "sources": [
+     "ra",
+     "vl"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.hardware.camera2.params.OutputConfiguration.hashCode",
+    "sources": [
+     "e10",
+     "g10"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.hardware.camera2.params.OutputConfiguration.setDynamicRangeProfile",
+    "sources": [
+     "i10"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.camera2.params.OutputConfiguration.setMirrorMode",
+    "sources": [
+     "i10"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.camera2.params.OutputConfiguration.setPhysicalCameraId",
+    "sources": [
+     "h10"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.camera2.params.OutputConfiguration.setStreamUseCase",
+    "sources": [
+     "i10"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.camera2.params.SessionConfiguration.<init>",
+    "sources": [
+     "x70"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.camera2.params.SessionConfiguration.getExecutor",
+    "sources": [
+     "x70"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.camera2.params.SessionConfiguration.getInputConfiguration",
+    "sources": [
+     "x70"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.camera2.params.SessionConfiguration.getOutputConfigurations",
+    "sources": [
+     "x70"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.camera2.params.SessionConfiguration.getSessionType",
+    "sources": [
+     "x70"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.camera2.params.SessionConfiguration.getStateCallback",
+    "sources": [
+     "x70"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.camera2.params.SessionConfiguration.hashCode",
+    "sources": [
+     "x70"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.camera2.params.SessionConfiguration.setSessionParameters",
+    "sources": [
+     "x70"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.camera2.params.StreamConfigurationMap.getOutputFormats",
+    "sources": [
+     "aa0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.camera2.params.StreamConfigurationMap.getOutputSizes",
+    "sources": [
+     "aa0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.media.MediaRecorder.<init>",
+    "sources": [
+     "j1"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.media.MediaRecorder.release",
+    "sources": [
+     "ornek.AnaKt"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.TelephonyManager.getSimOperator",
+    "sources": [
+     "ab"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.obtain",
+    "sources": [
+     "ef0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setContentChangeTypes",
+    "sources": [
+     "ef0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setEventType",
+    "sources": [
+     "ef0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityManager.isEnabled",
+    "sources": [
+     "ef0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityManager.sendAccessibilityEvent",
+    "sources": [
+     "ef0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$AccessibilityAction.<init>",
+    "sources": [
+     "c0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$AccessibilityAction.getId",
+    "sources": [
+     "h0",
+     "w"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$AccessibilityAction.getLabel",
+    "sources": [
+     "c0",
+     "h0"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo$Builder.<init>",
+    "sources": [
+     "e0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo$Builder.build",
+    "sources": [
+     "e0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo$Builder.setColumnIndex",
+    "sources": [
+     "e0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo$Builder.setColumnSpan",
+    "sources": [
+     "e0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo$Builder.setColumnTitle",
+    "sources": [
+     "e0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo$Builder.setHeading",
+    "sources": [
+     "e0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo$Builder.setRowIndex",
+    "sources": [
+     "e0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo$Builder.setRowSpan",
+    "sources": [
+     "e0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo$Builder.setRowTitle",
+    "sources": [
+     "e0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo$Builder.setSelected",
+    "sources": [
+     "e0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo.getColumnTitle",
+    "sources": [
+     "e0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo.getRowTitle",
+    "sources": [
+     "e0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$RangeInfo.<init>",
+    "sources": [
+     "d0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.addAction",
+    "sources": [
+     "sy",
+     "v"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.equals",
+    "sources": [
+     "h0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getActionList",
+    "sources": [
+     "h0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getBoundsInParent",
+    "sources": [
+     "h0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getBoundsInScreen",
+    "sources": [
+     "h0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getBoundsInWindow",
+    "sources": [
+     "f0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getChild",
+    "sources": [
+     "e0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getClassName",
+    "sources": [
+     "h0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getContainerTitle",
+    "sources": [
+     "f0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getContentDescription",
+    "sources": [
+     "h0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getError",
+    "sources": [
+     "h0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getExtraRenderingInfo",
+    "sources": [
+     "e0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getExtras",
+    "sources": [
+     "h0",
+     "v"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getMaxTextLength",
+    "sources": [
+     "h0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getMinDurationBetweenContentChanges",
+    "sources": [
+     "f0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getPackageName",
+    "sources": [
+     "h0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getParent",
+    "sources": [
+     "e0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getStateDescription",
+    "sources": [
+     "d0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getText",
+    "sources": [
+     "h0",
+     "v",
+     "w"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getTooltipText",
+    "sources": [
+     "x"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getUniqueId",
+    "sources": [
+     "e0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getViewIdResourceName",
+    "sources": [
+     "h0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.hasRequestInitialAccessibilityFocus",
+    "sources": [
+     "f0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.hashCode",
+    "sources": [
+     "h0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isAccessibilityDataSensitive",
+    "sources": [
+     "f0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isCheckable",
+    "sources": [
+     "h0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isChecked",
+    "sources": [
+     "h0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isClickable",
+    "sources": [
+     "h0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isContextClickable",
+    "sources": [
+     "h0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isEnabled",
+    "sources": [
+     "h0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isFocusable",
+    "sources": [
+     "h0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isFocused",
+    "sources": [
+     "h0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isImportantForAccessibility",
+    "sources": [
+     "h0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isLongClickable",
+    "sources": [
+     "h0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isPassword",
+    "sources": [
+     "h0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isScrollable",
+    "sources": [
+     "h0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isSelected",
+    "sources": [
+     "h0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isTextSelectable",
+    "sources": [
+     "e0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isVisibleToUser",
+    "sources": [
+     "h0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.performAction",
+    "sources": [
+     "u"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setAccessibilityDataSensitive",
+    "sources": [
+     "f0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setBoundsInWindow",
+    "sources": [
+     "f0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setClassName",
+    "sources": [
+     "ev",
+     "sy"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setContainerTitle",
+    "sources": [
+     "f0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setHeading",
+    "sources": [
+     "x"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setMinDurationBetweenContentChanges",
+    "sources": [
+     "f0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setPaneTitle",
+    "sources": [
+     "x"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setQueryFromAppProcessEnabled",
+    "sources": [
+     "f0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setRequestInitialAccessibilityFocus",
+    "sources": [
+     "f0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setScreenReaderFocusable",
+    "sources": [
+     "x"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setScrollable",
+    "sources": [
+     "sy"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setStateDescription",
+    "sources": [
+     "d0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setTextSelectable",
+    "sources": [
+     "e0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setUniqueId",
+    "sources": [
+     "e0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityRecord.getText",
+    "sources": [
+     "ef0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityRecord.setClassName",
+    "sources": [
+     "ev",
+     "sy"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityRecord.setMaxScrollX",
+    "sources": [
+     "sy"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityRecord.setMaxScrollY",
+    "sources": [
+     "sy"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityRecord.setScrollX",
+    "sources": [
+     "sy"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityRecord.setScrollY",
+    "sources": [
+     "sy"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityRecord.setScrollable",
+    "sources": [
+     "sy"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityRecord.setSource",
+    "sources": [
+     "ef0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.<init>",
+    "sources": [
+     "androidx.profileinstaller.ProfileInstallReceiver",
+     "bi",
+     "d20",
+     "oh0",
+     "vl"
+    ],
+    "sourceCount": 15
+   },
+   {
+    "value": "java.io.File.canWrite",
+    "sources": [
+     "j20"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.createNewFile",
+    "sources": [
+     "j20",
+     "oh0",
+     "sq"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.io.File.createTempFile",
+    "sources": [
+     "vl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.delete",
+    "sources": [
+     "androidx.profileinstaller.ProfileInstallReceiver",
+     "ch0",
+     "id0",
+     "p20"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "java.io.File.exists",
+    "sources": [
+     "bi",
+     "j20",
+     "q20",
+     "sq"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "java.io.File.getAbsolutePath",
+    "sources": [
+     "ka"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.getName",
+    "sources": [
+     "j20"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.getParentFile",
+    "sources": [
+     "co",
+     "d20"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.io.File.getPath",
+    "sources": [
+     "bi",
+     "id0"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.io.File.isDirectory",
+    "sources": [
+     "ch0",
+     "co"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.io.File.length",
+    "sources": [
+     "q20"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.listFiles",
+    "sources": [
+     "ch0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.mkdirs",
+    "sources": [
+     "co",
+     "d20"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.io.File.renameTo",
+    "sources": [
+     "bi",
+     "vl"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.lang.Runtime.availableProcessors",
+    "sources": [
+     "i70",
+     "jd",
+     "l6",
+     "ta0"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "java.lang.Runtime.getRuntime",
+    "sources": [
+     "i70",
+     "jd",
+     "l6",
+     "ta0"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "java.lang.RuntimeException.<init>",
+    "sources": [
+     "an",
+     "androidx.savedstate.Recreator",
+     "androidx.startup.InitializationProvider",
+     "cd",
+     "ev"
+    ],
+    "sourceCount": 51
+   },
+   {
+    "value": "java.lang.System.arraycopy",
+    "sources": [
+     "ch0",
+     "g80",
+     "h3",
+     "i3",
+     "j3"
+    ],
+    "sourceCount": 14
+   },
+   {
+    "value": "java.lang.System.currentTimeMillis",
+    "sources": [
+     "androidx.work.impl.workers.DiagnosticsWorker",
+     "b2",
+     "c70",
+     "com.google.android.gms.common.internal.a",
+     "com.google.firebase.messaging.FirebaseMessaging"
+    ],
+    "sourceCount": 25
+   },
+   {
+    "value": "java.lang.System.getProperty",
+    "sources": [
+     "kb0",
+     "o10",
+     "ot",
+     "pq",
+     "s"
+    ],
+    "sourceCount": 8
+   },
+   {
+    "value": "java.lang.System.identityHashCode",
+    "sources": [
+     "gq",
+     "mi",
+     "mj",
+     "n1",
+     "og"
+    ],
+    "sourceCount": 11
+   },
+   {
+    "value": "java.lang.System.loadLibrary",
+    "sources": [
+     "androidx.camera.core.impl.utils.SurfaceUtil"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.System.nanoTime",
+    "sources": [
+     "bh0",
+     "cb",
+     "ib0",
+     "il",
+     "jb0"
+    ],
+    "sourceCount": 17
+   },
+   {
+    "value": "java.lang.reflect.Method.getAnnotation",
+    "sources": [
+     "av",
+     "wb"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.lang.reflect.Method.getModifiers",
+    "sources": [
+     "q1"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.reflect.Method.getName",
+    "sources": [
+     "mt",
+     "p10",
+     "tb",
+     "vb",
+     "wb"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "java.lang.reflect.Method.getParameterTypes",
+    "sources": [
+     "p10",
+     "wb"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.lang.reflect.Method.getReturnType",
+    "sources": [
+     "mt",
+     "t90"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.lang.reflect.Method.hashCode",
+    "sources": [
+     "t1"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.reflect.Method.invoke",
+    "sources": [
+     "androidx.core.graphics.drawable.IconCompat",
+     "at",
+     "bg0",
+     "bh0",
+     "ef"
+    ],
+    "sourceCount": 28
+   },
+   {
+    "value": "java.net.ConnectException.<init>",
+    "sources": [
+     "z30"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.disconnect",
+    "sources": [
+     "fm"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.getErrorStream",
+    "sources": [
+     "dm"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.getResponseCode",
+    "sources": [
+     "a8",
+     "dm",
+     "fm"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.net.HttpURLConnection.getResponseMessage",
+    "sources": [
+     "dm"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.setInstanceFollowRedirects",
+    "sources": [
+     "a8"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.setRequestMethod",
+    "sources": [
+     "a8",
+     "fm"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.IDN.toASCII",
+    "sources": [
+     "ch0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.IDN.toUnicode",
+    "sources": [
+     "okhttp3.internal.publicsuffix.PublicSuffixDatabase"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.InetAddress.getAddress",
+    "sources": [
+     "ch0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.InetAddress.getAllByName",
+    "sources": [
+     "ml"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.InetAddress.getByAddress",
+    "sources": [
+     "ch0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.InetAddress.getByName",
+    "sources": [
+     "ml"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.InetAddress.getHostAddress",
+    "sources": [
+     "ch0",
+     "ml"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.InetSocketAddress.<init>",
+    "sources": [
+     "ml"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.InetSocketAddress.createUnresolved",
+    "sources": [
+     "ml"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.InetSocketAddress.getAddress",
+    "sources": [
+     "ml"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.InetSocketAddress.getHostName",
+    "sources": [
+     "ml"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.InetSocketAddress.getPort",
+    "sources": [
+     "ml"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.InetSocketAddress.hashCode",
+    "sources": [
+     "u50"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.ProtocolException.<init>",
+    "sources": [
+     "bi",
+     "h40",
+     "jl",
+     "mr",
+     "ornek.Esitle"
+    ],
+    "sourceCount": 11
+   },
+   {
+    "value": "java.net.Proxy$Type.values",
+    "sources": [
+     "w30"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.Proxy.address",
+    "sources": [
+     "ml",
+     "z30"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.Proxy.hashCode",
+    "sources": [
+     "u50"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.Proxy.type",
+    "sources": [
+     "ar",
+     "ml",
+     "p6",
+     "z30"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "java.net.ProxySelector.<init>",
+    "sources": [
+     "g00"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.ProxySelector.connectFailed",
+    "sources": [
+     "z30"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.ProxySelector.getDefault",
+    "sources": [
+     "m00"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.ProxySelector.select",
+    "sources": [
+     "a2"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.Socket.<init>",
+    "sources": [
+     "z30"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.Socket.close",
+    "sources": [
+     "je0",
+     "k80",
+     "lr"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.net.Socket.connect",
+    "sources": [
+     "o10",
+     "u1"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.Socket.getInputStream",
+    "sources": [
+     "z30"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.Socket.getOutputStream",
+    "sources": [
+     "z30"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.Socket.getSoTimeout",
+    "sources": [
+     "z30"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.Socket.isClosed",
+    "sources": [
+     "z30"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.Socket.isInputShutdown",
+    "sources": [
+     "z30"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.Socket.isOutputShutdown",
+    "sources": [
+     "z30"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.Socket.setSoTimeout",
+    "sources": [
+     "kl",
+     "z30"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.SocketException.<init>",
+    "sources": [
+     "ml"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.SocketTimeoutException.<init>",
+    "sources": [
+     "g40",
+     "k80",
+     "rr"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.net.URI.<init>",
+    "sources": [
+     "wr"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URI.create",
+    "sources": [
+     "wr"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URI.getHost",
+    "sources": [
+     "a2"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URL.<init>",
+    "sources": [
+     "a8",
+     "ab",
+     "dm",
+     "y2"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "java.net.URL.openConnection",
+    "sources": [
+     "a8",
+     "dm",
+     "is"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.net.URLConnection.addRequestProperty",
+    "sources": [
+     "dm",
+     "fm"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.URLConnection.getContentLength",
+    "sources": [
+     "is"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URLConnection.getHeaderField",
+    "sources": [
+     "a8"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URLConnection.getInputStream",
+    "sources": [
+     "a8",
+     "dm",
+     "is"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.net.URLConnection.getOutputStream",
+    "sources": [
+     "a8",
+     "dm"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.URLConnection.setConnectTimeout",
+    "sources": [
+     "a8",
+     "dm"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.URLConnection.setDoOutput",
+    "sources": [
+     "a8",
+     "fm"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.URLConnection.setReadTimeout",
+    "sources": [
+     "a8",
+     "dm"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.URLConnection.setRequestProperty",
+    "sources": [
+     "a8"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URLConnection.setUseCaches",
+    "sources": [
+     "dm"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.UnknownHostException.<init>",
+    "sources": [
+     "ml"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.UnknownServiceException.<init>",
+    "sources": [
+     "ae",
+     "z30"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.HostnameVerifier.verify",
+    "sources": [
+     "z30"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLContext.getInstance",
+    "sources": [
+     "ee",
+     "m6",
+     "o10",
+     "y00"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "javax.net.ssl.SSLContext.getSocketFactory",
+    "sources": [
+     "ee",
+     "o10"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.SSLContext.init",
+    "sources": [
+     "ee",
+     "o10"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.SSLParameters.setApplicationProtocols",
+    "sources": [
+     "y"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLPeerUnverifiedException.<init>",
+    "sources": [
+     "c6",
+     "n1",
+     "z30"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "javax.net.ssl.SSLSession.getCipherSuite",
+    "sources": [
+     "vg0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLSession.getLocalCertificates",
+    "sources": [
+     "vg0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLSession.getPeerCertificates",
+    "sources": [
+     "k00",
+     "vg0"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.SSLSession.getProtocol",
+    "sources": [
+     "vg0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLSocket.getApplicationProtocol",
+    "sources": [
+     "y"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLSocket.getEnabledCipherSuites",
+    "sources": [
+     "ae",
+     "zd"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.SSLSocket.getEnabledProtocols",
+    "sources": [
+     "ae",
+     "zd"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.SSLSocket.getSSLParameters",
+    "sources": [
+     "m1",
+     "ot"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.SSLSocket.getSession",
+    "sources": [
+     "z30"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLSocket.getSupportedCipherSuites",
+    "sources": [
+     "ae"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLSocket.setEnabledCipherSuites",
+    "sources": [
+     "ae"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLSocket.setEnabledProtocols",
+    "sources": [
+     "ae"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLSocket.setSSLParameters",
+    "sources": [
+     "m1",
+     "ot"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.SSLSocket.startHandshake",
+    "sources": [
+     "z30"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLSocketFactory.createSocket",
+    "sources": [
+     "z30"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.TrustManagerFactory.getDefaultAlgorithm",
+    "sources": [
+     "ee",
+     "o10",
+     "y00"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "javax.net.ssl.TrustManagerFactory.getInstance",
+    "sources": [
+     "ee",
+     "m6",
+     "o10",
+     "y00"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "javax.net.ssl.TrustManagerFactory.getTrustManagers",
+    "sources": [
+     "ee",
+     "m6",
+     "o10",
+     "y00"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "javax.net.ssl.TrustManagerFactory.init",
+    "sources": [
+     "ee",
+     "m6",
+     "o10",
+     "y00"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "javax.net.ssl.X509TrustManager.getAcceptedIssuers",
+    "sources": [
+     "o10"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "okhttp3.internal.publicsuffix.PublicSuffixDatabase.<init>",
+    "sources": [
+     "okhttp3.internal.publicsuffix.PublicSuffixDatabase"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "okhttp3.internal.publicsuffix.PublicSuffixDatabase.a",
+    "sources": [
+     "ur"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "okhttp3.internal.publicsuffix.PublicSuffixDatabase.b",
+    "sources": [
+     "okhttp3.internal.publicsuffix.PublicSuffixDatabase"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "okhttp3.internal.publicsuffix.PublicSuffixDatabase.c",
+    "sources": [
+     "okhttp3.internal.publicsuffix.PublicSuffixDatabase"
+    ],
+    "sourceCount": 1
+   }
+  ],
+  "appMethods": [
+   "b3.execute",
+   "bl.stopSelfResultHook",
+   "c70.onUpgrade",
+   "co.onUpgrade",
+   "kq.execute",
+   "m9.rejectedExecution",
+   "nd0.execute",
+   "o9.execute",
+   "oi.execute",
+   "pi.execute",
+   "q70.execute",
+   "r60.execute",
+   "r70.execute",
+   "rf.execute",
+   "s70.execute",
+   "uh.execute",
+   "xg.execute",
+   "yv.getBackgroundExecutor",
+   "yv.getTaskExecutor"
+  ],
+  "urls": [
+   {
+    "value": "https://chat.ornek.org/ws",
+    "sources": [
+     "ornek.Esitle"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://developer.android.com/training/articles/direct-boot",
+    "sources": [
+     "on"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://firebase.google.com/support/privacy/init-options",
+    "sources": [
+     "fm"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "https://firebaseinstallations.googleapis.com/v1/",
+    "sources": [
+     "dm"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://issuetracker.google.com/issues/new?component=618491&template=1257717",
+    "sources": [
+     "v10"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "wss://chat.ornek.org/ws",
+    "sources": [
+     "ornek.Esitle"
+    ],
+    "sourceCount": 1
+   }
+  ],
+  "notableStrings": [
+   {
+    "value": ".apk",
+    "sources": [
+     "oh0"
+    ],
+    "sourceCount": 1
+   }
+  ],
+  "shortNamedClasses": 961
+ }
+}

@@ -6,7 +6,7 @@
       "title": "Erişilebilirlik servisi var: ekranı okuyup sizin yerinize dokunabilir",
       "description": "Erişilebilirlik izni verilirse ekrandaki her şeyi (şifreler, mesajlar, banka bakiyesi) okuyabilir ve sizin yerinize tıklayabilir. Banka truva atlarının ana aracıdır.",
       "advice": "Engelli kullanıcılara yardım amacı açık değilse kurmayın. Kurduysanız Ayarlar > Erişilebilirlik bölümünde bu uygulamayı açmayın.",
-      "weight": 40,
+      "weight": 24,
       "evidenceType": "COMPONENT",
       "category": "CONTROL",
       "condition": {

@@ -20,7 +20,7 @@ object Measurement {
         val system: Boolean = false,
     )
 
-    data class Sample(val name: String, val expected: Expected, val findingIds: Set<String>, val source: String)
+    data class Sample(val name: String, val expected: Expected, val findingIds: Set<String>, val source: String, val uncertain: Set<String> = emptySet())
 
     data class Row(val sample: Sample, val score: Int, val level: RiskLevel, val top: List<String>)
 
@@ -35,10 +35,12 @@ object Measurement {
     )
 
     /** Bulgu kimliklerinden puan: kuralın ağırlığı, kategorisi ve önem seviyesi kural dosyasından alınır. */
-    fun replay(ids: Set<String>, ruleSet: RuleSet, model: ScoreModel = requireNotNull(ruleSet.scoreModel)): ScoreResult {
+    fun replay(ids: Set<String>, ruleSet: RuleSet, model: ScoreModel = requireNotNull(ruleSet.scoreModel), uncertain: Set<String> = emptySet()): ScoreResult {
         val byId = ruleSet.rules.associateBy { it.id }
         val findings = ids.mapNotNull { byId[it] }.map { r ->
-            Finding(r.id, r.title, r.description, r.advice, r.weight, Severity.fromWeight(r.weight), r.category, emptyList())
+            // V22: kaynağı karartılmış kütüphane kodu olabilen bulgu yarım ağırlıkla (rapordaki gibi).
+            val w = if (r.id in uncertain) (r.weight + 1) / 2 else r.weight
+            Finding(r.id, r.title, r.description, r.advice, w, Severity.fromWeight(w), r.category, emptyList(), uncertainOrigin = r.id in uncertain)
         }
         return model.score(findings)
     }
@@ -54,7 +56,7 @@ object Measurement {
     fun measure(samples: List<Sample>, ruleSet: RuleSet, model: ScoreModel = requireNotNull(ruleSet.scoreModel)): Summary {
         val contrib = HashMap<String, Double>()
         val rows = samples.map { s ->
-            val r = replay(s.findingIds, ruleSet, model)
+            val r = replay(s.findingIds, ruleSet, model, s.uncertain)
             if (s.expected == Expected.CLEAN) r.contributions.forEach { c -> contrib[c.ruleId] = (contrib[c.ruleId] ?: 0.0) + c.points }
             Row(s, r.score, ReportBuilder.levelOf(r.score), r.contributions.take(3).map { "${it.ruleId} (${it.points.roundToInt()})" })
         }

@@ -1,0 +1,9 @@
+{
+ "uzaktan-kontrol": "MALICIOUS",
+ "sms-solucani": "MALICIOUS",
+ "gizli-yukleyici": "MALICIOUS",
+ "sahte-guncelleme": "MALICIOUS",
+ "abonelik-joker": "MALICIOUS",
+ "takip-yazilimi": "MALICIOUS",
+ "kilitleyici": "MALICIOUS"
+}

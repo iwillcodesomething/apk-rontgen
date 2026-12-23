@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "rulesVersion": "0.8.0",
+  "rulesVersion": "0.9.0",
   "files": [
     "v1-izinler.json",
     "v1-manifest-imza.json",

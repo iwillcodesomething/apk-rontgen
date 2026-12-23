@@ -32,6 +32,8 @@ data class ScanSummary(
     val fromInstalled: Boolean = false,
     /** Kurulu uygulamanın son güncellenme zamanı (epoch ms), varsa. */
     val installedUpdateTime: Long? = null,
+    /** V22: kaynağı karartılmış kütüphane kodu olabilen (yarım ağırlıklı) bulgular. */
+    val uncertain: List<String> = emptyList(),
 ) {
     companion object {
         const val SCHEMA = 1
@@ -58,6 +60,7 @@ data class ScanSummary(
                 findings = report.findings.associate { it.ruleId to it.title },
                 fromInstalled = fromInstalled,
                 installedUpdateTime = installedUpdateTime,
+                uncertain = report.findings.filter { it.uncertainOrigin }.map { it.ruleId },
             )
         }
 

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "modelVersion": "2.1",
+  "modelVersion": "2.2",
   "saturationK": 55,
   "decay": 0.5,
   "informationalCap": 10,
@@ -50,7 +50,8 @@
     "TRK_CRASH",
     "TRK_MANY",
     "TRK_AD_ID_CODE",
-    "CODE_OPERATOR_CHECK"
+    "CODE_OPERATOR_CHECK",
+    "PERM_SMS_DEFAULT_APP"
   ],
   "categoryCaps": {
     "CONTROL": 60,
@@ -164,7 +165,8 @@
             "PERM_OVERLAY",
             "PERM_SMS",
             "COMP_NOTIFICATION_LISTENER",
-            "CODE_BANK_TARGETS"
+            "CODE_BANK_TARGETS",
+            "PERM_SMS_DEFAULT_APP"
           ],
           "min": 2
         }
@@ -175,9 +177,9 @@
     {
       "id": "PAT_DROPPER",
       "title": "Yükleyici (dropper) kalıbı",
-      "description": "Uygulama kendi içinden başka APK kurdurabiliyor ve kurulacak kodu gizli tutuyor (gömülü paket, sonradan kod yükleme, paketleyici) veya şifresiz/doğrudan IP adresinden indiriyor. Zararlılar asıl yükü sonradan böyle kurar.",
+      "description": "Uygulama kendi içinden başka APK kurdurabiliyor ve kurulacak kodu gizli tutuyor (gömülü paket, sonradan kod yükleme, paketleyici), şifresiz/doğrudan IP adresinden indiriyor veya kurulumu erişilebilirlik ile kendisi onaylayıp simgesini gizleyebiliyor. Zararlılar asıl yükü sonradan böyle kurar.",
       "titleEn": "Dropper pattern",
-      "descriptionEn": "The app can get other APKs installed from inside itself and keeps the code to install hidden (embedded package, code loaded later, packer) or downloads it over unencrypted/direct IP addresses. Malware installs its real payload this way.",
+      "descriptionEn": "The app can get other APKs installed from inside itself and keeps the code to install hidden (embedded package, code loaded later, packer), downloads it over unencrypted/direct IP addresses, or can approve the install itself through accessibility and hide its icon. Malware installs its real payload this way.",
       "groups": [
         {
           "anyOf": [
@@ -191,12 +193,37 @@
             "CODE_DYNAMIC_LOADING",
             "BLIND_PACKER",
             "NET_IP_PORT",
-            "NET_HTTP_URLS"
+            "NET_HTTP_URLS",
+            "COMP_ACCESSIBILITY",
+            "CODE_HIDE_ICON"
           ],
           "min": 2
         }
       ],
       "points": 20,
+      "minScore": 60
+    },
+    {
+      "id": "PAT_STAGED_LOADER",
+      "title": "Sonradan kod indiren yükleyici kalıbı",
+      "description": "Uygulama kurulduktan sonra çalıştırılabilir kod yüklüyor ve bu kodu sahibinin istediği an değiştirebileceği bir adresten (GitHub ham dosya, metin paylaşım sitesi, doğrudan IP) alıyor. Mağazaya temiz görünen sürümle girip zararlı kısmı sonradan indiren yükleyiciler böyle çalışır; asıl yük bu raporda görülemez.",
+      "titleEn": "Staged loader pattern",
+      "descriptionEn": "After install the app loads executable code and fetches it from an address its owner can change at any time (raw GitHub file, text-sharing site, bare IP). Loaders that enter the store looking clean and download the malicious part later work this way; the real payload can't be seen in this report.",
+      "groups": [
+        {
+          "anyOf": [
+            "CODE_CODE_FROM_PASTE"
+          ],
+          "min": 1
+        },
+        {
+          "anyOf": [
+            "CODE_DYNAMIC_LOADING"
+          ],
+          "min": 1
+        }
+      ],
+      "points": 15,
       "minScore": 60
     },
     {
@@ -213,15 +240,18 @@
             "PERM_BACKGROUND_LOCATION",
             "COMP_NOTIFICATION_LISTENER",
             "CODE_SCREEN_CAPTURE",
-            "COMP_ACCESSIBILITY"
+            "COMP_ACCESSIBILITY",
+            "PERM_MICROPHONE"
           ],
-          "min": 2
+          "min": 3
         },
         {
           "anyOf": [
-            "PERM_MICROPHONE",
             "PERM_CONTACTS",
-            "PERM_LOCATION"
+            "PERM_LOCATION",
+            "PERM_CAMERA",
+            "PERM_MICROPHONE",
+            "PERM_CALL_LOG"
           ],
           "min": 1
         },
@@ -247,7 +277,8 @@
           "anyOf": [
             "CODE_SMS_SEND",
             "PERM_SMS",
-            "COMP_NOTIFICATION_LISTENER"
+            "COMP_NOTIFICATION_LISTENER",
+            "PERM_SMS_DEFAULT_APP"
           ],
           "min": 1
         },
