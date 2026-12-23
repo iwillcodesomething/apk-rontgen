@@ -728,6 +728,51 @@
         "advice": "Unless it's a bank or ID-verification app, don't hold your card to the phone and don't enter your card PIN in the app."
       },
       "libraryAware": true
+    },
+    {
+      "id": "CODE_TOUCH_INJECTION",
+      "title": "Kendi kendine dokunma (tıklama) üretebilir",
+      "description": "Kod sahte dokunma olayları üretip ekrandaki bir görünüme, çoğunlukla bir web sayfasına gönderebiliyor. Reklam dolandırıcılığı yapan zararlılar arka planda görünmez reklamlara kendi kendine tıklar; bazı oyunlar ve okuyucu uygulamaları da sayfa çevirmek gibi işler için kullanır.",
+      "advice": "Telefon sebepsiz ısınıyor, pil veya mobil veri hızlı bitiyorsa bu uygulamayı kaldırmayı düşünün.",
+      "weight": 12,
+      "evidenceType": "API",
+      "category": "CONTROL",
+      "condition": {
+        "type": "all_of",
+        "conditions": [
+          {
+            "type": "api_any",
+            "apis": [
+              "android.view.MotionEvent.obtain"
+            ],
+            "excludeSources": [
+              "androidx.",
+              "com.google.android.gms.",
+              "com.google.android.material."
+            ]
+          },
+          {
+            "type": "api_any",
+            "apis": [
+              "android.view.View.dispatchTouchEvent",
+              "android.view.ViewGroup.dispatchTouchEvent",
+              "android.webkit.WebView.dispatchTouchEvent",
+              "android.app.Instrumentation.sendPointerSync"
+            ],
+            "excludeSources": [
+              "androidx.",
+              "com.google.android.gms.",
+              "com.google.android.material."
+            ]
+          }
+        ]
+      },
+      "en": {
+        "title": "Can generate touches (taps) by itself",
+        "description": "The code can create fake touch events and send them to a view on screen, usually a web page. Ad-fraud malware taps invisible ads by itself in the background; some games and reader apps also use it for things like turning pages.",
+        "advice": "If the phone gets warm for no reason or the battery or mobile data drains fast, consider uninstalling this app."
+      },
+      "libraryAware": true
     }
   ]
 }

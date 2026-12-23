@@ -1,7 +1,7 @@
 # Ölçüm uygulamaları (yanlış alarm kümesi)
 
 Gerçek, yaygın SDK'larla (Firebase, Play Services, AdMob, AppsFlyer, Facebook, OkHttp, CameraX, RootBeer…) derlenen
-13 meşru örnek uygulama (V25: arama uygulaması, kripto cüzdan, NFC kimlik okuyucu eklendi). Amaç: bu ortamdan F-Droid ve üçüncü taraf APK'lara erişim kapalı olduğu için, kategori
+14 meşru örnek uygulama (V25: arama uygulaması, kripto cüzdan, NFC kimlik okuyucu; V27: reklamlı e-kitap okuyucu). Amaç: bu ortamdan F-Droid ve üçüncü taraf APK'lara erişim kapalı olduğu için, kategori
 bazında tipik meşru uygulamaların kod ve izin yapısını gerçek kütüphane koduyla üretmek ve APK Röntgen'in yanlış
 alarm oranını ölçmek. Uç noktalar sahte (ornek.org); uygulamalar dağıtılmaz.
 

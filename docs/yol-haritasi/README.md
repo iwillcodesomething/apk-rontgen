@@ -29,6 +29,7 @@
 | V24 | 2.3.0 | Büyük APK ölçümü, bölünmüş APK parçaları, APKS/XAPK/APKM paketleri | tamam |
 | V25 | 2.4.0 | Yeni zararlı kalıplar: pano korsanı, kurtarma ifadesi hırsızı, NFC kart aktarma, arama ele geçirme | tamam |
 | V26 | 2.5.0 | Test kapsamı: ölçüm ve CI alt sınırı, geçmiş/kural paketi/dosya sınırı mantığı testlenebilir modüllere taşındı | tamam |
+| V27 | 2.6.0 | Reklam dolandırıcılığı kalıbı (kendi kendine tıklama), kalıp gruplarında kaynağı belirsiz bulgu ayrımı | tamam |
 
 Sıra: V14 → V15 → V18 → V19 → V17 → V20 → V16 (veri gelince) → V21. Cihaz verisi gerektirmeyenler önce. Sürüm numaraları yapım sırasına göre artar (telefona eski numaralı sürüm üstüne kurulamaz): V17 1.9.0, V20 1.10.0, V16 1.11.0, V21 2.0.0.
 

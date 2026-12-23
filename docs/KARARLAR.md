@@ -437,6 +437,16 @@ Karşılaştırma (S25+ / Tab S10+, One UI 7–8, root yok):
 - Yeni testler: İngilizce rapor kapsamı (her fikstürde kural, kalıp ve birleşim metinleri İngilizce), temiz kopyanın
   hata yolları (manifest yok, ZIP değil, bozuk manifest; yarım dosya kalmaz), iki dilde uyarılar.
 
+## 2026-12-23 — V27 (2.6.0): reklam dolandırıcılığı kalıbı
+- Yeni kural CODE_TOUCH_INJECTION (12): uygulamanın kendi kodu hem MotionEvent.obtain hem dispatchTouchEvent
+  (View/ViewGroup/WebView) veya Instrumentation.sendPointerSync kullanıyor. Bunun için yalnızca bu yöntemler izleniyor
+  (MotionEvent ve View sınıflarının tamamını izlemek her uygulamada çok sayıda kayıt üretirdi).
+- Yeni kalıp PAT_AD_FRAUD (en az 55): dokunma üretimi + reklam ağı veya web köprüsü + simge gizleme veya bindirme.
+- Kalıp gruplarına `certainOnly` seçeneği eklendi: grup yalnızca kaynağı belirsiz olmayan bulguları sayar. Nedeni:
+  AdMob'un kendi (karartılmış) kodu web köprüsü ve bileşen açma/kapama içeriyor; meşru reklamlı okuyucu kalıba giriyordu.
+  Bedeli: kendi kodunu da karartan zararlı kalıba girmeyebilir (olcum.md'de sınır olarak yazıldı).
+- Ölçüm: temiz 20 örnekte Yüksek+ %0 (reklamlı okuyucu 44, Orta), zararlı 18 örnekte Orta altı %0.
+
 ## Lisans envanteri
 | Bileşen | Sürüm | Lisans | Nerede | Not |
 |---|---|---|---|---|

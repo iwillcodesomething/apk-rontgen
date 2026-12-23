@@ -45,7 +45,7 @@ class CodeExtractor {
 
                 for (mi in cls.invokedMethods) {
                     val m = method(mi) ?: continue
-                    if (isWatchedApi(m.className)) apiCalls.getOrPut("${m.className}.${m.name}") { Sources() }.add(outer)
+                    if (isWatchedApi(m.className) || "${m.className}.${m.name}" in WATCHED_METHODS) apiCalls.getOrPut("${m.className}.${m.name}") { Sources() }.add(outer)
                 }
                 for (si in cls.stringIds) {
                     val s = dex.string(si) ?: continue
@@ -123,6 +123,12 @@ class CodeExtractor {
 
         /** Tam sınıf adıyla izlenenler (önek eşleşmesi çok geniş olacağı için). */
         private val WATCHED_EXACT = setOf("java.io.File")
+
+        /** V27: sınıfın tamamı çok geniş olduğu için yalnızca bu yöntemler izlenir (sahte dokunma üretimi). */
+        private val WATCHED_METHODS = setOf(
+            "android.view.MotionEvent.obtain", "android.view.View.dispatchTouchEvent", "android.view.ViewGroup.dispatchTouchEvent",
+            "android.app.Instrumentation.sendPointerSync",
+        )
 
         fun isWatchedApi(cls: String) = cls in WATCHED_EXACT || WATCHED.any { cls.startsWith(it) }
     }
