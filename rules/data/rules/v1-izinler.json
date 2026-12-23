@@ -88,6 +88,13 @@
         "title": "Can read your call history",
         "description": "It can see who you called, who called you and how long calls lasted, and can monitor outgoing calls.",
         "advice": "Don't grant this permission unless it's a phone or contacts app."
+      },
+      "unless": {
+        "type": "component_with_permission",
+        "kinds": [
+          "SERVICE"
+        ],
+        "permission": "android.permission.BIND_INCALL_SERVICE"
       }
     },
     {

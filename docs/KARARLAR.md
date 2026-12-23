@@ -409,6 +409,18 @@ Karşılaştırma (S25+ / Tab S10+, One UI 7–8, root yok):
   açılır (en çok 64 parça, toplam 1 GB), ana APK (base.apk veya config/split olmayan ilk APK) ve parçalar birlikte incelenir,
   geçici klasör hemen silinir. Dosya seçici, klasör taraması ve paylaşım menüsü bu uzantıları kabul eder.
 
+## 2026-12-23 — V25 (2.4.0): yeni zararlı kalıplar (açık raporlardan)
+- Kaynak yalnızca kamuya açık araştırma raporlarındaki davranış tarifleri; ikili dosya, hash listesi veya örnek indirilmedi
+  (bu ortamdan örnek kümelerine erişim yok; ayrıca kural 8). Fikstürler sentetik ve zararsız.
+- Yeni kurallar: CODE_CLIPBOARD_HIJACK (30), CODE_SEED_OCR (30), CODE_NFC_CARD_READ (10, bilgi), COMP_INCALL_SERVICE (15, bilgi).
+  Yeni kalıplar: PAT_CLIPPER, PAT_SEED_STEALER, PAT_NFC_RELAY, PAT_CALL_HIJACK (her biri en az 70 puan).
+- PERM_CALL_LOG, uygulama arama servisi (BIND_INCALL_SERVICE) taşıyorsa sayılmaz: arama geçmişi arama uygulamasının işi.
+  PERM_SMS için böyle bir istisna yok (FakeCall da SMS ister); olcum.md'de sınır olarak yazıldı.
+- İzlenen API'lere android.nfc., android.telecom. ve metin tanıma (ML Kit / GMS Vision) eklendi; dikkat çeken dizgilere
+  kripto adresleri ve kurtarma ifadesi sözcükleri eklendi (raporda kanıt olarak görünür).
+- Yanlış alarm kontrolü: her aile için gerçek SDK'larla derlenmiş meşru karşılık (arama uygulaması, kripto cüzdan,
+  NFC'li kimlik okuyucu). Ölçüm: temiz 19 örnekte Yüksek+ %0, zararlı 17 örnekte Orta altı %0.
+
 ## Lisans envanteri
 | Bileşen | Sürüm | Lisans | Nerede | Not |
 |---|---|---|---|---|

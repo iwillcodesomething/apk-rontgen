@@ -117,6 +117,8 @@ class CodeExtractor {
             "android.content.Intent", "android.content.ClipboardManager", "android.app.ActivityManager",
             "androidx.core.content.FileProvider", "androidx.core.content.pm.", "okhttp3.",
             "com.google.android.gms.ads.identifier.", "com.android.installreferrer.", "android.os.Build", "android.os.Debug",
+            // V25: NFC kart okuma/aktarma, arama yönetimi, metin tanıma (OCR).
+            "android.nfc.", "android.telecom.", "com.google.mlkit.vision.text.", "com.google.android.gms.vision.text.",
         )
 
         /** Tam sınıf adıyla izlenenler (önek eşleşmesi çok geniş olacağı için). */
@@ -170,5 +172,13 @@ object StringClassifier {
         return out
     }
 
-    fun isNotable(s: String): Boolean = s in NOTABLE_EXACT || (s.length in 3..200 && (NOTABLE_REGEX.containsMatchIn(s) || BANK_PACKAGE_REGEX.containsMatchIn(s)))
+    /** V25: kodda sabit yazılmış kripto para adresleri (BTC, ETH/BSC, TRON). Pano korsanları kendi adreslerini gömer. */
+    val CRYPTO_ADDRESS_REGEX =
+        Regex("""^(bc1[ac-hj-np-z02-9]{25,59}|[13][a-km-zA-HJ-NP-Z1-9]{25,34}|0x[a-fA-F0-9]{40}|T[1-9A-HJ-NP-Za-km-z]{33})$""")
+
+    /** V25: kurtarma ifadesi (seed phrase) anahtar sözcükleri. */
+    val SEED_KEYWORD_REGEX = Regex("""(?i)(mnemonic|seed ?phrase|recovery ?phrase|secret ?phrase|助记词|кодовая фраза|kurtarma ifadesi)""")
+
+    fun isNotable(s: String): Boolean = s in NOTABLE_EXACT || (s.length in 3..200 && (NOTABLE_REGEX.containsMatchIn(s) ||
+        BANK_PACKAGE_REGEX.containsMatchIn(s) || CRYPTO_ADDRESS_REGEX.matches(s) || SEED_KEYWORD_REGEX.containsMatchIn(s)))
 }

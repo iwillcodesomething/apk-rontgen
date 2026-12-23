@@ -433,6 +433,27 @@
         "description": "The APK carries a separate APK, DEX or JAR file inside it. These could be run later; their contents are not examined separately in this report.",
         "advice": "This is an area static analysis can't see; approach the app with extra care."
       }
+    },
+    {
+      "id": "COMP_INCALL_SERVICE",
+      "title": "Telefon aramalarını yönetebilir (varsayılan arama uygulaması olabilir)",
+      "description": "Uygulama, varsayılan arama uygulaması yapılırsa gelen ve giden tüm aramaları yönetebilen bir arama servisi içeriyor. Arama uygulamaları için normaldir; bankanızı aradığınızda aramayı dolandırıcıya yönlendiren zararlılar (FakeCall türü) da bunu kullanır. Bu servis olan uygulamada arama geçmişi izni ayrıca zararlı belirtisi sayılmaz (arama uygulamasının işi).",
+      "advice": "Güvendiğiniz bir arama uygulaması değilse varsayılan arama uygulaması yapmayın.",
+      "weight": 15,
+      "evidenceType": "COMPONENT",
+      "category": "CONTROL",
+      "condition": {
+        "type": "component_with_permission",
+        "kinds": [
+          "SERVICE"
+        ],
+        "permission": "android.permission.BIND_INCALL_SERVICE"
+      },
+      "en": {
+        "title": "Can manage phone calls (may become the default phone app)",
+        "description": "The app contains a call service that can manage all incoming and outgoing calls if made the default phone app. That's normal for phone apps; malware that redirects your call to your bank to a fraudster (FakeCall type) uses it too. In an app with this service, the call log permission isn't counted separately as a sign of malware (it's a phone app's job).",
+        "advice": "Don't make it your default phone app unless it's a phone app you trust."
+      }
     }
   ]
 }

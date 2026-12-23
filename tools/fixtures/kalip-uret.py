@@ -74,6 +74,23 @@ samples = {
       ["SYSTEM_ALERT_WINDOW", "RECEIVE_BOOT_COMPLETED"], comps=[ADMIN],
       apis=[("android.app.admin.DevicePolicyManager.lockNow", "Kilit"), ("android.app.admin.DevicePolicyManager.resetPassword", "Kilit")],
       methods=["Yonetici.onDisableRequested"], admins=LEGACY_ADMIN),
+  # V25 — Pano korsanı (clipper): panoyu dinler, kopyalanan cüzdan adresini kendi adresiyle değiştirir.
+  "pano-korsani": facts("com.ornek.hizlitemizle", "Hızlı Temizleyici", ["RECEIVE_BOOT_COMPLETED", "FOREGROUND_SERVICE"],
+      apis=[("android.content.ClipboardManager.addPrimaryClipChangedListener", "Pano"), ("android.content.ClipboardManager.setPrimaryClip", "Pano"), HIDE],
+      strings=[("bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh", "Pano"), ("0x" + "a1" * 20, "Pano"), ("TLa2f6VPqDgRE67v1736s7bJ8Ray5wYjU7", "Pano")]),
+  # V25 — SparkCat türü: fotoğraflarda OCR ile kurtarma ifadesi arar ve gönderir.
+  "kurtarma-ifadesi-hirsizi": facts("com.ornek.yemeksiparis", "Yemek Sipariş", ["READ_MEDIA_IMAGES", "READ_EXTERNAL_STORAGE"],
+      apis=[("com.google.mlkit.vision.text.TextRecognition.getClient", "Tara"), ("com.google.mlkit.vision.text.TextRecognizer.process", "Tara")],
+      strings=[("mnemonic", "Tara"), ("助记词", "Tara"), ("recovery phrase", "Tara")],
+      urls=[("https://gorsel.ornek.invalid/api/e/d/u", "Ag")]),
+  # V25 — NGate / SuperCard X türü: temassız kartı okuyup veriyi doğrudan bir IP adresine aktarır.
+  "nfc-aktarma": facts("com.ornek.kartdogrulama", "Kart Doğrulama", ["NFC", "READ_PHONE_STATE"],
+      apis=[("android.nfc.tech.IsoDep.transceive", "Kart"), ("android.nfc.NfcAdapter.enableReaderMode", "Kart"), ("java.net.Socket.<init>", "Ag")],
+      urls=[("192.0.2.77:5566", "Ag")]),
+  # V25 — FakeCall türü: varsayılan arama uygulaması olup bankanın numarasına yapılan aramayı yönlendirir.
+  "arama-korsani": facts("com.ornek.krediteklif", "Kredi Teklifi", ["CALL_PHONE", "READ_CALL_LOG", "SYSTEM_ALERT_WINDOW", "READ_PHONE_STATE"],
+      comps=[("SERVICE", "Arama", "android.permission.BIND_INCALL_SERVICE", "android.telecom.InCallService"), ACC],
+      apis=[HIDE, ("android.telecom.TelecomManager.placeCall", "Arama")]),
 }
 os.makedirs(OUT, exist_ok=True)
 for name, f in samples.items():
