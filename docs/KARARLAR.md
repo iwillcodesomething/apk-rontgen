@@ -421,6 +421,22 @@ Karşılaştırma (S25+ / Tab S10+, One UI 7–8, root yok):
 - Yanlış alarm kontrolü: her aile için gerçek SDK'larla derlenmiş meşru karşılık (arama uygulaması, kripto cüzdan,
   NFC'li kimlik okuyucu). Ölçüm: temiz 19 örnekte Yüksek+ %0, zararlı 17 örnekte Orta altı %0.
 
+## 2026-12-23 — V26 (2.5.0): test kapsamı
+- Kapsam ölçümü JaCoCo ile (EPL-2.0, yalnızca derleme aracı; APK'ye girmez, JUnit gibi Lisanslar ekranında yok).
+  `./gradlew jacocoTestReport` ve özet için `python3 tools/kapsam.py` (`--kacan <Sınıf>` kaçan satırları listeler).
+- CI'da alt sınır: core-analysis satır %94 / dal %74, rules %88 / %70, cleaner %88 / %60 (ölçülenin biraz altı).
+  Kapsam düşerse derleme kırmızı olur; HTML raporu "test-kapsami" olarak yüklenir, özet iş özetine yazılır.
+- Uygulama katmanı için Robolectric denendi: Maven Central, Android çerçevesi jar'larını bu ortama indirtmiyor
+  (IP başına indirme sınırı). Bunun yerine Android'e bağlı olmayan karar mantığı test edilebilir modüllere taşındı:
+  - Tarama geçmişi dosya düzeni → `rules/HistoryRepository` (tekrar kaydı önleme, paket başına ve toplam sınır,
+    sayısal sıralama, aynı milisaniyede iki tarama, bozuk kayıt, kötü niyetli paket adının kök dışına çıkamaması).
+    Düzeltilen iki hata: zaman damgaları metin olarak sıralanıyordu (basamak sayısı değişince yanlış sıra);
+    aynı milisaniyedeki ikinci tarama ilkinin üzerine yazıyordu.
+  - Kural paketi içe aktarma kararı → `RulePack.acceptImport` (boyut, imza, geri alma koruması).
+  - Sınırlı dosya kopyalama → `core/io/BoundedCopy` (sonsuz akışta durma).
+- Yeni testler: İngilizce rapor kapsamı (her fikstürde kural, kalıp ve birleşim metinleri İngilizce), temiz kopyanın
+  hata yolları (manifest yok, ZIP değil, bozuk manifest; yarım dosya kalmaz), iki dilde uyarılar.
+
 ## Lisans envanteri
 | Bileşen | Sürüm | Lisans | Nerede | Not |
 |---|---|---|---|---|
@@ -430,6 +446,7 @@ Karşılaştırma (S25+ / Tab S10+, One UI 7–8, root yok):
 | Jetpack Compose + Material 3 (BOM 2026.12.00, Material 3 1.5.0) | — | Apache-2.0 | app | |
 | apksig | 9.5.3 | Apache-2.0 | core-analysis | İmza doğrulama (v1–v4), sertifika okuma |
 | JUnit 4 | 4.13.2 | EPL-1.0 | yalnızca testler | APK'ye girmez |
+| JaCoCo | 0.8.14 | EPL-2.0 | yalnızca derleme (test kapsamı) | APK'ye girmez |
 | dexlib2 (smali) | 3.0.10 | BSD-3-Clause | cleaner (yalnızca GitHub sürümü) | DEX okuma/yazma, derin temizlik |
 | Guava + failureaccess | 31.1-android / 1.0.1 | Apache-2.0 | cleaner (GitHub) | dexlib2 bağımlılığı |
 | jsr305, error_prone_annotations, j2objc-annotations | 3.0.2 / 2.11.0 / 1.3 | Apache-2.0 | cleaner (GitHub) | yalnızca ek açıklamalar |
