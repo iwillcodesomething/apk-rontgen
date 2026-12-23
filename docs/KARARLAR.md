@@ -381,6 +381,21 @@ Karşılaştırma (S25+ / Tab S10+, One UI 7–8, root yok):
 - Karartılmış kaynak kuralı, SMS varsayılan uygulama istisnası, ağırlık ve kalıp değişiklikleri: docs/olcum.md (V22).
 - Asıl doğrulama hâlâ Ekrem'in telefonundaki gerçek uygulamalarla yapılacak (V16'nın cihaz kısmı).
 
+## 2026-12-23 — V23 (2.2.0): bozuk ve kasıtlı bozulmuş girdilere dayanıklılık
+- Kendi fuzz aracımız (`core-analysis` `Fuzz`, `./gradlew :core-analysis:fuzz`): tohum APK'lerin manifest, resources.arsc,
+  classes.dex parçaları ve APK'nin kendisi (ZIP merkezi dizini dahil) rastgele bozulur; 7 mutasyon türü (bit çevirme,
+  rastgele bayt, sayaç/ofset alanlarına uç değerler, kesme, çoğaltma, silme, sıfırlama). Ölçüt: yalnızca kontrollü
+  istisna (OutOfMemoryError / StackOverflowError yok), her girdi 3 s içinde, 256 MB yığın ve 1 MB iş parçacığı yığını.
+- Bulunan ve düzeltilen hatalar:
+  1. DEX: bozuk sınıf verisi milyonlarca metodu aynı koda gösterebiliyordu (dakikalarca tarama). Aynı kod bir kez taranır,
+     toplam iş dosya boyutuyla sınırlı ("DEX iş sınırı"), sayılar kalan bayta göre denetlenir.
+  2. DEX: bozuk payload boyutunda program sayacı taşıp sonsuz döngüye girebiliyordu. Genişlik kalan koddan büyükse durur.
+  3. Manifest: 200 000 seviye iç içe XML'de ağaçta gezinme yığını taşırabilir ve karesel sürebilirdi. Gezinme yinelemeli;
+     256 seviyeden derin elemanlar ağaca alınmaz ve raporda "olağandışı derin iç içe" uyarısı çıkar.
+- Özel saldırgan girdiler de sınanır: 200 MB'a açılan zip/dex bombası, 60 000 dosya, 200 DEX, derin manifest.
+- Sonuç: 40 000 rastgele bozuk girdi (6 tohum, 3'ü gerçek SDK'lı örnek uygulama) + 5 özel girdi, 0 hata; en yavaş 0,8 s.
+  CI'da her derlemede sabit tohumla 1 200 girdi + özel girdiler (`DayaniklilikTest`).
+
 ## Lisans envanteri
 | Bileşen | Sürüm | Lisans | Nerede | Not |
 |---|---|---|---|---|

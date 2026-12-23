@@ -29,3 +29,24 @@ tasks.register<JavaExec>("extractFixture") {
 tasks.withType<Test>().configureEach {
     systemProperty("fixtures.dir", rootProject.file("fixtures").absolutePath)
 }
+
+// V23: bozuk girdi denetimi (fuzz). Telefona yakın bellekle çalışır.
+// Kullanım: ./gradlew :core-analysis:fuzz --args="core-analysis/src/test/resources/apks 20000 1"
+tasks.register<JavaExec>("fuzz") {
+    group = "apk-rontgen"
+    description = "Ayrıştırıcıları bozuk girdilerle dener (çökme, bellek, zaman sınırı)."
+    classpath = sourceSets["main"].runtimeClasspath
+    mainClass.set("com.apkrontgen.core.tools.FuzzCliKt")
+    workingDir = rootProject.projectDir
+    jvmArgs("-Xmx256m", "-Xss1m", "-Dfile.encoding=UTF-8", "-Dstdout.encoding=UTF-8")
+}
+
+// V24: büyük APK hız/bellek ölçümü. Kullanım: ./gradlew :core-analysis:perf --args="<apk> ..." [-PperfHeap=128m]
+tasks.register<JavaExec>("perf") {
+    group = "apk-rontgen"
+    description = "APK tarama süresi ve tepe bellek."
+    classpath = sourceSets["main"].runtimeClasspath
+    mainClass.set("com.apkrontgen.core.tools.PerfCliKt")
+    workingDir = rootProject.projectDir
+    jvmArgs("-Xmx" + (project.findProperty("perfHeap") ?: "256m"), "-Dfile.encoding=UTF-8", "-Dstdout.encoding=UTF-8")
+}

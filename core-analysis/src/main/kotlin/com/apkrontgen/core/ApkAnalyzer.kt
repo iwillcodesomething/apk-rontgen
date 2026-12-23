@@ -40,7 +40,13 @@ object ApkAnalyzer {
             }
             val manifestEntry = entries.firstOrNull { it.name == "AndroidManifest.xml" }
             val manifestXml = manifestEntry?.let { e ->
-                runCatching { AxmlParser.parse(read(zip, e)) }
+                runCatching {
+                    AxmlParser.parseDocument(read(zip, e)).also { d ->
+                        if (d.skippedDeepElements > 0) warnings += t(
+                            "AndroidManifest.xml olağandışı derin iç içe (${d.skippedDeepElements} eleman ${AxmlParser.MAX_DEPTH}. seviyenin altında; incelenmedi). Ayrıştırıcıları yanıltmak için yapılmış olabilir.",
+                            "AndroidManifest.xml is unusually deeply nested (${d.skippedDeepElements} elements below level ${AxmlParser.MAX_DEPTH}; not inspected). It may be built to confuse parsers.")
+                    }.root
+                }
                     .onFailure { warnings += t("AndroidManifest.xml ayrıştırılamadı: ${it.message}", "Couldn't parse AndroidManifest.xml: ${it.message}") }.getOrNull()
             }
             if (manifestEntry == null) warnings += t("APK içinde AndroidManifest.xml yok", "No AndroidManifest.xml in the APK")

@@ -21,6 +21,19 @@ class DexFile private constructor(private val r: LeReader) {
 
     private val stringCache = arrayOfNulls<String>(stringCount.coerceIn(0, 5_000_000))
 
+    /**
+     * V23: iş bütçesi. Geçerli bir DEX'te her metot kendi kodunu taşır; toplam taranan komut birimi dosya boyutunu
+     * aşamaz. Bozuk bir dosya aynı kodu milyonlarca metoda gösterebilir; aynı kod bir kez taranır ve toplam iş
+     * dosya boyutuyla sınırlanır (zaman sınırı: kötü niyetli dosya taramayı kilitleyemez).
+     */
+    private var budget: Long = 4L * r.size + 1_000_000
+    private val codeCache = HashMap<Int, Pair<IntArray, IntArray>>()
+
+    private fun spend(n: Long) {
+        budget -= n
+        if (budget < 0) throw MalformedDataException(t("DEX iş sınırı aşıldı (bozuk veya kasıtlı şişirilmiş dosya)", "DEX work limit exceeded (corrupt or deliberately inflated file)"))
+    }
+
     init {
         if (stringCount !in 0..5_000_000 || typeCount !in 0..1_000_000 || methodCount !in 0..1_000_000 || classDefCount !in 0..1_000_000)
             throw MalformedDataException(t("DEX tablo boyutları geçersiz", "Invalid DEX table sizes"))
@@ -75,6 +88,12 @@ class DexFile private constructor(private val r: LeReader) {
         val p = intArrayOf(off)
         val staticFields = uleb(p); val instanceFields = uleb(p)
         val direct = uleb(p); val virtual = uleb(p)
+        // Her alan/metot kaydı en az 2-3 bayt tutar: kalan bayttan fazla kayıt olamaz.
+        val left = (r.size - off).toLong()
+        if (staticFields < 0 || instanceFields < 0 || direct < 0 || virtual < 0 ||
+            2L * (staticFields.toLong() + instanceFields) + 3L * (direct.toLong() + virtual) > left)
+            throw MalformedDataException(t("DEX sınıf verisi sayıları geçersiz", "Invalid DEX class data counts"))
+        spend(staticFields.toLong() + instanceFields + direct + virtual)
         repeat(staticFields + instanceFields) { uleb(p); uleb(p) }
         for (list in listOf(direct, virtual)) {
             var idx = 0
@@ -88,9 +107,19 @@ class DexFile private constructor(private val r: LeReader) {
     }
 
     private fun scanCode(codeOff: Int, invoked: MutableSet<Int>, strings: MutableSet<Int>) {
+        codeCache[codeOff]?.let { (inv, str) -> inv.forEach { invoked += it }; str.forEach { strings += it }; spend(1); return }
+        val inv = HashSet<Int>(); val str = HashSet<Int>()
+        try { scanCodeOnce(codeOff, inv, str) } finally {
+            if (codeCache.size < 200_000) codeCache[codeOff] = inv.toIntArray() to str.toIntArray()
+            invoked += inv; strings += str
+        }
+    }
+
+    private fun scanCodeOnce(codeOff: Int, invoked: MutableSet<Int>, strings: MutableSet<Int>) {
         val insnsSize = r.u32(codeOff + 12).toInt()
         val base = codeOff + 16
         if (insnsSize < 0 || !r.inBounds(base, insnsSize * 2)) return
+        spend(insnsSize.toLong())
         var pc = 0
         while (pc < insnsSize) {
             val unit = r.u16(base + pc * 2)
@@ -104,7 +133,8 @@ class DexFile private constructor(private val r: LeReader) {
                 0x1b -> strings += r.i32(base + pc * 2 + 2)
                 in 0x6e..0x72, in 0x74..0x78, 0xfa, 0xfb -> invoked += r.u16(base + pc * 2 + 2)
             }
-            if (width <= 0) return
+            // Taşmaya karşı: genişlik kalan koddan büyükse (bozuk payload boyutu) dur.
+            if (width <= 0 || width > insnsSize - pc) return
             pc += width
         }
     }
