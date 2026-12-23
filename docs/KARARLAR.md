@@ -396,6 +396,19 @@ Karşılaştırma (S25+ / Tab S10+, One UI 7–8, root yok):
 - Sonuç: 40 000 rastgele bozuk girdi (6 tohum, 3'ü gerçek SDK'lı örnek uygulama) + 5 özel girdi, 0 hata; en yavaş 0,8 s.
   CI'da her derlemede sabit tohumla 1 200 girdi + özel girdiler (`DayaniklilikTest`).
 
+## 2026-12-23 — V24 (2.3.0): büyük APK, bölünmüş APK ve paketler
+- Ölçüm aracı: `./gradlew :core-analysis:perf --args="<apk>..." -PperfHeap=64m` (3 tarama, süre ve tepe yığın).
+- Sentetik büyük APK (bu ortamda gerçek büyük APK'lere erişim yok): 109 MB, 15 DEX (gerçek SDK'lı örnek uygulamaların
+  DEX'leri), 43 884 sınıf, 70 MB sıkıştırılamaz varlık, 24 MB yerel kütüphane, v2/v3 imzalı.
+  Geliştirici makinesinde ~1,2–1,8 s; 24 MB yığınla bile tamamlanıyor (DEX'ler sırayla okunuyor, tek seferde biri bellekte).
+  Telefonda (ARM, daha yavaş disk) kabaca 3–5 kat daha uzun sürmesi beklenir; bu tahmin, cihazda ölçülmedi.
+- Kurulu uygulamalar: önceden yalnızca ana APK (base.apk) taranıyordu. Özellik modülleri kendi DEX'lerini parça APK'lerde
+  (splitSourceDirs) taşıyabilir; artık parçaların DEX'leri, yerel kütüphaneleri ve gömülü paketleri de taranıyor.
+  Parçalardan biri ana APK'den farklı anahtarla imzalıysa raporda uyarı çıkar.
+- APKS/XAPK/APKM paketleri (APK siteleri böyle dağıtır): kökte manifest yoksa ve içinde APK'ler varsa paket geçici klasöre
+  açılır (en çok 64 parça, toplam 1 GB), ana APK (base.apk veya config/split olmayan ilk APK) ve parçalar birlikte incelenir,
+  geçici klasör hemen silinir. Dosya seçici, klasör taraması ve paylaşım menüsü bu uzantıları kabul eder.
+
 ## Lisans envanteri
 | Bileşen | Sürüm | Lisans | Nerede | Not |
 |---|---|---|---|---|

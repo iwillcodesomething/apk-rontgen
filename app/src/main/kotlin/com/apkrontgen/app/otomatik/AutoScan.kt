@@ -118,7 +118,7 @@ object AutoScan {
             if (ai != null) runCatching {
                 val pi = pm.getPackageInfo(pkg, 0)
                 val name = pm.getApplicationLabel(ai).toString()
-                val facts = ApkAnalyzer.analyze(File(ai.sourceDir), name).facts
+                val facts = ApkAnalyzer.analyze(File(ai.sourceDir), name, ai.splitSourceDirs.orEmpty().map(::File)).facts
                 val report = ReportBuilder.build(facts, ruleSet, ScanContext(true, installerOf(pm, pkg)))
                 HistoryStore.record(ctx, report, fromInstalled = true)
                 val n = AutoScanPolicy.notice(report, name, updated = pi.lastUpdateTime > pi.firstInstallTime + 1000)

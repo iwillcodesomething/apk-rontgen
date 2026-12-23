@@ -135,6 +135,8 @@ data class ArchiveFacts(
     val nativeLibraries: List<String> = emptyList(),
     /** APK içine gömülü başka APK/JAR/DEX dosyaları (assets içinde vb.). */
     val embeddedPackages: List<String> = emptyList(),
+    /** V24: kurulu uygulamanın bölünmüş APK parçaları (split) veya APKS/XAPK paketindeki parçalar. */
+    val splits: List<String> = emptyList(),
 )
 
 /** DEX taramasından çıkan olgular (V2). Bayt kodu çözülmez; çağrılar ve string sabitleri sınıf bazında okunur. */

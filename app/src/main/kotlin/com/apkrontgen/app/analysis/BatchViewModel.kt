@@ -28,7 +28,7 @@ import com.apkrontgen.core.i18n.t
 /** Toplu tarama kaynağı: SAF ile seçilen dosya veya telefonda kurulu bir uygulamanın APK'si. */
 sealed interface ItemSource {
     data class Document(val uri: Uri) : ItemSource
-    data class Installed(val packageName: String, val apkPath: String) : ItemSource
+    data class Installed(val packageName: String, val apkPath: String, val splitPaths: List<String> = emptyList()) : ItemSource
 }
 
 sealed interface ItemStatus {
@@ -72,6 +72,8 @@ class BatchViewModel private constructor(private val app: Application) {
 
         private const val KEY_FOLDER = "klasor"
         const val APK_MIME = "application/vnd.android.package-archive"
+        /** V24: bölünmüş APK paketleri. */
+        val BUNDLE_EXT = listOf(".apks", ".xapk", ".apkm")
     }
 
     private val _state = MutableStateFlow(BatchState())
@@ -170,7 +172,7 @@ class BatchViewModel private constructor(private val app: Application) {
                 val result = withContext(Dispatchers.IO) {
                     runCatching {
                         val facts = when (val src = item.source) {
-                            is ItemSource.Installed -> ApkAnalyzer.analyze(File(src.apkPath), item.title).facts
+                            is ItemSource.Installed -> ApkAnalyzer.analyze(File(src.apkPath), item.title, src.splitPaths.map(::File)).facts
                             is ItemSource.Document -> ApkFiles.withCopy(getApplication(), src.uri) { f -> ApkAnalyzer.analyze(f, item.title).facts }
                         }
                         val ctx = (item.source as? ItemSource.Installed)?.let { com.apkrontgen.rules.ScanContext(true, installerOf(it.packageName)) }
@@ -239,7 +241,7 @@ class BatchViewModel private constructor(private val app: Application) {
                     val id = c.getString(0); val name = c.getString(1) ?: continue; val mime = c.getString(2)
                     if (mime == DocumentsContract.Document.MIME_TYPE_DIR) {
                         if (depth < 2) walk(id, depth + 1, "$path$name/")
-                    } else if (name.endsWith(".apk", true) || mime == APK_MIME) {
+                    } else if (name.endsWith(".apk", true) || mime == APK_MIME || BUNDLE_EXT.any { name.endsWith(it, true) }) {
                         val uri = DocumentsContract.buildDocumentUriUsingTree(tree, id)
                         val size = if (c.isNull(3)) null else c.getLong(3)
                         out += BatchItem(uri.toString(), name, path + (size?.let { " · ${it / 1024 / 1024} MB" } ?: ""), ItemSource.Document(uri))
@@ -268,7 +270,7 @@ class BatchViewModel private constructor(private val app: Application) {
                     id = "pkg:" + ai.packageName,
                     title = label,
                     subtitle = ai.packageName + if (splits > 0) t(" · +$splits parça", " · +$splits parts") else "",
-                    source = ItemSource.Installed(ai.packageName, ai.sourceDir),
+                    source = ItemSource.Installed(ai.packageName, ai.sourceDir, ai.splitSourceDirs.orEmpty().toList()),
                     status = restoredStatus(ai.packageName) ?: ItemStatus.Waiting,
                 )
             }

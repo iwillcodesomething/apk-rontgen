@@ -175,6 +175,10 @@ private fun AppHeader(report: Report) {
             style = MaterialTheme.typography.bodySmall,
         )
         Text("${s.fileName ?: "?"} · ${formatSize(s.sizeBytes)}", style = MaterialTheme.typography.bodySmall)
+        // V24: parça APK'ler (kurulu uygulamanın bölünmüş parçaları veya APKS/XAPK paketi).
+        report.facts.archive.splits.takeIf { it.isNotEmpty() }?.let { sp ->
+            Text(t("Ana APK + ${sp.size} parça birlikte incelendi", "Base APK + ${sp.size} parts inspected together"), style = MaterialTheme.typography.bodySmall)
+        }
         Text("SHA-256: ${s.sha256}", style = MaterialTheme.typography.labelSmall, fontFamily = FontFamily.Monospace)
     }
 }
