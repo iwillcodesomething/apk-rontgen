@@ -8,5 +8,8 @@
  "uygulama-magazasi": "RISKY",
  "vpn": "CLEAN",
  "saglik": "CLEAN",
- "sms-uygulamasi": "CLEAN"
+ "sms-uygulamasi": "CLEAN",
+ "arama-uygulamasi": "CLEAN",
+ "kripto-cuzdan": "CLEAN",
+ "kimlik-okuyucu": "CLEAN"
 }

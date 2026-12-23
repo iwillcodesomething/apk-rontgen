@@ -611,6 +611,123 @@
         "description": "The app contains code that runs when you try to turn off its device admin permission. Ransomware and spyware use this to make removal harder.",
         "advice": "Don't install it. If you did, remove its permission in Settings > Security > Device admin apps and uninstall it."
       }
+    },
+    {
+      "id": "CODE_CLIPBOARD_HIJACK",
+      "title": "Panoyu izleyip kripto para adresini değiştirebilir",
+      "description": "Kod hem panoya kopyalanan her şeyi dinliyor hem de panoya yazıyor ve içinde sabit yazılmış kripto para adresleri var. 'Pano korsanı' zararlıları, kopyaladığınız cüzdan adresini sessizce kendi adresleriyle değiştirir; para onlara gider.",
+      "advice": "Kurmayın. Kuruluysa kaldırın; kripto gönderirken yapıştırdığınız adresi her seferinde tam olarak kontrol edin.",
+      "weight": 30,
+      "evidenceType": "API",
+      "category": "PRIVACY",
+      "condition": {
+        "type": "all_of",
+        "conditions": [
+          {
+            "type": "api_any",
+            "apis": [
+              "android.content.ClipboardManager.addPrimaryClipChangedListener"
+            ],
+            "excludeSources": [
+              "com.google.android.gms.",
+              "com.google.firebase.",
+              "androidx."
+            ]
+          },
+          {
+            "type": "api_any",
+            "apis": [
+              "android.content.ClipboardManager.setPrimaryClip",
+              "android.content.ClipboardManager.setText"
+            ],
+            "excludeSources": [
+              "com.google.android.gms.",
+              "com.google.firebase.",
+              "androidx."
+            ]
+          },
+          {
+            "type": "string_any",
+            "regex": "^(bc1[ac-hj-np-z02-9]{25,59}|[13][a-km-zA-HJ-NP-Z1-9]{25,34}|0x[a-fA-F0-9]{40}|T[1-9A-HJ-NP-Za-km-z]{33})$",
+            "minCount": 1
+          }
+        ]
+      },
+      "en": {
+        "title": "Can watch the clipboard and swap a crypto address",
+        "description": "The code both listens to everything copied to the clipboard and writes to it, and it contains hard-coded crypto addresses. 'Clipper' malware silently replaces a wallet address you copy with its own; the money goes to them.",
+        "advice": "Don't install it. If installed, uninstall it; when sending crypto, check the pasted address in full every time."
+      },
+      "libraryAware": true
+    },
+    {
+      "id": "CODE_SEED_OCR",
+      "title": "Galerideki fotoğraflarda yazı arayıp kurtarma ifadesi toplayabilir",
+      "description": "Uygulama fotoğraflarınızı okuyabiliyor, görüntüdeki yazıyı tanıyan (OCR) bir bileşen kullanıyor ve kodunda kripto cüzdanı 'kurtarma ifadesi' anahtar sözcükleri var. SparkCat türü zararlılar galerideki ekran görüntülerinden cüzdan kurtarma ifadelerini bulup gönderir.",
+      "advice": "Fotoğraf izni vermeyin; kurtarma ifadenizi telefonda fotoğraf veya ekran görüntüsü olarak tutmayın.",
+      "weight": 30,
+      "evidenceType": "API",
+      "category": "PRIVACY",
+      "condition": {
+        "type": "all_of",
+        "conditions": [
+          {
+            "type": "permission_any",
+            "permissions": [
+              "android.permission.READ_MEDIA_IMAGES",
+              "android.permission.READ_EXTERNAL_STORAGE",
+              "android.permission.MANAGE_EXTERNAL_STORAGE"
+            ]
+          },
+          {
+            "type": "api_any",
+            "apis": [
+              "com.google.mlkit.vision.text.TextRecognition.getClient",
+              "com.google.mlkit.vision.text.TextRecognizer.process",
+              "com.google.android.gms.vision.text.TextRecognizer.detect"
+            ]
+          },
+          {
+            "type": "string_any",
+            "regex": "(?i)(mnemonic|seed ?phrase|recovery ?phrase|secret ?phrase|助记词|кодовая фраза|kurtarma ifadesi)",
+            "minCount": 1
+          }
+        ]
+      },
+      "en": {
+        "title": "May scan your photos for text to collect recovery phrases",
+        "description": "The app can read your photos, uses a text-recognition (OCR) component, and its code contains crypto-wallet 'recovery phrase' keywords. SparkCat-type malware finds wallet recovery phrases in gallery screenshots and sends them out.",
+        "advice": "Don't grant photo access; don't keep your recovery phrase as a photo or screenshot on the phone."
+      },
+      "libraryAware": true
+    },
+    {
+      "id": "CODE_NFC_CARD_READ",
+      "title": "Temassız (NFC) kartları okuyabilir",
+      "description": "Kod, NFC ile bir kartla doğrudan komut alışverişi yapıyor (banka kartı, kimlik kartı). Kimlik doğrulama ve kart okuyucu uygulamalarında normaldir; kart bilgisini ağ üzerinden başka bir cihaza aktaran (NGate, SuperCard X) zararlılar da bunu kullanır.",
+      "advice": "Uygulama bir banka veya kimlik doğrulama uygulaması değilse kartınızı telefona yaklaştırmayın ve kart PIN'inizi uygulamaya girmeyin.",
+      "weight": 10,
+      "evidenceType": "API",
+      "category": "PRIVACY",
+      "condition": {
+        "type": "api_any",
+        "apis": [
+          "android.nfc.tech.IsoDep.transceive",
+          "android.nfc.tech.IsoDep.get",
+          "android.nfc.NfcAdapter.enableReaderMode"
+        ],
+        "excludeSources": [
+          "com.google.android.gms.",
+          "com.google.firebase.",
+          "androidx."
+        ]
+      },
+      "en": {
+        "title": "Can read contactless (NFC) cards",
+        "description": "The code exchanges commands directly with a card over NFC (bank card, ID card). That's normal for ID-verification and card-reader apps; malware that relays card data over the network to another device (NGate, SuperCard X) uses it too.",
+        "advice": "Unless it's a bank or ID-verification app, don't hold your card to the phone and don't enter your card PIN in the app."
+      },
+      "libraryAware": true
     }
   ]
 }

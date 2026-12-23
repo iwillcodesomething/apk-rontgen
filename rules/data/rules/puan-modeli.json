@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "modelVersion": "2.2",
+  "modelVersion": "2.3",
   "saturationK": 55,
   "decay": 0.5,
   "informationalCap": 10,
@@ -51,7 +51,9 @@
     "TRK_MANY",
     "TRK_AD_ID_CODE",
     "CODE_OPERATOR_CHECK",
-    "PERM_SMS_DEFAULT_APP"
+    "PERM_SMS_DEFAULT_APP",
+    "CODE_NFC_CARD_READ",
+    "COMP_INCALL_SERVICE"
   ],
   "categoryCaps": {
     "CONTROL": 60,
@@ -322,6 +324,97 @@
       ],
       "points": 25,
       "minScore": 80
+    },
+    {
+      "id": "PAT_CLIPPER",
+      "title": "Pano korsanı kalıbı",
+      "description": "Panoyu sürekli izliyor, panoya yazıyor ve içinde sabit kripto adresleri var: kopyaladığınız cüzdan adresini kendi adresiyle değiştiren zararlıların yapısı.",
+      "titleEn": "Clipboard hijacker pattern",
+      "descriptionEn": "It watches the clipboard all the time, writes to it and carries hard-coded crypto addresses: the structure of malware that swaps a wallet address you copy with its own.",
+      "groups": [
+        {
+          "anyOf": [
+            "CODE_CLIPBOARD_HIJACK"
+          ],
+          "min": 1
+        }
+      ],
+      "points": 15,
+      "minScore": 70
+    },
+    {
+      "id": "PAT_SEED_STEALER",
+      "title": "Kurtarma ifadesi hırsızı kalıbı",
+      "description": "Fotoğraflarınızda yazı arayıp kripto cüzdanı kurtarma ifadelerini bulan ve internete gönderebilen yapı (SparkCat türü).",
+      "titleEn": "Recovery-phrase stealer pattern",
+      "descriptionEn": "A structure that searches your photos for text, finds crypto-wallet recovery phrases and can send them online (SparkCat type).",
+      "groups": [
+        {
+          "anyOf": [
+            "CODE_SEED_OCR"
+          ],
+          "min": 1
+        }
+      ],
+      "points": 15,
+      "minScore": 70
+    },
+    {
+      "id": "PAT_NFC_RELAY",
+      "title": "NFC kart aktarma kalıbı",
+      "description": "Temassız kartınızı okuyup verisini doğrudan bir IP adresine aktarabilen yapı. Dolandırıcı, kartınızı başka bir telefonda taklit edip ATM'den veya ödeme noktasından para çekebilir (NGate, SuperCard X türü).",
+      "titleEn": "NFC card relay pattern",
+      "descriptionEn": "A structure that can read your contactless card and relay its data straight to an IP address. The fraudster can then emulate your card on another phone at an ATM or payment terminal (NGate, SuperCard X type).",
+      "groups": [
+        {
+          "anyOf": [
+            "CODE_NFC_CARD_READ"
+          ],
+          "min": 1
+        },
+        {
+          "anyOf": [
+            "NET_IP_PORT"
+          ],
+          "min": 1
+        }
+      ],
+      "points": 20,
+      "minScore": 70
+    },
+    {
+      "id": "PAT_CALL_HIJACK",
+      "title": "Arama ele geçirme kalıbı",
+      "description": "Varsayılan arama uygulaması olup aramaları yönetebiliyor ve kendini gizleme, erişilebilirlik veya banka uygulaması listesi gibi işaretler taşıyor. Bankanızı aradığınızda aramayı dolandırıcıya yönlendiren zararlılar (FakeCall türü) böyledir.",
+      "titleEn": "Call hijacking pattern",
+      "descriptionEn": "It can become the default phone app and manage calls, and carries signs such as hiding itself, accessibility or a list of bank apps. Malware that redirects your call to your bank to a fraudster (FakeCall type) looks like this.",
+      "groups": [
+        {
+          "anyOf": [
+            "COMP_INCALL_SERVICE"
+          ],
+          "min": 1
+        },
+        {
+          "anyOf": [
+            "COMP_ACCESSIBILITY",
+            "CODE_HIDE_ICON",
+            "CODE_BANK_TARGETS"
+          ],
+          "min": 1
+        },
+        {
+          "anyOf": [
+            "PERM_OVERLAY",
+            "PERM_SMS",
+            "PERM_CALL_LOG",
+            "PERM_CALL_PHONE"
+          ],
+          "min": 1
+        }
+      ],
+      "points": 20,
+      "minScore": 70
     }
   ]
 }

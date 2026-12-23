@@ -1,0 +1,129 @@
+{
+ "schemaVersion": 3,
+ "source": {
+  "fileName": "com.ornek.yemeksiparis.apk",
+  "sizeBytes": 1000,
+  "sha256": "088d663e20a0e5d00131481a24e679b2ad8eca47cb9aa9519956dc508c3213c6"
+ },
+ "manifest": {
+  "packageName": "com.ornek.yemeksiparis",
+  "versionName": "1.0",
+  "minSdk": 24,
+  "targetSdk": 33,
+  "label": "Yemek Sipariş",
+  "usesPermissions": [
+   {
+    "name": "android.permission.INTERNET"
+   },
+   {
+    "name": "android.permission.READ_MEDIA_IMAGES"
+   },
+   {
+    "name": "android.permission.READ_EXTERNAL_STORAGE"
+   }
+  ],
+  "application": {
+   "allowBackup": false
+  },
+  "components": [
+   {
+    "kind": "ACTIVITY",
+    "name": "com.ornek.yemeksiparis.Ana",
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.MAIN"
+      ],
+      "categories": [
+       "android.intent.category.LAUNCHER"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "signing": {
+  "verified": true,
+  "schemes": [
+   2
+  ],
+  "certificates": [
+   {
+    "subject": "CN=Yemek Sipariş",
+    "issuer": "CN=Yemek Sipariş",
+    "sha256": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+    "notBefore": "2025-01-01",
+    "notAfter": "2050-01-01",
+    "signatureAlgorithm": "SHA256withRSA",
+    "publicKeyAlgorithm": "RSA",
+    "publicKeyBits": 2048
+   }
+  ]
+ },
+ "archive": {
+  "entryCount": 6,
+  "dexFiles": [
+   "classes.dex"
+  ],
+  "nativeLibraries": [],
+  "embeddedPackages": []
+ },
+ "code": {
+  "dexFiles": 1,
+  "classCount": 60,
+  "packages": {
+   "com.ornek.yemeksiparis": 60
+  },
+  "apiCalls": [
+   {
+    "value": "com.google.mlkit.vision.text.TextRecognition.getClient",
+    "sources": [
+     "com.ornek.yemeksiparis.Tara"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "com.google.mlkit.vision.text.TextRecognizer.process",
+    "sources": [
+     "com.ornek.yemeksiparis.Tara"
+    ],
+    "sourceCount": 1
+   }
+  ],
+  "urls": [
+   {
+    "value": "https://gorsel.ornek.invalid/api/e/d/u",
+    "sources": [
+     "com.ornek.yemeksiparis.Ag"
+    ],
+    "sourceCount": 1
+   }
+  ],
+  "notableStrings": [
+   {
+    "value": "mnemonic",
+    "sources": [
+     "com.ornek.yemeksiparis.Tara"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "助记词",
+    "sources": [
+     "com.ornek.yemeksiparis.Tara"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "recovery phrase",
+    "sources": [
+     "com.ornek.yemeksiparis.Tara"
+    ],
+    "sourceCount": 1
+   }
+  ],
+  "appMethods": []
+ },
+ "deviceAdmins": []
+}
