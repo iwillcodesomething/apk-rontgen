@@ -26,6 +26,7 @@
 | V21 | 2.0.0 | Kararlı GitHub sürümü (taslak) | taslak sürüm hazır; cihaz denemeleri ve yayımlama Ekrem'de |
 | V22 | 2.1.0 | Ölçüm kümesi (gerçek SDK'lı meşru örnekler, yeni zararlı fikstürler) ve ayar | tamam (cihaz verisi hâlâ bekleniyor) |
 | V23 | 2.2.0 | Bozuk/kasıtlı bozulmuş APK ve DEX girdilerine dayanıklılık (fuzz, zaman ve bellek sınırı) | tamam |
+| V24 | 2.3.0 | Büyük APK ölçümü, bölünmüş APK parçaları, APKS/XAPK/APKM paketleri | tamam |
 
 Sıra: V14 → V15 → V18 → V19 → V17 → V20 → V16 (veri gelince) → V21. Cihaz verisi gerektirmeyenler önce. Sürüm numaraları yapım sırasına göre artar (telefona eski numaralı sürüm üstüne kurulamaz): V17 1.9.0, V20 1.10.0, V16 1.11.0, V21 2.0.0.
 

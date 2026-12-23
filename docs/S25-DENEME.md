@@ -159,5 +159,9 @@ Telefon yeniden başlayınca yalnızca 3 ve 4'ün "Başlat" kısmını tekrarlay
 83. İki uygulamayı kutularla seçip "Seçilenleri askıya al": ikisi de askıya alınıyor mu?
 84. Tab S10+ yatayda bir rapor ve koruma ekranı açın: iki bölmeli görünüyor mu, okunuyor mu?
 
+## U. V24 (2.3.0): parça APK ve paketler (3 dakika)
+85. "Kurulu uygulamaları tara" listesinde "+N parça" yazan bir uygulamayı açın: raporun başında "Ana APK + N parça birlikte incelendi" yazıyor mu?
+86. Elinizde bir .apks veya .xapk dosyası varsa "APK seç" ile açın: rapor geliyor mu?
+
 ## Geri bildirim
 Sonuçları kanala yazmanız yeterli (ör. "10 ✗: kurulum ekranında 'kuruluş yöneticisi' hatası"). Kanala eklenen Pulsar TV APK'si repoya girmez; yalnızca zararsız fikstür çıkarılır.

@@ -29,7 +29,23 @@ object ApkAnalyzer {
 
     class Result(val facts: ApkFacts, val manifestXml: XmlElement?)
 
-    fun analyze(apk: File, displayName: String? = null): Result {
+    /** V24: APKS/XAPK/APKM paketi açılırken parça başına ve toplam üst sınır. */
+    private const val MAX_BUNDLE_BYTES = 1L shl 30
+    private const val MAX_BUNDLE_PARTS = 64
+
+    /**
+     * [apk]: tek APK veya bölünmüş paket (APKS/XAPK/APKM: içinde base.apk ve parça APK'leri olan ZIP).
+     * [splits]: kurulu uygulamanın parça APK'leri (ApplicationInfo.splitSourceDirs). Parçalardaki DEX'ler de taranır;
+     * imzası ana APK'den farklı parça uyarı olarak raporlanır.
+     */
+    fun analyze(apk: File, displayName: String? = null, splits: List<File> = emptyList()): Result {
+        bundleParts(apk)?.let { (dir, base, parts) ->
+            try {
+                val r = analyze(base, displayName ?: apk.name, parts)
+                val f = r.facts
+                return Result(f.copy(source = SourceInfo(displayName ?: apk.name, apk.length(), sha256(apk))), r.manifestXml)
+            } finally { dir.deleteRecursively() }
+        }
         val warnings = mutableListOf<String>()
         val sha256 = sha256(apk)
         ZipFile(apk).use { zip ->
@@ -57,21 +73,43 @@ object ApkAnalyzer {
             val signing = SigningExtractor.extract(apk, manifest.minSdk)
             val deviceAdmins = deviceAdmins(zip, manifest)
 
+            val splitNames = mutableListOf<String>()
+            val splitEntries = mutableListOf<String>()
             val code = CodeExtractor().apply {
                 entries.filter { it.name.matches(DEX_NAME) }.sortedBy { it.name }.forEach { e ->
                     runCatching { addDex(e.name, read(zip, e)) }.onFailure { warnings += t("${e.name} okunamadı: ${it.message}", "Couldn't read ${e.name}: ${it.message}") }
                 }
                 arsc?.let { addResourceStrings("resources.arsc", it.allStrings()) }
+                // V24: parça APK'ler (özellik modülleri kendi DEX'lerini taşır; yerel kütüphaneler parçalarda olabilir).
+                for (s in splits) {
+                    val label = s.name
+                    splitNames += label
+                    runCatching {
+                        ZipFile(s).use { sz ->
+                            val se = sz.entries().asSequence().toList()
+                            se.filter { it.name.matches(DEX_NAME) }.sortedBy { it.name }.forEach { e ->
+                                runCatching { addDex("$label!${e.name}", read(sz, e)) }.onFailure { warnings += t("$label!${e.name} okunamadı: ${it.message}", "Couldn't read $label!${e.name}: ${it.message}") }
+                            }
+                            se.forEach { splitEntries += "$label!${it.name}" }
+                        }
+                        val ss = SigningExtractor.extract(s, manifest.minSdk)
+                        val baseCerts = signing.certificates.map { it.sha256 }.toSet()
+                        if (ss.certificates.isNotEmpty() && baseCerts.isNotEmpty() && ss.certificates.none { it.sha256 in baseCerts })
+                            warnings += t("Parça $label ana APK'den farklı bir anahtarla imzalı. Paket sonradan değiştirilmiş olabilir.",
+                                "Part $label is signed with a different key than the base APK. The package may have been modified.")
+                    }.onFailure { warnings += t("Parça $label okunamadı: ${it.message}", "Couldn't read part $label: ${it.message}") }
+                }
             }.build()
-            val names = entries.map { it.name }
+            val names = entries.map { it.name } + splitEntries
             val archive = ArchiveFacts(
                 entryCount = entries.size,
                 dexFiles = names.filter { it.matches(DEX_NAME) },
-                nativeLibraries = names.filter { it.startsWith("lib/") && it.endsWith(".so") },
+                nativeLibraries = names.filter { it.substringAfter('!').startsWith("lib/") && it.endsWith(".so") },
                 embeddedPackages = names.filter { n ->
-                    !n.matches(DEX_NAME) &&
+                    !n.substringAfter('!').matches(DEX_NAME) &&
                         (n.endsWith(".apk", true) || n.endsWith(".dex", true) || n.endsWith(".jar", true))
                 },
+                splits = splitNames,
             )
             return Result(
                 ApkFacts(
@@ -88,6 +126,42 @@ object ApkAnalyzer {
                 manifestXml,
             )
         }
+    }
+
+    /**
+     * APKS/XAPK/APKM: kökte AndroidManifest.xml yoksa ve içinde APK'ler varsa, geçici klasöre açar.
+     * Ana APK: base.apk ya da adı "split_config"/"config." ile başlamayan ve manifestinde split niteliği olmayan ilk APK.
+     */
+    private fun bundleParts(file: File): Triple<File, File, List<File>>? {
+        val apks = runCatching {
+            ZipFile(file).use { z ->
+                val es = z.entries().asSequence().toList()
+                if (es.any { it.name == "AndroidManifest.xml" }) return null
+                es.filter { !it.isDirectory && it.name.endsWith(".apk", true) && !it.name.contains("..") }
+            }
+        }.getOrNull() ?: return null
+        if (apks.isEmpty()) return null
+        if (apks.size > MAX_BUNDLE_PARTS) throw IllegalStateException(t("Pakette çok fazla APK var (${apks.size})", "Too many APKs in the bundle (${apks.size})"))
+        val dir = File(System.getProperty("java.io.tmpdir"), "apk-rontgen-paket-" + System.nanoTime()).apply { mkdirs() }
+        var total = 0L
+        val files = ZipFile(file).use { z ->
+            apks.mapIndexed { i, e ->
+                val out = File(dir, "%02d-".format(i) + e.name.substringAfterLast('/'))
+                z.getInputStream(e).use { input -> out.outputStream().use { o ->
+                    val buf = ByteArray(64 * 1024)
+                    while (true) {
+                        val n = input.read(buf); if (n < 0) break
+                        total += n
+                        if (total > MAX_BUNDLE_BYTES) { dir.deleteRecursively(); throw IllegalStateException(t("Paket açıldığında çok büyük (> 1 GB)", "The bundle is too large when unpacked (> 1 GB)")) }
+                        o.write(buf, 0, n)
+                    }
+                } }
+                out
+            }
+        }
+        fun isConfig(f: File) = f.name.substringAfter('-').let { it.startsWith("split_config") || it.startsWith("config.") || it.startsWith("split_") }
+        val base = files.firstOrNull { it.name.substringAfter('-') == "base.apk" } ?: files.firstOrNull { !isConfig(it) } ?: files.first()
+        return Triple(dir, base, files - base)
     }
 
     private fun deviceAdmins(zip: ZipFile, m: ManifestFacts): List<DeviceAdminFacts> {
