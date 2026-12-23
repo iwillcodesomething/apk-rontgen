@@ -25,6 +25,9 @@ dependencies {
 
 tasks.withType<Test>().configureEach {
     systemProperty("fixtures.dir", rootProject.file("fixtures").absolutePath)
+    // ExplanationTest uygulama kaynaklarındaki metinleri de tarar: onlar değişince test yeniden çalışsın.
+    inputs.dir(rootProject.file("app/src/main")).withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs.dir(rootProject.file("fixtures")).withPathSensitivity(PathSensitivity.RELATIVE)
 }
 
 tasks.register<JavaExec>("report") {
