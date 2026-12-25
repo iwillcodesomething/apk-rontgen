@@ -1,6 +1,19 @@
 # Galaxy S25+ ve Tab S10+ deneme listesi (V14 / 1.3.0)
 
-## Öncelikli 10 adım (yaklaşık 15 dakika; yalnız bunlar da yeterli)
+## 2.7.0 için öncelikli 10 adım (yaklaşık 20 dakika; yalnız bunlar da yeterli)
+Bilgisayarda sınanamayan, 2.1.0–2.7.0 değişikliklerinin telefonda doğrulanması gereken noktalar. Parantez içi: tam listedeki adım.
+1. 2.7.0'ı mevcut sürümün üzerine kurun: kurulum hatasız mı, geçmiş ve korumalar duruyor mu?
+2. (57–58) "Kurulu uygulamaları tara"yı başlatıp uygulamadan çıkın: bildirimde ilerleme var mı, sonunda "Tarama bitti" geliyor mu? Süre yaklaşık kaç dakika?
+3. Tarama sonunda WhatsApp, banka uygulamanız ve en büyük oyununuz: hiçbiri "Yüksek" veya "Çok yüksek" değil mi? (Olan varsa adını yazmanız yeterli.)
+4. (85) "+N parça" yazan bir uygulamanın raporu: başta "Ana APK + N parça birlikte incelendi" yazıyor mu?
+5. (73–74) Bir rapordaki "Neden bu sonuç?" kartı: karar ve kanıtlar anlaşılır mı?
+6. (75) Raporu PDF olarak paylaşın: PDF açılıyor mu, Türkçe karakterler doğru mu? (PDF yalnızca telefonda sınanabiliyor.)
+7. (70–72) Sürüm sayfasından `apk-rontgen-kurallar-2.7.0.arpack` dosyasını içe aktarın: "Kural paketi N etkin" yazıyor mu? Aynı dosyayı ikinci kez seçince reddediliyor mu?
+8. (77) APK Röntgen açıkken Play'den küçük bir uygulama kurun: bir dakika içinde bildirim geliyor mu?
+9. (63, 80–81) Bir oyunu "İnternet kapalı" ile koruyun, telefonu yeniden başlatıp Shizuku'yu açın: internet yine kapalı mı?
+10. (84) Tab S10+ yatayda bir rapor: iki bölmeli görünüyor mu?
+
+## Önceki öncelikli 10 adım (1.2.0; 2.7.0 listesi yeterliyse atlanabilir)
 Bunlar yalnızca telefonda doğrulanabilen ve sonraki sürümleri etkileyen noktalar. Tam liste aşağıda.
 1. (57) Kurulu uygulamaları tarat, geri tuşuyla ana ekrana dön: "Tarama sürüyor" görünüyor mu?
 2. (58) Uygulamadan çık: bildirimde ilerleme ve "Durdur" çalışıyor mu? Sonunda "Tarama bitti" bildirimi geliyor mu?
