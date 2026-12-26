@@ -1,0 +1,8 @@
+{
+ "appium-espresso-server": "CLEAN",
+ "appium-unicode-ime": "CLEAN",
+ "appium-unlock": "CLEAN",
+ "devicefarmer-stfservice": "CLEAN",
+ "poco-pocoservice": "CLEAN",
+ "xiaocong-uiautomator": "CLEAN"
+}

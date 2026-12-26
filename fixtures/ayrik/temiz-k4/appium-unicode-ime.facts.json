@@ -1,0 +1,72 @@
+{
+ "schemaVersion": 3,
+ "source": {
+  "fileName": "appium-unicode-ime.apk",
+  "sizeBytes": 35887,
+  "sha256": "81959b3fc173f1e9e5998d43231c0941af74e8b44f968772124420c4c7e0df57"
+ },
+ "manifest": {
+  "packageName": "io.appium.android.ime",
+  "versionCode": 1,
+  "versionName": "1.0",
+  "minSdk": 16,
+  "targetSdk": 18,
+  "label": "Appium Android Input Manager for Unicode",
+  "application": {
+   "debuggable": true,
+   "allowBackup": true
+  },
+  "components": [
+   {
+    "kind": "SERVICE",
+    "name": "io.appium.android.ime.UnicodeIME",
+    "exported": true,
+    "permission": "android.permission.BIND_INPUT_METHOD",
+    "enabled": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.view.InputMethod"
+      ]
+     }
+    ],
+    "metaData": {
+     "android.view.im": "res/xml/method.xml"
+    }
+   }
+  ]
+ },
+ "signing": {
+  "verified": true,
+  "schemes": [
+   1
+  ],
+  "certificates": [
+   {
+    "subject": "CN=Android Debug,O=Android,C=US",
+    "issuer": "CN=Android Debug,O=Android,C=US",
+    "sha256": "f68117581679cdfaf3532a1c374547745a1889d266b3de8d3dc9014632599f33",
+    "notBefore": "2014-02-21",
+    "notAfter": "2044-02-14",
+    "signatureAlgorithm": "SHA1withRSA",
+    "publicKeyAlgorithm": "RSA",
+    "publicKeyBits": 1024
+   }
+  ]
+ },
+ "archive": {
+  "entryCount": 10,
+  "dexFiles": [
+   "classes.dex"
+  ]
+ },
+ "code": {
+  "dexFiles": 1,
+  "classCount": 8,
+  "packages": {
+   "io.appium.android.ime": 8
+  },
+  "shortNamedClasses": 6,
+  "behaviourClasses": []
+ }
+}

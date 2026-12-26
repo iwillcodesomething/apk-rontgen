@@ -293,8 +293,40 @@ Casus, takip yazılımı ve SMS solucanı fikstürleri bu başlığı alıyor (`
 alanlar var: Google 2/20, AOSP 0/24, üçüncü küme 2/4 (iki test otomasyon aracı); bu yetkileri gerçekten birlikte
 taşıyorlar. Eşik 3 olsaydı Google 10/20, 4 olsaydı 7/20 olurdu; 5 seçildi.
 
+## Dördüncü ayrık temiz küme (ölçümden önce yazıldı, 2026-12-26; kurallar 0.14.0, model 3.1, 2.11.0)
+**Seçim ölçütü:** gerçek, imzalı APK; herkese açık bir paket deposunda (PyPI, npm) bilinen açık kaynak projenin kendi
+paketinde dağıtılıyor; Google dışı geliştirici; paket adı daha önceki hiçbir kümede (geliştirme, ayrık, sentetik,
+yazar fikstürleri) yok; aynı paket adından tek APK. Telif sorunu olan veya kaynağı belirsiz paketler (ör. mağaza
+uygulamasının "eski sürüm" kopyası) alınmadı; güvenlik test ajanları (uzaktan kabuk açan) etiket tartışmalı olduğu için
+alınmadı. F-Droid, Maven Central araması ve diğer depoların sürüm sayfaları bu ortamda kapalı.
+
+| Uygulama | Paket adı | Geliştirici | Kaynak paket |
+|---|---|---|---|
+| Poco servisi | com.netease.open.pocoservice | NetEase (Airtest Project) | PyPI `pocoui` 1.0.94 |
+| UiAutomator JSON-RPC sunucusu | com.github.uiautomator | xiaocong | PyPI `uiautomator` 1.0.2 |
+| Appium Espresso sunucusu | io.appium.espressoserver.test | Appium | npm `appium-espresso-driver` 11.7.3 |
+| Appium Unlock | io.appium.unlock | Appium | npm `appium-unlock` 0.1.1 |
+| Appium Unicode IME | io.appium.android.ime | Appium | npm `appium-android-ime` 1.0.2 |
+| STFService | jp.co.cyberagent.stf | DeviceFarmer (CyberAgent) | npm `@devicefarmer/stfservice-prebuilt` |
+
+Sayı: 6. Hepsi test otomasyon araçları; erişilebilirlik, giriş yöntemi, ekran kilidi, uzaktan komut gibi güçlü
+yetkiler taşırlar (zor ama meşru örnekler). Beşi hata ayıklama anahtarıyla imzalı; imza nötrlenmez. Kurallar
+değiştirilmeden bir kez ölçülür; ayrıca 49 tavanı olmadan (aynı kurallar, kanıt kapısı kapalı) kaç uygulamanın
+"Yüksek" çıkacağı yazılır. Küme %5 eşiğini sınamak için çok küçüktür: 0/6 bile %95 güven aralığında %0–%46 demektir.
+Sonuç bilgi amaçlıdır; eşik aşılırsa düzeltme genel davranış düzeyinde yapılır ve küme görülmüş sayılır.
+
+### Dördüncü küme sonucu (tek ölçüm, kurallar değiştirilmeden)
+**Yüksek+: 0/6 (%0).** Beşi Orta (49, kanıt kapısında), STFService Düşük (17). Küme küçük: %95 güven aralığı (Clopper–Pearson)
+%0–%46; yani bu sonuç %5 eşiğinin tutulduğunu kanıtlamaz, yalnızca çelişmez. Eşik aşılmadığı için kural değişmedi.
+
+**49 tavanı olmasaydı:** aynı kurallarla 5/6 Yüksek+ (%83): Poco servisi 87, Espresso sunucusu 71, Unicode IME 60,
+Unlock 60, UiAutomator 58. En çok katkı: hata ayıklanabilir derleme (MAN_DEBUGGABLE), hata ayıklama sertifikası,
+dinamik kod yükleme, cihaz yöneticisi. Hiçbirinde zararlı davranış kalıbı yok; "temiz" sonucu yine tamamen tavana dayanıyor.
+Bu araçların çoğu hata ayıklama derlemesi olduğu için mağaza uygulamalarını temsil etmez.
+
 ## Yeniden çalıştırma
 - Ölçüt testi: `./gradlew :rules:test --tests '*AyrikDegerlendirmeTest*'` (imza nötr yanlış alarm ≤ %5).
+- Dördüncü küme: `./gradlew :rules:measure --args="fixtures/ayrik/temiz-k4 --labels fixtures/ayrik/temiz-k4/etiketler.json"`.
 - Telefon dosyası: `./gradlew :rules:measure --args="<dosya>.jsonl.gz --out sonuc.md"` (eksik olgular varsa çıktıda yazılır).
 - Adım adım ve sınırsız ölçüm: `./gradlew :rules:test --tests '*OlcumAdim*' -Dadim=/tmp/adim.txt [-Dmodel=puan-modeli.json]`.
 - Üçüncü küme: `./gradlew :rules:measure --args="fixtures/ayrik/temiz-k3 --labels fixtures/ayrik/temiz-k3/etiketler.json"`.
