@@ -99,12 +99,19 @@ fun BatchScreen(vm: BatchViewModel, onOpenReport: (Report, android.net.Uri?) -> 
                         // V10: yanlış alarm ölçümüne katkı (yalnızca kullanıcı paylaşırsa telefondan çıkar).
                         if (!s.running && done > 0 && s.kind == BatchKind.INSTALLED) {
                             val ctx = androidx.compose.ui.platform.LocalContext.current
-                            OutlinedButton(onClick = { vm.measurementShareIntent()?.let { runCatching { ctx.startActivity(it) } } }, modifier = Modifier.fillMaxWidth()) {
-                                Text(t("Ölçüm için dışa aktar", "Export for measurement"))
+                            // V32: önceki oturumdan geri yüklenen öğelerin raporu bellekte yok; dosyaya sessizce eksik girmesinler,
+                            // önce yeniden taranırlar.
+                            val restored = s.items.filter { (it.status as? ItemStatus.Done)?.restored == true }.map { it.id }
+                            OutlinedButton(onClick = {
+                                if (restored.isNotEmpty()) vm.scan(restored)
+                                else vm.measurementShareIntent()?.let { runCatching { ctx.startActivity(it) } }
+                            }, modifier = Modifier.fillMaxWidth()) {
+                                Text(if (restored.isEmpty()) t("Ölçüm için dışa aktar", "Export for measurement")
+                                else t("Ölçüm için hazırla (${restored.size} uygulama yeniden taranacak)", "Prepare for measurement (${restored.size} apps will be rescanned)"))
                             }
                             Text(
-                                t("Taranan uygulamaların adlarını, sürümlerini, izinlerini ve bulgularını içeren bir dosya hazırlar. Yalnızca siz paylaşırsanız telefondan çıkar; yanlış alarmları ölçmek ve puanı ayarlamak için kullanılır.",
-                                    "Prepares a file with the scanned apps' names, versions, permissions and findings. It only leaves the phone if you share it; it's used to measure false alarms and tune the score."),
+                                t("Taranan uygulamaların adlarını, sürümlerini, izinlerini, bulgularını ve incelemede toplanan teknik olguları (koddaki adresler, kullanılan sistem işlevleri, imza bilgisi) içeren sıkıştırılmış bir dosya hazırlar. Kişisel verileriniz (mesajlar, fotoğraflar, rehber) içinde yoktur. Yalnızca siz paylaşırsanız telefondan çıkar; yanlış alarmları ölçmek için kullanılır.",
+                                    "Prepares a compressed file with the scanned apps' names, versions, permissions, findings and the technical facts gathered in the check (addresses in the code, system functions used, signing details). It contains none of your personal data (messages, photos, contacts). It only leaves the phone if you share it; it's used to measure false alarms."),
                                 style = MaterialTheme.typography.bodySmall,
                             )
                         }

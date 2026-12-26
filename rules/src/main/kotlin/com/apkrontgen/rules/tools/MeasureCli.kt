@@ -16,7 +16,7 @@ import java.io.File
 /**
  * V10 ölçüm aracı:
  *   ./gradlew :rules:measure --args="<klasör|dosya>... [--labels etiketler.json]... [--model aday-puan-modeli.json] [--out olcum.md]"
- * Girdiler: *.facts.json fikstürleri ve cihazdan dışa aktarılan *.jsonl dosyaları (Measurement.DeviceRecord).
+ * Girdiler: *.facts.json fikstürleri ve cihazdan dışa aktarılan *.jsonl / *.jsonl.gz dosyaları (Measurement.DeviceRecord).
  * Etiketler: dosya adı (".facts.json" olmadan) → CLEAN | RISKY | MALICIOUS.
  */
 fun main(args: Array<String>) {
@@ -41,6 +41,7 @@ fun main(args: Array<String>) {
     }.associate { it.key to it.value }
 
     val samples = mutableListOf<Measurement.Sample>()
+    val warnings = mutableListOf<String>()
     inputs.flatMap { if (it.isDirectory) it.walkTopDown().filter { f -> f.isFile }.toList() else listOf(it) }.sorted().forEach { f ->
         when {
             f.name.endsWith(".facts.json") -> {
@@ -48,19 +49,22 @@ fun main(args: Array<String>) {
                 val report = ReportBuilder.build(FactsJson.decode(f.readText()), rs)
                 samples += Measurement.Sample(name, labelMap[name] ?: Measurement.Expected.UNKNOWN, report.findings.map { it.ruleId }.toSet(), "fikstür", report.findings.filter { it.uncertainOrigin }.map { it.ruleId }.toSet())
             }
-            f.name.endsWith(".jsonl") -> f.readLines().filter { it.isNotBlank() }.forEach { line ->
-                val r = RuleJson.json.decodeFromString(Measurement.DeviceRecord.serializer(), line)
-                val name = r.summary.label ?: r.summary.packageName
-                samples += Measurement.Sample(name, labelMap[r.summary.packageName] ?: Measurement.expectedOf(r), r.summary.findings.keys, "cihaz", r.summary.uncertain.toSet())
+            f.name.endsWith(".jsonl") || f.name.endsWith(".jsonl.gz") -> {
+                // V32: olgu taşıyan kayıtlar güncel kurallarla yeniden değerlendirilir; eksikler açıkça yazılır.
+                val load = Measurement.loadDevice(Measurement.readExport(f), rs, labelMap)
+                samples += load.samples
+                warnings += load.warnings.map { "${f.name}: $it" }
             }
         }
     }
     val current = Measurement.measure(samples, rs)
     val md = StringBuilder(Measurement.markdown(current, "Mevcut model (${rs.scoreModel?.version}, kurallar ${rs.version})"))
+    if (warnings.isNotEmpty()) md.append("\n### Eksik olgular\n\n").append(warnings.joinToString("\n") { "- $it" }).append("\n")
     model?.let { mf ->
         val alt = ScoreModel(RuleJson.json.decodeFromString(ScoreModelFile.serializer(), mf.readText()))
         md.append("\n").append(Measurement.markdown(Measurement.measure(samples, rs, alt), "Aday model (${alt.version})"))
     }
     out?.writeText(md.toString()) ?: println(md)
+    warnings.forEach { System.err.println("UYARI: $it") }
     println("Örnek: ${samples.size}; temiz yüksek+ %${current.cleanHighRate * 100}; zararlı orta altı %${current.maliciousBelowMediumRate * 100}")
 }

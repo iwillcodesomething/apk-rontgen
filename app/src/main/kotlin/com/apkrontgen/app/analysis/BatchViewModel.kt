@@ -123,7 +123,11 @@ class BatchViewModel private constructor(private val app: Application) {
     fun measurementShareIntent(): Intent? {
         val ctx = getApplication<Application>()
         val pm = ctx.packageManager
-        val lines = _state.value.items.mapNotNull { item ->
+        val items = _state.value.items.filter { reports[it.id] != null }
+        if (items.isEmpty()) return null
+        val appVersion = runCatching { pm.getPackageInfo(ctx.packageName, 0).versionName }.getOrNull()
+        // V32: satır satır, gzip'li; her kayıt taramanın tüm olgularını da taşır (ölçüm güncel kurallarla yeniden yapılabilsin).
+        val records = items.asSequence().mapNotNull { item ->
             val r = reports[item.id] ?: return@mapNotNull null
             val pkg = (item.source as? ItemSource.Installed)?.packageName
             val installer = pkg?.let { p ->
@@ -133,15 +137,15 @@ class BatchViewModel private constructor(private val app: Application) {
                 }.getOrNull()
             }
             val system = pkg?.let { p -> runCatching { pm.getApplicationInfo(p, 0).flags and ApplicationInfo.FLAG_SYSTEM != 0 }.getOrDefault(false) } ?: false
-            val rec = com.apkrontgen.rules.Measurement.DeviceRecord(com.apkrontgen.rules.ScanSummary.of(r, System.currentTimeMillis(), pkg != null), installer, system)
-            com.apkrontgen.rules.RuleJson.json.encodeToString(com.apkrontgen.rules.Measurement.DeviceRecord.serializer(), rec)
+            com.apkrontgen.rules.Measurement.DeviceRecord(com.apkrontgen.rules.ScanSummary.of(r, System.currentTimeMillis(), pkg != null), installer, system, r.facts, appVersion)
         }
-        if (lines.isEmpty()) return null
         val dir = File(ctx.cacheDir, "paylas").apply { mkdirs() }
-        val f = File(dir, "apk-rontgen-olcum-${System.currentTimeMillis()}.jsonl").apply { writeText(lines.joinToString("\n") + "\n") }
+        val f = File(dir, "apk-rontgen-olcum-${System.currentTimeMillis()}.jsonl.gz")
+        val n = runCatching { f.outputStream().use { com.apkrontgen.rules.Measurement.writeExport(records, it) } }.getOrElse { f.delete(); return null }
+        if (n == 0) { f.delete(); return null }
         val uri = androidx.core.content.FileProvider.getUriForFile(ctx, "${ctx.packageName}.yalitim", f)
-        val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_STREAM, uri)
-            .putExtra(Intent.EXTRA_SUBJECT, f.nameWithoutExtension).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        val send = Intent(Intent.ACTION_SEND).setType("application/gzip").putExtra(Intent.EXTRA_STREAM, uri)
+            .putExtra(Intent.EXTRA_SUBJECT, f.name.removeSuffix(".jsonl.gz")).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         return Intent.createChooser(send, t("Ölçüm dosyasını paylaş", "Share measurement file")).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
     }
 

@@ -494,6 +494,15 @@ Karşılaştırma (S25+ / Tab S10+, One UI 7–8, root yok):
 - Yakalanamayan dört örnek (casus, takip yazılımı, SMS solucanı, Joker tipi abonelik) ve gereken olgular degerlendirme.md'de.
 - 49 sınırı gevşetilmedi; temizdeki %0'ı tek başına bu sınır belirliyor (sınırsız ölçüm %45–%88).
 
+## 2026-12-26 — V32 (2.11.0): ölçüm hattı ve rapor dili
+- Kural ayarı durdu: eldeki kümeler görülmüş; yeni kural için telefon ölçüm dosyası beklenecek. Yöntem ölçümden önce
+  degerlendirme.md'ye yazıldı ("temiz" etiketi varsayım).
+- Ölçüm dosyası gzip'li JSON Lines; her kayıt taramanın tüm olgularını taşır, ölçüm güncel kurallarla yeniden yapılır.
+  Olgusuz eski dosyada o sürümde olmayan kurallar adıyla bildirilir (kurallara `since` alanı). Dosya yalnızca
+  kullanıcı paylaşırsa çıkar; ekrandaki açıklama teknik olguları da sayıyor.
+- Kalıpsız ama en az 5 izleme yetkisi birleşen raporda başlık ve özet bunu söyler; puan/seviye/öneri değişmez,
+  yalıtma önerilmez.
+
 ## Lisans envanteri
 | Bileşen | Sürüm | Lisans | Nerede | Not |
 |---|---|---|---|---|

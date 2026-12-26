@@ -828,7 +828,8 @@
         "title": "Code that sends SMS based on the carrier",
         "description": "The same class both reads the SIM carrier and sends SMS. Subscription-fraud apps pick a paid SMS subscription by carrier and start it without showing the user. Not counted for default SMS apps.",
         "advice": "The app may send SMS without telling you; if your bill shows a subscription you don't know, call your carrier and uninstall the app."
-      }
+      },
+      "since": "0.14.0"
     },
     {
       "id": "CODE_ADMIN_LOCK_RESET",
@@ -850,7 +851,8 @@
         "title": "Code that locks the screen and changes the password",
         "description": "The same class uses device admin power both to lock the screen and to change the screen password. Ransomware locks the owner out of the phone this way.",
         "advice": "Don't grant device admin. If you did, remove it in Settings > Security > Device admin apps."
-      }
+      },
+      "since": "0.14.0"
     },
     {
       "id": "CODE_WEBVIEW_TOUCH",
@@ -873,7 +875,8 @@
         "title": "Code that fakes taps on a web page",
         "description": "The same class opens a web page and sends it touch events made by the program. Ad-fraud apps click ads this way instead of the user.",
         "advice": "If battery or data use rises unexpectedly, uninstall the app."
-      }
+      },
+      "since": "0.14.0"
     },
     {
       "id": "CODE_ROOT_DEX_LOADER",
@@ -909,7 +912,8 @@
         "title": "Code that runs a root command and loads outside code",
         "description": "The same class uses the su (root) file path to run commands and loads code from outside. Typical of malware that takes full control of the device and downloads code later.",
         "advice": "Don't install it. If you did, uninstall it; if the device is rooted, revoke root access."
-      }
+      },
+      "since": "0.14.0"
     },
     {
       "id": "COMP_INCALL_NOT_DIALER",
@@ -948,7 +952,8 @@
         "title": "Component that tries to take over the call screen",
         "description": "The app declares a call screen service but isn't a phone app (it has no dialer screen), and it also asks for an accessibility service. Call hijackers redirect your call to the bank to their own number and show a fake call screen.",
         "advice": "Don't install it. If you did, turn off its accessibility access and uninstall it."
-      }
+      },
+      "since": "0.14.0"
     },
     {
       "id": "CODE_CONTACTS_TO_SMS",
@@ -989,7 +994,8 @@
         "title": "Code that sends SMS to your contacts",
         "description": "The same class reads contacts and sends SMS. SMS worms spread their download link to everyone in the contacts this way. Not counted for default SMS apps.",
         "advice": "The app may send bulk SMS in your name; uninstall it and warn your contacts."
-      }
+      },
+      "since": "0.14.0"
     }
   ]
 }

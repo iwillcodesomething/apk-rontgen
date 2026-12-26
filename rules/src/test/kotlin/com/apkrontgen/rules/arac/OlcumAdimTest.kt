@@ -35,6 +35,9 @@ class OlcumAdimTest {
                 val files = dirs.flatMap { d -> File(Fixtures.dir, d).listFiles { f -> f.name.endsWith(".facts.json") }!!.map { "$d/${it.name}" } }
                 val hi = files.map { it to ReportBuilder.build(Fixtures.load(it), rs) }.filter { it.second.level >= RiskLevel.HIGH }
                 sb.append("$name\t${hi.size}/${files.size}\t${hi.map { it.first.substringAfterLast('/').removeSuffix(".facts.json") + "=" + it.second.score }}\n")
+                // V32: "izleme yetkileri bir arada" başlığını alan temiz uygulamalar (bilgi; puanı etkilemez).
+                val mon = files.filter { com.apkrontgen.rules.Advisor.monitoringCombination(ReportBuilder.build(Fixtures.load(it), rs).findings, ReportBuilder.build(Fixtures.load(it), rs).patterns).isNotEmpty() }
+                sb.append("  izleme başlığı: ${mon.size}/${files.size}\n")
             }
             val mf = malicious.first.flatMap { d -> File(Fixtures.dir, d).listFiles { f -> f.name.endsWith(".facts.json") }!!.map { "$d/${it.name}" } } +
                 malicious.second.map { "$it.facts.json" }

@@ -34,6 +34,8 @@ data class Rule(
     val libraryAware: Boolean = false,
     /** V22: bu koşul sağlanırsa kural tetiklenmez (ör. varsayılan SMS uygulaması rolüne uygun uygulamada SMS izni). */
     val unless: Condition? = null,
+    /** V32: kuralın eklendiği kural sürümü (ör. "0.14.0"). Eski sürümle dışa aktarılmış ölçüm dosyasında bu bulgu yoktur. */
+    val since: String? = null,
 ) {
     val localTitle: String get() = if (Tr.isEnglish) en?.title ?: title else title
     val localDescription: String get() = if (Tr.isEnglish) en?.description ?: description else description

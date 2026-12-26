@@ -34,6 +34,7 @@
 | V29 | 2.8.0 | Ayrık değerlendirme: önceden yazılmış ölçüt, 24 gerçek AOSP uygulaması, SMS ve dokunma kurallarında yanlış alarm düzeltmesi | tamam (zararlı kısım eksik) |
 | V30 | 2.9.0 | Puanlama yeniden: kanıt kapısı, kötü niyet işaretleri, kripto adres doğrulaması | tamam (yakalama düştü, belgede) |
 | V31 | 2.10.0 | Düşen 10 zararlı örnek: aynı sınıfta davranış birleşimi, çıkarıcı genişletmesi | tamam (14/18; 4 örnek yakalanamıyor, belgede) |
+| V32 | 2.11.0 | Ölçüm hattı uçtan uca (olgulu dışa aktarma, eksik olgu uyarısı), telefon ölçüm yöntemi, izleme yetkileri rapor dili | tamam |
 
 Sıra: V14 → V15 → V18 → V19 → V17 → V20 → V16 (veri gelince) → V21. Cihaz verisi gerektirmeyenler önce. Sürüm numaraları yapım sırasına göre artar (telefona eski numaralı sürüm üstüne kurulamaz): V17 1.9.0, V20 1.10.0, V16 1.11.0, V21 2.0.0.
 

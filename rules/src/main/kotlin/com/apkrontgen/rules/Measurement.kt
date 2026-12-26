@@ -1,6 +1,12 @@
 package com.apkrontgen.rules
 
+import com.apkrontgen.core.model.ApkFacts
 import kotlinx.serialization.Serializable
+import java.io.File
+import java.io.InputStream
+import java.io.OutputStream
+import java.util.zip.GZIPInputStream
+import java.util.zip.GZIPOutputStream
 import kotlin.math.roundToInt
 
 /**
@@ -18,7 +24,74 @@ object Measurement {
         /** Yükleyici paket (ör. com.android.vending = Play Store); bilinmiyorsa null. */
         val installer: String? = null,
         val system: Boolean = false,
+        /**
+         * V32: taramanın tüm olguları (çıkarıcının ürettiği her şey). Varsa ölçüm, bulguları güncel kurallarla
+         * olgulardan yeniden üretir; yoksa (2.10.0 öncesi dosya) yalnızca cihazdaki bulgu kimlikleri kullanılır.
+         */
+        val facts: ApkFacts? = null,
+        /** Dosyayı üreten uygulama sürümü. */
+        val appVersion: String? = null,
     )
+
+    /** V32: ölçüm dosyası (gzip'li JSON Lines). Satır satır yazılır; büyük listede bellekte tek metin oluşturmaz. */
+    fun writeExport(records: Sequence<DeviceRecord>, out: OutputStream): Int {
+        var n = 0
+        GZIPOutputStream(out.buffered(), 64 * 1024).bufferedWriter(Charsets.UTF_8).use { w ->
+            records.forEach { r -> w.write(RuleJson.json.encodeToString(DeviceRecord.serializer(), r)); w.write("\n"); n++ }
+        }
+        return n
+    }
+
+    /** .jsonl veya .jsonl.gz ölçüm dosyasını okur (gzip içeriğe bakılarak anlaşılır). */
+    fun readExport(file: File): List<DeviceRecord> = file.inputStream().buffered().use { raw ->
+        raw.mark(2)
+        val gz = raw.read() == 0x1f && raw.read() == 0x8b
+        raw.reset()
+        val input: InputStream = if (gz) GZIPInputStream(raw) else raw
+        input.bufferedReader(Charsets.UTF_8).lineSequence().filter { it.isNotBlank() }
+            .map { RuleJson.json.decodeFromString(DeviceRecord.serializer(), it) }.toList()
+    }
+
+    /** Ölçüm dosyasından örnekler ve okuyana açıkça söylenmesi gereken eksikler. */
+    data class DeviceLoad(val samples: List<Sample>, val warnings: List<String>)
+
+    fun loadDevice(records: List<DeviceRecord>, ruleSet: RuleSet, labels: Map<String, Expected> = emptyMap()): DeviceLoad {
+        val samples = mutableListOf<Sample>()
+        var oldExtractor = 0
+        val missingByVersion = LinkedHashMap<String, Pair<Int, List<String>>>()
+        records.forEach { r ->
+            val name = r.summary.label ?: r.summary.packageName
+            val expected = labels[r.summary.packageName] ?: expectedOf(r)
+            val facts = r.facts
+            if (facts != null) {
+                val rep = ReportBuilder.build(facts, ruleSet)
+                if (facts.code != null && facts.code?.behaviourClasses == null) oldExtractor++
+                samples += Sample(name, expected, rep.findings.map { it.ruleId }.toSet(), "cihaz (olgular)", rep.findings.filter { it.uncertainOrigin }.map { it.ruleId }.toSet())
+            } else {
+                val v = r.summary.rulesVersion
+                val missing = ruleSet.rules.filter { rule -> rule.since != null && versionLess(v, rule.since) }.map { it.id }
+                if (missing.isNotEmpty()) missingByVersion[v] = ((missingByVersion[v]?.first ?: 0) + 1) to missing
+                samples += Sample(name, expected, r.summary.findings.keys, "cihaz (yalnızca bulgu)", r.summary.uncertain.toSet())
+            }
+        }
+        val warnings = mutableListOf<String>()
+        missingByVersion.forEach { (v, p) ->
+            warnings += "${p.first} kayıt kurallar $v ile çıkarılmış ve olgu taşımıyor; şu kurallar o sürümde yoktu, bu kayıtlarda hiç değerlendirilmedi: ${p.second.joinToString()}"
+        }
+        if (oldExtractor > 0) warnings += "$oldExtractor kayıt eski çıkarıcıyla üretilmiş (aynı sınıf olguları yok); aynı sınıf kuralları bu kayıtlarda en çok 5 kaynaklı listelerden değerlendirildi, eksik kalabilir"
+        return DeviceLoad(samples, warnings)
+    }
+
+    /** "0.13.0" < "0.14.0"; sürüm yazısındaki ek (ör. " · paket 12") yok sayılır. */
+    fun versionLess(a: String, b: String): Boolean {
+        fun parts(v: String) = v.trim().substringBefore(' ').split('.').map { it.takeWhile(Char::isDigit).toIntOrNull() ?: 0 }
+        val x = parts(a); val y = parts(b)
+        for (i in 0 until maxOf(x.size, y.size)) {
+            val d = (x.getOrElse(i) { 0 }).compareTo(y.getOrElse(i) { 0 })
+            if (d != 0) return d < 0
+        }
+        return false
+    }
 
     data class Sample(val name: String, val expected: Expected, val findingIds: Set<String>, val source: String, val uncertain: Set<String> = emptySet())
 

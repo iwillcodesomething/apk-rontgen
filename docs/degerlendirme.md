@@ -258,8 +258,44 @@ Temiz kümelerdeki %0'ı tek başına 49 sınırı belirliyor: hiçbir temiz uyg
 tarafında. Sınırsız ölçümde 18/18 yakalama, izin toplamının "Yüksek" ürettiği eski davranıştır ve aynı toplam temizleri
 de yükseltir.
 
+## Telefon ölçüm dosyası: yöntem (ölçümden önce yazıldı, 2026-12-26; V32 / 2.11.0)
+Ekrem'in telefonundaki uygulamalar şimdiye kadar hiç görülmemiş bir kümedir. Dosya geldiğinde aşağıdaki yöntem
+değiştirilmeden bir kez uygulanır; sonuç olduğu gibi yazılır ve küme bundan sonra "görülmüş" sayılır.
+
+- **Dosya:** 2.11.0 veya sonrası, Kurulu uygulamalar > Hepsini tara > "Ölçüm için dışa aktar" (`.jsonl.gz`). Her kayıt
+  taramanın tüm olgularını taşır; ölçüm bulguları güncel kurallarla olgulardan yeniden üretir. 2.10.0 ve öncesinin
+  dosyası olgu taşımaz: o zaman yalnızca cihazdaki bulgu kimlikleri kullanılır ve o sürümde olmayan kurallar
+  `:rules:measure` çıktısında "Eksik olgular" başlığıyla adıyla yazılır; mümkünse dosya 2.11.0 ile yeniden alınır.
+- **Kurallar:** ölçüm anındaki taslak PR'ın kuralları (şu an 0.14.0, model 3.1). Dosyaya bakıldıktan sonra kural
+  değiştirilip yeniden ölçülmez; değişiklik gerekirse sonraki ayrık kümeye kadar bekler.
+- **"Temiz" etiketi bir varsayımdır, doğrulanmış bilgi değildir.** Yükleyicisi Play Store (`com.android.vending`) veya
+  Galaxy Store olan ya da sistemle gelen uygulamalar temiz varsayılır. Mağazalarda da zararlı uygulama bulunabilir; bu
+  yüzden sonuç "Ekrem'in telefonundaki mağaza ve sistem uygulamalarında Yüksek+ oranı" olarak raporlanır, "temiz
+  uygulamalarda yanlış alarm oranı" diye kesinleştirilmez. Başka kaynaktan kurulanlar (APK Röntgen dahil) "bilinmiyor"
+  sayılır ve oranın dışında kalır; sayıları ayrıca yazılır. Kurulum kaynağı puanı etkilemez (Ekrem'in kuralı); yalnızca
+  ölçüm etiketi için kullanılır.
+- **Eşik:** temiz varsayılan uygulamalarda Yüksek+ en çok %5. Sistem uygulamaları ve mağaza uygulamaları ayrıca da
+  yazılır. Yüksek+ çıkan her uygulama için kalıp ve kanıt (uygulama adı olmadan) yazılır; elle inceleme sonucu ayrı
+  sütunda belirtilir ("gerçekten şüpheli" bulunan bir uygulama oranı düzeltmek için etiketten çıkarılmaz, not edilir).
+- **Gizlilik:** uygulama adları ve dosyanın kendisi repoya girmez; yalnızca toplam sayılar, kural kimlikleri ve
+  kalıplar yazılır. Dosya yalnızca Ekrem paylaşırsa telefondan çıkar; kişisel veri (mesaj, fotoğraf, rehber) içermez.
+- **Uçtan uca sınama (V32):** 250 kayıtlık sentetik liste (48 temiz geliştirme uygulamasının olguları) yazıldı, okundu ve
+  ölçüldü: dosya 5,0 MB (gzip), yaz + oku + ölç 4,5 sn; yeniden üretilen bulgular cihazdaki raporla birebir aynı; davranış
+  sınıfı olguları eksiksiz (`OlcumDosyasiTest`). Önceki oturumdan geri yüklenen ve raporu bellekte olmayan uygulamalar
+  dosyaya sessizce eksik girmesin diye dışa aktarma önce onları yeniden tarar.
+
+## V32: kötü niyet kanıtı yokken birleşen izleme yetkileri
+Kalıp ve kötü niyet işareti yokken en az 5 izleme yetkisi (SMS okuma veya gönderme, arama geçmişi, rehber, arka
+planda konum, mikrofon, kamera, bildirim okuma, erişilebilirlik, ekran kaydı) birleşirse raporun başlığı "Belirgin bir
+zararlı belirtisi yok" yerine "Kötü niyet kanıtı bulunmadı; ama izleme yetkileri bir arada" olur ve hangi yetkilerin
+birleştiğini sade Türkçe sayar. Puan, seviye ve öneriler değişmez; yalıtma, internet kesme veya izin kapatma önerilmez.
+Casus, takip yazılımı ve SMS solucanı fikstürleri bu başlığı alıyor (`RaporDiliTest`). Temiz geliştirme kümelerinde de
+alanlar var: Google 2/20, AOSP 0/24, üçüncü küme 2/4 (iki test otomasyon aracı); bu yetkileri gerçekten birlikte
+taşıyorlar. Eşik 3 olsaydı Google 10/20, 4 olsaydı 7/20 olurdu; 5 seçildi.
+
 ## Yeniden çalıştırma
 - Ölçüt testi: `./gradlew :rules:test --tests '*AyrikDegerlendirmeTest*'` (imza nötr yanlış alarm ≤ %5).
+- Telefon dosyası: `./gradlew :rules:measure --args="<dosya>.jsonl.gz --out sonuc.md"` (eksik olgular varsa çıktıda yazılır).
 - Adım adım ve sınırsız ölçüm: `./gradlew :rules:test --tests '*OlcumAdim*' -Dadim=/tmp/adim.txt [-Dmodel=puan-modeli.json]`.
 - Üçüncü küme: `./gradlew :rules:measure --args="fixtures/ayrik/temiz-k3 --labels fixtures/ayrik/temiz-k3/etiketler.json"`.
 - İkinci küme: `./gradlew :rules:measure --args="fixtures/ayrik/temiz-google --labels fixtures/ayrik/temiz-google/etiketler.json"`.
