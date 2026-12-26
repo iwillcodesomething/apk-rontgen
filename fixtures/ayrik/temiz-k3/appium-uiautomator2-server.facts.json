@@ -1,0 +1,5257 @@
+{
+ "schemaVersion": 3,
+ "source": {
+  "fileName": "appium-uiautomator2-server.apk",
+  "sizeBytes": 5024341,
+  "sha256": "55cb144a1349a0c3af5b34a67ccfb0c002a0f8cf4bc988c86f12d4914933e305"
+ },
+ "manifest": {
+  "packageName": "io.appium.uiautomator2.server",
+  "versionCode": 354,
+  "versionName": "11.10.0",
+  "minSdk": 26,
+  "targetSdk": 34,
+  "usesPermissions": [
+   {
+    "name": "android.permission.ACCESS_NETWORK_STATE"
+   },
+   {
+    "name": "android.permission.INTERNET"
+   },
+   {
+    "name": "android.permission.WAKE_LOCK"
+   },
+   {
+    "name": "android.permission.CHANGE_WIFI_STATE"
+   },
+   {
+    "name": "android.permission.ACCESS_WIFI_STATE"
+   },
+   {
+    "name": "android.permission.BLUETOOTH_SCAN"
+   },
+   {
+    "name": "android.permission.BLUETOOTH",
+    "maxSdk": 30
+   },
+   {
+    "name": "android.permission.QUERY_ALL_PACKAGES"
+   },
+   {
+    "name": "android.permission.REORDER_TASKS"
+   }
+  ],
+  "application": {
+   "debuggable": true,
+   "allowBackup": true
+  },
+  "components": [
+   {
+    "kind": "RECEIVER",
+    "name": "io.appium.uiautomator2.server.ServerInstrumentation$PowerConnectionReceiver",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.ACTION_POWER_DISCONNECTED"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "androidx.test.core.app.InstrumentationActivityInvoker$BootstrapActivity",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "categories": [
+       "android.intent.category.LAUNCHER"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "categories": [
+       "android.intent.category.LAUNCHER"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "androidx.test.core.app.InstrumentationActivityInvoker$EmptyFloatingActivity",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "categories": [
+       "android.intent.category.LAUNCHER"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "signing": {
+  "verified": true,
+  "schemes": [
+   2,
+   3
+  ],
+  "certificates": [
+   {
+    "subject": "1.2.840.113549.1.9.1=#1613616e64726f696440616e64726f69642e636f6d,CN=Android,OU=Android,O=Android,L=Mountain View,ST=California,C=US",
+    "issuer": "1.2.840.113549.1.9.1=#1613616e64726f696440616e64726f69642e636f6d,CN=Android,OU=Android,O=Android,L=Mountain View,ST=California,C=US",
+    "sha256": "a40da80a59d170caa950cf15c18c454d47a39b26989d8b640ecd745ba71bf5dc",
+    "notBefore": "2008-02-29",
+    "notAfter": "2035-07-17",
+    "signatureAlgorithm": "SHA1withRSA",
+    "publicKeyAlgorithm": "RSA",
+    "publicKeyBits": 2048
+   }
+  ]
+ },
+ "archive": {
+  "entryCount": 78,
+  "dexFiles": [
+   "classes.dex",
+   "classes10.dex",
+   "classes11.dex",
+   "classes12.dex",
+   "classes13.dex",
+   "classes14.dex",
+   "classes15.dex",
+   "classes16.dex",
+   "classes17.dex",
+   "classes2.dex",
+   "classes3.dex",
+   "classes4.dex",
+   "classes5.dex",
+   "classes6.dex",
+   "classes7.dex",
+   "classes8.dex",
+   "classes9.dex"
+  ]
+ },
+ "code": {
+  "dexFiles": 17,
+  "classCount": 8731,
+  "packages": {
+   "_COROUTINE": 4,
+   "android.accessibilityservice": 5,
+   "android.adservices": 1,
+   "android.adservices.adid": 2,
+   "android.adservices.adselection": 11,
+   "android.adservices.appsetid": 2,
+   "android.adservices.common": 2,
+   "android.adservices.customaudience": 5,
+   "android.adservices.exceptions": 1,
+   "android.adservices.measurement": 2,
+   "android.adservices.ondevicepersonalization": 19,
+   "android.adservices.signals": 1,
+   "android.animation": 1,
+   "android.app": 25,
+   "android.app.admin": 9,
+   "android.app.appfunctions": 2,
+   "android.app.appsearch": 14,
+   "android.app.appsearch.exceptions": 1,
+   "android.app.appsearch.observer": 1,
+   "android.app.appsearch.util": 1,
+   "android.app.blob": 2,
+   "android.app.jank": 1,
+   "android.app.sdksandbox": 4,
+   "android.app.sdksandbox.sdkprovider": 3,
+   "android.app.slice": 4,
+   "android.bluetooth": 2,
+   "android.companion": 3,
+   "android.companion.virtual": 1,
+   "android.content.om": 2,
+   "android.content.pm": 4,
+   "android.content.res": 1,
+   "android.content.res.loader": 3,
+   "android.credentials": 3,
+   "android.crypto.hpke": 1,
+   "android.database": 1,
+   "android.graphics": 18,
+   "android.graphics.drawable": 2,
+   "android.graphics.text": 5,
+   "android.hardware": 3,
+   "android.hardware.biometrics": 9,
+   "android.hardware.camera2": 7,
+   "android.hardware.camera2.params": 1,
+   "android.hardware.display": 1,
+   "android.hardware.lights": 2,
+   "android.health.connect": 8,
+   "android.health.connect.datatypes": 6,
+   "android.icu.lang": 3,
+   "android.icu.number": 18,
+   "android.icu.text": 10,
+   "android.icu.util": 1,
+   "android.location": 3,
+   "android.media": 46,
+   "android.media.audiofx": 4,
+   "android.media.metrics": 1,
+   "android.media.midi": 1,
+   "android.media.quality": 4,
+   "android.media.session": 2,
+   "android.media.tv": 2,
+   "android.media.tv.ad": 6,
+   "android.media.tv.interactive": 6,
+   "android.net": 19,
+   "android.net.eap": 7,
+   "android.net.http": 22,
+   "android.net.ipsec.ike": 19,
+   "android.net.ipsec.ike.exceptions": 10,
+   "android.net.nsd": 1,
+   "android.net.ssl": 2,
+   "android.net.vcn": 3,
+   "android.net.wifi": 10,
+   "android.net.wifi.p2p": 6,
+   "android.net.wifi.rtt": 3,
+   "android.nfc.cardemulation": 1,
+   "android.opengl": 2,
+   "android.os": 18,
+   "android.os.ext": 1,
+   "android.os.flagging": 2,
+   "android.os.storage": 1,
+   "android.os.strictmode": 23,
+   "android.provider": 6,
+   "android.ranging": 3,
+   "android.ranging.oob": 2,
+   "android.se.omapi": 1,
+   "android.security": 5,
+   "android.security.advancedprotection": 1,
+   "android.security.identity": 22,
+   "android.security.keystore": 5,
+   "android.service.autofill": 9,
+   "android.service.carrier": 1,
+   "android.service.chooser": 4,
+   "android.service.controls": 2,
+   "android.service.controls.actions": 1,
+   "android.service.controls.templates": 1,
+   "android.service.credentials": 1,
+   "android.service.persistentdata": 1,
+   "android.service.quickaccesswallet": 2,
+   "android.service.settings.preferences": 2,
+   "android.service.voice": 2,
+   "android.speech": 3,
+   "android.system": 1,
+   "android.telecom": 6,
+   "android.telephony": 37,
+   "android.telephony.data": 2,
+   "android.telephony.euicc": 1,
+   "android.telephony.ims": 11,
+   "android.telephony.ims.feature": 2,
+   "android.telephony.ims.stub": 1,
+   "android.telephony.mbms": 18,
+   "android.telephony.satellite": 1,
+   "android.text": 10,
+   "android.text.style": 3,
+   "android.util": 2,
+   "android.view": 25,
+   "android.view.accessibility": 4,
+   "android.view.contentcapture": 2,
+   "android.view.displayhash": 1,
+   "android.view.inputmethod": 3,
+   "android.view.inspector": 8,
+   "android.view.textclassifier": 4,
+   "android.view.textservice": 1,
+   "android.view.translation": 3,
+   "android.webkit": 6,
+   "android.widget": 2,
+   "android.widget.inline": 2,
+   "android.widget.photopicker": 4,
+   "android.window": 5,
+   "androidx.annotation": 75,
+   "androidx.concurrent.futures": 27,
+   "androidx.lifecycle": 22,
+   "androidx.test": 1,
+   "androidx.test.annotation": 1,
+   "androidx.test.core": 2,
+   "androidx.test.core.app": 33,
+   "androidx.test.core.content.pm": 2,
+   "androidx.test.core.graphics": 1,
+   "androidx.test.core.internal.os": 1,
+   "androidx.test.core.os": 1,
+   "androidx.test.core.view": 20,
+   "androidx.test.ext.junit": 2,
+   "androidx.test.ext.junit.rules": 9,
+   "androidx.test.ext.junit.runners": 1,
+   "androidx.test.filters": 9,
+   "androidx.test.internal.events": 1,
+   "androidx.test.internal.events.client": 26,
+   "androidx.test.internal.platform": 4,
+   "androidx.test.internal.platform.app": 4,
+   "androidx.test.internal.platform.content": 1,
+   "androidx.test.internal.platform.os": 2,
+   "androidx.test.internal.platform.reflect": 3,
+   "androidx.test.internal.platform.util": 5,
+   "androidx.test.internal.runner": 55,
+   "androidx.test.internal.runner.coverage": 2,
+   "androidx.test.internal.runner.filters": 2,
+   "androidx.test.internal.runner.hidden": 1,
+   "androidx.test.internal.runner.intent": 1,
+   "androidx.test.internal.runner.intercepting": 2,
+   "androidx.test.internal.runner.junit3": 18,
+   "androidx.test.internal.runner.junit4": 4,
+   "androidx.test.internal.runner.junit4.statement": 7,
+   "androidx.test.internal.runner.lifecycle": 3,
+   "androidx.test.internal.runner.listener": 12,
+   "androidx.test.internal.runner.tracker": 8,
+   "androidx.test.internal.util": 20,
+   "androidx.test.monitor": 1,
+   "androidx.test.orchestrator.callback": 9,
+   "androidx.test.orchestrator.junit": 10,
+   "androidx.test.orchestrator.listeners": 3,
+   "androidx.test.orchestrator.listeners.result": 5,
+   "androidx.test.platform": 1,
+   "androidx.test.platform.app": 2,
+   "androidx.test.platform.concurrent": 1,
+   "androidx.test.platform.device": 3,
+   "androidx.test.platform.graphics": 1,
+   "androidx.test.platform.io": 7,
+   "androidx.test.platform.tracing": 8,
+   "androidx.test.platform.ui": 2,
+   "androidx.test.platform.view.inspector": 2,
+   "androidx.test.runner": 15,
+   "androidx.test.runner.intent": 5,
+   "androidx.test.runner.intercepting": 2,
+   "androidx.test.runner.lifecycle": 8,
+   "androidx.test.runner.permission": 8,
+   "androidx.test.runner.screenshot": 9,
+   "androidx.test.runner.suites": 3,
+   "androidx.test.services.events": 22,
+   "androidx.test.services.events.discovery": 14,
+   "androidx.test.services.events.internal": 10,
+   "androidx.test.services.events.platform": 16,
+   "androidx.test.services.events.run": 18,
+   "androidx.test.services.storage": 4,
+   "androidx.test.services.storage.file": 7,
+   "androidx.test.services.storage.internal": 2,
+   "androidx.test.shell": 21,
+   "androidx.test.shell.command": 15,
+   "androidx.test.shell.internal": 9,
+   "androidx.test.uiautomator": 138,
+   "androidx.test.uiautomator.internal": 7,
+   "androidx.test.uiautomator.util": 4,
+   "androidx.test.uiautomator.watcher": 7,
+   "androidx.tracing": 4,
+   "com.android.tools.r8": 4,
+   "com.android.tools.r8.annotations": 1,
+   "com.google.common.util.concurrent": 1,
+   "com.google.errorprone.annotations": 25,
+   "com.google.errorprone.annotations.concurrent": 4,
+   "com.google.gson": 51,
+   "com.google.gson.annotations": 6,
+   "com.google.gson.internal": 53,
+   "com.google.gson.internal.bind": 98,
+   "com.google.gson.internal.bind.util": 1,
+   "com.google.gson.internal.reflect": 5,
+   "com.google.gson.internal.sql": 9,
+   "com.google.gson.reflect": 2,
+   "com.google.gson.stream": 7,
+   "dalvik.annotation.optimization": 2,
+   "dalvik.system": 1,
+   "io.appium.uiautomator2.common.exceptions": 21,
+   "io.appium.uiautomator2.core": 29,
+   "io.appium.uiautomator2.handler": 75,
+   "io.appium.uiautomator2.handler.gestures": 15,
+   "io.appium.uiautomator2.handler.request": 3,
+   "io.appium.uiautomator2.http": 9,
+   "io.appium.uiautomator2.http.impl": 2,
+   "io.appium.uiautomator2.model": 45,
+   "io.appium.uiautomator2.model.api": 29,
+   "io.appium.uiautomator2.model.api.actions": 4,
+   "io.appium.uiautomator2.model.api.gestures": 10,
+   "io.appium.uiautomator2.model.api.network": 3,
+   "io.appium.uiautomator2.model.api.scheduled": 7,
+   "io.appium.uiautomator2.model.api.server": 2,
+   "io.appium.uiautomator2.model.internal": 18,
+   "io.appium.uiautomator2.model.settings": 43,
+   "io.appium.uiautomator2.server": 12,
+   "io.appium.uiautomator2.server.mjpeg": 3,
+   "io.appium.uiautomator2.test": 3,
+   "io.appium.uiautomator2.utils": 79,
+   "io.appium.uiautomator2.utils.actions_scheduler": 12,
+   "io.appium.uiautomator2.utils.classchain": 26,
+   "io.appium.uiautomator2.utils.gestures": 4,
+   "io.appium.uiautomator2.utils.predicate": 11,
+   "io.appium.uiautomator2.utils.w3c": 32,
+   "io.appium.xpath2": 7,
+   "io.appium.xpath2.internal": 11,
+   "io.appium.xpath2.shaded.java_cup.runtime": 22,
+   "io.appium.xpath2.shaded.org.apache.html.dom": 71,
+   "io.appium.xpath2.shaded.org.apache.wml": 38,
+   "io.appium.xpath2.shaded.org.apache.wml.dom": 38,
+   "io.appium.xpath2.shaded.org.apache.xerces.dom": 86,
+   "io.appium.xpath2.shaded.org.apache.xerces.dom.events": 4,
+   "io.appium.xpath2.shaded.org.apache.xerces.dom3.as": 19,
+   "io.appium.xpath2.shaded.org.apache.xerces.impl": 44,
+   "io.appium.xpath2.shaded.org.apache.xerces.impl.dtd": 22,
+   "io.appium.xpath2.shaded.org.apache.xerces.impl.dtd.models": 10,
+   "io.appium.xpath2.shaded.org.apache.xerces.impl.dv": 22,
+   "io.appium.xpath2.shaded.org.apache.xerces.impl.dv.dtd": 12,
+   "io.appium.xpath2.shaded.org.apache.xerces.impl.dv.util": 3,
+   "io.appium.xpath2.shaded.org.apache.xerces.impl.dv.xs": 57,
+   "io.appium.xpath2.shaded.org.apache.xerces.impl.io": 6,
+   "io.appium.xpath2.shaded.org.apache.xerces.impl.msg": 1,
+   "io.appium.xpath2.shaded.org.apache.xerces.impl.validation": 4,
+   "io.appium.xpath2.shaded.org.apache.xerces.impl.xpath": 9,
+   "io.appium.xpath2.shaded.org.apache.xerces.impl.xpath.regex": 34,
+   "io.appium.xpath2.shaded.org.apache.xerces.impl.xs": 50,
+   "io.appium.xpath2.shaded.org.apache.xerces.impl.xs.identity": 12,
+   "io.appium.xpath2.shaded.org.apache.xerces.impl.xs.models": 11,
+   "io.appium.xpath2.shaded.org.apache.xerces.impl.xs.opti": 15,
+   "io.appium.xpath2.shaded.org.apache.xerces.impl.xs.traversers": 30,
+   "io.appium.xpath2.shaded.org.apache.xerces.impl.xs.util": 18,
+   "io.appium.xpath2.shaded.org.apache.xerces.jaxp": 17,
+   "io.appium.xpath2.shaded.org.apache.xerces.jaxp.datatype": 8,
+   "io.appium.xpath2.shaded.org.apache.xerces.jaxp.validation": 39,
+   "io.appium.xpath2.shaded.org.apache.xerces.parsers": 53,
+   "io.appium.xpath2.shaded.org.apache.xerces.stax": 6,
+   "io.appium.xpath2.shaded.org.apache.xerces.stax.events": 17,
+   "io.appium.xpath2.shaded.org.apache.xerces.util": 59,
+   "io.appium.xpath2.shaded.org.apache.xerces.xinclude": 19,
+   "io.appium.xpath2.shaded.org.apache.xerces.xni": 12,
+   "io.appium.xpath2.shaded.org.apache.xerces.xni.grammars": 7,
+   "io.appium.xpath2.shaded.org.apache.xerces.xni.parser": 17,
+   "io.appium.xpath2.shaded.org.apache.xerces.xpointer": 13,
+   "io.appium.xpath2.shaded.org.apache.xerces.xs": 35,
+   "io.appium.xpath2.shaded.org.apache.xerces.xs.datatypes": 7,
+   "io.appium.xpath2.shaded.org.apache.xml.serialize": 36,
+   "io.appium.xpath2.shaded.org.w3c.dom": 1,
+   "io.appium.xpath2.shaded.org.w3c.dom.bootstrap": 5,
+   "io.appium.xpath2.shaded.org.w3c.dom.css": 22,
+   "io.appium.xpath2.shaded.org.w3c.dom.events": 8,
+   "io.appium.xpath2.shaded.org.w3c.dom.html": 56,
+   "io.appium.xpath2.shaded.org.w3c.dom.ls": 3,
+   "io.appium.xpath2.shaded.org.w3c.dom.ranges": 3,
+   "io.appium.xpath2.shaded.org.w3c.dom.stylesheets": 5,
+   "io.appium.xpath2.shaded.org.w3c.dom.traversal": 4,
+   "io.appium.xpath2.shaded.org.w3c.dom.views": 2,
+   "io.appium.xpath2.shaded.org.w3c.dom.xpath": 6,
+   "io.netty.bootstrap": 28,
+   "io.netty.buffer": 163,
+   "io.netty.buffer.search": 14,
+   "io.netty.channel": 218,
+   "io.netty.channel.embedded": 12,
+   "io.netty.channel.group": 18,
+   "io.netty.channel.internal": 1,
+   "io.netty.channel.local": 25,
+   "io.netty.channel.nio": 36,
+   "io.netty.channel.oio": 11,
+   "io.netty.channel.pool": 32,
+   "io.netty.channel.socket": 20,
+   "io.netty.channel.socket.nio": 25,
+   "io.netty.channel.socket.oio": 13,
+   "io.netty.channel.unix": 32,
+   "io.netty.handler.address": 4,
+   "io.netty.handler.codec": 70,
+   "io.netty.handler.codec.base64": 6,
+   "io.netty.handler.codec.bytes": 2,
+   "io.netty.handler.codec.compression": 137,
+   "io.netty.handler.codec.http": 136,
+   "io.netty.handler.codec.http.cookie": 13,
+   "io.netty.handler.codec.http.cors": 8,
+   "io.netty.handler.codec.http.multipart": 45,
+   "io.netty.handler.codec.http.websocketx": 86,
+   "io.netty.handler.codec.http.websocketx.extensions": 18,
+   "io.netty.handler.codec.http.websocketx.extensions.compression": 16,
+   "io.netty.handler.codec.json": 1,
+   "io.netty.handler.codec.rtsp": 16,
+   "io.netty.handler.codec.serialization": 14,
+   "io.netty.handler.codec.spdy": 69,
+   "io.netty.handler.codec.string": 4,
+   "io.netty.handler.flow": 4,
+   "io.netty.handler.flush": 2,
+   "io.netty.handler.ipfilter": 13,
+   "io.netty.handler.logging": 3,
+   "io.netty.handler.pcap": 13,
+   "io.netty.handler.ssl": 260,
+   "io.netty.handler.ssl.util": 39,
+   "io.netty.handler.stream": 10,
+   "io.netty.handler.timeout": 16,
+   "io.netty.handler.traffic": 20,
+   "io.netty.resolver": 29,
+   "io.netty.util": 115,
+   "io.netty.util.collection": 95,
+   "io.netty.util.concurrent": 117,
+   "io.netty.util.internal": 148,
+   "io.netty.util.internal.logging": 21,
+   "io.netty.util.internal.shaded.org.jctools.counters": 2,
+   "io.netty.util.internal.shaded.org.jctools.maps": 2,
+   "io.netty.util.internal.shaded.org.jctools.queues": 51,
+   "io.netty.util.internal.shaded.org.jctools.queues.atomic": 40,
+   "io.netty.util.internal.shaded.org.jctools.queues.atomic.unpadded": 13,
+   "io.netty.util.internal.shaded.org.jctools.queues.unpadded": 13,
+   "io.netty.util.internal.shaded.org.jctools.queues.varhandle": 40,
+   "io.netty.util.internal.shaded.org.jctools.queues.varhandle.unpadded": 13,
+   "io.netty.util.internal.shaded.org.jctools.util": 8,
+   "io.netty.util.internal.svm": 4,
+   "junit.extensions": 6,
+   "junit.framework": 17,
+   "junit.runner": 3,
+   "junit.textui": 2,
+   "kotlin": 119,
+   "kotlin.annotation": 6,
+   "kotlin.collections": 133,
+   "kotlin.collections.builders": 23,
+   "kotlin.collections.jdk8": 1,
+   "kotlin.collections.unsigned": 11,
+   "kotlin.comparisons": 23,
+   "kotlin.concurrent": 6,
+   "kotlin.concurrent.atomics": 7,
+   "kotlin.concurrent.internal": 2,
+   "kotlin.contracts": 11,
+   "kotlin.coroutines": 24,
+   "kotlin.coroutines.cancellation": 1,
+   "kotlin.coroutines.intrinsics": 12,
+   "kotlin.coroutines.jvm.internal": 18,
+   "kotlin.enums": 6,
+   "kotlin.experimental": 6,
+   "kotlin.internal": 23,
+   "kotlin.internal.jdk7": 2,
+   "kotlin.internal.jdk8": 4,
+   "kotlin.io": 38,
+   "kotlin.io.encoding": 10,
+   "kotlin.io.path": 33,
+   "kotlin.jdk7": 2,
+   "kotlin.js": 5,
+   "kotlin.jvm": 25,
+   "kotlin.jvm.functions": 24,
+   "kotlin.jvm.internal": 93,
+   "kotlin.jvm.internal.markers": 9,
+   "kotlin.jvm.internal.unsafe": 1,
+   "kotlin.jvm.jdk8": 1,
+   "kotlin.jvm.optionals": 1,
+   "kotlin.math": 5,
+   "kotlin.properties": 8,
+   "kotlin.random": 15,
+   "kotlin.random.jdk8": 1,
+   "kotlin.ranges": 42,
+   "kotlin.reflect": 51,
+   "kotlin.sequences": 87,
+   "kotlin.streams.jdk8": 6,
+   "kotlin.system": 2,
+   "kotlin.text": 83,
+   "kotlin.text.jdk8": 1,
+   "kotlin.time": 55,
+   "kotlin.time.jdk8": 2,
+   "kotlin.uuid": 9,
+   "kotlinx.coroutines": 183,
+   "kotlinx.coroutines.channels": 125,
+   "kotlinx.coroutines.debug": 3,
+   "kotlinx.coroutines.debug.internal": 30,
+   "kotlinx.coroutines.flow": 296,
+   "kotlinx.coroutines.flow.internal": 62,
+   "kotlinx.coroutines.future": 9,
+   "kotlinx.coroutines.internal": 79,
+   "kotlinx.coroutines.intrinsics": 2,
+   "kotlinx.coroutines.scheduling": 22,
+   "kotlinx.coroutines.selects": 31,
+   "kotlinx.coroutines.stream": 3,
+   "kotlinx.coroutines.sync": 21,
+   "kotlinx.coroutines.time": 1,
+   "net.gcardone.junidecode": 187,
+   "org.eclipse.wst.xml.xpath2.api": 23,
+   "org.eclipse.wst.xml.xpath2.api.typesystem": 7,
+   "org.eclipse.wst.xml.xpath2.processor": 30,
+   "org.eclipse.wst.xml.xpath2.processor.ast": 1,
+   "org.eclipse.wst.xml.xpath2.processor.function": 3,
+   "org.eclipse.wst.xml.xpath2.processor.internal": 46,
+   "org.eclipse.wst.xml.xpath2.processor.internal.ast": 64,
+   "org.eclipse.wst.xml.xpath2.processor.internal.function": 150,
+   "org.eclipse.wst.xml.xpath2.processor.internal.types": 61,
+   "org.eclipse.wst.xml.xpath2.processor.internal.types.builtin": 7,
+   "org.eclipse.wst.xml.xpath2.processor.internal.types.userdefined": 1,
+   "org.eclipse.wst.xml.xpath2.processor.internal.types.xerces": 5,
+   "org.eclipse.wst.xml.xpath2.processor.internal.utils": 8,
+   "org.eclipse.wst.xml.xpath2.processor.util": 8,
+   "org.hamcrest": 21,
+   "org.hamcrest.core": 20,
+   "org.hamcrest.internal": 4,
+   "org.intellij.lang.annotations": 27,
+   "org.jetbrains.annotations": 30,
+   "org.jspecify.annotations": 4,
+   "org.junit": 18,
+   "org.junit.experimental": 2,
+   "org.junit.experimental.categories": 11,
+   "org.junit.experimental.max": 8,
+   "org.junit.experimental.results": 7,
+   "org.junit.experimental.runners": 1,
+   "org.junit.experimental.theories": 15,
+   "org.junit.experimental.theories.internal": 8,
+   "org.junit.experimental.theories.suppliers": 2,
+   "org.junit.function": 1,
+   "org.junit.internal": 23,
+   "org.junit.internal.builders": 8,
+   "org.junit.internal.management": 12,
+   "org.junit.internal.matchers": 4,
+   "org.junit.internal.requests": 8,
+   "org.junit.internal.runners": 18,
+   "org.junit.internal.runners.model": 3,
+   "org.junit.internal.runners.rules": 13,
+   "org.junit.internal.runners.statements": 9,
+   "org.junit.matchers": 1,
+   "org.junit.rules": 28,
+   "org.junit.runner": 22,
+   "org.junit.runner.manipulation": 18,
+   "org.junit.runner.notification": 16,
+   "org.junit.runners": 28,
+   "org.junit.runners.model": 19,
+   "org.junit.runners.parameterized": 8,
+   "org.junit.validator": 11
+  },
+  "apiCalls": [
+   {
+    "value": "android.app.ActivityManager.clearApplicationUserData",
+    "sources": [
+     "androidx.test.uiautomator.UiAutomatorTestScope"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.bluetooth.BluetoothAdapter.getDefaultAdapter",
+    "sources": [
+     "io.appium.uiautomator2.handler.GetDeviceInfo"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.bluetooth.BluetoothAdapter.getState",
+    "sources": [
+     "io.appium.uiautomator2.handler.GetDeviceInfo"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.ClipboardManager.getPrimaryClip",
+    "sources": [
+     "io.appium.uiautomator2.utils.ClipboardHelper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.ClipboardManager.hasPrimaryClip",
+    "sources": [
+     "io.appium.uiautomator2.utils.ClipboardHelper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.ClipboardManager.setPrimaryClip",
+    "sources": [
+     "io.appium.uiautomator2.utils.ClipboardHelper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.<init>",
+    "sources": [
+     "androidx.test.core.app.InstrumentationActivityInvoker",
+     "androidx.test.internal.events.client.TestEventServiceConnectionBase",
+     "androidx.test.internal.runner.InstrumentationConnection",
+     "androidx.test.internal.runner.intent.IntentMonitorImpl",
+     "androidx.test.shell.command.ApplicationCommands"
+    ],
+    "sourceCount": 12
+   },
+   {
+    "value": "android.content.Intent.addCategory",
+    "sources": [
+     "androidx.test.uiautomator.UiDevice"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.addFlags",
+    "sources": [
+     "androidx.test.core.app.InstrumentationActivityInvoker",
+     "androidx.test.runner.MonitoringInstrumentation",
+     "androidx.test.shell.command.ApplicationCommands",
+     "androidx.test.uiautomator.UiAutomatorTestScope"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.content.Intent.getAction",
+    "sources": [
+     "androidx.test.core.app.ActivityScenario",
+     "androidx.test.core.app.InstrumentationActivityInvoker",
+     "io.appium.uiautomator2.server.ServerInstrumentation"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.Intent.getBundleExtra",
+    "sources": [
+     "androidx.test.core.app.InstrumentationActivityInvoker",
+     "androidx.test.internal.runner.InstrumentationConnection"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.Intent.getCategories",
+    "sources": [
+     "androidx.test.core.app.ActivityScenario"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.getComponent",
+    "sources": [
+     "androidx.test.core.app.ActivityScenario",
+     "androidx.test.core.app.InstrumentationActivityInvoker",
+     "androidx.test.runner.MonitoringInstrumentation",
+     "io.appium.uiautomator2.handler.GetPackages"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.content.Intent.getData",
+    "sources": [
+     "androidx.test.core.app.ActivityScenario"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.getIdentifier",
+    "sources": [
+     "androidx.test.core.app.ActivityScenario"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.getIntExtra",
+    "sources": [
+     "androidx.test.core.app.InstrumentationActivityInvoker",
+     "io.appium.uiautomator2.utils.BatteryHelper"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.Intent.getPackage",
+    "sources": [
+     "androidx.test.core.app.ActivityScenario",
+     "androidx.test.core.app.InstrumentationActivityInvoker"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.Intent.getParcelableExtra",
+    "sources": [
+     "androidx.test.core.app.InstrumentationActivityInvoker"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.Intent.getType",
+    "sources": [
+     "androidx.test.core.app.ActivityScenario"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.makeMainActivity",
+    "sources": [
+     "androidx.test.internal.platform.app.ActivityInvoker"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.Intent.putExtra",
+    "sources": [
+     "androidx.test.core.app.InstrumentationActivityInvoker",
+     "androidx.test.internal.runner.InstrumentationConnection"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "android.content.Intent.resolveActivity",
+    "sources": [
+     "androidx.test.uiautomator.UiAutomatorTestScope"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.resolveActivityInfo",
+    "sources": [
+     "androidx.test.core.app.InstrumentationActivityInvoker"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.setClass",
+    "sources": [
+     "androidx.test.uiautomator.UiAutomatorTestScope"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.setComponent",
+    "sources": [
+     "androidx.test.runner.MonitoringInstrumentation",
+     "androidx.test.uiautomator.UiAutomatorTestScope"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.Intent.setFlags",
+    "sources": [
+     "androidx.test.core.app.InstrumentationActivityInvoker"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.setPackage",
+    "sources": [
+     "androidx.test.internal.events.client.TestEventServiceConnectionBase",
+     "androidx.test.uiautomator.UiAutomatorTestScope"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.Intent.toUri",
+    "sources": [
+     "androidx.test.shell.command.ApplicationCommands",
+     "androidx.test.uiautomator.UiAutomatorTestScope"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.IntentFilter.<init>",
+    "sources": [
+     "androidx.test.core.app.InstrumentationActivityInvoker",
+     "androidx.test.internal.runner.InstrumentationConnection",
+     "io.appium.uiautomator2.utils.BatteryHelper"
+    ],
+    "sourceCount": 7
+   },
+   {
+    "value": "android.content.IntentFilter.addAction",
+    "sources": [
+     "androidx.test.core.app.InstrumentationActivityInvoker"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ApplicationInfo.<init>",
+    "sources": [
+     "androidx.test.core.content.pm.ApplicationInfoBuilder"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageInfo.<init>",
+    "sources": [
+     "androidx.test.core.content.pm.PackageInfoBuilder"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageInfo.setLongVersionCode",
+    "sources": [
+     "androidx.test.core.content.pm.PackageInfoBuilder"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.getActivityInfo",
+    "sources": [
+     "io.appium.uiautomator2.utils.ActivityOrientationListener"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.getApplicationLabel",
+    "sources": [
+     "io.appium.uiautomator2.handler.GetPackages"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.getInstalledApplications",
+    "sources": [
+     "io.appium.uiautomator2.handler.GetPackages"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.getInstrumentationInfo",
+    "sources": [
+     "androidx.test.internal.runner.RunnerArgs",
+     "androidx.test.runner.MonitoringInstrumentation"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.PackageManager.getLaunchIntentForPackage",
+    "sources": [
+     "androidx.test.uiautomator.UiAutomatorTestScope",
+     "io.appium.uiautomator2.handler.GetPackages"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.PackageManager.getLeanbackLaunchIntentForPackage",
+    "sources": [
+     "androidx.test.uiautomator.UiAutomatorTestScope"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.hasSystemFeature",
+    "sources": [
+     "androidx.test.uiautomator.GestureController"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.isInstantApp",
+    "sources": [
+     "androidx.test.internal.runner.RunnerArgs"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.resolveActivity",
+    "sources": [
+     "androidx.test.internal.platform.app.ActivityInvoker",
+     "androidx.test.uiautomator.UiAutomatorTestScope",
+     "androidx.test.uiautomator.UiDevice"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "android.net.wifi.WifiManager.getWifiState",
+    "sources": [
+     "io.appium.uiautomator2.utils.WifiHandler"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.net.wifi.WifiManager.setWifiEnabled",
+    "sources": [
+     "io.appium.uiautomator2.utils.WifiHandler"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.os.Debug.waitForDebugger",
+    "sources": [
+     "androidx.test.runner.AndroidJUnitRunner"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.Settings$Secure.getString",
+    "sources": [
+     "io.appium.uiautomator2.utils.DeviceInfoHelper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.Settings$System.getInt",
+    "sources": [
+     "androidx.test.core.app.ActivityScenario"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.TelephonyManager.getNetworkOperatorName",
+    "sources": [
+     "io.appium.uiautomator2.utils.DeviceInfoHelper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.MotionEvent.obtain",
+    "sources": [
+     "androidx.test.core.view.MotionEventBuilder",
+     "androidx.test.uiautomator.GestureController",
+     "androidx.test.uiautomator.InteractionController",
+     "io.appium.uiautomator2.utils.w3c.ActionsExecutor"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.getClassName",
+    "sources": [
+     "io.appium.uiautomator2.utils.ActivityOrientationListener"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.getEventType",
+    "sources": [
+     "androidx.test.uiautomator.InteractionController",
+     "androidx.test.uiautomator.QueryController",
+     "androidx.test.uiautomator.UiDevice",
+     "androidx.test.uiautomator.Until",
+     "io.appium.uiautomator2.core.EventRegister"
+    ],
+    "sourceCount": 9
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.getFromIndex",
+    "sources": [
+     "androidx.test.uiautomator.Until",
+     "io.appium.uiautomator2.model.AccessibilityScrollData"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.getItemCount",
+    "sources": [
+     "androidx.test.uiautomator.Until",
+     "io.appium.uiautomator2.model.AccessibilityScrollData"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.getMaxScrollX",
+    "sources": [
+     "androidx.test.uiautomator.Until",
+     "io.appium.uiautomator2.model.AccessibilityScrollData"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.getMaxScrollY",
+    "sources": [
+     "androidx.test.uiautomator.Until",
+     "io.appium.uiautomator2.model.AccessibilityScrollData"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.getPackageName",
+    "sources": [
+     "androidx.test.uiautomator.UiDevice",
+     "io.appium.uiautomator2.utils.ActivityOrientationListener"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.getScrollX",
+    "sources": [
+     "androidx.test.uiautomator.Until",
+     "io.appium.uiautomator2.model.AccessibilityScrollData"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.getScrollY",
+    "sources": [
+     "androidx.test.uiautomator.Until",
+     "io.appium.uiautomator2.model.AccessibilityScrollData"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.getText",
+    "sources": [
+     "androidx.test.uiautomator.QueryController",
+     "io.appium.uiautomator2.model.NotificationListener"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.getToIndex",
+    "sources": [
+     "androidx.test.uiautomator.Until",
+     "io.appium.uiautomator2.model.AccessibilityScrollData"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.obtain",
+    "sources": [
+     "io.appium.uiautomator2.core.EventRegister"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.recycle",
+    "sources": [
+     "androidx.test.uiautomator.UiDevice",
+     "io.appium.uiautomator2.core.EventRegister"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$AccessibilityAction.getId",
+    "sources": [
+     "io.appium.uiautomator2.core.AxNodeInfoHelper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$AccessibilityAction.toString",
+    "sources": [
+     "io.appium.uiautomator2.model.BaseElement"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionInfo.getColumnCount",
+    "sources": [
+     "io.appium.uiautomator2.model.CollectionInfo"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionInfo.getRowCount",
+    "sources": [
+     "io.appium.uiautomator2.model.CollectionInfo"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionInfo.getSelectionMode",
+    "sources": [
+     "io.appium.uiautomator2.model.CollectionInfo"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionInfo.isHierarchical",
+    "sources": [
+     "io.appium.uiautomator2.model.CollectionInfo"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo.getColumnIndex",
+    "sources": [
+     "io.appium.uiautomator2.model.CollectionItemInfo"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo.getColumnSpan",
+    "sources": [
+     "io.appium.uiautomator2.model.CollectionItemInfo"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo.getColumnTitle",
+    "sources": [
+     "io.appium.uiautomator2.model.CollectionItemInfo"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo.getRowIndex",
+    "sources": [
+     "io.appium.uiautomator2.model.CollectionItemInfo"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo.getRowSpan",
+    "sources": [
+     "io.appium.uiautomator2.model.CollectionItemInfo"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo.getRowTitle",
+    "sources": [
+     "io.appium.uiautomator2.model.CollectionItemInfo"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo.isHeading",
+    "sources": [
+     "io.appium.uiautomator2.model.CollectionItemInfo"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo.isSelected",
+    "sources": [
+     "io.appium.uiautomator2.model.CollectionItemInfo"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$ExtraRenderingInfo.getTextSizeInPx",
+    "sources": [
+     "io.appium.uiautomator2.model.UiElementSnapshot"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$ExtraRenderingInfo.getTextSizeUnit",
+    "sources": [
+     "io.appium.uiautomator2.model.UiElementSnapshot"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$RangeInfo.getCurrent",
+    "sources": [
+     "io.appium.uiautomator2.core.AxNodeInfoHelper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$RangeInfo.getMax",
+    "sources": [
+     "io.appium.uiautomator2.core.AxNodeInfoHelper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$RangeInfo.getMin",
+    "sources": [
+     "io.appium.uiautomator2.core.AxNodeInfoHelper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.<init>",
+    "sources": [
+     "io.appium.uiautomator2.model.internal.CustomUiDevice"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.equals",
+    "sources": [
+     "androidx.test.uiautomator.UiObject2",
+     "io.appium.uiautomator2.core.AxNodeInfoHelper",
+     "io.appium.uiautomator2.utils.classchain.AxTreeAccess"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.findFocus",
+    "sources": [
+     "io.appium.uiautomator2.utils.w3c.ActionsExecutor"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getActionList",
+    "sources": [
+     "io.appium.uiautomator2.core.AxNodeInfoHelper",
+     "io.appium.uiautomator2.model.BaseElement",
+     "io.appium.uiautomator2.utils.ElementHelpers"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getBoundsInScreen",
+    "sources": [
+     "androidx.test.uiautomator.AccessibilityNodeInfoExt",
+     "androidx.test.uiautomator.AccessibilityNodeInfoHelper",
+     "androidx.test.uiautomator.UiObject",
+     "io.appium.uiautomator2.core.AxNodeInfoHelper",
+     "io.appium.uiautomator2.utils.ContentSizeHelpers"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getChild",
+    "sources": [
+     "androidx.test.uiautomator.AccessibilityNodeInfoDumper",
+     "androidx.test.uiautomator.AccessibilityNodeInfoExt",
+     "androidx.test.uiautomator.ByMatcher",
+     "androidx.test.uiautomator.QueryController",
+     "io.appium.uiautomator2.core.AxNodeInfoHelper"
+    ],
+    "sourceCount": 7
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getChildCount",
+    "sources": [
+     "androidx.test.uiautomator.AccessibilityNodeInfoDumper",
+     "androidx.test.uiautomator.AccessibilityNodeInfoExt",
+     "androidx.test.uiautomator.ByMatcher",
+     "androidx.test.uiautomator.QueryController",
+     "androidx.test.uiautomator.UiObject"
+    ],
+    "sourceCount": 10
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getClassName",
+    "sources": [
+     "androidx.test.uiautomator.AccessibilityNodeInfoDumper",
+     "androidx.test.uiautomator.AccessibilityNodeInfoExt",
+     "androidx.test.uiautomator.ByMatcher",
+     "androidx.test.uiautomator.UiObject",
+     "androidx.test.uiautomator.UiObject2"
+    ],
+    "sourceCount": 11
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getCollectionInfo",
+    "sources": [
+     "io.appium.uiautomator2.core.AxNodeInfoHelper",
+     "io.appium.uiautomator2.model.CollectionInfo"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getCollectionItemInfo",
+    "sources": [
+     "io.appium.uiautomator2.core.AxNodeInfoHelper",
+     "io.appium.uiautomator2.model.CollectionItemInfo"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getContainerTitle",
+    "sources": [
+     "io.appium.uiautomator2.core.AxNodeInfoHelper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getContentDescription",
+    "sources": [
+     "androidx.test.uiautomator.AccessibilityNodeInfoDumper",
+     "androidx.test.uiautomator.ByMatcher",
+     "androidx.test.uiautomator.UiObject",
+     "androidx.test.uiautomator.UiObject2",
+     "androidx.test.uiautomator.UiSelector"
+    ],
+    "sourceCount": 8
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getDrawingOrder",
+    "sources": [
+     "androidx.test.uiautomator.AccessibilityNodeInfoDumper",
+     "androidx.test.uiautomator.UiObject2",
+     "androidx.test.uiautomator.internal.ElementNode",
+     "io.appium.uiautomator2.model.UiElementSnapshot"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getError",
+    "sources": [
+     "io.appium.uiautomator2.model.UiElementSnapshot"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getExtraRenderingInfo",
+    "sources": [
+     "io.appium.uiautomator2.model.UiElementSnapshot"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getExtras",
+    "sources": [
+     "io.appium.uiautomator2.core.AxNodeInfoHelper",
+     "io.appium.uiautomator2.model.BaseElement"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getHintText",
+    "sources": [
+     "androidx.test.uiautomator.AccessibilityNodeInfoDumper",
+     "androidx.test.uiautomator.ByMatcher",
+     "androidx.test.uiautomator.UiObject2",
+     "androidx.test.uiautomator.internal.ElementNode",
+     "io.appium.uiautomator2.core.AxNodeInfoHelper"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getInputType",
+    "sources": [
+     "io.appium.uiautomator2.model.UiElementSnapshot"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getLiveRegion",
+    "sources": [
+     "io.appium.uiautomator2.model.UiElementSnapshot"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getMaxTextLength",
+    "sources": [
+     "io.appium.uiautomator2.core.AxNodeInfoHelper",
+     "io.appium.uiautomator2.model.UiElementSnapshot",
+     "io.appium.uiautomator2.utils.w3c.ActionsExecutor"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getPackageName",
+    "sources": [
+     "androidx.test.uiautomator.AccessibilityNodeInfoDumper",
+     "androidx.test.uiautomator.ByMatcher",
+     "androidx.test.uiautomator.ByWindowMatcher",
+     "androidx.test.uiautomator.QueryController",
+     "androidx.test.uiautomator.UiObject"
+    ],
+    "sourceCount": 15
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getPaneTitle",
+    "sources": [
+     "io.appium.uiautomator2.model.UiElementSnapshot"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getParent",
+    "sources": [
+     "androidx.test.uiautomator.AccessibilityNodeInfoExt",
+     "androidx.test.uiautomator.AccessibilityNodeInfoHelper",
+     "androidx.test.uiautomator.QueryController",
+     "androidx.test.uiautomator.UiObject2",
+     "io.appium.uiautomator2.core.AxNodeInfoHelper"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getRangeInfo",
+    "sources": [
+     "io.appium.uiautomator2.core.AxNodeInfoHelper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getSupplementalDescription",
+    "sources": [
+     "io.appium.uiautomator2.core.AxNodeInfoHelper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getText",
+    "sources": [
+     "androidx.test.uiautomator.AccessibilityNodeInfoDumper",
+     "androidx.test.uiautomator.AccessibilityNodeInfoExt",
+     "androidx.test.uiautomator.ByMatcher",
+     "androidx.test.uiautomator.UiObject",
+     "androidx.test.uiautomator.UiObject2"
+    ],
+    "sourceCount": 12
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getTextSelectionEnd",
+    "sources": [
+     "io.appium.uiautomator2.core.AxNodeInfoHelper",
+     "io.appium.uiautomator2.utils.w3c.ActionsExecutor"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getTextSelectionStart",
+    "sources": [
+     "io.appium.uiautomator2.core.AxNodeInfoHelper",
+     "io.appium.uiautomator2.utils.w3c.ActionsExecutor"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getTooltipText",
+    "sources": [
+     "io.appium.uiautomator2.model.UiElementSnapshot"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getViewIdResourceName",
+    "sources": [
+     "androidx.test.uiautomator.AccessibilityNodeInfoDumper",
+     "androidx.test.uiautomator.AccessibilityNodeInfoExt",
+     "androidx.test.uiautomator.ByMatcher",
+     "androidx.test.uiautomator.UiObject2",
+     "androidx.test.uiautomator.UiSelector"
+    ],
+    "sourceCount": 8
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getWindow",
+    "sources": [
+     "androidx.test.uiautomator.AccessibilityNodeInfoDumper",
+     "androidx.test.uiautomator.AccessibilityNodeInfoExt",
+     "androidx.test.uiautomator.AccessibilityNodeInfoHelper",
+     "androidx.test.uiautomator.ByMatcher",
+     "androidx.test.uiautomator.UiDeviceExt"
+    ],
+    "sourceCount": 8
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getWindowId",
+    "sources": [
+     "io.appium.uiautomator2.core.AxNodeInfoHelper",
+     "io.appium.uiautomator2.model.UiElementSnapshot"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.hashCode",
+    "sources": [
+     "androidx.test.uiautomator.UiObject2"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isAccessibilityFocused",
+    "sources": [
+     "io.appium.uiautomator2.model.UiElementSnapshot"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isCheckable",
+    "sources": [
+     "androidx.test.uiautomator.AccessibilityNodeInfoDumper",
+     "androidx.test.uiautomator.ByMatcher",
+     "androidx.test.uiautomator.UiObject",
+     "androidx.test.uiautomator.UiObject2",
+     "androidx.test.uiautomator.UiSelector"
+    ],
+    "sourceCount": 8
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isChecked",
+    "sources": [
+     "androidx.test.uiautomator.AccessibilityNodeInfoDumper",
+     "androidx.test.uiautomator.ByMatcher",
+     "androidx.test.uiautomator.UiObject",
+     "androidx.test.uiautomator.UiObject2",
+     "androidx.test.uiautomator.UiSelector"
+    ],
+    "sourceCount": 7
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isClickable",
+    "sources": [
+     "androidx.test.uiautomator.AccessibilityNodeInfoDumper",
+     "androidx.test.uiautomator.ByMatcher",
+     "androidx.test.uiautomator.UiObject",
+     "androidx.test.uiautomator.UiObject2",
+     "androidx.test.uiautomator.UiSelector"
+    ],
+    "sourceCount": 8
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isContentInvalid",
+    "sources": [
+     "io.appium.uiautomator2.model.UiElementSnapshot"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isContextClickable",
+    "sources": [
+     "io.appium.uiautomator2.model.UiElementSnapshot"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isDismissable",
+    "sources": [
+     "io.appium.uiautomator2.model.UiElementSnapshot"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isEditable",
+    "sources": [
+     "io.appium.uiautomator2.core.AxNodeInfoHelper",
+     "io.appium.uiautomator2.utils.w3c.ActionsExecutor"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isEnabled",
+    "sources": [
+     "androidx.test.uiautomator.AccessibilityNodeInfoDumper",
+     "androidx.test.uiautomator.ByMatcher",
+     "androidx.test.uiautomator.UiObject",
+     "androidx.test.uiautomator.UiObject2",
+     "androidx.test.uiautomator.UiSelector"
+    ],
+    "sourceCount": 7
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isFocusable",
+    "sources": [
+     "androidx.test.uiautomator.AccessibilityNodeInfoDumper",
+     "androidx.test.uiautomator.ByMatcher",
+     "androidx.test.uiautomator.UiObject",
+     "androidx.test.uiautomator.UiObject2",
+     "androidx.test.uiautomator.UiSelector"
+    ],
+    "sourceCount": 8
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isFocused",
+    "sources": [
+     "androidx.test.uiautomator.AccessibilityNodeInfoDumper",
+     "androidx.test.uiautomator.ByMatcher",
+     "androidx.test.uiautomator.UiObject",
+     "androidx.test.uiautomator.UiObject2",
+     "androidx.test.uiautomator.UiSelector"
+    ],
+    "sourceCount": 7
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isHeading",
+    "sources": [
+     "io.appium.uiautomator2.model.UiElementSnapshot"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isImportantForAccessibility",
+    "sources": [
+     "io.appium.uiautomator2.model.UiElementSnapshot"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isLongClickable",
+    "sources": [
+     "androidx.test.uiautomator.AccessibilityNodeInfoDumper",
+     "androidx.test.uiautomator.ByMatcher",
+     "androidx.test.uiautomator.UiObject",
+     "androidx.test.uiautomator.UiObject2",
+     "androidx.test.uiautomator.UiSelector"
+    ],
+    "sourceCount": 8
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isMultiLine",
+    "sources": [
+     "io.appium.uiautomator2.model.UiElementSnapshot"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isPassword",
+    "sources": [
+     "androidx.test.uiautomator.AccessibilityNodeInfoDumper",
+     "androidx.test.uiautomator.internal.ElementNode",
+     "io.appium.uiautomator2.core.AxNodeInfoHelper",
+     "io.appium.uiautomator2.model.UiElementSnapshot",
+     "io.appium.uiautomator2.utils.w3c.ActionsExecutor"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isScreenReaderFocusable",
+    "sources": [
+     "io.appium.uiautomator2.model.UiElementSnapshot"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isScrollable",
+    "sources": [
+     "androidx.test.uiautomator.AccessibilityNodeInfoDumper",
+     "androidx.test.uiautomator.AccessibilityNodeInfoHelper",
+     "androidx.test.uiautomator.ByMatcher",
+     "androidx.test.uiautomator.UiObject",
+     "androidx.test.uiautomator.UiObject2"
+    ],
+    "sourceCount": 10
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isSelected",
+    "sources": [
+     "androidx.test.uiautomator.AccessibilityNodeInfoDumper",
+     "androidx.test.uiautomator.ByMatcher",
+     "androidx.test.uiautomator.UiObject",
+     "androidx.test.uiautomator.UiObject2",
+     "androidx.test.uiautomator.UiSelector"
+    ],
+    "sourceCount": 7
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isShowingHintText",
+    "sources": [
+     "io.appium.uiautomator2.model.UiElementSnapshot",
+     "io.appium.uiautomator2.utils.w3c.ActionsExecutor"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isTextEntryKey",
+    "sources": [
+     "io.appium.uiautomator2.model.UiElementSnapshot"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isVisibleToUser",
+    "sources": [
+     "androidx.test.uiautomator.AccessibilityNodeInfoDumper",
+     "androidx.test.uiautomator.ByMatcher",
+     "androidx.test.uiautomator.QueryController",
+     "io.appium.uiautomator2.core.AxNodeInfoHelper",
+     "io.appium.uiautomator2.model.UiElementSnapshot"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.obtain",
+    "sources": [
+     "androidx.test.uiautomator.ByMatcher",
+     "io.appium.uiautomator2.model.UiElementSnapshot",
+     "io.appium.uiautomator2.model.internal.CustomUiDevice"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.performAction",
+    "sources": [
+     "androidx.test.uiautomator.UiObject",
+     "androidx.test.uiautomator.UiObject2",
+     "io.appium.uiautomator2.core.AxNodeInfoHelper",
+     "io.appium.uiautomator2.utils.ElementHelpers",
+     "io.appium.uiautomator2.utils.w3c.ActionsExecutor"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.recycle",
+    "sources": [
+     "androidx.test.uiautomator.AccessibilityNodeInfoDumper",
+     "androidx.test.uiautomator.ByMatcher",
+     "androidx.test.uiautomator.UiDevice",
+     "androidx.test.uiautomator.UiObject2",
+     "androidx.test.uiautomator.UiWindow"
+    ],
+    "sourceCount": 9
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.refresh",
+    "sources": [
+     "androidx.test.uiautomator.UiObject2",
+     "androidx.test.uiautomator.UiWindow",
+     "io.appium.uiautomator2.utils.w3c.ActionsExecutor"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.refreshWithExtraData",
+    "sources": [
+     "io.appium.uiautomator2.model.UiElementSnapshot"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setClassName",
+    "sources": [
+     "io.appium.uiautomator2.model.UiElementSnapshot"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setPackageName",
+    "sources": [
+     "io.appium.uiautomator2.model.UiElementSnapshot"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setText",
+    "sources": [
+     "io.appium.uiautomator2.model.UiElementSnapshot"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setVisibleToUser",
+    "sources": [
+     "io.appium.uiautomator2.model.UiElementSnapshot"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityWindowInfo.equals",
+    "sources": [
+     "androidx.test.uiautomator.UiWindow"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityWindowInfo.getBoundsInScreen",
+    "sources": [
+     "androidx.test.uiautomator.AccessibilityNodeInfoHelper",
+     "androidx.test.uiautomator.AccessibilityWindowInfoExt",
+     "androidx.test.uiautomator.UiWindow",
+     "io.appium.uiautomator2.core.AxNodeInfoHelper",
+     "io.appium.uiautomator2.handler.ListWindows"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityWindowInfo.getDisplayId",
+    "sources": [
+     "androidx.test.uiautomator.AccessibilityNodeInfoDumper",
+     "androidx.test.uiautomator.AccessibilityNodeInfoExt",
+     "androidx.test.uiautomator.AccessibilityWindowInfoExt",
+     "androidx.test.uiautomator.ByMatcher",
+     "androidx.test.uiautomator.ByWindowMatcher"
+    ],
+    "sourceCount": 9
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityWindowInfo.getId",
+    "sources": [
+     "androidx.test.uiautomator.ByWindowMatcher",
+     "androidx.test.uiautomator.UiObject2",
+     "androidx.test.uiautomator.UiWindow",
+     "io.appium.uiautomator2.handler.ListWindows"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityWindowInfo.getLayer",
+    "sources": [
+     "androidx.test.uiautomator.ByWindowMatcher",
+     "androidx.test.uiautomator.UiWindow",
+     "io.appium.uiautomator2.handler.ListWindows",
+     "io.appium.uiautomator2.utils.AXWindowHelpers"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityWindowInfo.getRoot",
+    "sources": [
+     "androidx.test.uiautomator.AccessibilityWindowInfoExt",
+     "androidx.test.uiautomator.ByWindowMatcher",
+     "androidx.test.uiautomator.UiDevice",
+     "androidx.test.uiautomator.UiWindow",
+     "io.appium.uiautomator2.utils.w3c.ActionsExecutor"
+    ],
+    "sourceCount": 7
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityWindowInfo.getTitle",
+    "sources": [
+     "androidx.test.uiautomator.ByWindowMatcher",
+     "androidx.test.uiautomator.UiWindow",
+     "io.appium.uiautomator2.handler.ListWindows"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityWindowInfo.getType",
+    "sources": [
+     "androidx.test.uiautomator.ByWindowMatcher",
+     "androidx.test.uiautomator.UiWindow",
+     "io.appium.uiautomator2.handler.ListWindows",
+     "io.appium.uiautomator2.utils.AXWindowHelpers",
+     "io.appium.uiautomator2.utils.w3c.ActionsExecutor"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityWindowInfo.hashCode",
+    "sources": [
+     "androidx.test.uiautomator.UiWindow"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityWindowInfo.isAccessibilityFocused",
+    "sources": [
+     "io.appium.uiautomator2.handler.ListWindows"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityWindowInfo.isActive",
+    "sources": [
+     "androidx.test.uiautomator.ByWindowMatcher",
+     "androidx.test.uiautomator.UiWindow",
+     "io.appium.uiautomator2.handler.ListWindows",
+     "io.appium.uiautomator2.utils.AXWindowHelpers"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityWindowInfo.isFocused",
+    "sources": [
+     "androidx.test.uiautomator.ByWindowMatcher",
+     "androidx.test.uiautomator.UiWindow",
+     "io.appium.uiautomator2.handler.ListWindows",
+     "io.appium.uiautomator2.utils.AXWindowHelpers"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityWindowInfo.isInPictureInPictureMode",
+    "sources": [
+     "androidx.test.uiautomator.UiWindow",
+     "io.appium.uiautomator2.handler.ListWindows"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityWindowInfo.obtain",
+    "sources": [
+     "androidx.test.uiautomator.UiWindow"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityWindowInfo.recycle",
+    "sources": [
+     "androidx.test.uiautomator.UiDevice",
+     "androidx.test.uiautomator.UiWindow",
+     "io.appium.uiautomator2.core.AxNodeInfoHelper"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "dalvik.system.DexFile.<init>",
+    "sources": [
+     "androidx.test.internal.runner.ClassPathScanner"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "dalvik.system.DexFile.close",
+    "sources": [
+     "androidx.test.internal.runner.ClassPathScanner"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "dalvik.system.DexFile.entries",
+    "sources": [
+     "androidx.test.internal.runner.ClassPathScanner"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "dalvik.system.DexFile.loadDex",
+    "sources": [
+     "androidx.test.internal.runner.ClassPathScanner"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.<init>",
+    "sources": [
+     "androidx.test.ext.junit.rules.DeleteFilesRule",
+     "androidx.test.internal.runner.RunnerArgs",
+     "androidx.test.internal.runner.coverage.InstrumentationCoverageReporter",
+     "androidx.test.internal.util.ProcSummary",
+     "androidx.test.platform.io.FileTestStorage"
+    ],
+    "sourceCount": 38
+   },
+   {
+    "value": "java.io.File.canExecute",
+    "sources": [
+     "io.netty.util.internal.NativeLibraryLoader"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.canRead",
+    "sources": [
+     "io.netty.util.internal.NativeLibraryLoader"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.canWrite",
+    "sources": [
+     "androidx.test.runner.screenshot.BasicScreenCaptureProcessor"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.createNewFile",
+    "sources": [
+     "io.netty.handler.codec.http.multipart.AbstractDiskHttpData",
+     "io.netty.handler.codec.http.multipart.AbstractMemoryHttpData",
+     "org.junit.rules.TemporaryFolder"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.io.File.createTempFile",
+    "sources": [
+     "kotlin.io.FilesKt__UtilsKt",
+     "org.junit.rules.TemporaryFolder"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.io.File.delete",
+    "sources": [
+     "androidx.test.ext.junit.rules.DeleteFilesRule",
+     "androidx.test.internal.runner.coverage.InstrumentationCoverageReporter",
+     "androidx.test.shell.internal.ShellInstaller",
+     "io.netty.channel.socket.nio.NioDomainSocketUtil",
+     "io.netty.handler.codec.http.multipart.AbstractDiskHttpData"
+    ],
+    "sourceCount": 11
+   },
+   {
+    "value": "java.io.File.deleteOnExit",
+    "sources": [
+     "androidx.test.shell.internal.ShellInstaller",
+     "io.netty.handler.ssl.util.SelfSignedCertificate",
+     "io.netty.util.internal.NativeLibraryLoader"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.io.File.exists",
+    "sources": [
+     "androidx.test.ext.junit.rules.DeleteFilesRule",
+     "androidx.test.internal.runner.coverage.InstrumentationCoverageReporter",
+     "androidx.test.platform.io.FileTestStorage",
+     "io.appium.xpath2.shaded.org.apache.html.dom.SecuritySupport",
+     "io.appium.xpath2.shaded.org.apache.xerces.dom.SecuritySupport"
+    ],
+    "sourceCount": 17
+   },
+   {
+    "value": "java.io.File.getAbsoluteFile",
+    "sources": [
+     "io.netty.util.internal.NativeLibraryLoader",
+     "io.netty.util.internal.PlatformDependent"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.io.File.getAbsolutePath",
+    "sources": [
+     "androidx.test.internal.runner.coverage.InstrumentationCoverageReporter",
+     "androidx.test.platform.io.FileTestStorage",
+     "androidx.test.runner.MonitoringInstrumentation",
+     "androidx.test.services.storage.TestStorage",
+     "androidx.test.services.storage.file.HostedFile"
+    ],
+    "sourceCount": 12
+   },
+   {
+    "value": "java.io.File.getName",
+    "sources": [
+     "androidx.test.ext.junit.rules.DeleteFilesRule",
+     "androidx.test.uiautomator.ResultsReporter",
+     "io.netty.handler.codec.http.multipart.HttpPostRequestEncoder",
+     "kotlin.io.FilesKt__UtilsKt"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "java.io.File.getParentFile",
+    "sources": [
+     "androidx.test.platform.io.FileTestStorage",
+     "io.appium.xpath2.shaded.org.apache.xerces.impl.XMLEntityManager",
+     "kotlin.io.FilesKt__UtilsKt"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.io.File.getPath",
+    "sources": [
+     "androidx.test.ext.junit.rules.DeleteFilesRule",
+     "io.netty.channel.unix.DomainSocketAddress",
+     "io.netty.channel.unix.FileDescriptor",
+     "io.netty.handler.codec.http.multipart.AbstractDiskHttpData",
+     "io.netty.handler.ssl.util.SelfSignedCertificate"
+    ],
+    "sourceCount": 11
+   },
+   {
+    "value": "java.io.File.hashCode",
+    "sources": [
+     "androidx.test.uiautomator.ResultsReporter",
+     "kotlin.io.FilePathComponents"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.io.File.isAbsolute",
+    "sources": [
+     "androidx.test.uiautomator.UiDevice",
+     "org.junit.rules.TemporaryFolder"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.io.File.isDirectory",
+    "sources": [
+     "androidx.test.ext.junit.rules.DeleteFilesRule",
+     "androidx.test.runner.screenshot.BasicScreenCaptureProcessor",
+     "io.netty.util.internal.PlatformDependent",
+     "kotlin.io.FileTreeWalk",
+     "kotlin.io.FilesKt__UtilsKt"
+    ],
+    "sourceCount": 7
+   },
+   {
+    "value": "java.io.File.isFile",
+    "sources": [
+     "io.netty.resolver.HostsFileEntriesProvider",
+     "io.netty.util.internal.NativeLibraryLoader",
+     "kotlin.io.FileTreeWalk"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "java.io.File.lastModified",
+    "sources": [
+     "io.appium.xpath2.shaded.org.apache.html.dom.SecuritySupport",
+     "io.appium.xpath2.shaded.org.apache.xerces.dom.SecuritySupport",
+     "io.appium.xpath2.shaded.org.apache.xerces.impl.dv.SecuritySupport",
+     "io.appium.xpath2.shaded.org.apache.xerces.parsers.SecuritySupport",
+     "io.appium.xpath2.shaded.org.apache.xerces.xinclude.SecuritySupport"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "java.io.File.length",
+    "sources": [
+     "io.netty.handler.codec.http.multipart.AbstractDiskHttpData",
+     "io.netty.handler.codec.http.multipart.AbstractMemoryHttpData",
+     "io.netty.handler.codec.http.multipart.AbstractMixedHttpData",
+     "io.netty.handler.codec.http.multipart.HttpPostRequestEncoder",
+     "kotlin.io.FilesKt__FileReadWriteKt"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "java.io.File.listFiles",
+    "sources": [
+     "androidx.test.ext.junit.rules.DeleteFilesRule",
+     "kotlin.io.FileTreeWalk",
+     "org.junit.rules.TemporaryFolder"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "java.io.File.mkdir",
+    "sources": [
+     "kotlin.io.FilesKt__UtilsKt",
+     "org.junit.rules.TemporaryFolder"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.io.File.mkdirs",
+    "sources": [
+     "androidx.test.platform.io.FileTestStorage",
+     "androidx.test.runner.screenshot.BasicScreenCaptureProcessor",
+     "io.appium.xpath2.shaded.org.apache.xerces.impl.XMLEntityManager",
+     "io.netty.util.internal.NativeLibraryLoader",
+     "io.netty.util.internal.PlatformDependent"
+    ],
+    "sourceCount": 7
+   },
+   {
+    "value": "java.io.File.renameTo",
+    "sources": [
+     "io.netty.handler.codec.http.multipart.AbstractDiskHttpData"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.toPath",
+    "sources": [
+     "io.netty.util.internal.NativeLibraryLoader",
+     "io.netty.util.internal.PlatformDependent"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.io.File.toString",
+    "sources": [
+     "io.appium.xpath2.shaded.org.apache.xerces.impl.xs.XMLSchemaLoader",
+     "kotlin.io.ExceptionsKt",
+     "kotlin.io.FilesKt__UtilsKt",
+     "org.junit.rules.TemporaryFolder"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "java.lang.ProcessBuilder.<init>",
+    "sources": [
+     "io.netty.handler.ssl.util.KeytoolSelfSignedCertGenerator",
+     "io.netty.util.NetUtil"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.lang.ProcessBuilder.command",
+    "sources": [
+     "io.netty.handler.ssl.util.KeytoolSelfSignedCertGenerator"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.ProcessBuilder.redirectErrorStream",
+    "sources": [
+     "io.netty.handler.ssl.util.KeytoolSelfSignedCertGenerator"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.ProcessBuilder.start",
+    "sources": [
+     "io.netty.handler.ssl.util.KeytoolSelfSignedCertGenerator",
+     "io.netty.util.NetUtil"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.lang.Runtime.addShutdownHook",
+    "sources": [
+     "io.netty.handler.codec.http.multipart.DeleteFileOnExitHook"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.Runtime.availableProcessors",
+    "sources": [
+     "io.netty.util.NettyRuntime",
+     "io.netty.util.internal.shaded.org.jctools.util.PortableJvmInfo",
+     "kotlinx.coroutines.internal.SystemPropsKt__SystemPropsKt"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.lang.Runtime.exec",
+    "sources": [
+     "io.netty.util.internal.NativeLibraryLoader"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.Runtime.getRuntime",
+    "sources": [
+     "io.netty.buffer.AdaptivePoolingAllocator",
+     "io.netty.buffer.PooledByteBufAllocator",
+     "io.netty.handler.codec.http.multipart.DeleteFileOnExitHook",
+     "io.netty.util.NettyRuntime",
+     "io.netty.util.internal.NativeLibraryLoader"
+    ],
+    "sourceCount": 8
+   },
+   {
+    "value": "java.lang.Runtime.maxMemory",
+    "sources": [
+     "io.netty.buffer.AdaptivePoolingAllocator",
+     "io.netty.buffer.PooledByteBufAllocator",
+     "io.netty.util.internal.PlatformDependent"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.lang.RuntimeException.<init>",
+    "sources": [
+     "androidx.lifecycle.ClassesInfoCache",
+     "androidx.lifecycle.Lifecycling",
+     "androidx.test.core.app.DeviceCapture",
+     "androidx.test.core.app.InstrumentationActivityInvoker",
+     "androidx.test.core.view.ViewCapture"
+    ],
+    "sourceCount": 167
+   },
+   {
+    "value": "java.lang.RuntimeException.addSuppressed",
+    "sources": [
+     "io.netty.handler.ssl.ReferenceCountedOpenSslEngine"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.System.arraycopy",
+    "sources": [
+     "com.google.gson.stream.JsonReader",
+     "io.appium.xpath2.shaded.org.apache.xerces.dom.CoreDOMImplementationImpl",
+     "io.appium.xpath2.shaded.org.apache.xerces.dom.DeferredDocumentImpl",
+     "io.appium.xpath2.shaded.org.apache.xerces.impl.XMLDTDScannerImpl",
+     "io.appium.xpath2.shaded.org.apache.xerces.impl.XMLDocumentFragmentScannerImpl"
+    ],
+    "sourceCount": 97
+   },
+   {
+    "value": "java.lang.System.currentTimeMillis",
+    "sources": [
+     "androidx.test.internal.runner.listener.SuiteAssignmentPrinter",
+     "androidx.test.orchestrator.listeners.result.TestResult",
+     "androidx.test.orchestrator.listeners.result.TestRunResult",
+     "androidx.test.runner.MonitoringInstrumentation",
+     "androidx.test.runner.permission.UiAutomationShellCommand"
+    ],
+    "sourceCount": 33
+   },
+   {
+    "value": "java.lang.System.exit",
+    "sources": [
+     "androidx.test.runner.MonitoringInstrumentation",
+     "io.appium.xpath2.shaded.org.apache.xerces.impl.xpath.regex.REUtil",
+     "junit.textui.TestRunner",
+     "kotlin.system.ProcessKt",
+     "org.junit.internal.RealSystem"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "java.lang.System.getProperties",
+    "sources": [
+     "androidx.test.runner.MonitoringInstrumentation"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.System.getProperty",
+    "sources": [
+     "androidx.concurrent.futures.AbstractResolvableFuture",
+     "androidx.test.ext.junit.runners.AndroidJUnit4",
+     "androidx.test.runner.AndroidJUnit4",
+     "com.google.gson.internal.JavaVersion",
+     "com.google.gson.reflect.TypeToken"
+    ],
+    "sourceCount": 25
+   },
+   {
+    "value": "java.lang.System.getSecurityManager",
+    "sources": [
+     "io.appium.xpath2.shaded.org.apache.html.dom.ObjectFactory",
+     "io.appium.xpath2.shaded.org.apache.xerces.dom.ObjectFactory",
+     "io.appium.xpath2.shaded.org.apache.xerces.impl.dv.ObjectFactory",
+     "io.appium.xpath2.shaded.org.apache.xerces.parsers.ObjectFactory",
+     "io.appium.xpath2.shaded.org.apache.xerces.parsers.SecureProcessingConfiguration"
+    ],
+    "sourceCount": 11
+   },
+   {
+    "value": "java.lang.System.getenv",
+    "sources": [
+     "io.appium.uiautomator2.server.ServerConfig",
+     "io.netty.resolver.HostsFileEntriesProvider",
+     "io.netty.util.internal.PlatformDependent"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.lang.System.identityHashCode",
+    "sources": [
+     "io.netty.buffer.PoolChunk",
+     "io.netty.channel.group.DefaultChannelGroup",
+     "io.netty.handler.timeout.IdleStateHandler",
+     "io.netty.util.ResourceLeakDetector",
+     "io.netty.util.Signal"
+    ],
+    "sourceCount": 11
+   },
+   {
+    "value": "java.lang.System.lineSeparator",
+    "sources": [
+     "androidx.test.shell.Shell",
+     "androidx.test.shell.ShellProcess",
+     "androidx.test.uiautomator.internal.UtilsKt"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.lang.System.load",
+    "sources": [
+     "io.netty.util.internal.NativeLibraryUtil"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.System.loadLibrary",
+    "sources": [
+     "io.netty.util.internal.NativeLibraryUtil"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.System.mapLibraryName",
+    "sources": [
+     "io.netty.util.internal.NativeLibraryLoader"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.System.nanoTime",
+    "sources": [
+     "androidx.concurrent.futures.AbstractResolvableFuture",
+     "androidx.test.shell.internal.UtilsKt",
+     "io.appium.xpath2.internal.LimitChecks",
+     "io.netty.channel.DefaultChannelId",
+     "io.netty.util.concurrent.DefaultPromise"
+    ],
+    "sourceCount": 31
+   },
+   {
+    "value": "java.lang.reflect.Method.equals",
+    "sources": [
+     "org.junit.runners.model.FrameworkMethod"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.reflect.Method.getAnnotation",
+    "sources": [
+     "androidx.lifecycle.ClassesInfoCache",
+     "com.google.gson.internal.bind.ReflectiveTypeAdapterFactory",
+     "org.junit.experimental.theories.Theories",
+     "org.junit.internal.runners.TestClass",
+     "org.junit.internal.runners.TestMethod"
+    ],
+    "sourceCount": 7
+   },
+   {
+    "value": "java.lang.reflect.Method.getAnnotations",
+    "sources": [
+     "org.junit.internal.runners.JUnit4ClassRunner",
+     "org.junit.runners.model.FrameworkMethod"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.lang.reflect.Method.getDeclaredAnnotations",
+    "sources": [
+     "androidx.test.internal.runner.junit3.JUnit38ClassRunner",
+     "org.junit.internal.runners.JUnit38ClassRunner"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.lang.reflect.Method.getDeclaringClass",
+    "sources": [
+     "com.google.gson.internal.reflect.ReflectionHelper",
+     "org.junit.internal.runners.MethodValidator",
+     "org.junit.runners.model.FrameworkMethod"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.lang.reflect.Method.getGenericParameterTypes",
+    "sources": [
+     "io.appium.uiautomator2.utils.UiExpressionParser",
+     "org.junit.runners.model.NoGenericTypeParametersValidator"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.lang.reflect.Method.getGenericReturnType",
+    "sources": [
+     "io.appium.uiautomator2.utils.UiScrollableParser"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.reflect.Method.getModifiers",
+    "sources": [
+     "androidx.test.internal.util.AndroidRunnerBuilderUtil",
+     "junit.framework.TestCase",
+     "junit.framework.TestSuite",
+     "junit.runner.BaseTestRunner",
+     "org.junit.experimental.theories.Theories"
+    ],
+    "sourceCount": 8
+   },
+   {
+    "value": "java.lang.reflect.Method.getName",
+    "sources": [
+     "androidx.lifecycle.ClassesInfoCache",
+     "androidx.test.internal.util.AndroidRunnerBuilderUtil",
+     "androidx.test.services.events.ParcelableConverter",
+     "com.google.gson.internal.reflect.ReflectionHelper",
+     "junit.framework.TestSuite"
+    ],
+    "sourceCount": 22
+   },
+   {
+    "value": "java.lang.reflect.Method.getParameterAnnotations",
+    "sources": [
+     "org.junit.experimental.theories.ParameterSignature"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.reflect.Method.getParameterTypes",
+    "sources": [
+     "androidx.lifecycle.ClassesInfoCache",
+     "androidx.test.internal.util.AndroidRunnerBuilderUtil",
+     "com.google.gson.internal.reflect.ReflectionHelper",
+     "junit.framework.TestSuite",
+     "kotlin.internal.PlatformImplementations"
+    ],
+    "sourceCount": 14
+   },
+   {
+    "value": "java.lang.reflect.Method.getReturnType",
+    "sources": [
+     "androidx.test.internal.util.AndroidRunnerBuilderUtil",
+     "io.appium.xpath2.shaded.org.apache.xml.serialize.BaseMarkupSerializer",
+     "junit.framework.TestSuite",
+     "org.junit.internal.runners.MethodValidator",
+     "org.junit.runners.model.FrameworkMethod"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "java.lang.reflect.Method.hashCode",
+    "sources": [
+     "org.junit.runners.model.FrameworkMethod"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.reflect.Method.invoke",
+    "sources": [
+     "androidx.lifecycle.ClassesInfoCache",
+     "androidx.test.internal.platform.reflect.ReflectiveMethod",
+     "androidx.test.internal.runner.coverage.InstrumentationCoverageReporter",
+     "androidx.test.internal.util.ReflectionUtil",
+     "androidx.test.runner.MonitoringInstrumentation"
+    ],
+    "sourceCount": 51
+   },
+   {
+    "value": "java.lang.reflect.Method.isAnnotationPresent",
+    "sources": [
+     "androidx.test.internal.runner.junit4.AndroidJUnit4Builder",
+     "io.netty.channel.ChannelHandlerMask"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.lang.reflect.Method.isBridge",
+    "sources": [
+     "org.junit.runners.model.FrameworkMethod"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.reflect.Method.isSynthetic",
+    "sources": [
+     "org.hamcrest.internal.ReflectiveTypeFinder",
+     "org.junit.internal.matchers.TypeSafeMatcher"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.lang.reflect.Method.setAccessible",
+    "sources": [
+     "androidx.lifecycle.ClassesInfoCache",
+     "androidx.test.internal.platform.reflect.ReflectiveMethod",
+     "androidx.test.internal.util.ReflectionUtil",
+     "com.google.gson.internal.UnsafeAllocator",
+     "io.netty.util.internal.NativeLibraryLoader"
+    ],
+    "sourceCount": 9
+   },
+   {
+    "value": "java.lang.reflect.Method.toString",
+    "sources": [
+     "org.junit.internal.MethodSorter",
+     "org.junit.runners.model.FrameworkMethod"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.ConnectException.<init>",
+    "sources": [
+     "io.netty.channel.AbstractChannel",
+     "io.netty.channel.ConnectTimeoutException",
+     "io.netty.channel.local.LocalChannel",
+     "io.netty.channel.unix.Errors"
+    ],
+    "sourceCount": 7
+   },
+   {
+    "value": "java.net.ConnectException.getMessage",
+    "sources": [
+     "io.netty.channel.AbstractChannel"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.DatagramPacket.<init>",
+    "sources": [
+     "io.netty.channel.socket.oio.OioDatagramChannel"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.DatagramPacket.getLength",
+    "sources": [
+     "io.netty.channel.socket.oio.OioDatagramChannel"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.DatagramPacket.getSocketAddress",
+    "sources": [
+     "io.netty.channel.socket.oio.OioDatagramChannel"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.DatagramPacket.setAddress",
+    "sources": [
+     "io.netty.channel.socket.oio.OioDatagramChannel"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.DatagramPacket.setData",
+    "sources": [
+     "io.netty.channel.socket.oio.OioDatagramChannel"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.DatagramPacket.setSocketAddress",
+    "sources": [
+     "io.netty.channel.socket.oio.OioDatagramChannel"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.DatagramSocket.getBroadcast",
+    "sources": [
+     "io.netty.channel.socket.DefaultDatagramChannelConfig"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.DatagramSocket.getLocalAddress",
+    "sources": [
+     "io.netty.channel.socket.DefaultDatagramChannelConfig"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.DatagramSocket.getLocalSocketAddress",
+    "sources": [
+     "io.netty.channel.socket.DefaultDatagramChannelConfig",
+     "io.netty.channel.socket.nio.NioDatagramChannel"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.DatagramSocket.getReceiveBufferSize",
+    "sources": [
+     "io.netty.channel.socket.DefaultDatagramChannelConfig"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.DatagramSocket.getRemoteSocketAddress",
+    "sources": [
+     "io.netty.channel.socket.nio.NioDatagramChannel"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.DatagramSocket.getReuseAddress",
+    "sources": [
+     "io.netty.channel.socket.DefaultDatagramChannelConfig"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.DatagramSocket.getSendBufferSize",
+    "sources": [
+     "io.netty.channel.socket.DefaultDatagramChannelConfig"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.DatagramSocket.getSoTimeout",
+    "sources": [
+     "io.netty.channel.socket.oio.DefaultOioDatagramChannelConfig"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.DatagramSocket.getTrafficClass",
+    "sources": [
+     "io.netty.channel.socket.DefaultDatagramChannelConfig"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.DatagramSocket.isBound",
+    "sources": [
+     "io.netty.channel.socket.nio.NioDatagramChannel"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.DatagramSocket.setBroadcast",
+    "sources": [
+     "io.netty.channel.socket.DefaultDatagramChannelConfig"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.DatagramSocket.setReceiveBufferSize",
+    "sources": [
+     "io.netty.channel.socket.DefaultDatagramChannelConfig"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.DatagramSocket.setReuseAddress",
+    "sources": [
+     "io.netty.channel.socket.DefaultDatagramChannelConfig"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.DatagramSocket.setSendBufferSize",
+    "sources": [
+     "io.netty.channel.socket.DefaultDatagramChannelConfig"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.DatagramSocket.setSoTimeout",
+    "sources": [
+     "io.netty.channel.socket.oio.DefaultOioDatagramChannelConfig"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.DatagramSocket.setTrafficClass",
+    "sources": [
+     "io.netty.channel.socket.DefaultDatagramChannelConfig"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.disconnect",
+    "sources": [
+     "androidx.test.internal.runner.tracker.AnalyticsBasedUsageTracker"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.getOutputStream",
+    "sources": [
+     "androidx.test.internal.runner.tracker.AnalyticsBasedUsageTracker"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.getResponseCode",
+    "sources": [
+     "androidx.test.internal.runner.tracker.AnalyticsBasedUsageTracker"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.getResponseMessage",
+    "sources": [
+     "androidx.test.internal.runner.tracker.AnalyticsBasedUsageTracker"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.setConnectTimeout",
+    "sources": [
+     "androidx.test.internal.runner.tracker.AnalyticsBasedUsageTracker"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.setDoOutput",
+    "sources": [
+     "androidx.test.internal.runner.tracker.AnalyticsBasedUsageTracker"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.setFixedLengthStreamingMode",
+    "sources": [
+     "androidx.test.internal.runner.tracker.AnalyticsBasedUsageTracker"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.setInstanceFollowRedirects",
+    "sources": [
+     "io.appium.xpath2.shaded.org.apache.xerces.impl.XMLEntityManager",
+     "io.appium.xpath2.shaded.org.apache.xerces.xinclude.XIncludeTextReader"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.HttpURLConnection.setReadTimeout",
+    "sources": [
+     "androidx.test.internal.runner.tracker.AnalyticsBasedUsageTracker"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.setRequestMethod",
+    "sources": [
+     "io.appium.xpath2.shaded.org.apache.xerces.impl.XMLEntityManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.setRequestProperty",
+    "sources": [
+     "io.appium.xpath2.shaded.org.apache.xerces.impl.XMLEntityManager",
+     "io.appium.xpath2.shaded.org.apache.xerces.xinclude.XIncludeTextReader"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.IDN.toASCII",
+    "sources": [
+     "io.netty.util.DomainNameMapping"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.Inet4Address.getAddress",
+    "sources": [
+     "io.netty.util.NetUtil"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.Inet6Address.getAddress",
+    "sources": [
+     "io.netty.channel.unix.NativeInetAddress",
+     "io.netty.handler.ipfilter.IpSubnetFilterRule"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.Inet6Address.getByAddress",
+    "sources": [
+     "io.netty.channel.unix.DatagramSocketAddress",
+     "io.netty.channel.unix.NativeInetAddress",
+     "io.netty.util.NetUtil"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.net.Inet6Address.getScopeId",
+    "sources": [
+     "io.netty.channel.unix.NativeInetAddress",
+     "io.netty.channel.unix.Socket"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.InetAddress.equals",
+    "sources": [
+     "io.netty.channel.socket.nio.NioDatagramChannel"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.InetAddress.getAddress",
+    "sources": [
+     "io.netty.channel.unix.NativeInetAddress",
+     "io.netty.channel.unix.Socket",
+     "io.netty.channel.unix.UnixChannelUtil",
+     "io.netty.handler.pcap.PcapWriteHandler",
+     "io.netty.util.NetUtil"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "java.net.InetAddress.getAllByName",
+    "sources": [
+     "io.netty.util.internal.SocketUtils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.InetAddress.getByAddress",
+    "sources": [
+     "io.netty.channel.unix.DatagramSocketAddress",
+     "io.netty.channel.unix.NativeInetAddress",
+     "io.netty.channel.unix.UnixChannelUtil",
+     "io.netty.handler.pcap.PcapWriteHandler",
+     "io.netty.resolver.HostsFileEntriesProvider"
+    ],
+    "sourceCount": 8
+   },
+   {
+    "value": "java.net.InetAddress.getByName",
+    "sources": [
+     "com.google.gson.internal.bind.TypeAdapters",
+     "io.netty.util.internal.SocketUtils"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.InetAddress.getHostAddress",
+    "sources": [
+     "com.google.gson.internal.bind.TypeAdapters",
+     "io.netty.handler.ipfilter.IpSubnetFilterRule",
+     "io.netty.util.NetUtil",
+     "io.netty.util.NetUtilInitializations"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "java.net.InetAddress.getLoopbackAddress",
+    "sources": [
+     "io.netty.util.internal.SocketUtils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.InetAddress.isAnyLocalAddress",
+    "sources": [
+     "io.netty.channel.AbstractChannel",
+     "io.netty.channel.socket.DefaultDatagramChannelConfig",
+     "io.netty.handler.pcap.PcapWriteHandler",
+     "io.netty.util.internal.MacAddressUtil"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "java.net.InetAddress.isLinkLocalAddress",
+    "sources": [
+     "io.netty.util.internal.MacAddressUtil"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.InetAddress.isLoopbackAddress",
+    "sources": [
+     "io.netty.util.NetUtilInitializations",
+     "io.netty.util.internal.MacAddressUtil"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.InetAddress.isMulticastAddress",
+    "sources": [
+     "io.netty.util.internal.MacAddressUtil"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.InetAddress.isSiteLocalAddress",
+    "sources": [
+     "io.netty.util.internal.MacAddressUtil"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.InetSocketAddress.<init>",
+    "sources": [
+     "io.netty.bootstrap.AbstractBootstrap",
+     "io.netty.bootstrap.Bootstrap",
+     "io.netty.channel.unix.DatagramSocketAddress",
+     "io.netty.channel.unix.NativeInetAddress",
+     "io.netty.channel.unix.UnixChannelUtil"
+    ],
+    "sourceCount": 9
+   },
+   {
+    "value": "java.net.InetSocketAddress.createUnresolved",
+    "sources": [
+     "io.netty.bootstrap.Bootstrap"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.InetSocketAddress.getAddress",
+    "sources": [
+     "io.netty.channel.AbstractChannel",
+     "io.netty.channel.socket.nio.NioDatagramChannel",
+     "io.netty.channel.unix.Socket",
+     "io.netty.channel.unix.UnixChannelUtil",
+     "io.netty.handler.codec.http.HttpUtil"
+    ],
+    "sourceCount": 12
+   },
+   {
+    "value": "java.net.InetSocketAddress.getHostName",
+    "sources": [
+     "io.netty.resolver.InetSocketAddressResolver"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.InetSocketAddress.getHostString",
+    "sources": [
+     "io.netty.channel.unix.UnixChannelUtil",
+     "io.netty.util.NetUtil"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.InetSocketAddress.getPort",
+    "sources": [
+     "io.netty.channel.unix.Socket",
+     "io.netty.channel.unix.UnixChannelUtil",
+     "io.netty.handler.pcap.PcapWriteHandler",
+     "io.netty.resolver.InetSocketAddressResolver",
+     "io.netty.util.NetUtil"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "java.net.InetSocketAddress.isUnresolved",
+    "sources": [
+     "io.netty.channel.socket.nio.NioDatagramChannel",
+     "io.netty.channel.socket.oio.OioDatagramChannel",
+     "io.netty.handler.codec.http.HttpUtil",
+     "io.netty.resolver.InetSocketAddressResolver",
+     "io.netty.util.NetUtil"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "java.net.MulticastSocket.<init>",
+    "sources": [
+     "io.netty.channel.socket.oio.OioDatagramChannel"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.MulticastSocket.bind",
+    "sources": [
+     "io.netty.channel.socket.oio.OioDatagramChannel"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.MulticastSocket.close",
+    "sources": [
+     "io.netty.channel.socket.oio.OioDatagramChannel"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.MulticastSocket.connect",
+    "sources": [
+     "io.netty.channel.socket.oio.OioDatagramChannel"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.MulticastSocket.disconnect",
+    "sources": [
+     "io.netty.channel.socket.oio.OioDatagramChannel"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.MulticastSocket.getInterface",
+    "sources": [
+     "io.netty.channel.socket.DefaultDatagramChannelConfig"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.MulticastSocket.getLocalSocketAddress",
+    "sources": [
+     "io.netty.channel.socket.oio.OioDatagramChannel"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.MulticastSocket.getLoopbackMode",
+    "sources": [
+     "io.netty.channel.socket.DefaultDatagramChannelConfig"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.MulticastSocket.getNetworkInterface",
+    "sources": [
+     "io.netty.channel.socket.DefaultDatagramChannelConfig"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.MulticastSocket.getRemoteSocketAddress",
+    "sources": [
+     "io.netty.channel.socket.oio.OioDatagramChannel"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.MulticastSocket.getTimeToLive",
+    "sources": [
+     "io.netty.channel.socket.DefaultDatagramChannelConfig"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.MulticastSocket.isBound",
+    "sources": [
+     "io.netty.channel.socket.oio.OioDatagramChannel"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.MulticastSocket.isClosed",
+    "sources": [
+     "io.netty.channel.socket.oio.OioDatagramChannel"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.MulticastSocket.isConnected",
+    "sources": [
+     "io.netty.channel.socket.oio.OioDatagramChannel"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.MulticastSocket.joinGroup",
+    "sources": [
+     "io.netty.channel.socket.oio.OioDatagramChannel"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.MulticastSocket.leaveGroup",
+    "sources": [
+     "io.netty.channel.socket.oio.OioDatagramChannel"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.MulticastSocket.receive",
+    "sources": [
+     "io.netty.channel.socket.oio.OioDatagramChannel"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.MulticastSocket.send",
+    "sources": [
+     "io.netty.channel.socket.oio.OioDatagramChannel"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.MulticastSocket.setBroadcast",
+    "sources": [
+     "io.netty.channel.socket.oio.OioDatagramChannel"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.MulticastSocket.setInterface",
+    "sources": [
+     "io.netty.channel.socket.DefaultDatagramChannelConfig"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.MulticastSocket.setLoopbackMode",
+    "sources": [
+     "io.netty.channel.socket.DefaultDatagramChannelConfig"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.MulticastSocket.setNetworkInterface",
+    "sources": [
+     "io.netty.channel.socket.DefaultDatagramChannelConfig"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.MulticastSocket.setSoTimeout",
+    "sources": [
+     "io.netty.channel.socket.oio.OioDatagramChannel"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.MulticastSocket.setTimeToLive",
+    "sources": [
+     "io.netty.channel.socket.DefaultDatagramChannelConfig"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.NetworkInterface.equals",
+    "sources": [
+     "io.netty.channel.socket.nio.NioDatagramChannel"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.NetworkInterface.getByInetAddress",
+    "sources": [
+     "io.netty.channel.socket.nio.NioDatagramChannel",
+     "io.netty.channel.socket.nio.NioDatagramChannelConfig",
+     "io.netty.util.NetUtilInitializations"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.net.NetworkInterface.getDisplayName",
+    "sources": [
+     "io.netty.util.NetUtilInitializations"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.NetworkInterface.getHardwareAddress",
+    "sources": [
+     "io.netty.util.internal.SocketUtils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.NetworkInterface.getInetAddresses",
+    "sources": [
+     "io.netty.util.internal.SocketUtils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.NetworkInterface.getName",
+    "sources": [
+     "io.netty.util.NetUtilInitializations"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.NetworkInterface.getNetworkInterfaces",
+    "sources": [
+     "io.netty.util.NetUtilInitializations"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.NetworkInterface.isLoopback",
+    "sources": [
+     "io.netty.util.NetUtilInitializations"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.NetworkInterface.isVirtual",
+    "sources": [
+     "io.netty.util.internal.MacAddressUtil"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.NoRouteToHostException.<init>",
+    "sources": [
+     "io.netty.channel.AbstractChannel",
+     "io.netty.channel.unix.Errors"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.NoRouteToHostException.getMessage",
+    "sources": [
+     "io.netty.channel.AbstractChannel"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.PortUnreachableException.<init>",
+    "sources": [
+     "io.netty.channel.unix.Socket"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.ProtocolFamily.name",
+    "sources": [
+     "io.netty.channel.socket.SocketProtocolFamily"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.ServerSocket.<init>",
+    "sources": [
+     "androidx.test.shell.ShellServer",
+     "io.appium.uiautomator2.server.mjpeg.MjpegScreenshotServer",
+     "io.netty.channel.socket.oio.OioServerSocketChannel"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.net.ServerSocket.accept",
+    "sources": [
+     "io.appium.uiautomator2.server.mjpeg.MjpegScreenshotServer",
+     "io.netty.channel.socket.oio.OioServerSocketChannel"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.ServerSocket.bind",
+    "sources": [
+     "io.netty.channel.socket.oio.OioServerSocketChannel"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.ServerSocket.close",
+    "sources": [
+     "androidx.test.shell.ShellServer",
+     "io.appium.uiautomator2.server.mjpeg.MjpegScreenshotServer",
+     "io.netty.channel.socket.oio.OioServerSocketChannel"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.net.ServerSocket.getLocalPort",
+    "sources": [
+     "androidx.test.shell.ShellServer"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.ServerSocket.getLocalSocketAddress",
+    "sources": [
+     "io.netty.util.internal.SocketUtils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.ServerSocket.getReceiveBufferSize",
+    "sources": [
+     "io.netty.channel.socket.DefaultServerSocketChannelConfig"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.ServerSocket.getReuseAddress",
+    "sources": [
+     "io.netty.channel.socket.DefaultServerSocketChannelConfig"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.ServerSocket.getSoTimeout",
+    "sources": [
+     "io.netty.channel.socket.oio.DefaultOioServerSocketChannelConfig"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.ServerSocket.isBound",
+    "sources": [
+     "io.netty.channel.socket.nio.NioServerSocketChannel",
+     "io.netty.channel.socket.oio.OioServerSocketChannel"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.ServerSocket.isClosed",
+    "sources": [
+     "io.netty.channel.socket.oio.OioServerSocketChannel"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.ServerSocket.setPerformancePreferences",
+    "sources": [
+     "io.netty.channel.socket.DefaultServerSocketChannelConfig"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.ServerSocket.setReceiveBufferSize",
+    "sources": [
+     "io.netty.channel.socket.DefaultServerSocketChannelConfig"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.ServerSocket.setReuseAddress",
+    "sources": [
+     "io.netty.channel.socket.DefaultServerSocketChannelConfig"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.ServerSocket.setSoTimeout",
+    "sources": [
+     "io.netty.channel.socket.oio.DefaultOioServerSocketChannelConfig",
+     "io.netty.channel.socket.oio.OioServerSocketChannel"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.Socket.<init>",
+    "sources": [
+     "androidx.test.shell.ShellServer",
+     "io.netty.channel.socket.oio.OioSocketChannel"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.Socket.bind",
+    "sources": [
+     "io.netty.util.internal.SocketUtils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.Socket.close",
+    "sources": [
+     "androidx.test.shell.ShellProcess",
+     "androidx.test.shell.SocketBuffer",
+     "io.appium.uiautomator2.server.mjpeg.MjpegScreenshotClient",
+     "io.netty.channel.socket.oio.OioServerSocketChannel",
+     "io.netty.channel.socket.oio.OioSocketChannel"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "java.net.Socket.connect",
+    "sources": [
+     "io.netty.util.internal.SocketUtils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.Socket.getInputStream",
+    "sources": [
+     "androidx.test.shell.SocketBuffer",
+     "io.appium.uiautomator2.server.mjpeg.MjpegScreenshotClient",
+     "io.netty.channel.socket.oio.OioSocketChannel"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.net.Socket.getKeepAlive",
+    "sources": [
+     "io.netty.channel.socket.DefaultSocketChannelConfig"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.Socket.getLocalSocketAddress",
+    "sources": [
+     "io.netty.channel.socket.nio.NioSocketChannel",
+     "io.netty.channel.socket.oio.OioSocketChannel"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.Socket.getOutputStream",
+    "sources": [
+     "androidx.test.shell.ShellProcess",
+     "io.appium.uiautomator2.server.mjpeg.MjpegScreenshotClient",
+     "io.netty.channel.socket.oio.OioSocketChannel"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.net.Socket.getReceiveBufferSize",
+    "sources": [
+     "io.netty.channel.socket.DefaultSocketChannelConfig"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.Socket.getRemoteSocketAddress",
+    "sources": [
+     "io.appium.uiautomator2.server.mjpeg.MjpegScreenshotClient",
+     "io.netty.channel.socket.nio.NioSocketChannel",
+     "io.netty.channel.socket.oio.OioSocketChannel"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.net.Socket.getReuseAddress",
+    "sources": [
+     "io.netty.channel.socket.DefaultSocketChannelConfig"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.Socket.getSendBufferSize",
+    "sources": [
+     "io.netty.channel.socket.DefaultSocketChannelConfig"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.Socket.getSoLinger",
+    "sources": [
+     "io.netty.channel.socket.DefaultSocketChannelConfig"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.Socket.getSoTimeout",
+    "sources": [
+     "io.netty.channel.socket.oio.DefaultOioSocketChannelConfig"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.Socket.getTcpNoDelay",
+    "sources": [
+     "io.netty.channel.socket.DefaultSocketChannelConfig"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.Socket.getTrafficClass",
+    "sources": [
+     "io.netty.channel.socket.DefaultSocketChannelConfig"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.Socket.isClosed",
+    "sources": [
+     "io.netty.channel.socket.oio.OioSocketChannel"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.Socket.isConnected",
+    "sources": [
+     "io.netty.channel.socket.oio.OioSocketChannel"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.Socket.isInputShutdown",
+    "sources": [
+     "io.netty.channel.socket.nio.NioSocketChannel",
+     "io.netty.channel.socket.oio.OioSocketChannel"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.Socket.isOutputShutdown",
+    "sources": [
+     "io.netty.channel.socket.nio.NioSocketChannel",
+     "io.netty.channel.socket.oio.OioSocketChannel"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.Socket.sendUrgentData",
+    "sources": [
+     "androidx.test.shell.SocketBuffer"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.Socket.setKeepAlive",
+    "sources": [
+     "io.netty.channel.socket.DefaultSocketChannelConfig"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.Socket.setPerformancePreferences",
+    "sources": [
+     "io.netty.channel.socket.DefaultSocketChannelConfig"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.Socket.setReceiveBufferSize",
+    "sources": [
+     "io.netty.channel.socket.DefaultSocketChannelConfig"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.Socket.setReuseAddress",
+    "sources": [
+     "io.netty.channel.socket.DefaultSocketChannelConfig"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.Socket.setSendBufferSize",
+    "sources": [
+     "io.netty.channel.socket.DefaultSocketChannelConfig"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.Socket.setSoLinger",
+    "sources": [
+     "io.netty.channel.socket.DefaultSocketChannelConfig"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.Socket.setSoTimeout",
+    "sources": [
+     "io.netty.channel.socket.oio.DefaultOioSocketChannelConfig",
+     "io.netty.channel.socket.oio.OioSocketChannel"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.Socket.setTcpNoDelay",
+    "sources": [
+     "io.netty.channel.socket.DefaultSocketChannelConfig"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.Socket.setTrafficClass",
+    "sources": [
+     "io.netty.channel.socket.DefaultSocketChannelConfig"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.Socket.shutdownInput",
+    "sources": [
+     "io.netty.channel.socket.oio.OioSocketChannel"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.Socket.shutdownOutput",
+    "sources": [
+     "io.netty.channel.socket.oio.OioSocketChannel"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.SocketAddress.<init>",
+    "sources": [
+     "io.netty.channel.embedded.EmbeddedSocketAddress",
+     "io.netty.channel.local.LocalAddress",
+     "io.netty.channel.unix.DomainSocketAddress"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.net.SocketException.<init>",
+    "sources": [
+     "io.netty.channel.AbstractChannel"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.SocketException.getMessage",
+    "sources": [
+     "io.netty.channel.AbstractChannel",
+     "io.netty.channel.socket.oio.OioDatagramChannel"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.SocketOption.name",
+    "sources": [
+     "io.netty.channel.socket.nio.NioChannelOption"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.SocketTimeoutException.getStackTrace",
+    "sources": [
+     "io.netty.channel.socket.oio.OioSocketChannel"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.StandardProtocolFamily.ordinal",
+    "sources": [
+     "io.netty.channel.socket.SocketProtocolFamily"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.StandardProtocolFamily.valueOf",
+    "sources": [
+     "io.netty.channel.socket.SocketProtocolFamily",
+     "io.netty.channel.socket.nio.SelectorProviderUtil"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.StandardProtocolFamily.values",
+    "sources": [
+     "io.netty.channel.socket.SocketProtocolFamily"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URI.<init>",
+    "sources": [
+     "com.google.gson.internal.bind.TypeAdapters",
+     "io.netty.handler.codec.http.QueryStringEncoder",
+     "org.eclipse.wst.xml.xpath2.processor.internal.StaticContextAdapter",
+     "org.eclipse.wst.xml.xpath2.processor.internal.function.FnCollection",
+     "org.eclipse.wst.xml.xpath2.processor.internal.function.FnResolveURI"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "java.net.URI.create",
+    "sources": [
+     "io.netty.handler.codec.http.websocketx.WebSocketClientProtocolConfig",
+     "org.eclipse.wst.xml.xpath2.processor.DefaultDynamicContext",
+     "org.eclipse.wst.xml.xpath2.processor.internal.utils.UriResourceUtil"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "java.net.URI.getHost",
+    "sources": [
+     "io.netty.handler.codec.http.websocketx.WebSocketClientHandshaker"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URI.getPort",
+    "sources": [
+     "io.netty.handler.codec.http.websocketx.WebSocketClientHandshaker"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URI.getRawPath",
+    "sources": [
+     "io.netty.handler.codec.http.QueryStringDecoder",
+     "io.netty.handler.codec.http.websocketx.WebSocketClientHandshaker"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.URI.getRawQuery",
+    "sources": [
+     "io.netty.handler.codec.http.QueryStringDecoder",
+     "io.netty.handler.codec.http.websocketx.WebSocketClientHandshaker"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.URI.getScheme",
+    "sources": [
+     "io.netty.handler.codec.http.websocketx.WebSocketClientHandshaker"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URI.isAbsolute",
+    "sources": [
+     "org.eclipse.wst.xml.xpath2.processor.internal.utils.UriResourceUtil"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URI.resolve",
+    "sources": [
+     "org.eclipse.wst.xml.xpath2.processor.internal.function.FnResolveURI",
+     "org.eclipse.wst.xml.xpath2.processor.internal.utils.UriResourceUtil"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.URI.toString",
+    "sources": [
+     "com.google.gson.internal.bind.TypeAdapters",
+     "io.netty.handler.codec.http.HttpUtil",
+     "io.netty.handler.codec.http.websocketx.WebSocketClientHandshaker",
+     "org.eclipse.wst.xml.xpath2.processor.DefaultDynamicContext",
+     "org.eclipse.wst.xml.xpath2.processor.internal.function.FnResolveURI"
+    ],
+    "sourceCount": 8
+   },
+   {
+    "value": "java.net.URL.<init>",
+    "sources": [
+     "androidx.test.internal.runner.tracker.AnalyticsBasedUsageTracker",
+     "com.google.gson.internal.bind.TypeAdapters",
+     "io.appium.xpath2.shaded.org.apache.xerces.impl.XMLEntityManager",
+     "io.appium.xpath2.shaded.org.apache.xerces.parsers.SecureProcessingConfiguration",
+     "io.appium.xpath2.shaded.org.apache.xerces.xinclude.XIncludeTextReader"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "java.net.URL.getFile",
+    "sources": [
+     "io.netty.util.internal.ResourcesUtil"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URL.getHost",
+    "sources": [
+     "io.appium.xpath2.shaded.org.apache.xerces.impl.XMLEntityManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URL.getPath",
+    "sources": [
+     "io.appium.xpath2.shaded.org.apache.xerces.impl.XMLEntityManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URL.getProtocol",
+    "sources": [
+     "io.appium.xpath2.shaded.org.apache.xerces.impl.XMLEntityManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URL.openConnection",
+    "sources": [
+     "androidx.test.internal.runner.tracker.AnalyticsBasedUsageTracker",
+     "io.appium.xpath2.shaded.org.apache.xerces.impl.XMLEntityManager",
+     "io.appium.xpath2.shaded.org.apache.xerces.xinclude.XIncludeTextReader"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.net.URL.openStream",
+    "sources": [
+     "io.appium.xpath2.shaded.org.apache.xerces.parsers.SecureProcessingConfiguration",
+     "io.netty.util.Version",
+     "io.netty.util.internal.NativeLibraryLoader",
+     "kotlin.io.TextStreamsKt",
+     "kotlinx.coroutines.internal.FastServiceLoader"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "java.net.URL.toExternalForm",
+    "sources": [
+     "com.google.gson.internal.bind.TypeAdapters"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URL.toString",
+    "sources": [
+     "io.appium.xpath2.shaded.org.apache.xerces.impl.XMLEntityManager",
+     "kotlinx.coroutines.internal.FastServiceLoader"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.URL.toURI",
+    "sources": [
+     "org.eclipse.wst.xml.xpath2.processor.internal.utils.UriResourceUtil"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URLConnection.getContentType",
+    "sources": [
+     "io.appium.xpath2.shaded.org.apache.xerces.xinclude.XIncludeTextReader"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URLConnection.getInputStream",
+    "sources": [
+     "io.appium.xpath2.shaded.org.apache.xerces.impl.XMLEntityManager",
+     "io.appium.xpath2.shaded.org.apache.xerces.xinclude.XIncludeTextReader"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.URLConnection.getOutputStream",
+    "sources": [
+     "io.appium.xpath2.shaded.org.apache.xerces.impl.XMLEntityManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URLConnection.getURL",
+    "sources": [
+     "io.appium.xpath2.shaded.org.apache.xerces.impl.XMLEntityManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URLConnection.setDoInput",
+    "sources": [
+     "io.appium.xpath2.shaded.org.apache.xerces.impl.XMLEntityManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URLConnection.setDoOutput",
+    "sources": [
+     "io.appium.xpath2.shaded.org.apache.xerces.impl.XMLEntityManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URLConnection.setUseCaches",
+    "sources": [
+     "io.appium.xpath2.shaded.org.apache.xerces.impl.XMLEntityManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URLDecoder.decode",
+    "sources": [
+     "io.appium.uiautomator2.server.AppiumServlet",
+     "io.netty.util.internal.ResourcesUtil"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.URLEncoder.encode",
+    "sources": [
+     "androidx.test.internal.runner.tracker.AnalyticsBasedUsageTracker",
+     "io.netty.handler.codec.http.multipart.HttpPostRequestEncoder"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.UnknownHostException.<init>",
+    "sources": [
+     "io.netty.resolver.RoundRobinInetAddressResolver"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.crypto.Cipher.getInstance",
+    "sources": [
+     "io.netty.handler.ssl.SslContext"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.crypto.Cipher.init",
+    "sources": [
+     "io.netty.handler.ssl.SslContext"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.crypto.EncryptedPrivateKeyInfo.<init>",
+    "sources": [
+     "io.netty.handler.ssl.SslContext"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.crypto.EncryptedPrivateKeyInfo.getAlgName",
+    "sources": [
+     "io.netty.handler.ssl.SslContext"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.crypto.EncryptedPrivateKeyInfo.getAlgParameters",
+    "sources": [
+     "io.netty.handler.ssl.SslContext"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.crypto.EncryptedPrivateKeyInfo.getKeySpec",
+    "sources": [
+     "io.netty.handler.ssl.SslContext"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.crypto.Mac.doFinal",
+    "sources": [
+     "io.netty.handler.ssl.PseudoRandomFunction"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.crypto.Mac.getInstance",
+    "sources": [
+     "io.netty.handler.ssl.PseudoRandomFunction"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.crypto.Mac.getMacLength",
+    "sources": [
+     "io.netty.handler.ssl.PseudoRandomFunction"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.crypto.Mac.init",
+    "sources": [
+     "io.netty.handler.ssl.PseudoRandomFunction"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.crypto.SecretKey.getEncoded",
+    "sources": [
+     "io.netty.handler.ssl.SslMasterKeyHandler"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.crypto.SecretKeyFactory.generateSecret",
+    "sources": [
+     "io.netty.handler.ssl.SslContext"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.crypto.SecretKeyFactory.getInstance",
+    "sources": [
+     "io.netty.handler.ssl.SslContext"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.crypto.spec.PBEKeySpec.<init>",
+    "sources": [
+     "io.netty.handler.ssl.SslContext"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.crypto.spec.SecretKeySpec.<init>",
+    "sources": [
+     "io.netty.handler.ssl.PseudoRandomFunction",
+     "io.netty.handler.ssl.ReferenceCountedOpenSslEngine"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.ExtendedSSLSession.<init>",
+    "sources": [
+     "io.netty.handler.ssl.ExtendedOpenSslSession"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.ExtendedSSLSession.getPeerSupportedSignatureAlgorithms",
+    "sources": [
+     "io.netty.handler.ssl.OpenSslKeyMaterialManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.ExtendedSSLSession.getRequestedServerNames",
+    "sources": [
+     "io.netty.handler.ssl.EnhancingX509ExtendedTrustManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.KeyManagerFactory.<init>",
+    "sources": [
+     "io.netty.handler.ssl.OpenSslCachingX509KeyManagerFactory",
+     "io.netty.handler.ssl.OpenSslX509KeyManagerFactory",
+     "io.netty.handler.ssl.util.SimpleKeyManagerFactory"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "javax.net.ssl.KeyManagerFactory.getAlgorithm",
+    "sources": [
+     "io.netty.handler.ssl.OpenSslCachingX509KeyManagerFactory",
+     "io.netty.handler.ssl.OpenSslX509KeyManagerFactory"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.KeyManagerFactory.getDefaultAlgorithm",
+    "sources": [
+     "io.netty.handler.ssl.JdkSslServerContext",
+     "io.netty.handler.ssl.OpenSslX509KeyManagerFactory",
+     "io.netty.handler.ssl.ReferenceCountedOpenSslContext",
+     "io.netty.handler.ssl.SslContext"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "javax.net.ssl.KeyManagerFactory.getInstance",
+    "sources": [
+     "io.netty.handler.ssl.JdkSslServerContext",
+     "io.netty.handler.ssl.OpenSslX509KeyManagerFactory",
+     "io.netty.handler.ssl.ReferenceCountedOpenSslContext",
+     "io.netty.handler.ssl.SslContext"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "javax.net.ssl.KeyManagerFactory.getKeyManagers",
+    "sources": [
+     "io.netty.handler.ssl.JdkSslClientContext",
+     "io.netty.handler.ssl.JdkSslServerContext",
+     "io.netty.handler.ssl.OpenSslCachingX509KeyManagerFactory",
+     "io.netty.handler.ssl.OpenSslX509KeyManagerFactory",
+     "io.netty.handler.ssl.ReferenceCountedOpenSslContext"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "javax.net.ssl.KeyManagerFactory.getProvider",
+    "sources": [
+     "io.netty.handler.ssl.OpenSslCachingX509KeyManagerFactory",
+     "io.netty.handler.ssl.OpenSslX509KeyManagerFactory"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.KeyManagerFactory.init",
+    "sources": [
+     "io.netty.handler.ssl.JdkSslServerContext",
+     "io.netty.handler.ssl.OpenSslCachingX509KeyManagerFactory",
+     "io.netty.handler.ssl.OpenSslX509KeyManagerFactory",
+     "io.netty.handler.ssl.ReferenceCountedOpenSslContext",
+     "io.netty.handler.ssl.SslContext"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "javax.net.ssl.KeyManagerFactorySpi.<init>",
+    "sources": [
+     "io.netty.handler.ssl.OpenSslCachingX509KeyManagerFactory",
+     "io.netty.handler.ssl.OpenSslX509KeyManagerFactory",
+     "io.netty.handler.ssl.util.SimpleKeyManagerFactory"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "javax.net.ssl.SNIHostName.<init>",
+    "sources": [
+     "io.netty.handler.ssl.ReferenceCountedOpenSslEngine"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.SNIHostName.getAsciiName",
+    "sources": [
+     "io.netty.handler.ssl.EnhancingX509ExtendedTrustManager",
+     "io.netty.handler.ssl.ReferenceCountedOpenSslEngine"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.SNIMatcher.getType",
+    "sources": [
+     "io.netty.handler.ssl.ReferenceCountedOpenSslEngine"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SNIMatcher.matches",
+    "sources": [
+     "io.netty.handler.ssl.ReferenceCountedOpenSslEngine"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SNIServerName.<init>",
+    "sources": [
+     "io.netty.handler.ssl.ReferenceCountedOpenSslEngine"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLContext.createSSLEngine",
+    "sources": [
+     "io.netty.handler.ssl.BouncyCastleAlpnSslUtils",
+     "io.netty.handler.ssl.JdkAlpnSslUtils",
+     "io.netty.handler.ssl.JdkSslContext"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "javax.net.ssl.SSLContext.getClientSessionContext",
+    "sources": [
+     "io.netty.handler.ssl.JdkSslClientContext",
+     "io.netty.handler.ssl.JdkSslContext"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.SSLContext.getDefaultSSLParameters",
+    "sources": [
+     "io.netty.handler.ssl.JdkSslContext",
+     "io.netty.handler.ssl.SslUtils"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.SSLContext.getInstance",
+    "sources": [
+     "io.netty.handler.ssl.JdkAlpnSslUtils",
+     "io.netty.handler.ssl.JdkSslClientContext",
+     "io.netty.handler.ssl.JdkSslContext",
+     "io.netty.handler.ssl.JdkSslServerContext",
+     "io.netty.handler.ssl.OpenSslX509TrustManagerWrapper"
+    ],
+    "sourceCount": 9
+   },
+   {
+    "value": "javax.net.ssl.SSLContext.getProvider",
+    "sources": [
+     "io.netty.handler.ssl.JdkSslContext"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.SSLContext.getServerSessionContext",
+    "sources": [
+     "io.netty.handler.ssl.JdkSslContext",
+     "io.netty.handler.ssl.JdkSslServerContext"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.SSLContext.getSupportedSSLParameters",
+    "sources": [
+     "io.netty.handler.ssl.SslUtils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLContext.init",
+    "sources": [
+     "io.netty.handler.ssl.JdkAlpnSslUtils",
+     "io.netty.handler.ssl.JdkSslClientContext",
+     "io.netty.handler.ssl.JdkSslContext",
+     "io.netty.handler.ssl.JdkSslServerContext",
+     "io.netty.handler.ssl.OpenSslX509TrustManagerWrapper"
+    ],
+    "sourceCount": 7
+   },
+   {
+    "value": "javax.net.ssl.SSLEngine.<init>",
+    "sources": [
+     "io.netty.handler.ssl.JdkSslEngine",
+     "io.netty.handler.ssl.ReferenceCountedOpenSslEngine"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.SSLEngine.beginHandshake",
+    "sources": [
+     "io.netty.handler.ssl.JdkSslEngine",
+     "io.netty.handler.ssl.SslHandler"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.SSLEngine.closeInbound",
+    "sources": [
+     "io.netty.handler.ssl.JdkSslEngine",
+     "io.netty.handler.ssl.SslHandler"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.SSLEngine.closeOutbound",
+    "sources": [
+     "io.netty.handler.ssl.JdkSslEngine",
+     "io.netty.handler.ssl.SslHandler"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.SSLEngine.getDelegatedTask",
+    "sources": [
+     "io.netty.handler.ssl.JdkSslEngine",
+     "io.netty.handler.ssl.SslHandler"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "javax.net.ssl.SSLEngine.getEnableSessionCreation",
+    "sources": [
+     "io.netty.handler.ssl.JdkSslEngine"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLEngine.getEnabledCipherSuites",
+    "sources": [
+     "io.netty.handler.ssl.JdkSslContext",
+     "io.netty.handler.ssl.JdkSslEngine"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.SSLEngine.getEnabledProtocols",
+    "sources": [
+     "io.netty.handler.ssl.JdkSslContext",
+     "io.netty.handler.ssl.JdkSslEngine"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.SSLEngine.getHandshakeSession",
+    "sources": [
+     "io.netty.handler.ssl.EnhancingX509ExtendedTrustManager",
+     "io.netty.handler.ssl.JdkSslEngine"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.SSLEngine.getHandshakeStatus",
+    "sources": [
+     "io.netty.handler.ssl.JdkSslEngine",
+     "io.netty.handler.ssl.SslHandler"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "javax.net.ssl.SSLEngine.getNeedClientAuth",
+    "sources": [
+     "io.netty.handler.ssl.JdkSslEngine",
+     "io.netty.handler.ssl.ResumptionController"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.SSLEngine.getPeerHost",
+    "sources": [
+     "io.netty.handler.ssl.JdkSslEngine"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLEngine.getPeerPort",
+    "sources": [
+     "io.netty.handler.ssl.JdkSslEngine"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLEngine.getSSLParameters",
+    "sources": [
+     "io.netty.handler.ssl.BouncyCastleAlpnSslUtils",
+     "io.netty.handler.ssl.JdkAlpnSslUtils",
+     "io.netty.handler.ssl.JdkSslContext",
+     "io.netty.handler.ssl.JdkSslEngine",
+     "io.netty.handler.ssl.ReferenceCountedOpenSslEngine"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "javax.net.ssl.SSLEngine.getSession",
+    "sources": [
+     "io.netty.handler.ssl.JdkSslEngine",
+     "io.netty.handler.ssl.ResumptionController",
+     "io.netty.handler.ssl.SslHandler",
+     "io.netty.handler.ssl.SslMasterKeyHandler"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "javax.net.ssl.SSLEngine.getSupportedCipherSuites",
+    "sources": [
+     "io.netty.handler.ssl.JdkSslContext",
+     "io.netty.handler.ssl.JdkSslEngine"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.SSLEngine.getSupportedProtocols",
+    "sources": [
+     "io.netty.handler.ssl.JdkSslEngine"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLEngine.getUseClientMode",
+    "sources": [
+     "io.netty.handler.ssl.JdkSslEngine",
+     "io.netty.handler.ssl.ResumptionController",
+     "io.netty.handler.ssl.SslHandler"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "javax.net.ssl.SSLEngine.getWantClientAuth",
+    "sources": [
+     "io.netty.handler.ssl.JdkSslEngine",
+     "io.netty.handler.ssl.ResumptionController"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.SSLEngine.isInboundDone",
+    "sources": [
+     "io.netty.handler.ssl.JdkSslEngine",
+     "io.netty.handler.ssl.SslHandler"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.SSLEngine.isOutboundDone",
+    "sources": [
+     "io.netty.handler.ssl.JdkSslEngine"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLEngine.setEnableSessionCreation",
+    "sources": [
+     "io.netty.handler.ssl.JdkSslEngine"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLEngine.setEnabledCipherSuites",
+    "sources": [
+     "io.netty.handler.ssl.JdkSslContext",
+     "io.netty.handler.ssl.JdkSslEngine"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.SSLEngine.setEnabledProtocols",
+    "sources": [
+     "io.netty.handler.ssl.JdkSslContext",
+     "io.netty.handler.ssl.JdkSslEngine"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.SSLEngine.setNeedClientAuth",
+    "sources": [
+     "io.netty.handler.ssl.JdkSslContext",
+     "io.netty.handler.ssl.JdkSslEngine"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.SSLEngine.setSSLParameters",
+    "sources": [
+     "io.netty.handler.ssl.BouncyCastleAlpnSslUtils",
+     "io.netty.handler.ssl.JdkAlpnSslUtils",
+     "io.netty.handler.ssl.JdkSslContext",
+     "io.netty.handler.ssl.JdkSslEngine",
+     "io.netty.handler.ssl.ReferenceCountedOpenSslEngine"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "javax.net.ssl.SSLEngine.setUseClientMode",
+    "sources": [
+     "io.netty.handler.ssl.JdkSslContext",
+     "io.netty.handler.ssl.JdkSslEngine"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.SSLEngine.setWantClientAuth",
+    "sources": [
+     "io.netty.handler.ssl.JdkSslContext",
+     "io.netty.handler.ssl.JdkSslEngine"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.SSLEngine.unwrap",
+    "sources": [
+     "io.netty.handler.ssl.JdkSslEngine",
+     "io.netty.handler.ssl.SslHandler"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "javax.net.ssl.SSLEngine.wrap",
+    "sources": [
+     "io.netty.handler.ssl.JdkSslEngine",
+     "io.netty.handler.ssl.SslHandler"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "javax.net.ssl.SSLEngineResult$HandshakeStatus.ordinal",
+    "sources": [
+     "io.netty.handler.ssl.SslHandler"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "javax.net.ssl.SSLEngineResult$HandshakeStatus.values",
+    "sources": [
+     "io.netty.handler.ssl.SslHandler"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLEngineResult.<init>",
+    "sources": [
+     "io.netty.handler.ssl.ReferenceCountedOpenSslEngine",
+     "io.netty.handler.ssl.SslHandler"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.SSLEngineResult.bytesConsumed",
+    "sources": [
+     "io.netty.handler.ssl.SslHandler"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.SSLEngineResult.bytesProduced",
+    "sources": [
+     "io.netty.handler.ssl.SslHandler"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "javax.net.ssl.SSLEngineResult.getHandshakeStatus",
+    "sources": [
+     "io.netty.handler.ssl.JdkAlpnSslEngine",
+     "io.netty.handler.ssl.SslHandler"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "javax.net.ssl.SSLEngineResult.getStatus",
+    "sources": [
+     "io.netty.handler.ssl.SslHandler"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.SSLException.<init>",
+    "sources": [
+     "io.netty.handler.ssl.JdkSslClientContext",
+     "io.netty.handler.ssl.JdkSslServerContext",
+     "io.netty.handler.ssl.NotSslRecordException",
+     "io.netty.handler.ssl.OpenSslKeyMaterialProvider",
+     "io.netty.handler.ssl.SslContext"
+    ],
+    "sourceCount": 26
+   },
+   {
+    "value": "javax.net.ssl.SSLException.getMessage",
+    "sources": [
+     "io.netty.handler.ssl.SslHandler"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLException.initCause",
+    "sources": [
+     "io.netty.handler.ssl.ReferenceCountedOpenSslEngine"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLHandshakeException.<init>",
+    "sources": [
+     "io.netty.handler.ssl.JdkBaseApplicationProtocolNegotiator",
+     "io.netty.handler.ssl.OpenSslKeyMaterialManager",
+     "io.netty.handler.ssl.ReferenceCountedOpenSslEngine",
+     "io.netty.handler.ssl.SslHandler",
+     "io.netty.handler.ssl.SslHandshakeTimeoutException"
+    ],
+    "sourceCount": 9
+   },
+   {
+    "value": "javax.net.ssl.SSLHandshakeException.initCause",
+    "sources": [
+     "io.netty.handler.ssl.ReferenceCountedOpenSslEngine",
+     "io.netty.handler.ssl.SslHandler",
+     "io.netty.handler.ssl.SslUtils"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "javax.net.ssl.SSLParameters.getAlgorithmConstraints",
+    "sources": [
+     "io.netty.handler.ssl.ReferenceCountedOpenSslEngine"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLParameters.getEndpointIdentificationAlgorithm",
+    "sources": [
+     "io.netty.handler.ssl.ReferenceCountedOpenSslEngine"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLParameters.getProtocols",
+    "sources": [
+     "io.netty.handler.ssl.JdkSslContext",
+     "io.netty.handler.ssl.SslUtils"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.SSLParameters.getSNIMatchers",
+    "sources": [
+     "io.netty.handler.ssl.ReferenceCountedOpenSslEngine"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLParameters.getServerNames",
+    "sources": [
+     "io.netty.handler.ssl.ReferenceCountedOpenSslEngine"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLParameters.getUseCipherSuitesOrder",
+    "sources": [
+     "io.netty.handler.ssl.ReferenceCountedOpenSslEngine"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLParameters.setAlgorithmConstraints",
+    "sources": [
+     "io.netty.handler.ssl.ReferenceCountedOpenSslEngine"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLParameters.setEndpointIdentificationAlgorithm",
+    "sources": [
+     "io.netty.handler.ssl.JdkSslContext",
+     "io.netty.handler.ssl.ReferenceCountedOpenSslEngine"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.SSLParameters.setSNIMatchers",
+    "sources": [
+     "io.netty.handler.ssl.ReferenceCountedOpenSslEngine"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLParameters.setServerNames",
+    "sources": [
+     "io.netty.handler.ssl.JdkSslContext",
+     "io.netty.handler.ssl.ReferenceCountedOpenSslEngine"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.SSLParameters.setUseCipherSuitesOrder",
+    "sources": [
+     "io.netty.handler.ssl.ReferenceCountedOpenSslEngine"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLPeerUnverifiedException.<init>",
+    "sources": [
+     "io.netty.handler.ssl.ReferenceCountedOpenSslEngine"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLSession.getApplicationBufferSize",
+    "sources": [
+     "io.netty.handler.ssl.SslHandler"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLSession.getCipherSuite",
+    "sources": [
+     "io.netty.handler.ssl.SslHandler"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLSession.getId",
+    "sources": [
+     "io.netty.handler.ssl.SslMasterKeyHandler"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLSession.getPacketBufferSize",
+    "sources": [
+     "io.netty.handler.ssl.SslHandler"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.SSLSession.getPeerCertificates",
+    "sources": [
+     "io.netty.handler.ssl.ResumptionController"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLSession.getPeerHost",
+    "sources": [
+     "io.netty.handler.ssl.EnhancingX509ExtendedTrustManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLSession.getProtocol",
+    "sources": [
+     "io.netty.handler.ssl.SslHandler"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLSession.isValid",
+    "sources": [
+     "io.netty.handler.ssl.ResumptionController",
+     "io.netty.handler.ssl.SslHandler"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.SSLSessionBindingEvent.<init>",
+    "sources": [
+     "io.netty.handler.ssl.ExtendedOpenSslSession",
+     "io.netty.handler.ssl.ReferenceCountedOpenSslEngine"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.SSLSessionBindingEvent.getName",
+    "sources": [
+     "io.netty.handler.ssl.ExtendedOpenSslSession"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLSessionBindingListener.valueBound",
+    "sources": [
+     "io.netty.handler.ssl.ExtendedOpenSslSession",
+     "io.netty.handler.ssl.ReferenceCountedOpenSslEngine"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.SSLSessionBindingListener.valueUnbound",
+    "sources": [
+     "io.netty.handler.ssl.ExtendedOpenSslSession",
+     "io.netty.handler.ssl.ReferenceCountedOpenSslEngine"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.SSLSessionContext.getSessionCacheSize",
+    "sources": [
+     "io.netty.handler.ssl.SslContext"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLSessionContext.getSessionTimeout",
+    "sources": [
+     "io.netty.handler.ssl.SslContext"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLSessionContext.setSessionCacheSize",
+    "sources": [
+     "io.netty.handler.ssl.JdkSslClientContext",
+     "io.netty.handler.ssl.JdkSslServerContext"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.SSLSessionContext.setSessionTimeout",
+    "sources": [
+     "io.netty.handler.ssl.JdkSslClientContext",
+     "io.netty.handler.ssl.JdkSslServerContext"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.SSLSocket.getHandshakeSession",
+    "sources": [
+     "io.netty.handler.ssl.EnhancingX509ExtendedTrustManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.TrustManagerFactory.<init>",
+    "sources": [
+     "io.netty.handler.ssl.util.SimpleTrustManagerFactory"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.TrustManagerFactory.getDefaultAlgorithm",
+    "sources": [
+     "io.netty.handler.ssl.JdkSslServerContext",
+     "io.netty.handler.ssl.ReferenceCountedOpenSslClientContext",
+     "io.netty.handler.ssl.ReferenceCountedOpenSslServerContext",
+     "io.netty.handler.ssl.SslContext"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "javax.net.ssl.TrustManagerFactory.getInstance",
+    "sources": [
+     "io.netty.handler.ssl.JdkSslServerContext",
+     "io.netty.handler.ssl.ReferenceCountedOpenSslClientContext",
+     "io.netty.handler.ssl.ReferenceCountedOpenSslServerContext",
+     "io.netty.handler.ssl.SslContext"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "javax.net.ssl.TrustManagerFactory.getTrustManagers",
+    "sources": [
+     "io.netty.handler.ssl.JdkSslClientContext",
+     "io.netty.handler.ssl.JdkSslServerContext",
+     "io.netty.handler.ssl.ReferenceCountedOpenSslClientContext",
+     "io.netty.handler.ssl.ReferenceCountedOpenSslServerContext"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "javax.net.ssl.TrustManagerFactory.init",
+    "sources": [
+     "io.netty.handler.ssl.JdkSslServerContext",
+     "io.netty.handler.ssl.ReferenceCountedOpenSslClientContext",
+     "io.netty.handler.ssl.ReferenceCountedOpenSslServerContext",
+     "io.netty.handler.ssl.SslContext"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "javax.net.ssl.TrustManagerFactorySpi.<init>",
+    "sources": [
+     "io.netty.handler.ssl.util.SimpleTrustManagerFactory"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.X509ExtendedKeyManager.<init>",
+    "sources": [
+     "io.netty.handler.ssl.util.X509KeyManagerWrapper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.X509ExtendedKeyManager.chooseEngineClientAlias",
+    "sources": [
+     "io.netty.handler.ssl.OpenSslKeyMaterialManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.X509ExtendedKeyManager.chooseEngineServerAlias",
+    "sources": [
+     "io.netty.handler.ssl.OpenSslKeyMaterialManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.X509ExtendedTrustManager.<init>",
+    "sources": [
+     "io.netty.handler.ssl.EnhancingX509ExtendedTrustManager",
+     "io.netty.handler.ssl.ResumptionController",
+     "io.netty.handler.ssl.util.InsecureTrustManagerFactory"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "javax.net.ssl.X509ExtendedTrustManager.checkClientTrusted",
+    "sources": [
+     "io.netty.handler.ssl.EnhancingX509ExtendedTrustManager",
+     "io.netty.handler.ssl.ReferenceCountedOpenSslServerContext",
+     "io.netty.handler.ssl.ResumptionController"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "javax.net.ssl.X509ExtendedTrustManager.checkServerTrusted",
+    "sources": [
+     "io.netty.handler.ssl.EnhancingX509ExtendedTrustManager",
+     "io.netty.handler.ssl.ReferenceCountedOpenSslClientContext",
+     "io.netty.handler.ssl.ResumptionController"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "javax.net.ssl.X509ExtendedTrustManager.getAcceptedIssuers",
+    "sources": [
+     "io.netty.handler.ssl.EnhancingX509ExtendedTrustManager",
+     "io.netty.handler.ssl.ResumptionController"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.X509KeyManager.chooseClientAlias",
+    "sources": [
+     "io.netty.handler.ssl.OpenSslKeyMaterialManager",
+     "io.netty.handler.ssl.util.X509KeyManagerWrapper"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.X509KeyManager.chooseServerAlias",
+    "sources": [
+     "io.netty.handler.ssl.OpenSslKeyMaterialManager",
+     "io.netty.handler.ssl.util.X509KeyManagerWrapper"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.X509KeyManager.getCertificateChain",
+    "sources": [
+     "io.netty.handler.ssl.OpenSslCachingKeyMaterialProvider",
+     "io.netty.handler.ssl.OpenSslKeyMaterialProvider",
+     "io.netty.handler.ssl.util.X509KeyManagerWrapper"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "javax.net.ssl.X509KeyManager.getClientAliases",
+    "sources": [
+     "io.netty.handler.ssl.util.X509KeyManagerWrapper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.X509KeyManager.getPrivateKey",
+    "sources": [
+     "io.netty.handler.ssl.OpenSslKeyMaterialProvider",
+     "io.netty.handler.ssl.util.X509KeyManagerWrapper"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.X509KeyManager.getServerAliases",
+    "sources": [
+     "io.netty.handler.ssl.util.X509KeyManagerWrapper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.X509TrustManager.checkClientTrusted",
+    "sources": [
+     "io.netty.handler.ssl.ReferenceCountedOpenSslServerContext"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.X509TrustManager.checkServerTrusted",
+    "sources": [
+     "io.netty.handler.ssl.ReferenceCountedOpenSslClientContext"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.X509TrustManager.getAcceptedIssuers",
+    "sources": [
+     "io.netty.handler.ssl.ReferenceCountedOpenSslServerContext"
+    ],
+    "sourceCount": 1
+   }
+  ],
+  "appMethods": [
+   "com.google.gson.GsonBuilder.enableComplexMapKeySerialization",
+   "com.google.gson.GsonBuilder.generateNonExecutableJson",
+   "com.google.gson.internal.GsonTypes.getMapKeyAndValueTypes",
+   "com.google.gson.internal.reflect.ReflectionHelper.appendExecutableParameters",
+   "com.google.gson.stream.JsonReader.consumeNonExecutePrefix",
+   "io.appium.uiautomator2.core.AccessibilityNodeInfoDumper.lambda$matchRootElement$2",
+   "io.appium.uiautomator2.core.AccessibilityNodeInfoDumper.lambda$matchRootElementIndex$0$io-appium-uiautomator2-core-AccessibilityNodeInfoDumper",
+   "io.appium.uiautomator2.core.AccessibilityNodeInfoDumper.lambda$matchRootElementIndex$1",
+   "io.appium.uiautomator2.core.AccessibilityNodeInfoDumper.matchRootElement",
+   "io.appium.uiautomator2.core.AccessibilityNodeInfoDumper.matchRootElementIndex",
+   "io.appium.uiautomator2.handler.GetSettings.getPayload",
+   "io.appium.uiautomator2.handler.GetSettings.lambda$getPayload$0",
+   "io.appium.uiautomator2.model.internal.CustomUiDevice.injectInputEvent",
+   "io.appium.uiautomator2.utils.AXWindowHelpers.getActiveWindowRoot",
+   "io.appium.uiautomator2.utils.AXWindowHelpers.getCachedWindowRoots",
+   "io.appium.uiautomator2.utils.AXWindowHelpers.getRootOfActiveWindow",
+   "io.appium.uiautomator2.utils.AXWindowHelpers.getTopmostWindowRootFromActivePackage",
+   "io.appium.uiautomator2.utils.AXWindowHelpers.getWindowRoots",
+   "io.appium.uiautomator2.utils.AXWindowHelpers.lambda$getTopmostWindowRootFromActivePackage$3",
+   "io.appium.uiautomator2.utils.AXWindowHelpers.lambda$getTopmostWindowRootFromActivePackage$4",
+   "io.appium.uiautomator2.utils.AXWindowHelpers.lambda$getTopmostWindowRootFromActivePackage$5",
+   "io.appium.uiautomator2.utils.AXWindowHelpers.lambda$getWindowRoots$1",
+   "io.appium.uiautomator2.utils.AXWindowHelpers.lambda$getWindowRoots$2",
+   "io.appium.uiautomator2.utils.AXWindowHelpers.retrieveWindowRoots",
+   "io.appium.uiautomator2.utils.ScreenshotHelper.executeScreencapCommand",
+   "io.appium.uiautomator2.utils.classchain.AxTreeAccess.getWindowsRoot",
+   "io.appium.uiautomator2.utils.classchain.AxTreeAccess.windowRootIndex",
+   "io.appium.uiautomator2.utils.w3c.ActionsExecutor.execute",
+   "io.appium.uiautomator2.utils.w3c.ActionsExecutor.executeKeyEvents",
+   "io.appium.uiautomator2.utils.w3c.ActionsExecutor.executeMotionEvents",
+   "io.appium.uiautomator2.utils.w3c.ActionsExecutor.executeWheelEvents",
+   "io.appium.uiautomator2.utils.w3c.ActionsExecutor.injectKeyEvent",
+   "io.appium.uiautomator2.utils.w3c.ActionsExecutor.injectMotionEvent",
+   "io.appium.uiautomator2.utils.w3c.ActionsExecutor.lambda$executeKeyEvents$8$io-appium-uiautomator2-utils-w3c-ActionsExecutor",
+   "io.appium.xpath2.shaded.java_cup.runtime.SyntaxTreeTransform$ChainRemover.root",
+   "io.appium.xpath2.shaded.org.apache.xerces.dom.NodeIteratorImpl.getRoot",
+   "io.appium.xpath2.shaded.org.apache.xerces.dom.RangeImpl.getRootContainer",
+   "io.appium.xpath2.shaded.org.apache.xerces.dom.RangeImpl.hasLegalRootContainer",
+   "io.appium.xpath2.shaded.org.apache.xerces.dom.TreeWalkerImpl.getRoot",
+   "io.appium.xpath2.shaded.org.apache.xerces.impl.XML11NSDocumentScannerImpl$NS11ContentDispatcher.scanRootElementHook",
+   "io.appium.xpath2.shaded.org.apache.xerces.impl.XMLDocumentFragmentScannerImpl$FragmentContentDispatcher.elementDepthIsZeroHook",
+   "io.appium.xpath2.shaded.org.apache.xerces.impl.XMLDocumentFragmentScannerImpl$FragmentContentDispatcher.endOfFileHook",
+   "io.appium.xpath2.shaded.org.apache.xerces.impl.XMLDocumentFragmentScannerImpl$FragmentContentDispatcher.scanForDoctypeHook",
+   "io.appium.xpath2.shaded.org.apache.xerces.impl.XMLDocumentFragmentScannerImpl$FragmentContentDispatcher.scanRootElementHook",
+   "io.appium.xpath2.shaded.org.apache.xerces.impl.XMLDocumentScannerImpl$ContentDispatcher.elementDepthIsZeroHook",
+   "io.appium.xpath2.shaded.org.apache.xerces.impl.XMLDocumentScannerImpl$ContentDispatcher.endOfFileHook",
+   "io.appium.xpath2.shaded.org.apache.xerces.impl.XMLDocumentScannerImpl$ContentDispatcher.scanForDoctypeHook",
+   "io.appium.xpath2.shaded.org.apache.xerces.impl.XMLDocumentScannerImpl$ContentDispatcher.scanRootElementHook",
+   "io.appium.xpath2.shaded.org.apache.xerces.impl.XMLNSDocumentScannerImpl$NSContentDispatcher.scanRootElementHook",
+   "io.appium.xpath2.shaded.org.apache.xerces.impl.dtd.XMLDTDDescription.getRootName",
+   "io.appium.xpath2.shaded.org.apache.xerces.impl.dtd.XMLDTDDescription.setPossibleRoots",
+   "io.appium.xpath2.shaded.org.apache.xerces.impl.dtd.XMLDTDDescription.setRootName",
+   "io.appium.xpath2.shaded.org.apache.xerces.impl.dtd.XMLDTDValidator.rootElementSpecified",
+   "io.appium.xpath2.shaded.org.apache.xerces.impl.xs.XMLSchemaValidator.checkElementMatchesRootElementDecl",
+   "io.appium.xpath2.shaded.org.apache.xerces.impl.xs.XMLSchemaValidator.processRootElementDeclQName",
+   "io.appium.xpath2.shaded.org.apache.xerces.impl.xs.XMLSchemaValidator.processRootTypeQName",
+   "io.appium.xpath2.shaded.org.apache.xerces.util.DOMUtil.getRoot",
+   "io.appium.xpath2.shaded.org.apache.xerces.xinclude.XIncludeHandler.checkMultipleRootElements",
+   "io.appium.xpath2.shaded.org.apache.xerces.xinclude.XIncludeHandler.getRootElementProcessed",
+   "io.appium.xpath2.shaded.org.apache.xerces.xinclude.XIncludeHandler.isRootDocument",
+   "io.appium.xpath2.shaded.org.apache.xerces.xinclude.XIncludeHandler.setRootElementProcessed",
+   "io.appium.xpath2.shaded.org.apache.xerces.xni.grammars.XMLDTDDescription.getRootName",
+   "io.appium.xpath2.shaded.org.apache.xml.serialize.BaseMarkupSerializer.serializePreRoot",
+   "io.appium.xpath2.shaded.org.w3c.dom.traversal.NodeIterator.getRoot",
+   "io.appium.xpath2.shaded.org.w3c.dom.traversal.TreeWalker.getRoot",
+   "io.netty.bootstrap.AbstractBootstrap$PendingRegistrationPromise.executor",
+   "io.netty.buffer.AdaptivePoolingAllocator$AdaptiveByteBuf.rootParent",
+   "io.netty.channel.AbstractChannelHandlerContext.ensurePromiseUseCorrectExecutor",
+   "io.netty.channel.AbstractChannelHandlerContext.executor",
+   "io.netty.channel.AbstractChannelHandlerContext.safeExecute",
+   "io.netty.channel.ChannelHandlerContext.executor",
+   "io.netty.channel.CombinedChannelDuplexHandler$DelegatingChannelHandlerContext.executor",
+   "io.netty.channel.CompleteChannelFuture.executor",
+   "io.netty.channel.DefaultChannelConfig.getPinEventExecutorPerGroup",
+   "io.netty.channel.DefaultChannelConfig.setPinEventExecutorPerGroup",
+   "io.netty.channel.DefaultChannelPipeline$PendingHandlerAddedTask.execute",
+   "io.netty.channel.DefaultChannelPipeline$PendingHandlerCallback.execute",
+   "io.netty.channel.DefaultChannelPipeline$PendingHandlerRemovedTask.execute",
+   "io.netty.channel.DefaultChannelPipeline.childExecutor",
+   "io.netty.channel.DefaultChannelProgressivePromise.executor",
+   "io.netty.channel.DefaultChannelPromise.executor",
+   "io.netty.channel.ManualIoEventLoop.execute",
+   "io.netty.channel.SingleThreadEventLoop.executeAfterEventLoopIteration",
+   "io.netty.channel.embedded.EmbeddedEventLoop.execute",
+   "io.netty.handler.codec.http.HttpClientCodec.prepareUpgradeFrom",
+   "io.netty.handler.codec.http.HttpClientCodec.upgradeFrom",
+   "io.netty.handler.codec.http.HttpClientUpgradeHandler$SourceCodec.prepareUpgradeFrom",
+   "io.netty.handler.codec.http.HttpClientUpgradeHandler$SourceCodec.upgradeFrom",
+   "io.netty.handler.codec.http.HttpClientUpgradeHandler$UpgradeCodec.setUpgradeHeaders",
+   "io.netty.handler.codec.http.HttpClientUpgradeHandler$UpgradeCodec.upgradeTo",
+   "io.netty.handler.codec.http.HttpClientUpgradeHandler.setUpgradeRequestHeaders",
+   "io.netty.handler.codec.http.HttpServerCodec.upgradeFrom",
+   "io.netty.handler.codec.http.HttpServerUpgradeHandler$SourceCodec.upgradeFrom",
+   "io.netty.handler.codec.http.HttpServerUpgradeHandler$UpgradeCodec.prepareUpgradeResponse",
+   "io.netty.handler.codec.http.HttpServerUpgradeHandler$UpgradeCodec.requiredUpgradeHeaders",
+   "io.netty.handler.codec.http.HttpServerUpgradeHandler$UpgradeCodec.upgradeTo",
+   "io.netty.handler.codec.http.HttpServerUpgradeHandler$UpgradeCodecFactory.newUpgradeCodec",
+   "io.netty.handler.codec.http.HttpServerUpgradeHandler$UpgradeEvent.upgradeRequest",
+   "io.netty.handler.codec.http.HttpServerUpgradeHandler.createUpgradeResponse",
+   "io.netty.handler.codec.http.HttpServerUpgradeHandler.shouldHandleUpgradeRequest",
+   "io.netty.handler.codec.http.HttpServerUpgradeHandler.upgrade",
+   "io.netty.handler.codec.http.multipart.DeleteFileOnExitHook.runHook",
+   "io.netty.handler.codec.http.websocketx.WebSocketClientHandshaker.maxFramePayloadLength",
+   "io.netty.handler.codec.http.websocketx.WebSocketClientHandshaker.upgradeUrl",
+   "io.netty.handler.codec.http.websocketx.WebSocketClientProtocolConfig$Builder.absoluteUpgradeUrl",
+   "io.netty.handler.codec.http.websocketx.WebSocketClientProtocolConfig$Builder.maxFramePayloadLength",
+   "io.netty.handler.codec.http.websocketx.WebSocketClientProtocolConfig.absoluteUpgradeUrl",
+   "io.netty.handler.codec.http.websocketx.WebSocketClientProtocolConfig.maxFramePayloadLength",
+   "io.netty.handler.codec.http.websocketx.WebSocketDecoderConfig$Builder.maxFramePayloadLength",
+   "io.netty.handler.codec.http.websocketx.WebSocketDecoderConfig.maxFramePayloadLength",
+   "io.netty.handler.codec.http.websocketx.WebSocketServerHandshaker.maxFramePayloadLength",
+   "io.netty.handler.codec.http.websocketx.WebSocketServerProtocolConfig$Builder.maxFramePayloadLength",
+   "io.netty.handler.codec.http.websocketx.extensions.WebSocketExtensionUtil.isWebsocketUpgrade",
+   "io.netty.handler.codec.http.websocketx.extensions.WebSocketServerExtensionHandler.handlePotentialUpgrade",
+   "io.netty.handler.codec.http.websocketx.extensions.WebSocketServerExtensionHandler.lambda$handlePotentialUpgrade$0",
+   "io.netty.handler.codec.http.websocketx.extensions.WebSocketServerExtensionHandler.lambda$handlePotentialUpgrade$1$io-netty-handler-codec-http-websocketx-extensions-WebSocketServerExtensionHandler",
+   "io.netty.handler.ssl.JdkDelegatingPrivateKeyMethod.decrypt",
+   "io.netty.handler.ssl.OpenSslAsyncPrivateKeyMethod.decrypt",
+   "io.netty.handler.ssl.OpenSslPrivateKeyMethod.decrypt",
+   "io.netty.handler.ssl.ReferenceCountedOpenSslContext$AsyncPrivateKeyMethod.decrypt",
+   "io.netty.handler.ssl.ReferenceCountedOpenSslContext$PrivateKeyMethod.decrypt",
+   "io.netty.handler.ssl.SslHandler$LazyChannelPromise.executor",
+   "io.netty.handler.ssl.SslHandler$SslTasksRunner.resumeOnEventExecutor",
+   "io.netty.handler.ssl.SslHandler.executeChannelRead",
+   "io.netty.handler.ssl.SslHandler.executeDelegatedTask",
+   "io.netty.handler.ssl.SslHandler.executeNotifyClosePromise",
+   "io.netty.handler.ssl.SslHandler.lambda$executeChannelRead$3",
+   "io.netty.handler.ssl.SslHandler.lambda$executeNotifyClosePromise$2$io-netty-handler-ssl-SslHandler",
+   "io.netty.resolver.AbstractAddressResolver.executor",
+   "io.netty.resolver.SimpleNameResolver.executor",
+   "io.netty.util.concurrent.AbstractEventExecutor.lazyExecute",
+   "io.netty.util.concurrent.AbstractEventExecutor.safeExecute",
+   "io.netty.util.concurrent.AbstractEventExecutorGroup.execute",
+   "io.netty.util.concurrent.AutoScalingEventExecutorChooserFactory$AutoScalingEventExecutorChooser$UtilizationMonitor.rebuildActiveExecutors",
+   "io.netty.util.concurrent.AutoScalingEventExecutorChooserFactory$AutoScalingEventExecutorChooser.activeExecutorCount",
+   "io.netty.util.concurrent.AutoScalingEventExecutorChooserFactory$AutoScalingEventExecutorChooser.executorUtilizations",
+   "io.netty.util.concurrent.AutoScalingEventExecutorChooserFactory$AutoScalingUtilizationMetric.executor",
+   "io.netty.util.concurrent.CompleteFuture.executor",
+   "io.netty.util.concurrent.DefaultPromise.executor",
+   "io.netty.util.concurrent.DefaultPromise.safeExecute",
+   "io.netty.util.concurrent.EventExecutor.isExecutorThread",
+   "io.netty.util.concurrent.EventExecutorChooserFactory$ObservableEventExecutorChooser.activeExecutorCount",
+   "io.netty.util.concurrent.EventExecutorChooserFactory$ObservableEventExecutorChooser.executorUtilizations",
+   "io.netty.util.concurrent.GlobalEventExecutor.execute",
+   "io.netty.util.concurrent.GlobalEventExecutor.execute0",
+   "io.netty.util.concurrent.ImmediateEventExecutor.execute",
+   "io.netty.util.concurrent.ImmediateExecutor.execute",
+   "io.netty.util.concurrent.MultithreadEventExecutorGroup.activeExecutorCount",
+   "io.netty.util.concurrent.MultithreadEventExecutorGroup.executorCount",
+   "io.netty.util.concurrent.MultithreadEventExecutorGroup.executorUtilizations",
+   "io.netty.util.concurrent.MultithreadEventExecutorGroup.lambda$new$0$io-netty-util-concurrent-MultithreadEventExecutorGroup",
+   "io.netty.util.concurrent.NonStickyEventExecutorGroup$NonStickyOrderedEventExecutor.execute",
+   "io.netty.util.concurrent.NonStickyEventExecutorGroup.execute",
+   "io.netty.util.concurrent.NonStickyEventExecutorGroup.newExecutor",
+   "io.netty.util.concurrent.ScheduledFutureTask.executor",
+   "io.netty.util.concurrent.ScheduledFutureTask.scheduledExecutor",
+   "io.netty.util.concurrent.SingleThreadEventExecutor.addShutdownHook",
+   "io.netty.util.concurrent.SingleThreadEventExecutor.execute",
+   "io.netty.util.concurrent.SingleThreadEventExecutor.execute0",
+   "io.netty.util.concurrent.SingleThreadEventExecutor.executeExpiredScheduledTasks",
+   "io.netty.util.concurrent.SingleThreadEventExecutor.lazyExecute",
+   "io.netty.util.concurrent.SingleThreadEventExecutor.lazyExecute0",
+   "io.netty.util.concurrent.SingleThreadEventExecutor.removeShutdownHook",
+   "io.netty.util.concurrent.SingleThreadEventExecutor.runScheduledAndExecutorTasks",
+   "io.netty.util.concurrent.SingleThreadEventExecutor.runShutdownHooks",
+   "io.netty.util.concurrent.SingleThreadEventExecutor.updateLastExecutionTime",
+   "io.netty.util.concurrent.ThreadAwareExecutor.isExecutorThread",
+   "io.netty.util.concurrent.ThreadPerTaskExecutor.execute",
+   "io.netty.util.concurrent.UnorderedThreadPoolEventExecutor$AccountingThreadFactory.lambda$newThread$0$io-netty-util-concurrent-UnorderedThreadPoolEventExecutor$AccountingThreadFactory",
+   "io.netty.util.concurrent.UnorderedThreadPoolEventExecutor.execute",
+   "io.netty.util.internal.NativeLibraryLoader$NoexecVolumeDetector.canExecuteExecutable",
+   "io.netty.util.internal.NativeLibraryLoader.tryExec",
+   "io.netty.util.internal.ThreadExecutorMap$1.execute",
+   "io.netty.util.internal.ThreadExecutorMap.currentExecutor",
+   "io.netty.util.internal.ThreadExecutorMap.setCurrentExecutor",
+   "org.eclipse.wst.xml.xpath2.api.XPath2Expression.isRootPathUsed",
+   "org.eclipse.wst.xml.xpath2.processor.DefaultEvaluator.root_self_node",
+   "org.eclipse.wst.xml.xpath2.processor.StaticNameResolver.isRootUsed",
+   "org.eclipse.wst.xml.xpath2.processor.ast.XPath.isRootPathUsed",
+   "org.eclipse.wst.xml.xpath2.processor.ast.XPath.setRootUsed",
+   "org.eclipse.wst.xml.xpath2.processor.internal.Normalizer.make_root_self_node",
+   "org.eclipse.wst.xml.xpath2.processor.internal.function.AbstractRegExFunction.compileAndExecute",
+   "org.eclipse.wst.xml.xpath2.processor.internal.function.FnRoot.fn_root",
+   "org.junit.rules.TemporaryFolder.getRoot",
+   "org.junit.runners.parameterized.BlockJUnit4ClassRunnerWithParameters.createTestUsingConstructorInjection",
+   "org.junit.runners.parameterized.BlockJUnit4ClassRunnerWithParameters.createTestUsingFieldInjection",
+   "org.junit.runners.parameterized.BlockJUnit4ClassRunnerWithParameters.getInjectionType"
+  ],
+  "urls": [
+   {
+    "value": "https://github.com/google/gson/blob/main/Troubleshooting.md#",
+    "sources": [
+     "com.google.gson.internal.TroubleshootingGuide"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://localhost/",
+    "sources": [
+     "io.netty.handler.codec.http.websocketx.WebSocketClientProtocolConfig"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://netty.io/wiki/forked-tomcat-native.html",
+    "sources": [
+     "io.netty.handler.ssl.OpenSsl"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "https://netty.io/wiki/reference-counted-objects.html",
+    "sources": [
+     "io.netty.util.ResourceLeakDetector"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "https://netty.io/wiki/sslcontextbuilder-and-private-key.html",
+    "sources": [
+     "io.netty.handler.ssl.PemReader"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://www.openssl.org/docs/man1.0.2/apps/verify.html",
+    "sources": [
+     "io.netty.handler.ssl.OpenSslCertificateException"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://youtrack.jetbrains.com/issue/KT-55980",
+    "sources": [
+     "kotlin.jvm.internal.PropertyReference"
+    ],
+    "sourceCount": 1
+   }
+  ],
+  "notableStrings": [
+   {
+    "value": ", exposedHeaders=",
+    "sources": [
+     "io.netty.handler.codec.http.cors.CorsConfig"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "/data/local/tmp/socket-shell",
+    "sources": [
+     "androidx.test.shell.internal.ShellInstaller"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "Cannot type the character with the code point %s: the current text of the focused element is not exposed",
+    "sources": [
+     "io.appium.uiautomator2.utils.w3c.ActionsExecutor"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "su",
+    "sources": [
+     "net.gcardone.junidecode.X12",
+     "net.gcardone.junidecode.X13",
+     "net.gcardone.junidecode.X16",
+     "net.gcardone.junidecode.X30",
+     "net.gcardone.junidecode.X32"
+    ],
+    "sourceCount": 8
+   }
+  ],
+  "shortNamedClasses": 34
+ }
+}

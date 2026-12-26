@@ -195,8 +195,15 @@ kararı verilmez. Hepsi test otomasyon araçları (erişilebilirlik, giriş yön
 güçlü yetkiler kullanır); zor ama meşru örneklerdir. İkisi hata ayıklama veya genel test anahtarıyla imzalı; imza
 nötrlenmez. Kurallar değiştirilmeden bir kez ölçülür, ilk sonuç olduğu gibi yazılır.
 
+### Üçüncü küme sonucu (tek ölçüm, kurallar değiştirilmeden)
+**Yüksek+: 0/4.** Dördü de Orta: Airtest Yosemite 49, Appium Settings 49, Appium UiAutomator2 Server 49, ATX 47.
+Üçünde puan kanıt kapısında (49) durdu: SMS okuma, erişilebilirlik, hata ayıklanabilir derleme ve genel test anahtarı
+gibi bulgular var ama kötü niyet işareti yok. Yani bu araçlar "Yüksek" değil, ama "Orta" ile kullanıcıya dikkat diye
+gösteriliyor. Örnek sayısı (4) eşik kararı için yetersiz; Google dışı daha büyük bir gerçek küme bu ortamdan bulunamadı.
+
 ## Yeniden çalıştırma
 - Ölçüt testi: `./gradlew :rules:test --tests '*AyrikDegerlendirmeTest*'` (imza nötr yanlış alarm ≤ %5).
+- Üçüncü küme: `./gradlew :rules:measure --args="fixtures/ayrik/temiz-k3 --labels fixtures/ayrik/temiz-k3/etiketler.json"`.
 - İkinci küme: `./gradlew :rules:measure --args="fixtures/ayrik/temiz-google --labels fixtures/ayrik/temiz-google/etiketler.json"`.
 - Tablo: `./gradlew :rules:measure --args="fixtures/ayrik/temiz-aosp --labels fixtures/ayrik/temiz-aosp/etiketler.json"` (ham).
 - Kümenin yeniden üretimi: SDK yöneticisiyle `system-images;android-35;default;x86_64`, `system.img` içindeki `super`
