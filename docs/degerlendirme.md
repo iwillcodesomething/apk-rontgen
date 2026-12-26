@@ -49,7 +49,7 @@ yayın imzasıyla değiştirildi; ham sonuç da aşağıda.
 |---|---|---|
 | Ham (genel test anahtarı dahil) | 21/24 = %87,5 | aşıldı (imza kaynaklı, beklenen) |
 | İlk temas, imza nötr (kural değişikliği öncesi; gerçek ayrık sonuç) | 3/24 = %12,5 | **aşıldı** |
-| Düzeltme sonrası, imza nötr (küme artık görülmüş) | 1/24 = %4,2 | geçti |
+| Düzeltme sonrası, imza nötr (küme artık görülmüş; ayrık sonuç sayılmaz) | 1/24 = %4,2 | ayrık değil |
 
 İlk temasta bulunan zayıflıklar ve düzeltmeler:
 1. **SMS gönderme izni okuma ile aynı sayılıyordu.** AOSP Telefon uygulaması yalnızca "mesajla yanıtla" için SEND_SMS
@@ -88,6 +88,24 @@ Bu düzeltmelerden sonra yazar fikstürlerinde (41 örnek) sonuç değişmedi: t
 | phototable | 48 MEDIUM | 10 LOW | 10 LOW |
 | basicdreams | 46 MEDIUM | 7 LOW | 7 LOW |
 | htmlviewer | 46 MEDIUM | 7 LOW | 7 LOW |
+
+Değerlendirme notu: gerçek ayrık sonuç ilk temastaki %12,5'tir ve eşik aşılmıştır. %4,2 aynı kümeye bakılarak yapılan
+düzeltmeden sonraki sonuçtur; bu belgenin kuralına göre "ölçüt geçildi" denemez. Bağımsız doğrulama için ikinci küme aşağıda.
+
+## İkinci ayrık temiz küme (ölçümden önce yazıldı, 2026-12-26)
+Kaynak: Android SDK'daki `system-images;android-35;google_apis_playstore;x86_64` kalıbı. İçindeki uygulamalar Play'de
+dağıtılan, Google'ın kendi yayın anahtarıyla imzalı gerçek uygulamalar; imza nötrleme yapılmaz. Başka depoların GitHub
+sürüm sayfaları bu oturumdan erişilemediği için açık kaynak yerine bu kaynak seçildi. Platform bileşenleri ve "stub"
+paketler alınmadı. Kurallar 2.8.0'daki haliyle (model 2.5, kurallar 0.12.0) **bir kez** ölçülür ve ilk sonuç olduğu gibi
+yazılır; sonuca bakılarak kural değişirse bu küme de görülmüş sayılır.
+
+Liste (20 uygulama): Google Takvim, Drive, Google Kişiler, Google Telefon, Haritalar, Fotoğraflar, Google Mesajlar,
+Google Saat, Gmail, Gboard, Pixel Launcher, Play Store, Google uygulaması, YouTube, YouTube Music, Android Erişilebilirlik
+Paketi (TalkBack), Google Konuşma Hizmetleri, Markup, Dijital Denge (Wellbeing), Google Play Hizmetleri.
+Dosyalar: CalendarGooglePrebuilt, Drive, GoogleContacts, GoogleDialer, Maps, Photos, PrebuiltBugle,
+PrebuiltDeskClockGoogle, PrebuiltGmail, LatinIMEGooglePrebuilt, NexusLauncherRelease, Phonesky, Velvet, YouTube,
+YouTubeMusicPrebuilt, talkback, GoogleTTS, MarkupGoogle_v2, WellbeingPrebuilt, PrebuiltGmsCore.
+Eşik aynı: Yüksek+ en çok %5 (20 örnekte en çok 1).
 
 ## Yeniden çalıştırma
 - Ölçüt testi: `./gradlew :rules:test --tests '*AyrikDegerlendirmeTest*'` (imza nötr yanlış alarm ≤ %5).
