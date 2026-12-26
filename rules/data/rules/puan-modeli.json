@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "modelVersion": "2.5",
+  "modelVersion": "3.0",
   "saturationK": 55,
   "decay": 0.5,
   "informationalCap": 10,
@@ -75,12 +75,6 @@
       "minScore": 75,
       "reason": "İmzası doğrulanamayan dosya",
       "reasonEn": "File whose signature could not be verified"
-    },
-    {
-      "minWeight": 40,
-      "minScore": 50,
-      "reason": "Çok yüksek önemde en az bir bulgu",
-      "reasonEn": "At least one finding of very high importance"
     }
   ],
   "combos": [
@@ -173,6 +167,17 @@
             "PERM_SMS_SEND"
           ],
           "min": 2
+        },
+        {
+          "anyOf": [
+            "CODE_BANK_TARGETS",
+            "NET_IP_PORT",
+            "CODE_UPDATE_SOURCE",
+            "CODE_CODE_FROM_PASTE",
+            "CODE_CLIPBOARD_HIJACK",
+            "CODE_SEED_OCR"
+          ],
+          "min": 1
         }
       ],
       "points": 25,
@@ -202,6 +207,18 @@
             "CODE_HIDE_ICON"
           ],
           "min": 2
+        },
+        {
+          "anyOf": [
+            "CODE_BANK_TARGETS",
+            "NET_IP_PORT",
+            "CODE_UPDATE_SOURCE",
+            "CODE_CODE_FROM_PASTE",
+            "CODE_CLIPBOARD_HIJACK",
+            "CODE_SEED_OCR",
+            "BLIND_EMBEDDED"
+          ],
+          "min": 1
         }
       ],
       "points": 20,
@@ -266,6 +283,17 @@
             "PERM_BOOT"
           ],
           "min": 1
+        },
+        {
+          "anyOf": [
+            "CODE_BANK_TARGETS",
+            "NET_IP_PORT",
+            "CODE_UPDATE_SOURCE",
+            "CODE_CODE_FROM_PASTE",
+            "CODE_CLIPBOARD_HIJACK",
+            "CODE_SEED_OCR"
+          ],
+          "min": 1
         }
       ],
       "points": 20,
@@ -299,6 +327,17 @@
             "CODE_OPERATOR_CHECK"
           ],
           "min": 1
+        },
+        {
+          "anyOf": [
+            "CODE_BANK_TARGETS",
+            "NET_IP_PORT",
+            "CODE_UPDATE_SOURCE",
+            "CODE_CODE_FROM_PASTE",
+            "CODE_CLIPBOARD_HIJACK",
+            "CODE_SEED_OCR"
+          ],
+          "min": 1
         }
       ],
       "points": 20,
@@ -324,6 +363,17 @@
             "ADMIN_DISABLE_RESIST"
           ],
           "min": 2
+        },
+        {
+          "anyOf": [
+            "CODE_BANK_TARGETS",
+            "NET_IP_PORT",
+            "CODE_UPDATE_SOURCE",
+            "CODE_CODE_FROM_PASTE",
+            "CODE_CLIPBOARD_HIJACK",
+            "CODE_SEED_OCR"
+          ],
+          "min": 1
         }
       ],
       "points": 25,
@@ -416,6 +466,17 @@
             "PERM_SMS_SEND"
           ],
           "min": 1
+        },
+        {
+          "anyOf": [
+            "CODE_BANK_TARGETS",
+            "NET_IP_PORT",
+            "CODE_UPDATE_SOURCE",
+            "CODE_CODE_FROM_PASTE",
+            "CODE_CLIPBOARD_HIJACK",
+            "CODE_SEED_OCR"
+          ],
+          "min": 1
         }
       ],
       "points": 20,
@@ -449,10 +510,30 @@
           ],
           "min": 1,
           "certainOnly": true
+        },
+        {
+          "anyOf": [
+            "CODE_BANK_TARGETS",
+            "NET_IP_PORT",
+            "CODE_UPDATE_SOURCE",
+            "CODE_CODE_FROM_PASTE",
+            "CODE_CLIPBOARD_HIJACK",
+            "CODE_SEED_OCR"
+          ],
+          "min": 1
         }
       ],
       "points": 15,
       "minScore": 55
     }
+  ],
+  "evidenceGateCap": 49,
+  "intentMarkers": [
+    "CODE_BANK_TARGETS",
+    "NET_IP_PORT",
+    "CODE_UPDATE_SOURCE",
+    "CODE_CODE_FROM_PASTE",
+    "CODE_CLIPBOARD_HIJACK",
+    "CODE_SEED_OCR"
   ]
 }

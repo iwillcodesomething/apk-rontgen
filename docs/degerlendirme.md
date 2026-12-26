@@ -148,8 +148,62 @@ Gözlenen nedenler (düzeltme yapılmadı; düzeltilirse bu küme de görülmü�
 Sonuç: mevcut kural kümesi, kalıp örnekleri ve AOSP kümesinde iyi görünse de, gerçek büyük uygulamalarda temizi
 zararlıdan ayırmıyor. Zararlı tarafın gerçek ölçümü de yok. Bu iki eksik kapanmadan "zararlıyı ayırıyor" denemez.
 
+## V30 (2.9.0): puanlamanın yeniden kurulması
+İkinci küme sonucundan sonra puanlama ilkesi değişti (model 3.0, kurallar 0.13.0):
+- **Kanıt kapısı:** hiçbir zararlı davranış kalıbı eşleşmezse puan en çok 49 (Orta). İzinler, yetkiler ve yaygın kod
+  özellikleri toplanarak "Yüksek" üretmez; hepsi raporda bulgu olarak görünmeye devam eder. Tek bir ağır bulgunun puanı
+  50'ye çektiği alt sınır kaldırıldı. İmzası bozuk dosya alt sınırı (bütünlük kanıtı) kaldı.
+- **Kötü niyet işareti:** kalıplar artık temiz geliştirme kümelerinde (58 uygulama) neredeyse hiç görülmeyen bir işaret
+  ister: koda gömülü IP:port komuta adresi, banka/cüzdan hedef listesi (en az 3), kod paylaşım sitesinden kod indirme,
+  dışarıdan güncelleme kaynağı, doğrulanmış kripto adresi ile pano izleme, fotoğraflarda kurtarma ifadesi taraması.
+  Dropper kalıbında gömülü paket de sayılır.
+- **Hata düzeltmeleri:** kripto adresleri artık Base58Check/bech32 sağlamasıyla doğrulanıyor; kod paylaşım kuralı
+  geri döngü ve yerel ağ adreslerini (127.x, 10.x, 192.168.x) indirme kaynağı saymıyor.
+- Uygulama veya paket adına göre muafiyet yok; kurulum kaynağı ve yayıncı imzası puanı düşürmüyor (yayıncı imzası kullanılmadı).
+
+Geliştirme kümeleri (artık görülmüş; ayrık sonuç değildir):
+
+| Küme | Önce (2.8.0) | Sonra (2.9.0) |
+|---|---|---|
+| Google imzalı 20 uygulama, Yüksek+ | 15/20 (%75) | 0/20 (%0) |
+| AOSP 24 uygulama, ham (genel test anahtarıyla) | 21/24 (%87,5) | 0/24 (%0) |
+| AOSP 24 uygulama, imza nötr | 1/24 (%4,2) | 0/24 (%0) |
+| Gerçek SDK'lı 14 örnek uygulama | 0/14 | 0/14 |
+| Yazar zararlı fikstürleri, Yüksek+ (yakalama) | 18/18 (%100) | **8/18 (%44)** |
+| Yazar zararlı fikstürleri, Orta altı (kaçırma) | 0/18 | 1/18 (%5,6) |
+
+**Yakalama düştü ve bu gizlenmiyor.** Yüksek'ten Orta'ya düşen fikstürler ve nedeni (hepsinde kötü niyet işareti yok,
+yalnızca yetki ve yaygın kod özelliği birleşimi var): abonelik dolandırıcılığı (2), casus ve takip yazılımı (2),
+cihaz yöneticisi fidye/kilitleyici (2), SMS solucanı, arama korsanı, çok yetkili sentetik örnek. Reklam tıklayıcı Düşük'e
+indi (17). Bu tür zararlılar gerçekte komuta adresini çoğu zaman şifreli ya da alan adıyla taşır; statik analiz bu durumda
+onları büyük meşru uygulamalardan güvenilir biçimde ayıramıyor. Tasarım bilinçli olarak yanlış alarmı azaltmayı seçti;
+bedeli bu tür zararlıların "Orta"da kalması. Liste ve nedenler `rules/src/test/.../V30Beklenti.kt` içinde test olarak tutuluyor.
+
+## Üçüncü ayrık temiz küme (ölçümden önce yazıldı, 2026-12-26; model 3.0, commit 6e88f68)
+Google dışı yayıncılar arandı. Bu ortamda izin verilen kaynaklar: Android SDK (Google), PyPI ve npm. F-Droid ve başka
+depoların GitHub sürüm sayfaları kapalı. PyPI ve npm paketlerinin içinde dağıtılan gerçek, imzalı APK'lar:
+
+| Uygulama | Paket adı | Yayıncı | Kaynak paket |
+|---|---|---|---|
+| ATX (uiautomator2 aracı) | com.github.uiautomator2 | openatx (Xiaocong He) | PyPI `uiautomator2` 3.15.4 |
+| Appium Settings | io.appium.settings | Appium (OpenJS Vakfı) | npm `io.appium.settings` 9.2.32 |
+| Appium UiAutomator2 Server | io.appium.uiautomator2.server | Appium | npm `appium-uiautomator2-server` 11.10.0 |
+| Yosemite (Airtest) | com.netease.nie.yosemite | NetEase | PyPI `airtest` 1.4.3 |
+
+Sayı: 4. Bu küme %5 eşiğini sınamak için çok küçük (tek yanlış alarm %25 eder); sonuç bilgi amaçlıdır, geçme/kalma
+kararı verilmez. Hepsi test otomasyon araçları (erişilebilirlik, giriş yöntemi, bildirim dinleyici, sahte konum gibi
+güçlü yetkiler kullanır); zor ama meşru örneklerdir. İkisi hata ayıklama veya genel test anahtarıyla imzalı; imza
+nötrlenmez. Kurallar değiştirilmeden bir kez ölçülür, ilk sonuç olduğu gibi yazılır.
+
+### Üçüncü küme sonucu (tek ölçüm, kurallar değiştirilmeden)
+**Yüksek+: 0/4.** Dördü de Orta: Airtest Yosemite 49, Appium Settings 49, Appium UiAutomator2 Server 49, ATX 47.
+Üçünde puan kanıt kapısında (49) durdu: SMS okuma, erişilebilirlik, hata ayıklanabilir derleme ve genel test anahtarı
+gibi bulgular var ama kötü niyet işareti yok. Yani bu araçlar "Yüksek" değil, ama "Orta" ile kullanıcıya dikkat diye
+gösteriliyor. Örnek sayısı (4) eşik kararı için yetersiz; Google dışı daha büyük bir gerçek küme bu ortamdan bulunamadı.
+
 ## Yeniden çalıştırma
 - Ölçüt testi: `./gradlew :rules:test --tests '*AyrikDegerlendirmeTest*'` (imza nötr yanlış alarm ≤ %5).
+- Üçüncü küme: `./gradlew :rules:measure --args="fixtures/ayrik/temiz-k3 --labels fixtures/ayrik/temiz-k3/etiketler.json"`.
 - İkinci küme: `./gradlew :rules:measure --args="fixtures/ayrik/temiz-google --labels fixtures/ayrik/temiz-google/etiketler.json"`.
 - Tablo: `./gradlew :rules:measure --args="fixtures/ayrik/temiz-aosp --labels fixtures/ayrik/temiz-aosp/etiketler.json"` (ham).
 - Kümenin yeniden üretimi: SDK yöneticisiyle `system-images;android-35;default;x86_64`, `system.img` içindeki `super`

@@ -68,9 +68,9 @@ class RealAppFixtureTest {
 
     @Test
     fun maliciousStillDetected() {
+        // V30: "tehlikeli" çok yetkili ama kötü niyet işaretsiz; Orta'da kalır (V30Beklenti.dusen).
         val t = ReportBuilder.build(Fixtures.load("sentetik/tehlikeli.facts.json"), Fixtures.ruleSet)
-        assertEquals(RiskLevel.VERY_HIGH, t.level)
-        assertTrue(t.verdict!!.suggestIsolation)
+        assertEquals(RiskLevel.MEDIUM, t.level)
         val r = ReportBuilder.build(Fixtures.load("sentetik/riskli.facts.json"), Fixtures.ruleSet)
         assertTrue(r.level >= RiskLevel.HIGH, "${r.score}")
     }

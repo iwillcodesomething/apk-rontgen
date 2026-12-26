@@ -127,7 +127,8 @@ class RuleEngine(
         is Condition.StringAny -> {
             val re = c.regex?.let { Regex(it) }
             f.code?.notableStrings.orEmpty()
-                .filter { it.value in c.values || (re != null && re.containsMatchIn(it.value)) }
+                .filter { it.value in c.values || (re != null && re.containsMatchIn(it.value)) ||
+                    (c.cryptoAddress && com.apkrontgen.core.dex.StringClassifier.isCryptoAddress(it.value)) }
                 .mapNotNull { ref ->
                     val src = ref.sources.filter { s -> !isLib(s, libs) }
                     if (src.isEmpty() && ref.sources.isNotEmpty() && ref.sourceCount <= ref.sources.size) null

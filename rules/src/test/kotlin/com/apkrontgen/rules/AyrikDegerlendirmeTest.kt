@@ -36,4 +36,13 @@ class AyrikDegerlendirmeTest {
             assertTrue(r.findings.any { it.ruleId == "SIG_PUBLIC_TEST_KEY" }, f.name)
         }
     }
+
+    /** V30: ikinci küme (Google imzalı 20 uygulama) artık geliştirme kümesi; ham haliyle (imza nötrlemesi yok) Yüksek+ ≤ %5. */
+    @Test
+    fun googleDevSetNoFalseAlarm() {
+        val files = File(Fixtures.dir, "ayrik/temiz-google").listFiles { f -> f.name.endsWith(".facts.json") }!!
+        val high = files.map { f -> f.name to ReportBuilder.build(Fixtures.load("ayrik/temiz-google/${f.name}"), Fixtures.ruleSet) }
+            .filter { it.second.level >= RiskLevel.HIGH }.map { "${it.first}: ${it.second.score} ${it.second.patterns.map { p -> p.id }}" }
+        assertTrue(high.size.toDouble() / files.size <= 0.05, high.joinToString("\n"))
+    }
 }

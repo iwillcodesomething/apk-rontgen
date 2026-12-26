@@ -178,13 +178,56 @@ object StringClassifier {
         return out
     }
 
-    /** V25: kodda sabit yazılmış kripto para adresleri (BTC, ETH/BSC, TRON). Pano korsanları kendi adreslerini gömer. */
+    /** V25: kodda sabit yazılmış kripto para adresi adayları (BTC, ETH/BSC, TRON). Kesin karar [isCryptoAddress]. */
     val CRYPTO_ADDRESS_REGEX =
         Regex("""^(bc1[ac-hj-np-z02-9]{25,59}|[13][a-km-zA-HJ-NP-Z1-9]{25,34}|0x[a-fA-F0-9]{40}|T[1-9A-HJ-NP-Za-km-z]{33})$""")
+
+    private const val B58 = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"
+    private const val BECH32 = "qpzry9x8gf2tvdw0s3jn54khce6mua7l"
+
+    /**
+     * V30: gerçek bir kripto adresi mi? Biçim tek başına yetmez (onaltılık özetler ve bazı uzun sözcükler BTC/TRON
+     * desenine uyuyor): BTC eski adresleri ve TRON için Base58Check sağlaması, bech32 için bech32/bech32m sağlaması denetlenir.
+     * ETH (0x + 40 onaltılık) sağlama taşımadığından yalnızca tümü sıfır veya tek rakam tekrarı olmayanlar kabul edilir.
+     */
+    fun isCryptoAddress(s: String): Boolean {
+        if (!CRYPTO_ADDRESS_REGEX.matches(s)) return false
+        return when {
+            s.startsWith("bc1") -> bech32Valid(s)
+            s.startsWith("0x") -> s.substring(2).toSet().size > 2
+            s.startsWith("T") -> base58Check(s)?.let { it.size == 21 && it[0] == 0x41.toByte() } ?: false
+            else -> base58Check(s)?.let { it.size == 21 && (it[0] == 0.toByte() || it[0] == 5.toByte()) } ?: false
+        }
+    }
+
+    private fun base58Check(s: String): ByteArray? {
+        var n = java.math.BigInteger.ZERO
+        for (c in s) { val d = B58.indexOf(c); if (d < 0) return null; n = n.multiply(java.math.BigInteger.valueOf(58)).add(java.math.BigInteger.valueOf(d.toLong())) }
+        var bytes = n.toByteArray().let { if (it.size > 1 && it[0] == 0.toByte()) it.copyOfRange(1, it.size) else it }
+        val zeros = s.takeWhile { it == '1' }.length
+        bytes = ByteArray(zeros) + bytes
+        if (bytes.size < 5) return null
+        val payload = bytes.copyOfRange(0, bytes.size - 4)
+        val md = java.security.MessageDigest.getInstance("SHA-256")
+        val sum = md.digest(md.digest(payload))
+        for (i in 0 until 4) if (sum[i] != bytes[bytes.size - 4 + i]) return null
+        return payload
+    }
+
+    private fun bech32Valid(s: String): Boolean {
+        val pos = s.lastIndexOf('1'); if (pos < 1 || pos + 7 > s.length) return false
+        val hrp = s.substring(0, pos); val data = s.substring(pos + 1).map { BECH32.indexOf(it) }
+        if (data.any { it < 0 }) return false
+        val gen = intArrayOf(0x3b6a57b2, 0x26508e6d, 0x1ea119fa, 0x3d4233dd, 0x2a1462b3)
+        var chk = 1
+        val values = hrp.map { it.code shr 5 } + 0 + hrp.map { it.code and 31 } + data
+        for (v in values) { val b = chk ushr 25; chk = ((chk and 0x1ffffff) shl 5) xor v; for (i in 0 until 5) if ((b shr i) and 1 == 1) chk = chk xor gen[i] }
+        return chk == 1 || chk == 0x2bc830a3
+    }
 
     /** V25: kurtarma ifadesi (seed phrase) anahtar sözcükleri. */
     val SEED_KEYWORD_REGEX = Regex("""(?i)(mnemonic|seed ?phrase|recovery ?phrase|secret ?phrase|助记词|кодовая фраза|kurtarma ifadesi)""")
 
     fun isNotable(s: String): Boolean = s in NOTABLE_EXACT || (s.length in 3..200 && (NOTABLE_REGEX.containsMatchIn(s) ||
-        BANK_PACKAGE_REGEX.containsMatchIn(s) || CRYPTO_ADDRESS_REGEX.matches(s) || SEED_KEYWORD_REGEX.containsMatchIn(s)))
+        BANK_PACKAGE_REGEX.containsMatchIn(s) || isCryptoAddress(s) || SEED_KEYWORD_REGEX.containsMatchIn(s)))
 }

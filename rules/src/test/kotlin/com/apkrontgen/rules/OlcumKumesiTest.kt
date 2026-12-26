@@ -32,8 +32,10 @@ class OlcumKumesiTest {
         assertTrue(list.size >= 7)
         list.forEach { n ->
             val r = report("kalip2/$n.facts.json")
-            assertTrue(r.level >= RiskLevel.HIGH, "$n: ${r.score} ${r.level}")
-            assertTrue(r.patterns.isNotEmpty() || r.combos.isNotEmpty(), "$n: kalıp veya birleşim beklenir")
+            if ("kalip2/$n" in V30Beklenti.yuksek) {
+                assertTrue(r.level >= RiskLevel.HIGH, "$n: ${r.score} ${r.level}")
+                assertTrue(r.patterns.isNotEmpty(), "$n: kalıp beklenir")
+            } else assertTrue("kalip2/$n" in V30Beklenti.dusen, "$n: V30Beklenti'de yok")
         }
     }
 

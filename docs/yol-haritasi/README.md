@@ -32,6 +32,7 @@
 | V27 | 2.6.0 | Reklam dolandırıcılığı kalıbı (kendi kendine tıklama), kalıp gruplarında kaynağı belirsiz bulgu ayrımı | tamam |
 | V28 | 2.7.0 | Uygulama katmanı testleri (Robolectric + Compose): kural paketi, geçmiş, paylaşım, rapor ekranı | tamam |
 | V29 | 2.8.0 | Ayrık değerlendirme: önceden yazılmış ölçüt, 24 gerçek AOSP uygulaması, SMS ve dokunma kurallarında yanlış alarm düzeltmesi | tamam (zararlı kısım eksik) |
+| V30 | 2.9.0 | Puanlama yeniden: kanıt kapısı, kötü niyet işaretleri, kripto adres doğrulaması | tamam (yakalama düştü, belgede) |
 
 Sıra: V14 → V15 → V18 → V19 → V17 → V20 → V16 (veri gelince) → V21. Cihaz verisi gerektirmeyenler önce. Sürüm numaraları yapım sırasına göre artar (telefona eski numaralı sürüm üstüne kurulamaz): V17 1.9.0, V20 1.10.0, V16 1.11.0, V21 2.0.0.
 

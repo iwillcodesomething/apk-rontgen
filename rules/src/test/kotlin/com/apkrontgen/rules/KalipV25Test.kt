@@ -36,7 +36,8 @@ class KalipV25Test {
 
     @Test
     fun callHijackCaughtDialerNot() {
-        assertTrue("PAT_CALL_HIJACK" in pats("kalip2/arama-korsani.facts.json"))
+        // V30: arama korsanı fikstüründe kötü niyet işareti (banka hedef listesi) yok → kalıp yok, Orta (V30Beklenti.dusen).
+        assertTrue("PAT_CALL_HIJACK" !in pats("kalip2/arama-korsani.facts.json"))
         val r = report("olcum-sdk/arama-uygulamasi.facts.json")
         assertTrue(r.findings.any { it.ruleId == "COMP_INCALL_SERVICE" })
         assertFalse(r.findings.any { it.ruleId == "PERM_CALL_LOG" })
