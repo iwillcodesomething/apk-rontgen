@@ -463,6 +463,18 @@ Karşılaştırma (S25+ / Tab S10+, One UI 7–8, root yok):
 - Düzeltme: PDF rapor üretiminde hata olursa yerel PDF belleği artık her durumda bırakılıyor.
 - PDF çizimi Robolectric'te desteklenmiyor; PDF yalnızca cihazda denenebilir (S25-DENEME'deki paylaşım adımı).
 
+## 2026-12-26 — V29 (2.8.0): ayrık değerlendirme
+- Ölçüt önce yazıldı (docs/degerlendirme.md): ayrık temiz kümede Yüksek+ ≤ %5, ayrık zararlıda Orta altı ≤ %10 ve Yüksek+ ≥ %80.
+- Ayrık temiz küme: Android SDK öykünücü kalıbındaki (android-35, AOSP, Apache-2.0) 24 kullanıcı uygulamasının olgu
+  dosyaları (fixtures/ayrik/temiz-aosp). APK'lar repoya girmedi. F-Droid bu ortamdan erişilemiyor.
+- Ayrık zararlı küme ölçülemedi: gerçek örneğe erişim yok; kuralları görmeyen ayrı bir çalışmayla açık raporlardan olgu
+  dosyası yazdırma denemesi bir güvenlik denetimince durduruldu ve başka yoldan denenmedi. Eksik olarak yazıldı.
+- İlk temas (imza nötr): %12,5 yanlış alarm, eşik aşıldı. Düzeltmeler: PERM_SMS yalnızca okuma/alma; yeni PERM_SMS_SEND (15,
+  arama uygulaması ve varsayılan SMS uygulamasında sayılmaz); CODE_TOUCH_INJECTION bilgi notu. Sonrası %4,2 (küme artık görülmüş).
+- Genel test anahtarı kuralı (SIG_PUBLIC_TEST_KEY) değişmedi: kullanıcının kurduğu bir uygulama için bu anahtar, imzayı
+  herkesin atabileceği anlamına gelir. Değerlendirmede ayrı raporlanıyor.
+- Model 2.5, kurallar 0.12.0.
+
 ## Lisans envanteri
 | Bileşen | Sürüm | Lisans | Nerede | Not |
 |---|---|---|---|---|

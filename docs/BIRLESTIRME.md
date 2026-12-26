@@ -34,3 +34,24 @@ Ara dallar ayrı ayrı birleştirilmez; hepsi en son dalın içinde.
 4. Sonraki sürümlerin PR'ları main'e göre yeniden tabanlanır.
 
 Bu adımlar Ekrem'in onayıyla yapılır; onay gelince 2–4. adımları ben uygularım (yaklaşık 15 dakika).
+
+## Durum (2026-12-25): #21 main'de; sıradaki zincir #22–#28
+2.0.0 (#21) 22 Aralık'ta main'e birleştirildi (c4969a4), #1–#20 kapatıldı. Sonraki taslak zincir:
+
+| PR | Dal | Taban | Sürüm | İçerik |
+|---|---|---|---|---|
+| #22 | v22-olcum-kalip | main | 2.1.0 | Gerçek SDK'lı temiz örnek küme, yeni kalıplar, kütüphane kodunun yarım ağırlığı |
+| #23 | v23-dayaniklilik | v22-olcum-kalip | 2.2.0 | Bozuk/kötü niyetli APK'lere dayanıklılık (40 000 bulanık girdi) |
+| #24 | v24-buyuk-apk | v23-dayaniklilik | 2.3.0 | Büyük APK, parça APK, .apks/.xapk/.apkm |
+| #25 | v25-yeni-kaliplar | v24-buyuk-apk | 2.4.0 | Pano korsanı, kurtarma ifadesi hırsızı, NFC aktarma, arama ele geçirme |
+| #26 | v26-test-kapsami | v25-yeni-kaliplar | 2.5.0 | Test kapsamı ve CI alt sınırı, Maven Central aynası |
+| #27 | v27-reklam-dolandiriciligi | v26-test-kapsami | 2.6.0 | Reklam dolandırıcılığı kalıbı |
+| #28 | v28-uygulama-testleri | v27-reklam-dolandiriciligi | 2.7.0 | Uygulama katmanı testleri (Robolectric, Compose) |
+
+Deneme (2026-12-25, ayrı dal `birlestirme-22-28`, main'e dokunulmadı):
+- main, #28'in atası: birleştirme çakışmasız, hızlı ileri sarma olarak gider (main'den sonra main'e başka commit yok).
+- Birleşik ağaçta tüm testler geçti: rules 78, core-analysis 29, cleaner 7, uygulama 12 (GitHub) ve 11 (Play); 0 hata.
+- Kapsam alt sınırı geçti (satır: core %96, rules %91, cleaner %90). İki sürümün yayın derlemesi ve izin denetimi geçti.
+
+Önerilen yol aynı: #28'in tabanı `main` yapılır, CI yeşil olunca "Create a merge commit"; #22–#27 "2.7.0'a dahil edildi"
+notuyla kapatılır. Ekrem'in onayıyla; yaklaşık 10 dakika (tahmin).

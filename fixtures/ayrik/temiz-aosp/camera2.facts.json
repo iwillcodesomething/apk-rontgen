@@ -1,0 +1,2594 @@
+{
+ "schemaVersion": 3,
+ "source": {
+  "fileName": "Camera2.apk",
+  "sizeBytes": 7605073,
+  "sha256": "2143810f40c85291c30c803d86de725475f3126b3e6e4587a3a178961cbf64dc"
+ },
+ "manifest": {
+  "packageName": "com.android.camera2",
+  "versionCode": 20002000,
+  "versionName": "2.0.002",
+  "minSdk": 35,
+  "targetSdk": 1000,
+  "label": "Camera",
+  "usesPermissions": [
+   {
+    "name": "android.permission.ACCESS_COARSE_LOCATION"
+   },
+   {
+    "name": "android.permission.ACCESS_FINE_LOCATION"
+   },
+   {
+    "name": "android.permission.ACCESS_NETWORK_STATE"
+   },
+   {
+    "name": "android.permission.ACCESS_WIFI_STATE"
+   },
+   {
+    "name": "android.permission.BIND_WALLPAPER"
+   },
+   {
+    "name": "android.permission.CAMERA"
+   },
+   {
+    "name": "android.permission.CHANGE_WIFI_STATE"
+   },
+   {
+    "name": "android.permission.INTERNET"
+   },
+   {
+    "name": "android.permission.NFC"
+   },
+   {
+    "name": "android.permission.READ_SYNC_SETTINGS"
+   },
+   {
+    "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+   },
+   {
+    "name": "android.permission.RECORD_AUDIO"
+   },
+   {
+    "name": "android.permission.SET_WALLPAPER"
+   },
+   {
+    "name": "android.permission.SUBSCRIBED_FEEDS_READ"
+   },
+   {
+    "name": "android.permission.SUBSCRIBED_FEEDS_WRITE"
+   },
+   {
+    "name": "android.permission.USE_CREDENTIALS"
+   },
+   {
+    "name": "android.permission.VIBRATE"
+   },
+   {
+    "name": "android.permission.WAKE_LOCK"
+   },
+   {
+    "name": "android.permission.WRITE_SETTINGS"
+   },
+   {
+    "name": "android.permission.WRITE_SYNC_SETTINGS"
+   },
+   {
+    "name": "android.permission.POST_NOTIFICATIONS"
+   },
+   {
+    "name": "com.android.camera2.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+   }
+  ],
+  "declaredPermissions": [
+   {
+    "name": "com.android.camera2.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+    "protectionLevel": 2
+   }
+  ],
+  "application": {
+   "usesCleartextTraffic": false,
+   "applicationClass": "com.android.camera.app.CameraApp"
+  },
+  "components": [
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.camera.CameraActivity",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.media.action.STILL_IMAGE_CAMERA"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT"
+      ]
+     },
+     {
+      "actions": [
+       "android.intent.action.MAIN"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT"
+      ]
+     }
+    ],
+    "metaData": {
+     "com.android.keyguard.layout": "res/layout-v21/keyguard_widget.xml"
+    }
+   },
+   {
+    "kind": "ACTIVITY_ALIAS",
+    "name": "com.android.camera.CameraLauncher",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.MAIN"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT",
+       "android.intent.category.LAUNCHER"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.camera.PermissionsActivity",
+    "exported": false,
+    "metaData": {
+     "android.support.PARENT_ACTIVITY": "com.android.camera.CameraActivity"
+    }
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.camera.CaptureActivity",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.media.action.IMAGE_CAPTURE"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "ACTIVITY_ALIAS",
+    "name": "com.android.camera.VideoCamera",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.media.action.VIDEO_CAMERA"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT"
+      ]
+     },
+     {
+      "actions": [
+       "android.media.action.VIDEO_CAPTURE"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.camera.SecureCameraActivity",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.media.action.STILL_IMAGE_CAMERA_SECURE"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT"
+      ]
+     },
+     {
+      "actions": [
+       "android.media.action.IMAGE_CAPTURE_SECURE"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT"
+      ]
+     }
+    ],
+    "metaData": {
+     "com.android.keyguard.layout": "res/layout-v21/keyguard_widget.xml"
+    }
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.camera.settings.CameraSettingsActivity",
+    "exported": false
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.android.camera.SetActivitiesCameraReceiver",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.BOOT_COMPLETED"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "PROVIDER",
+    "name": "androidx.startup.InitializationProvider",
+    "exportedAttr": false,
+    "exported": false,
+    "authorities": "com.android.camera2.androidx-startup"
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "androidx.profileinstaller.ProfileInstallReceiver",
+    "exportedAttr": true,
+    "exported": true,
+    "permission": "android.permission.DUMP",
+    "enabled": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "androidx.profileinstaller.action.INSTALL_PROFILE"
+      ]
+     },
+     {
+      "actions": [
+       "androidx.profileinstaller.action.SKIP_FILE"
+      ]
+     },
+     {
+      "actions": [
+       "androidx.profileinstaller.action.SAVE_PROFILE"
+      ]
+     },
+     {
+      "actions": [
+       "androidx.profileinstaller.action.BENCHMARK_OPERATION"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "signing": {
+  "verified": true,
+  "schemes": [
+   3
+  ],
+  "certificates": [
+   {
+    "subject": "1.2.840.113549.1.9.1=#1613616e64726f696440616e64726f69642e636f6d,CN=Android,OU=Android,O=Android,L=Mountain View,ST=California,C=US",
+    "issuer": "1.2.840.113549.1.9.1=#1613616e64726f696440616e64726f69642e636f6d,CN=Android,OU=Android,O=Android,L=Mountain View,ST=California,C=US",
+    "sha256": "a40da80a59d170caa950cf15c18c454d47a39b26989d8b640ecd745ba71bf5dc",
+    "notBefore": "2008-02-29",
+    "notAfter": "2035-07-17",
+    "signatureAlgorithm": "SHA1withRSA",
+    "publicKeyAlgorithm": "RSA",
+    "publicKeyBits": 2048
+   }
+  ]
+ },
+ "archive": {
+  "entryCount": 1036,
+  "dexFiles": [
+   "classes.dex"
+  ]
+ },
+ "code": {
+  "dexFiles": 1,
+  "classCount": 2434,
+  "packages": {
+   "android.support.v4.app": 1,
+   "android.support.v4.graphics.drawable": 1,
+   "android.support.v4.media": 18,
+   "android.support.v4.media.session": 16,
+   "android.support.v4.os": 8,
+   "android.util": 1,
+   "androidx.activity": 45,
+   "androidx.activity.contextaware": 2,
+   "androidx.activity.result": 11,
+   "androidx.activity.result.contract": 5,
+   "androidx.annotation": 1,
+   "androidx.arch.core.executor": 7,
+   "androidx.arch.core.internal": 8,
+   "androidx.collection": 13,
+   "androidx.collection.internal": 1,
+   "androidx.concurrent.futures": 10,
+   "androidx.core": 1,
+   "androidx.core.app": 9,
+   "androidx.core.content": 2,
+   "androidx.core.graphics": 2,
+   "androidx.core.graphics.drawable": 4,
+   "androidx.core.os": 5,
+   "androidx.core.util": 4,
+   "androidx.core.view": 31,
+   "androidx.fragment": 3,
+   "androidx.fragment.app": 119,
+   "androidx.fragment.app.strictmode": 13,
+   "androidx.lifecycle": 67,
+   "androidx.lifecycle.runtime": 1,
+   "androidx.lifecycle.viewmodel": 6,
+   "androidx.lifecycle.viewmodel.internal": 6,
+   "androidx.loader.app": 4,
+   "androidx.media": 9,
+   "androidx.profileinstaller": 30,
+   "androidx.savedstate": 13,
+   "androidx.startup": 5,
+   "androidx.tracing": 2,
+   "androidx.versionedparcelable": 6,
+   "com.adobe.xmp": 6,
+   "com.adobe.xmp.impl": 18,
+   "com.adobe.xmp.impl.xpath": 4,
+   "com.adobe.xmp.options": 4,
+   "com.adobe.xmp.properties": 1,
+   "com.android.camera": 188,
+   "com.android.camera.app": 77,
+   "com.android.camera.async": 44,
+   "com.android.camera.burst": 22,
+   "com.android.camera.captureintent": 14,
+   "com.android.camera.captureintent.event": 26,
+   "com.android.camera.captureintent.resource": 14,
+   "com.android.camera.captureintent.state": 77,
+   "com.android.camera.captureintent.stateful": 7,
+   "com.android.camera.data": 53,
+   "com.android.camera.debug": 12,
+   "com.android.camera.device": 3,
+   "com.android.camera.exif": 15,
+   "com.android.camera.filmstrip": 7,
+   "com.android.camera.hardware": 3,
+   "com.android.camera.module": 9,
+   "com.android.camera.one": 29,
+   "com.android.camera.one.config": 5,
+   "com.android.camera.one.v1": 3,
+   "com.android.camera.one.v2": 22,
+   "com.android.camera.one.v2.autofocus": 16,
+   "com.android.camera.one.v2.camera2proxy": 28,
+   "com.android.camera.one.v2.commands": 10,
+   "com.android.camera.one.v2.common": 11,
+   "com.android.camera.one.v2.core": 35,
+   "com.android.camera.one.v2.errorhandling": 7,
+   "com.android.camera.one.v2.face": 1,
+   "com.android.camera.one.v2.imagesaver": 14,
+   "com.android.camera.one.v2.initialization": 19,
+   "com.android.camera.one.v2.photo": 18,
+   "com.android.camera.one.v2.photo.zsl": 4,
+   "com.android.camera.one.v2.sharedimagereader": 6,
+   "com.android.camera.one.v2.sharedimagereader.imagedistributor": 9,
+   "com.android.camera.one.v2.sharedimagereader.metadatasynchronizer": 6,
+   "com.android.camera.one.v2.sharedimagereader.ringbuffer": 4,
+   "com.android.camera.one.v2.sharedimagereader.ticketpool": 13,
+   "com.android.camera.one.v2.sharedimagereader.util": 2,
+   "com.android.camera.processing": 6,
+   "com.android.camera.processing.imagebackend": 32,
+   "com.android.camera.processing.memory": 7,
+   "com.android.camera.remote": 2,
+   "com.android.camera.session": 32,
+   "com.android.camera.settings": 33,
+   "com.android.camera.stats": 5,
+   "com.android.camera.stats.profiler": 21,
+   "com.android.camera.tinyplanet": 12,
+   "com.android.camera.ui": 107,
+   "com.android.camera.ui.focus": 15,
+   "com.android.camera.ui.motion": 14,
+   "com.android.camera.util": 36,
+   "com.android.camera.widget": 77,
+   "com.android.camera2": 1,
+   "com.android.ex.camera2.portability": 128,
+   "com.android.ex.camera2.portability.debug": 3,
+   "com.android.ex.camera2.portability.util": 1,
+   "com.android.ex.camera2.utils": 1,
+   "com.bumptech.glide": 19,
+   "com.bumptech.glide.disklrucache": 11,
+   "com.bumptech.glide.gifdecoder": 5,
+   "com.bumptech.glide.gifencoder": 3,
+   "com.bumptech.glide.load": 7,
+   "com.bumptech.glide.load.data": 19,
+   "com.bumptech.glide.load.engine": 26,
+   "com.bumptech.glide.load.engine.bitmap_recycle": 15,
+   "com.bumptech.glide.load.engine.cache": 11,
+   "com.bumptech.glide.load.engine.executor": 5,
+   "com.bumptech.glide.load.engine.prefill": 1,
+   "com.bumptech.glide.load.model": 19,
+   "com.bumptech.glide.load.model.file_descriptor": 8,
+   "com.bumptech.glide.load.model.stream": 15,
+   "com.bumptech.glide.load.resource": 4,
+   "com.bumptech.glide.load.resource.bitmap": 28,
+   "com.bumptech.glide.load.resource.drawable": 2,
+   "com.bumptech.glide.load.resource.file": 7,
+   "com.bumptech.glide.load.resource.gif": 19,
+   "com.bumptech.glide.load.resource.gifbitmap": 9,
+   "com.bumptech.glide.load.resource.transcode": 6,
+   "com.bumptech.glide.manager": 14,
+   "com.bumptech.glide.provider": 6,
+   "com.bumptech.glide.request": 7,
+   "com.bumptech.glide.request.animation": 12,
+   "com.bumptech.glide.request.target": 13,
+   "com.bumptech.glide.signature": 2,
+   "com.bumptech.glide.util": 7,
+   "com.google.common.base": 21,
+   "com.google.common.collect": 22,
+   "com.google.common.primitives": 2,
+   "com.google.common.util.concurrent": 39,
+   "com.google.common.util.concurrent.internal": 2,
+   "kotlin": 11,
+   "kotlin.collections": 39,
+   "kotlin.internal": 3,
+   "kotlin.internal.jdk7": 1,
+   "kotlin.internal.jdk8": 2,
+   "kotlin.jvm": 1,
+   "kotlin.jvm.functions": 23,
+   "kotlin.jvm.internal": 20,
+   "kotlin.jvm.internal.markers": 1,
+   "kotlin.random": 6,
+   "kotlin.random.jdk8": 1,
+   "kotlin.ranges": 8,
+   "kotlin.reflect": 4,
+   "kotlin.sequences": 11,
+   "kotlin.text": 15,
+   "kotlinx.atomicfu": 5,
+   "kotlinx.coroutines.flow": 4,
+   "kotlinx.coroutines.flow.internal": 3,
+   "kotlinx.coroutines.internal": 1
+  },
+  "apiCalls": [
+   {
+    "value": "android.accessibilityservice.AccessibilityServiceInfo.getId",
+    "sources": [
+     "com.android.camera.AccessibilityUtil"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.app.ActivityManager$MemoryInfo.<init>",
+    "sources": [
+     "com.android.camera.app.MemoryQuery"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.app.ActivityManager$RunningAppProcessInfo.<init>",
+    "sources": [
+     "com.android.camera.app.MemoryQuery"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.app.ActivityManager.getLargeMemoryClass",
+    "sources": [
+     "com.android.camera.app.MemoryManagerImpl",
+     "com.android.camera.app.MemoryQuery"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.app.ActivityManager.getMemoryClass",
+    "sources": [
+     "com.android.camera.app.MemoryManagerImpl",
+     "com.android.camera.app.MemoryQuery",
+     "com.bumptech.glide.load.engine.cache.MemorySizeCalculator"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.app.ActivityManager.getMemoryInfo",
+    "sources": [
+     "com.android.camera.app.MemoryQuery"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.app.ActivityManager.getMyMemoryState",
+    "sources": [
+     "com.android.camera.app.MemoryQuery"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.app.ActivityManager.getProcessMemoryInfo",
+    "sources": [
+     "com.android.camera.app.MemoryQuery"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.app.ActivityManager.isLowRamDevice",
+    "sources": [
+     "com.bumptech.glide.load.engine.cache.MemorySizeCalculator"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.app.admin.DevicePolicyManager.getCameraDisabled",
+    "sources": [
+     "com.android.camera.util.CameraUtil"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.<init>",
+    "sources": [
+     "com.android.camera.CameraActivity",
+     "com.android.camera.PermissionsActivity",
+     "com.android.camera.settings.CameraSettingsActivity",
+     "com.android.camera.util.CameraUtil",
+     "com.android.camera.util.IntentHelper"
+    ],
+    "sourceCount": 18
+   },
+   {
+    "value": "android.content.Intent.addFlags",
+    "sources": [
+     "com.android.camera.CameraActivity",
+     "com.android.camera.VideoModule"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.Intent.createChooser",
+    "sources": [
+     "com.android.camera.CameraActivity"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.Intent.getAction",
+    "sources": [
+     "androidx.profileinstaller.ProfileInstallReceiver",
+     "com.android.camera.PermissionsActivity",
+     "com.android.camera.VideoModule",
+     "com.android.camera.ui.MainActivityLayout",
+     "com.android.camera.util.QuickActivity"
+    ],
+    "sourceCount": 8
+   },
+   {
+    "value": "android.content.Intent.getBooleanExtra",
+    "sources": [
+     "com.android.camera.CameraActivity",
+     "com.android.camera.PhotoModule",
+     "com.android.camera.VideoModule"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.Intent.getComponent",
+    "sources": [
+     "com.android.camera.util.GalleryHelper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.getExtras",
+    "sources": [
+     "androidx.activity.ComponentActivity",
+     "androidx.profileinstaller.ProfileInstallReceiver",
+     "com.android.camera.PhotoModule",
+     "com.android.camera.VideoModule",
+     "com.android.camera.captureintent.state.StateSavingPicture"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "android.content.Intent.getIntArrayExtra",
+    "sources": [
+     "androidx.activity.result.contract.ActivityResultContracts"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.getIntExtra",
+    "sources": [
+     "com.android.camera.VideoModule"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.getParcelableExtra",
+    "sources": [
+     "com.android.camera.ProxyLauncher"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.getStringArrayExtra",
+    "sources": [
+     "androidx.activity.result.contract.ActivityResultContracts"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.getStringExtra",
+    "sources": [
+     "com.android.camera.settings.CameraSettingsActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.hasExtra",
+    "sources": [
+     "com.android.camera.VideoModule"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.putExtra",
+    "sources": [
+     "androidx.activity.ComponentActivity",
+     "com.android.camera.CameraActivity",
+     "com.android.camera.captureintent.state.StateSavingPicture",
+     "com.android.camera.settings.CameraSettingsActivity",
+     "com.android.camera.util.CameraUtil"
+    ],
+    "sourceCount": 8
+   },
+   {
+    "value": "android.content.Intent.putExtras",
+    "sources": [
+     "com.android.camera.PhotoModule"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.setClassName",
+    "sources": [
+     "com.android.camera.util.GalleryHelper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.setData",
+    "sources": [
+     "com.android.camera.PhotoModule",
+     "com.android.camera.VideoModule"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.Intent.setDataAndType",
+    "sources": [
+     "com.android.camera.CameraActivity",
+     "com.android.camera.VideoModule",
+     "com.android.camera.util.IntentHelper"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.Intent.setFlags",
+    "sources": [
+     "com.android.camera.CameraActivity",
+     "com.android.camera.VideoModule"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.Intent.setType",
+    "sources": [
+     "com.android.camera.CameraActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.writeToParcel",
+    "sources": [
+     "androidx.activity.result.ActivityResult"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.IntentFilter.<init>",
+    "sources": [
+     "com.android.camera.CameraActivity",
+     "com.android.camera.PermissionsActivity",
+     "com.android.camera.VideoModule",
+     "com.bumptech.glide.manager.DefaultConnectivityMonitor"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.content.IntentFilter.addAction",
+    "sources": [
+     "com.android.camera.VideoModule"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.IntentFilter.addDataScheme",
+    "sources": [
+     "com.android.camera.VideoModule"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager$PackageInfoFlags.of",
+    "sources": [
+     "androidx.profileinstaller.ProfileVerifier"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.getActivityIcon",
+    "sources": [
+     "com.android.camera.util.GalleryHelper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.getPackageInfo",
+    "sources": [
+     "androidx.profileinstaller.ProfileInstaller",
+     "androidx.profileinstaller.ProfileVerifier",
+     "com.android.camera.CameraActivity"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.pm.PackageManager.getProviderInfo",
+    "sources": [
+     "androidx.startup.AppInitializer"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.hasSystemFeature",
+    "sources": [
+     "com.android.camera.SetActivitiesCameraReceiver"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.queryIntentActivities",
+    "sources": [
+     "com.android.camera.util.IntentHelper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.setComponentEnabledSetting",
+    "sources": [
+     "com.android.camera.SetActivitiesCameraReceiver"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Area.<init>",
+    "sources": [
+     "com.android.camera.FocusOverlayManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$CameraInfo.<init>",
+    "sources": [
+     "com.android.camera.one.v1.LegacyOneCameraManagerImpl",
+     "com.android.ex.camera2.portability.AndroidCameraAgentImpl"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.get",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraSettings"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.getExposureCompensation",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraSettings"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.getExposureCompensationStep",
+    "sources": [
+     "com.android.camera.one.v1.OneCameraCharacteristicsImpl",
+     "com.android.ex.camera2.portability.AndroidCameraCapabilities"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.getFlashMode",
+    "sources": [
+     "com.android.camera.one.v1.OneCameraCharacteristicsImpl",
+     "com.android.ex.camera2.portability.AndroidCameraSettings"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.getFocusMode",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraSettings"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.getHorizontalViewAngle",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraCapabilities"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.getJpegQuality",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraSettings"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.getMaxExposureCompensation",
+    "sources": [
+     "com.android.camera.one.v1.OneCameraCharacteristicsImpl",
+     "com.android.ex.camera2.portability.AndroidCameraCapabilities"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.getMaxNumDetectedFaces",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraCapabilities"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.getMaxNumFocusAreas",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraCapabilities"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.getMaxNumMeteringAreas",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraCapabilities"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.getMaxZoom",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraCapabilities"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.getMinExposureCompensation",
+    "sources": [
+     "com.android.camera.one.v1.OneCameraCharacteristicsImpl",
+     "com.android.ex.camera2.portability.AndroidCameraCapabilities"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.getPictureFormat",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraSettings"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.getPictureSize",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraSettings"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.getPreferredPreviewSizeForVideo",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraCapabilities"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.getPreviewFormat",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraSettings"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.getPreviewFpsRange",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraSettings"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.getPreviewFrameRate",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraSettings"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.getPreviewSize",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraSettings"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.getSceneMode",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraSettings"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.getSupportedFlashModes",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraCapabilities"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.getSupportedFocusModes",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraCapabilities"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.getSupportedPictureFormats",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraCapabilities"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.getSupportedPictureSizes",
+    "sources": [
+     "com.android.camera.one.v1.OneCameraCharacteristicsImpl",
+     "com.android.camera.settings.CameraPictureSizesCacher",
+     "com.android.ex.camera2.portability.AndroidCameraCapabilities"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.getSupportedPreviewFormats",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraCapabilities"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.getSupportedPreviewFpsRange",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraCapabilities"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.getSupportedPreviewSizes",
+    "sources": [
+     "com.android.camera.one.v1.OneCameraCharacteristicsImpl",
+     "com.android.ex.camera2.portability.AndroidCameraCapabilities"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.getSupportedSceneModes",
+    "sources": [
+     "com.android.camera.one.v1.OneCameraCharacteristicsImpl",
+     "com.android.ex.camera2.portability.AndroidCameraCapabilities"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.getSupportedVideoSizes",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraCapabilities"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.getSupportedWhiteBalance",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraCapabilities"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.getVerticalViewAngle",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraCapabilities"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.getZoom",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraSettings"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.getZoomRatios",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraAgentImpl",
+     "com.android.ex.camera2.portability.AndroidCameraCapabilities",
+     "com.android.ex.camera2.portability.AndroidCameraSettings"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.isAutoExposureLockSupported",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraCapabilities"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.isAutoWhiteBalanceLockSupported",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraCapabilities"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.isVideoSnapshotSupported",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraCapabilities"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.isZoomSupported",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraCapabilities"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.removeGpsData",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraAgentImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.setAutoExposureLock",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraAgentImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.setAutoWhiteBalanceLock",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraAgentImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.setExposureCompensation",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraAgentImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.setFlashMode",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraAgentImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.setFocusAreas",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraAgentImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.setFocusMode",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraAgentImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.setGpsAltitude",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraAgentImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.setGpsLatitude",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraAgentImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.setGpsLongitude",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraAgentImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.setGpsProcessingMethod",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraAgentImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.setGpsTimestamp",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraAgentImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.setJpegQuality",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraAgentImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.setJpegThumbnailSize",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraAgentImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.setMeteringAreas",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraAgentImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.setPictureFormat",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraAgentImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.setPictureSize",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraAgentImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.setPreviewFormat",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraAgentImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.setPreviewFpsRange",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraAgentImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.setPreviewFrameRate",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraAgentImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.setPreviewSize",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraAgentImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.setRecordingHint",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraAgentImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.setRotation",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraAgentImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.setSceneMode",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraAgentImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.setWhiteBalance",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraAgentImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.setZoom",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraAgentImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.unflatten",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraAgentImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera.addCallbackBuffer",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraAgentImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera.autoFocus",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraAgentImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera.cancelAutoFocus",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraAgentImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera.enableShutterSound",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraAgentImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera.getCameraInfo",
+    "sources": [
+     "com.android.camera.one.v1.LegacyOneCameraManagerImpl",
+     "com.android.ex.camera2.portability.AndroidCameraAgentImpl"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.hardware.Camera.getNumberOfCameras",
+    "sources": [
+     "com.android.camera.one.v1.LegacyOneCameraManagerImpl",
+     "com.android.camera.processing.imagebackend.TaskCompressImageToJpeg",
+     "com.android.ex.camera2.portability.AndroidCameraAgentImpl"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.hardware.Camera.getParameters",
+    "sources": [
+     "com.android.camera.one.v1.LegacyOneCameraManagerImpl",
+     "com.android.camera.settings.CameraPictureSizesCacher",
+     "com.android.ex.camera2.portability.AndroidCameraAgentImpl"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.hardware.Camera.lock",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraAgentImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera.open",
+    "sources": [
+     "com.android.camera.one.v1.LegacyOneCameraManagerImpl",
+     "com.android.camera.settings.CameraPictureSizesCacher",
+     "com.android.ex.camera2.portability.AndroidCameraAgentImpl"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.hardware.Camera.reconnect",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraAgentImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera.release",
+    "sources": [
+     "com.android.camera.one.v1.LegacyOneCameraManagerImpl",
+     "com.android.camera.settings.CameraPictureSizesCacher",
+     "com.android.ex.camera2.portability.AndroidCameraAgentImpl"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.hardware.Camera.setAutoFocusMoveCallback",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraAgentImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera.setDisplayOrientation",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraAgentImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera.setErrorCallback",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraAgentImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera.setFaceDetectionListener",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraAgentImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera.setOneShotPreviewCallback",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraAgentImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera.setParameters",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraAgentImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera.setPreviewCallback",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraAgentImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera.setPreviewCallbackWithBuffer",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraAgentImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera.setPreviewDisplay",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraAgentImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera.setPreviewTexture",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraAgentImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera.setZoomChangeListener",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraAgentImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera.startFaceDetection",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraAgentImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera.startPreview",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraAgentImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera.stopFaceDetection",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraAgentImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera.stopPreview",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraAgentImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera.takePicture",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraAgentImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera.unlock",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCameraAgentImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.camera2.CameraAccessException.getMessage",
+    "sources": [
+     "com.android.camera.one.v2.Camera2OneCameraOpenerImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.camera2.CameraAccessException.getReason",
+    "sources": [
+     "com.android.camera.one.v2.Camera2OneCameraOpenerImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.camera2.CameraAccessException.printStackTrace",
+    "sources": [
+     "com.android.camera.one.v2.errorhandling.FastCameraReset"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.camera2.CameraCaptureSession$CaptureCallback.<init>",
+    "sources": [
+     "com.android.camera.one.v2.camera2proxy.AndroidCameraCaptureSessionProxy",
+     "com.android.ex.camera2.portability.AndroidCamera2AgentImpl"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "android.hardware.camera2.CameraCaptureSession$StateCallback.<init>",
+    "sources": [
+     "com.android.camera.one.v2.camera2proxy.AndroidCameraDeviceProxy",
+     "com.android.ex.camera2.portability.AndroidCamera2AgentImpl"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.hardware.camera2.CameraCaptureSession.abortCaptures",
+    "sources": [
+     "com.android.camera.one.v2.camera2proxy.AndroidCameraCaptureSessionProxy",
+     "com.android.ex.camera2.portability.AndroidCamera2AgentImpl"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.hardware.camera2.CameraCaptureSession.capture",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCamera2AgentImpl"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.hardware.camera2.CameraCaptureSession.captureBurst",
+    "sources": [
+     "com.android.camera.one.v2.camera2proxy.AndroidCameraCaptureSessionProxy"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.camera2.CameraCaptureSession.close",
+    "sources": [
+     "com.android.camera.one.v2.camera2proxy.AndroidCameraCaptureSessionProxy"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.camera2.CameraCaptureSession.setRepeatingBurst",
+    "sources": [
+     "com.android.camera.one.v2.camera2proxy.AndroidCameraCaptureSessionProxy"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.camera2.CameraCaptureSession.setRepeatingRequest",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCamera2AgentImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.camera2.CameraCaptureSession.stopRepeating",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCamera2AgentImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.camera2.CameraCharacteristics.get",
+    "sources": [
+     "com.android.camera.one.config.OneCameraFeatureConfigCreator",
+     "com.android.camera.one.v2.Camera2OneCameraManagerImpl",
+     "com.android.camera.one.v2.OneCameraCharacteristicsImpl",
+     "com.android.camera.ui.focus.LensRangeCalculator",
+     "com.android.ex.camera2.portability.AndroidCamera2AgentImpl"
+    ],
+    "sourceCount": 9
+   },
+   {
+    "value": "android.hardware.camera2.CameraDevice$StateCallback.<init>",
+    "sources": [
+     "com.android.camera.one.v2.Camera2OneCameraOpenerImpl",
+     "com.android.ex.camera2.portability.AndroidCamera2AgentImpl"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.hardware.camera2.CameraDevice.close",
+    "sources": [
+     "com.android.camera.one.v2.Camera2OneCameraOpenerImpl",
+     "com.android.camera.one.v2.camera2proxy.AndroidCameraDeviceProxy",
+     "com.android.ex.camera2.portability.AndroidCamera2AgentImpl"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.hardware.camera2.CameraDevice.createCaptureRequest",
+    "sources": [
+     "com.android.camera.one.v2.camera2proxy.AndroidCameraDeviceProxy",
+     "com.android.ex.camera2.portability.AndroidCamera2Settings",
+     "com.android.ex.camera2.utils.Camera2RequestSettingsSet"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.hardware.camera2.CameraDevice.createCaptureSession",
+    "sources": [
+     "com.android.camera.one.v2.camera2proxy.AndroidCameraDeviceProxy",
+     "com.android.ex.camera2.portability.AndroidCamera2AgentImpl"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.hardware.camera2.CameraDevice.getId",
+    "sources": [
+     "com.android.camera.one.v2.Camera2OneCameraOpenerImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.camera2.CameraManager$AvailabilityCallback.<init>",
+    "sources": [
+     "com.android.camera.one.v2.Camera2OneCameraManagerImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.camera2.CameraManager.getCameraCharacteristics",
+    "sources": [
+     "com.android.camera.one.v2.Camera2OneCameraManagerImpl",
+     "com.android.camera.one.v2.Camera2OneCameraOpenerImpl",
+     "com.android.ex.camera2.portability.AndroidCamera2AgentImpl"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.hardware.camera2.CameraManager.getCameraIdList",
+    "sources": [
+     "com.android.camera.one.v2.Camera2OneCameraManagerImpl",
+     "com.android.ex.camera2.portability.AndroidCamera2AgentImpl"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.hardware.camera2.CameraManager.openCamera",
+    "sources": [
+     "com.android.camera.one.v2.Camera2OneCameraOpenerImpl",
+     "com.android.ex.camera2.portability.AndroidCamera2AgentImpl"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.hardware.camera2.CameraManager.registerAvailabilityCallback",
+    "sources": [
+     "com.android.camera.one.v2.Camera2OneCameraManagerImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.camera2.CaptureFailure.getFrameNumber",
+    "sources": [
+     "com.android.camera.one.v2.errorhandling.RepeatFailureDetector"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.camera2.CaptureFailure.getReason",
+    "sources": [
+     "com.android.camera.one.v2.errorhandling.RepeatFailureDetector",
+     "com.android.camera.one.v2.photo.MetadataFuture",
+     "com.android.ex.camera2.portability.AndroidCamera2AgentImpl"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "android.hardware.camera2.CaptureRequest$Builder.addTarget",
+    "sources": [
+     "com.android.camera.one.v2.camera2proxy.CaptureRequestBuilderProxy",
+     "com.android.ex.camera2.utils.Camera2RequestSettingsSet"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.hardware.camera2.CaptureRequest$Builder.build",
+    "sources": [
+     "com.android.camera.one.v2.camera2proxy.CaptureRequestBuilderProxy",
+     "com.android.ex.camera2.utils.Camera2RequestSettingsSet"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.hardware.camera2.CaptureRequest$Builder.get",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCamera2Settings"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.camera2.CaptureRequest$Builder.set",
+    "sources": [
+     "com.android.camera.one.v2.camera2proxy.CaptureRequestBuilderProxy",
+     "com.android.ex.camera2.portability.AndroidCamera2Settings",
+     "com.android.ex.camera2.utils.Camera2RequestSettingsSet"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.hardware.camera2.CaptureRequest$Builder.setTag",
+    "sources": [
+     "com.android.camera.one.v2.camera2proxy.CaptureRequestBuilderProxy"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.camera2.CaptureRequest.get",
+    "sources": [
+     "com.android.camera.one.v2.camera2proxy.CaptureRequestProxy"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.camera2.CaptureRequest.getTag",
+    "sources": [
+     "com.android.camera.one.v2.core.TagDispatchCaptureSession"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.camera2.CaptureResult.get",
+    "sources": [
+     "com.android.camera.one.v2.camera2proxy.AndroidCaptureResultProxy",
+     "com.android.ex.camera2.portability.AndroidCamera2AgentImpl"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.hardware.camera2.CaptureResult.getFrameNumber",
+    "sources": [
+     "com.android.camera.one.v2.camera2proxy.AndroidCaptureResultProxy",
+     "com.android.ex.camera2.portability.AndroidCamera2AgentImpl"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.hardware.camera2.CaptureResult.getRequest",
+    "sources": [
+     "com.android.camera.one.v2.camera2proxy.AndroidCaptureResultProxy"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.camera2.TotalCaptureResult.get",
+    "sources": [
+     "com.android.camera.burst.BurstCaptureCommand",
+     "com.android.camera.one.v2.errorhandling.FramerateJankDetector"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.hardware.camera2.TotalCaptureResult.getFrameNumber",
+    "sources": [
+     "com.android.camera.one.v2.errorhandling.RepeatFailureDetector"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.camera2.params.Face.getBounds",
+    "sources": [
+     "com.android.camera.stats.Camera2FaceProxy"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.camera2.params.Face.getScore",
+    "sources": [
+     "com.android.camera.stats.Camera2FaceProxy"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.camera2.params.MeteringRectangle.<init>",
+    "sources": [
+     "com.android.camera.one.v2.AutoFocusHelper",
+     "com.android.camera.one.v2.autofocus.GlobalMeteringParameters",
+     "com.android.camera.one.v2.autofocus.PointMeteringParameters",
+     "com.android.ex.camera2.portability.AndroidCamera2Settings"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.hardware.camera2.params.StreamConfigurationMap.getOutputFormats",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCamera2Capabilities"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.camera2.params.StreamConfigurationMap.getOutputSizes",
+    "sources": [
+     "com.android.camera.one.v2.OneCameraCharacteristicsImpl",
+     "com.android.ex.camera2.portability.AndroidCamera2Capabilities"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.location.Location.<init>",
+    "sources": [
+     "com.android.camera.MediaSaverImpl",
+     "com.android.camera.app.LegacyLocationProvider",
+     "com.android.ex.camera2.portability.AndroidCamera2Settings"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.location.Location.getAltitude",
+    "sources": [
+     "com.android.camera.util.CameraUtil",
+     "com.android.camera.util.ExifUtil"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.location.Location.getLatitude",
+    "sources": [
+     "com.android.camera.Storage",
+     "com.android.camera.VideoModule",
+     "com.android.camera.app.LegacyLocationProvider",
+     "com.android.camera.util.CameraUtil",
+     "com.android.camera.util.ExifUtil"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "android.location.Location.getLongitude",
+    "sources": [
+     "com.android.camera.Storage",
+     "com.android.camera.VideoModule",
+     "com.android.camera.app.LegacyLocationProvider",
+     "com.android.camera.util.CameraUtil",
+     "com.android.camera.util.ExifUtil"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "android.location.Location.getProvider",
+    "sources": [
+     "com.android.camera.util.CameraUtil"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.getTime",
+    "sources": [
+     "com.android.camera.util.CameraUtil",
+     "com.android.camera.util.ExifUtil"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.location.Location.hasAltitude",
+    "sources": [
+     "com.android.camera.util.CameraUtil",
+     "com.android.camera.util.ExifUtil"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.location.Location.set",
+    "sources": [
+     "com.android.camera.app.LegacyLocationProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.setAltitude",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCamera2Settings"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.setLatitude",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCamera2Settings"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.setLongitude",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCamera2Settings"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.setTime",
+    "sources": [
+     "com.android.ex.camera2.portability.AndroidCamera2Settings"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.LocationManager.removeUpdates",
+    "sources": [
+     "com.android.camera.app.LegacyLocationProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.LocationManager.requestLocationUpdates",
+    "sources": [
+     "com.android.camera.app.LegacyLocationProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.media.MediaRecorder.<init>",
+    "sources": [
+     "com.android.camera.VideoModule"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.media.MediaRecorder.prepare",
+    "sources": [
+     "com.android.camera.VideoModule"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.media.MediaRecorder.release",
+    "sources": [
+     "com.android.camera.VideoModule"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.media.MediaRecorder.reset",
+    "sources": [
+     "com.android.camera.VideoModule"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.media.MediaRecorder.setAudioSource",
+    "sources": [
+     "com.android.camera.VideoModule"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.media.MediaRecorder.setCamera",
+    "sources": [
+     "com.android.camera.VideoModule"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.media.MediaRecorder.setLocation",
+    "sources": [
+     "com.android.camera.VideoModule"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.media.MediaRecorder.setMaxDuration",
+    "sources": [
+     "com.android.camera.VideoModule"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.media.MediaRecorder.setMaxFileSize",
+    "sources": [
+     "com.android.camera.VideoModule"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.media.MediaRecorder.setOnErrorListener",
+    "sources": [
+     "com.android.camera.VideoModule"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.media.MediaRecorder.setOnInfoListener",
+    "sources": [
+     "com.android.camera.VideoModule"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.media.MediaRecorder.setOrientationHint",
+    "sources": [
+     "com.android.camera.VideoModule"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.media.MediaRecorder.setOutputFile",
+    "sources": [
+     "com.android.camera.VideoModule"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.media.MediaRecorder.setProfile",
+    "sources": [
+     "com.android.camera.VideoModule"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.media.MediaRecorder.setVideoSize",
+    "sources": [
+     "com.android.camera.VideoModule"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.media.MediaRecorder.setVideoSource",
+    "sources": [
+     "com.android.camera.VideoModule"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.media.MediaRecorder.start",
+    "sources": [
+     "com.android.camera.VideoModule"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.media.MediaRecorder.stop",
+    "sources": [
+     "com.android.camera.VideoModule"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.os.Debug$MemoryInfo.getTotalPrivateDirty",
+    "sources": [
+     "com.android.camera.app.MemoryQuery"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.os.Debug$MemoryInfo.getTotalPss",
+    "sources": [
+     "com.android.camera.app.MemoryQuery"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.os.Debug$MemoryInfo.getTotalSharedDirty",
+    "sources": [
+     "com.android.camera.app.MemoryQuery"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.MediaStore$Video$Media.getContentUri",
+    "sources": [
+     "com.android.camera.VideoModule"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.Settings$System.getInt",
+    "sources": [
+     "com.android.camera.CameraActivity",
+     "com.android.camera.app.OrientationManagerImpl"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.MotionEvent.obtain",
+    "sources": [
+     "com.android.camera.app.CameraAppUI",
+     "com.android.camera.ui.MainActivityLayout",
+     "com.android.camera.ui.ModeListView",
+     "com.android.camera.widget.FilmstripView"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.view.View.dispatchTouchEvent",
+    "sources": [
+     "com.android.camera.ui.MainActivityLayout"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityManager.getEnabledAccessibilityServiceList",
+    "sources": [
+     "com.android.camera.AccessibilityUtil"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityManager.isTouchExplorationEnabled",
+    "sources": [
+     "com.android.camera.AccessibilityUtil"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.addAction",
+    "sources": [
+     "com.android.camera.widget.FilmstripView"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setClassName",
+    "sources": [
+     "com.android.camera.widget.FilmstripView"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setScrollable",
+    "sources": [
+     "com.android.camera.widget.FilmstripView"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.<init>",
+    "sources": [
+     "androidx.profileinstaller.ProfileInstaller",
+     "androidx.profileinstaller.ProfileVerifier",
+     "com.android.camera.Storage",
+     "com.android.camera.session.StackSaverFactory",
+     "com.bumptech.glide.Glide"
+    ],
+    "sourceCount": 16
+   },
+   {
+    "value": "java.io.File.canWrite",
+    "sources": [
+     "androidx.profileinstaller.DeviceProfileWriter",
+     "com.android.camera.Storage"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.io.File.createNewFile",
+    "sources": [
+     "androidx.profileinstaller.DeviceProfileWriter"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.delete",
+    "sources": [
+     "androidx.profileinstaller.BenchmarkOperation",
+     "androidx.profileinstaller.ProfileInstaller",
+     "androidx.profileinstaller.ProfileVerifier",
+     "com.bumptech.glide.disklrucache.DiskLruCache",
+     "com.bumptech.glide.disklrucache.Util"
+    ],
+    "sourceCount": 7
+   },
+   {
+    "value": "java.io.File.exists",
+    "sources": [
+     "androidx.profileinstaller.DeviceProfileWriter",
+     "androidx.profileinstaller.ProfileInstaller",
+     "androidx.profileinstaller.ProfileVerifier",
+     "com.android.camera.Storage",
+     "com.bumptech.glide.Glide"
+    ],
+    "sourceCount": 9
+   },
+   {
+    "value": "java.io.File.getAbsolutePath",
+    "sources": [
+     "com.android.camera.data.FilmstripItemBase"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.getName",
+    "sources": [
+     "androidx.profileinstaller.ProfileInstaller",
+     "com.android.camera.CameraActivity"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.io.File.getParentFile",
+    "sources": [
+     "com.android.camera.data.FilmstripItemBase"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.getPath",
+    "sources": [
+     "com.android.camera.Storage"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.isDirectory",
+    "sources": [
+     "androidx.profileinstaller.BenchmarkOperation",
+     "com.android.camera.Storage",
+     "com.android.camera.data.FilmstripItemBase",
+     "com.bumptech.glide.Glide",
+     "com.bumptech.glide.disklrucache.Util"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "java.io.File.lastModified",
+    "sources": [
+     "com.android.camera.CameraActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.length",
+    "sources": [
+     "androidx.profileinstaller.ProfileVerifier",
+     "com.bumptech.glide.disklrucache.DiskLruCache",
+     "com.bumptech.glide.load.data.MediaStoreThumbFetcher"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.io.File.list",
+    "sources": [
+     "com.android.camera.data.FilmstripItemBase"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.listFiles",
+    "sources": [
+     "androidx.profileinstaller.BenchmarkOperation",
+     "com.bumptech.glide.disklrucache.Util"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.io.File.mkdirs",
+    "sources": [
+     "com.android.camera.Storage",
+     "com.bumptech.glide.Glide",
+     "com.bumptech.glide.disklrucache.DiskLruCache"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "java.io.File.renameTo",
+    "sources": [
+     "com.bumptech.glide.disklrucache.DiskLruCache"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.Runtime.availableProcessors",
+    "sources": [
+     "com.bumptech.glide.GlideBuilder"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.Runtime.getRuntime",
+    "sources": [
+     "com.bumptech.glide.GlideBuilder"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.RuntimeException.<init>",
+    "sources": [
+     "androidx.fragment.app.Fragment",
+     "androidx.fragment.app.strictmode.Violation",
+     "androidx.lifecycle.ClassesInfoCache",
+     "androidx.lifecycle.Lifecycling",
+     "androidx.lifecycle.SavedStateViewModelFactoryKt"
+    ],
+    "sourceCount": 43
+   },
+   {
+    "value": "java.lang.RuntimeException.getMessage",
+    "sources": [
+     "androidx.fragment.app.FragmentManager",
+     "com.android.ex.camera2.portability.AndroidCameraAgentImpl"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.lang.System.arraycopy",
+    "sources": [
+     "com.adobe.xmp.impl.ByteBuffer",
+     "com.android.camera.exif.ExifParser",
+     "com.android.camera.exif.ExifTag",
+     "com.android.camera.util.XmpUtil",
+     "com.bumptech.glide.load.resource.bitmap.RecyclableBufferedInputStream"
+    ],
+    "sourceCount": 8
+   },
+   {
+    "value": "java.lang.System.currentTimeMillis",
+    "sources": [
+     "android.util.CameraPerformanceTracker",
+     "com.android.camera.app.FirstRunDetector",
+     "com.android.camera.ui.ModeListView",
+     "com.android.camera.util.AndroidServices",
+     "com.android.camera.util.CameraUtil"
+    ],
+    "sourceCount": 21
+   },
+   {
+    "value": "java.lang.System.gc",
+    "sources": [
+     "com.android.camera.tinyplanet.TinyPlanetFragment"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.System.getProperty",
+    "sources": [
+     "androidx.concurrent.futures.AbstractResolvableFuture",
+     "com.google.common.util.concurrent.AbstractFuture"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.lang.System.identityHashCode",
+    "sources": [
+     "androidx.fragment.app.BackStackRecord",
+     "androidx.fragment.app.FragmentManager",
+     "androidx.fragment.app.FragmentManagerViewModel",
+     "androidx.fragment.app.SpecialEffectsController",
+     "com.google.common.base.Strings"
+    ],
+    "sourceCount": 9
+   },
+   {
+    "value": "java.lang.System.loadLibrary",
+    "sources": [
+     "com.android.camera.tinyplanet.TinyPlanetNative",
+     "com.android.camera.util.JpegUtilNative"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.lang.System.nanoTime",
+    "sources": [
+     "androidx.concurrent.futures.AbstractResolvableFuture",
+     "com.android.camera.stats.profiler.ProfileBase",
+     "com.google.common.util.concurrent.AbstractFuture"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.lang.reflect.Method.getAnnotation",
+    "sources": [
+     "androidx.lifecycle.ClassesInfoCache"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.reflect.Method.getName",
+    "sources": [
+     "androidx.lifecycle.ClassesInfoCache"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.lang.reflect.Method.getParameterTypes",
+    "sources": [
+     "androidx.lifecycle.ClassesInfoCache"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.reflect.Method.invoke",
+    "sources": [
+     "androidx.lifecycle.ClassesInfoCache",
+     "androidx.versionedparcelable.VersionedParcel",
+     "com.android.ex.camera2.portability.util.SystemProperties"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.lang.reflect.Method.setAccessible",
+    "sources": [
+     "androidx.lifecycle.ClassesInfoCache"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.connect",
+    "sources": [
+     "com.bumptech.glide.load.data.HttpUrlFetcher"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.disconnect",
+    "sources": [
+     "com.bumptech.glide.load.data.HttpUrlFetcher"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.getHeaderField",
+    "sources": [
+     "com.bumptech.glide.load.data.HttpUrlFetcher"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.getInputStream",
+    "sources": [
+     "com.bumptech.glide.load.data.HttpUrlFetcher"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.getResponseCode",
+    "sources": [
+     "com.bumptech.glide.load.data.HttpUrlFetcher"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.getResponseMessage",
+    "sources": [
+     "com.bumptech.glide.load.data.HttpUrlFetcher"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.setConnectTimeout",
+    "sources": [
+     "com.bumptech.glide.load.data.HttpUrlFetcher"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.setDoInput",
+    "sources": [
+     "com.bumptech.glide.load.data.HttpUrlFetcher"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.setReadTimeout",
+    "sources": [
+     "com.bumptech.glide.load.data.HttpUrlFetcher"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.setUseCaches",
+    "sources": [
+     "com.bumptech.glide.load.data.HttpUrlFetcher"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URL.<init>",
+    "sources": [
+     "com.bumptech.glide.load.data.HttpUrlFetcher",
+     "com.bumptech.glide.load.model.GlideUrl"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.URL.openConnection",
+    "sources": [
+     "com.bumptech.glide.load.data.HttpUrlFetcher"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URL.toURI",
+    "sources": [
+     "com.bumptech.glide.load.data.HttpUrlFetcher"
+    ],
+    "sourceCount": 1
+   }
+  ],
+  "appMethods": [
+   "com.adobe.xmp.impl.XMPMetaImpl.getRoot",
+   "com.adobe.xmp.impl.XMPMetaParser.findRootNode",
+   "com.adobe.xmp.impl.xpath.XMPPathParser.parseRootNode",
+   "com.adobe.xmp.impl.xpath.XMPPathParser.verifyXPathRoot",
+   "com.android.camera.CameraActivity$19.onPostExecute",
+   "com.android.camera.CameraActivity$9.onPostExecute",
+   "com.android.camera.CameraActivity.getModuleLayoutRoot",
+   "com.android.camera.MediaSaverImpl$ImageSaveTask.onPostExecute",
+   "com.android.camera.MediaSaverImpl$ImageSaveTask.onPreExecute",
+   "com.android.camera.MediaSaverImpl$VideoSaveTask.onPostExecute",
+   "com.android.camera.MultiToggleImageButton$1.onPostExecute",
+   "com.android.camera.PhotoModule$JpegPictureCallback$1.onPostExecute",
+   "com.android.camera.PhotoUI$DecodeImageForReview.onPostExecute",
+   "com.android.camera.VideoModule.installIntentFilter",
+   "com.android.camera.app.AppController.getModuleLayoutRoot",
+   "com.android.camera.app.CameraAppUI.-$$Nest$fgetmAppRootView",
+   "com.android.camera.app.CameraAppUI.-$$Nest$fgetmCameraRootView",
+   "com.android.camera.app.CameraAppUI.getModuleRootView",
+   "com.android.camera.async.HandlerExecutor.execute",
+   "com.android.camera.async.MainThread$2.execute",
+   "com.android.camera.async.ResettingDelayedExecutor.execute",
+   "com.android.camera.data.CameraFilmstripDataAdapter$LoadNewPhotosTask.onPostExecute",
+   "com.android.camera.data.CameraFilmstripDataAdapter$MetadataUpdateTask.onPostExecute",
+   "com.android.camera.data.CameraFilmstripDataAdapter$QueryTask.onPostExecute",
+   "com.android.camera.data.CameraFilmstripDataAdapter.executeDeletion",
+   "com.android.camera.data.FilmstripDataAdapterProxy.executeDeletion",
+   "com.android.camera.data.LocalFilmstripDataAdapter.executeDeletion",
+   "com.android.camera.one.v2.commands.CameraCommandExecutor.execute",
+   "com.android.camera.one.v2.imagesaver.JpegImageBackendImageSaver.-$$Nest$fgetmExecutor",
+   "com.android.camera.one.v2.imagesaver.YuvImageBackendImageSaver.-$$Nest$fgetmExecutor",
+   "com.android.camera.one.v2.photo.PictureCallbackAdapter.-$$Nest$fgetmMainExecutor",
+   "com.android.camera.processing.imagebackend.ImageBackend.closeImageExecutorSafe",
+   "com.android.camera.settings.AppUpgrader.upgrade",
+   "com.android.camera.settings.AppUpgrader.upgradeCameraSettingsFiles",
+   "com.android.camera.settings.AppUpgrader.upgradeCameraSizeSetting",
+   "com.android.camera.settings.AppUpgrader.upgradeModuleSettingsFiles",
+   "com.android.camera.settings.AppUpgrader.upgradeSelectedModeIndex",
+   "com.android.camera.settings.AppUpgrader.upgradeTypesToStrings",
+   "com.android.camera.settings.SettingsUpgrader.upgrade",
+   "com.android.camera.tinyplanet.TinyPlanetFragment$1$1.onPostExecute",
+   "com.android.camera.tinyplanet.TinyPlanetFragment$5.onPostExecute",
+   "com.android.camera.tinyplanet.TinyPlanetFragment$5.onPreExecute",
+   "com.android.camera.ui.ZoomView$DecodePartialBitmap.onPostExecute",
+   "com.android.camera.ui.ZoomView$DecodePartialBitmap.onPreExecute",
+   "com.google.common.util.concurrent.AbstractFuture.executeListener",
+   "com.google.common.util.concurrent.DirectExecutor.execute",
+   "com.google.common.util.concurrent.MoreExecutors$5.execute",
+   "com.google.common.util.concurrent.MoreExecutors.directExecutor",
+   "com.google.common.util.concurrent.MoreExecutors.rejectionPropagatingExecutor"
+  ],
+  "urls": [
+   {
+    "value": "http://iptc.org/std/Iptc4xmpCore/1.0/xmlns/",
+    "sources": [
+     "com.adobe.xmp.impl.XMPSchemaRegistryImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "http://ns.google.com/photos/1.0/panorama/",
+    "sources": [
+     "com.android.camera.tinyplanet.TinyPlanetFragment",
+     "com.android.camera.util.XmpUtil"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "http://www.aiim.org/pdfa/ns/extension/",
+    "sources": [
+     "com.adobe.xmp.impl.XMPSchemaRegistryImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "http://www.aiim.org/pdfa/ns/field#",
+    "sources": [
+     "com.adobe.xmp.impl.XMPSchemaRegistryImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "http://www.aiim.org/pdfa/ns/id/",
+    "sources": [
+     "com.adobe.xmp.impl.XMPSchemaRegistryImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "http://www.aiim.org/pdfa/ns/property#",
+    "sources": [
+     "com.adobe.xmp.impl.XMPSchemaRegistryImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "http://www.aiim.org/pdfa/ns/schema#",
+    "sources": [
+     "com.adobe.xmp.impl.XMPSchemaRegistryImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "http://www.aiim.org/pdfa/ns/type#",
+    "sources": [
+     "com.adobe.xmp.impl.XMPSchemaRegistryImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "http://www.npes.org/pdfx/ns/id/",
+    "sources": [
+     "com.adobe.xmp.impl.XMPSchemaRegistryImpl"
+    ],
+    "sourceCount": 1
+   }
+  ],
+  "notableStrings": [
+   {
+    "value": ".apk",
+    "sources": [
+     "androidx.profileinstaller.ProfileTranscoder"
+    ],
+    "sourceCount": 1
+   }
+  ],
+  "shortNamedClasses": 10
+ }
+}

@@ -1,0 +1,790 @@
+{
+ "schemaVersion": 3,
+ "source": {
+  "fileName": "QuickSearchBox.apk",
+  "sizeBytes": 770123,
+  "sha256": "96e7a95dc1b252a40ac0fd7f942c89c1f6a711ed0260600a41dc1b2cd21dd626"
+ },
+ "manifest": {
+  "packageName": "com.android.quicksearchbox",
+  "versionCode": 35,
+  "versionName": "15",
+  "minSdk": 35,
+  "targetSdk": 30,
+  "label": "Search",
+  "usesPermissions": [
+   {
+    "name": "android.permission.GLOBAL_SEARCH"
+   },
+   {
+    "name": "android.permission.READ_CONTACTS"
+   },
+   {
+    "name": "com.android.browser.permission.READ_HISTORY_BOOKMARKS"
+   },
+   {
+    "name": "android.permission.ACCESS_NETWORK_STATE"
+   },
+   {
+    "name": "android.permission.INTERNET"
+   },
+   {
+    "name": "android.permission.WRITE_SETTINGS"
+   },
+   {
+    "name": "com.android.quicksearchbox.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+   }
+  ],
+  "declaredPermissions": [
+   {
+    "name": "com.android.quicksearchbox.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+    "protectionLevel": 2
+   }
+  ],
+  "application": {
+   "applicationClass": "com.android.quicksearchbox.QsbApplicationWrapper"
+  },
+  "components": [
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.quicksearchbox.SearchActivity",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.MAIN"
+      ],
+      "categories": [
+       "android.intent.category.LAUNCHER"
+      ]
+     },
+     {
+      "actions": [
+       "android.search.action.GLOBAL_SEARCH"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT"
+      ]
+     },
+     {
+      "actions": [
+       "android.search.action.GLOBAL_SEARCH"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT"
+      ]
+     }
+    ],
+    "metaData": {
+     "com.android.launcher.toolbar_icon": "res/drawable-mdpi-v4/ic_google_logo_normal.png"
+    }
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.android.quicksearchbox.SearchWidgetProvider",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.appwidget.action.APPWIDGET_UPDATE"
+      ]
+     }
+    ],
+    "metaData": {
+     "android.appwidget.provider": "res/xml/search_widget_info.xml"
+    }
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.quicksearchbox.google.GoogleSearch",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.WEB_SEARCH"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT"
+      ]
+     }
+    ],
+    "metaData": {
+     "android.app.searchable": "res/xml/google_searchable.xml"
+    }
+   },
+   {
+    "kind": "PROVIDER",
+    "name": "com.android.quicksearchbox.google.GoogleSuggestionProvider",
+    "exportedAttr": true,
+    "exported": true,
+    "authorities": "com.android.quicksearchbox.google"
+   },
+   {
+    "kind": "PROVIDER",
+    "name": "androidx.startup.InitializationProvider",
+    "exportedAttr": false,
+    "exported": false,
+    "authorities": "com.android.quicksearchbox.androidx-startup"
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "androidx.profileinstaller.ProfileInstallReceiver",
+    "exportedAttr": true,
+    "exported": true,
+    "permission": "android.permission.DUMP",
+    "enabled": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "androidx.profileinstaller.action.INSTALL_PROFILE"
+      ]
+     },
+     {
+      "actions": [
+       "androidx.profileinstaller.action.SKIP_FILE"
+      ]
+     },
+     {
+      "actions": [
+       "androidx.profileinstaller.action.SAVE_PROFILE"
+      ]
+     },
+     {
+      "actions": [
+       "androidx.profileinstaller.action.BENCHMARK_OPERATION"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "signing": {
+  "verified": true,
+  "schemes": [
+   3
+  ],
+  "certificates": [
+   {
+    "subject": "1.2.840.113549.1.9.1=#1613616e64726f696440616e64726f69642e636f6d,CN=Android,OU=Android,O=Android,L=Mountain View,ST=California,C=US",
+    "issuer": "1.2.840.113549.1.9.1=#1613616e64726f696440616e64726f69642e636f6d,CN=Android,OU=Android,O=Android,L=Mountain View,ST=California,C=US",
+    "sha256": "28bbfe4a7b97e74681dc55c2fbb6ccb8d6c74963733f6af6ae74d8c3a6e879fd",
+    "notBefore": "2008-07-23",
+    "notAfter": "2035-12-09",
+    "signatureAlgorithm": "MD5withRSA",
+    "publicKeyAlgorithm": "RSA",
+    "publicKeyBits": 2048
+   }
+  ]
+ },
+ "archive": {
+  "entryCount": 297,
+  "dexFiles": [
+   "classes.dex"
+  ]
+ },
+ "code": {
+  "dexFiles": 1,
+  "classCount": 592,
+  "packages": {
+   "android.support.v4.app": 1,
+   "android.support.v4.graphics.drawable": 1,
+   "androidx.annotation": 1,
+   "androidx.collection": 1,
+   "androidx.collection.internal": 1,
+   "androidx.concurrent.futures": 10,
+   "androidx.core.app": 3,
+   "androidx.core.content": 2,
+   "androidx.core.graphics.drawable": 4,
+   "androidx.profileinstaller": 30,
+   "androidx.startup": 5,
+   "androidx.tracing": 2,
+   "androidx.versionedparcelable": 6,
+   "com.android.common": 1,
+   "com.android.quicksearchbox": 71,
+   "com.android.quicksearchbox.google": 14,
+   "com.android.quicksearchbox.ui": 51,
+   "com.android.quicksearchbox.util": 33,
+   "com.google.common.base": 5,
+   "com.google.common.util.concurrent": 2,
+   "kotlin": 13,
+   "kotlin.collections": 38,
+   "kotlin.coroutines": 19,
+   "kotlin.coroutines.intrinsics": 8,
+   "kotlin.coroutines.jvm.internal": 8,
+   "kotlin.enums": 5,
+   "kotlin.internal": 4,
+   "kotlin.internal.jdk7": 2,
+   "kotlin.internal.jdk8": 2,
+   "kotlin.jvm": 1,
+   "kotlin.jvm.functions": 23,
+   "kotlin.jvm.internal": 19,
+   "kotlin.random": 6,
+   "kotlin.random.jdk8": 1,
+   "kotlin.ranges": 8,
+   "kotlin.reflect": 5,
+   "kotlin.sequences": 9,
+   "kotlin.text": 15,
+   "kotlinx.atomicfu": 13,
+   "kotlinx.coroutines": 84,
+   "kotlinx.coroutines.android": 5,
+   "kotlinx.coroutines.internal": 40,
+   "kotlinx.coroutines.intrinsics": 2,
+   "kotlinx.coroutines.scheduling": 18
+  },
+  "apiCalls": [
+   {
+    "value": "android.content.Intent.<init>",
+    "sources": [
+     "com.android.quicksearchbox.AbstractSource",
+     "com.android.quicksearchbox.Help",
+     "com.android.quicksearchbox.SearchWidgetProvider",
+     "com.android.quicksearchbox.SuggestionUtils",
+     "com.android.quicksearchbox.VoiceSearch"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "android.content.Intent.addFlags",
+    "sources": [
+     "com.android.quicksearchbox.AbstractSource",
+     "com.android.quicksearchbox.SuggestionUtils",
+     "com.android.quicksearchbox.VoiceSearch",
+     "com.android.quicksearchbox.google.GoogleSearch"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.content.Intent.getAction",
+    "sources": [
+     "androidx.profileinstaller.ProfileInstallReceiver",
+     "com.android.quicksearchbox.SearchWidgetProvider",
+     "com.android.quicksearchbox.google.GoogleSearch"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.Intent.getBooleanExtra",
+    "sources": [
+     "com.android.quicksearchbox.SearchActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.getBundleExtra",
+    "sources": [
+     "com.android.quicksearchbox.SearchActivity",
+     "com.android.quicksearchbox.google.GoogleSearch"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.Intent.getData",
+    "sources": [
+     "com.android.quicksearchbox.SearchActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.getExtras",
+    "sources": [
+     "androidx.profileinstaller.ProfileInstallReceiver"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.getParcelableExtra",
+    "sources": [
+     "com.android.quicksearchbox.google.GoogleSearch"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.getStringExtra",
+    "sources": [
+     "com.android.quicksearchbox.SearchActivity",
+     "com.android.quicksearchbox.google.GoogleSearch"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.Intent.hasExtra",
+    "sources": [
+     "com.android.quicksearchbox.SearchActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.putExtra",
+    "sources": [
+     "com.android.quicksearchbox.AbstractSource",
+     "com.android.quicksearchbox.SearchWidgetProvider",
+     "com.android.quicksearchbox.SuggestionUtils",
+     "com.android.quicksearchbox.VoiceSearch",
+     "com.android.quicksearchbox.google.GoogleSearch"
+    ],
+    "sourceCount": 8
+   },
+   {
+    "value": "android.content.Intent.setComponent",
+    "sources": [
+     "com.android.quicksearchbox.AbstractSource",
+     "com.android.quicksearchbox.SuggestionUtils"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.Intent.setData",
+    "sources": [
+     "com.android.quicksearchbox.SuggestionUtils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.setFlags",
+    "sources": [
+     "com.android.quicksearchbox.SearchWidgetProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.setPackage",
+    "sources": [
+     "com.android.quicksearchbox.SearchWidgetProvider"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.Intent.toUri",
+    "sources": [
+     "com.android.quicksearchbox.SearchActivity",
+     "com.android.quicksearchbox.google.GoogleSearch"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.PackageInfo.getLongVersionCode",
+    "sources": [
+     "com.android.quicksearchbox.QsbApplication"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager$PackageInfoFlags.of",
+    "sources": [
+     "androidx.profileinstaller.ProfileVerifier"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.getPackageInfo",
+    "sources": [
+     "androidx.profileinstaller.ProfileInstaller",
+     "androidx.profileinstaller.ProfileVerifier",
+     "com.android.quicksearchbox.QsbApplication"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.pm.PackageManager.getProviderInfo",
+    "sources": [
+     "androidx.startup.AppInitializer"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.getResourcesForApplication",
+    "sources": [
+     "com.android.quicksearchbox.PackageIconLoader"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.resolveActivity",
+    "sources": [
+     "com.android.quicksearchbox.VoiceSearch"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.os.Debug.startMethodTracing",
+    "sources": [
+     "com.android.quicksearchbox.SearchActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.os.Debug.stopMethodTracing",
+    "sources": [
+     "com.android.quicksearchbox.SearchActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.<init>",
+    "sources": [
+     "androidx.profileinstaller.ProfileInstaller",
+     "androidx.profileinstaller.ProfileVerifier",
+     "com.android.quicksearchbox.SearchActivity"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "java.io.File.canWrite",
+    "sources": [
+     "androidx.profileinstaller.DeviceProfileWriter"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.createNewFile",
+    "sources": [
+     "androidx.profileinstaller.DeviceProfileWriter"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.delete",
+    "sources": [
+     "androidx.profileinstaller.BenchmarkOperation",
+     "androidx.profileinstaller.ProfileInstaller",
+     "androidx.profileinstaller.ProfileVerifier"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.io.File.exists",
+    "sources": [
+     "androidx.profileinstaller.DeviceProfileWriter",
+     "androidx.profileinstaller.ProfileInstaller",
+     "androidx.profileinstaller.ProfileVerifier"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.io.File.getAbsolutePath",
+    "sources": [
+     "com.android.quicksearchbox.SearchActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.getName",
+    "sources": [
+     "androidx.profileinstaller.ProfileInstaller"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.isDirectory",
+    "sources": [
+     "androidx.profileinstaller.BenchmarkOperation"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.length",
+    "sources": [
+     "androidx.profileinstaller.ProfileVerifier"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.listFiles",
+    "sources": [
+     "androidx.profileinstaller.BenchmarkOperation"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.Runtime.availableProcessors",
+    "sources": [
+     "kotlinx.coroutines.internal.SystemPropsKt__SystemPropsKt"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.Runtime.getRuntime",
+    "sources": [
+     "kotlinx.coroutines.internal.SystemPropsKt__SystemPropsKt"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.RuntimeException.<init>",
+    "sources": [
+     "androidx.startup.StartupException",
+     "androidx.versionedparcelable.VersionedParcel",
+     "com.android.quicksearchbox.QsbApplication",
+     "kotlin.KotlinNothingValueException",
+     "kotlin.NoWhenBranchMatchedException"
+    ],
+    "sourceCount": 13
+   },
+   {
+    "value": "java.lang.RuntimeException.setStackTrace",
+    "sources": [
+     "kotlinx.coroutines.internal.DiagnosticCoroutineContextException"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.System.arraycopy",
+    "sources": [
+     "com.android.quicksearchbox.LevenshteinSuggestionFormatter",
+     "kotlin.collections.ArraysKt___ArraysJvmKt"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.lang.System.currentTimeMillis",
+    "sources": [
+     "com.android.quicksearchbox.SearchSettingsImpl",
+     "com.android.quicksearchbox.google.SearchBaseUrlHelper"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.lang.System.getProperty",
+    "sources": [
+     "androidx.concurrent.futures.AbstractResolvableFuture",
+     "kotlinx.coroutines.internal.SystemPropsKt__SystemPropsKt"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.lang.System.identityHashCode",
+    "sources": [
+     "kotlinx.coroutines.DebugStringsKt",
+     "kotlinx.coroutines.android.HandlerContext"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.lang.System.nanoTime",
+    "sources": [
+     "androidx.concurrent.futures.AbstractResolvableFuture",
+     "kotlinx.coroutines.DefaultExecutor",
+     "kotlinx.coroutines.EventLoopImplBase",
+     "kotlinx.coroutines.scheduling.CoroutineScheduler",
+     "kotlinx.coroutines.scheduling.NanoTimeSource"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "java.lang.reflect.Method.getName",
+    "sources": [
+     "kotlin.internal.PlatformImplementations"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.reflect.Method.getParameterTypes",
+    "sources": [
+     "kotlin.internal.PlatformImplementations"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.reflect.Method.invoke",
+    "sources": [
+     "androidx.versionedparcelable.VersionedParcel",
+     "com.android.common.SharedPreferencesCompat",
+     "kotlin.internal.PlatformImplementations",
+     "kotlinx.coroutines.android.HandlerDispatcherKt"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "java.net.HttpURLConnection.addRequestProperty",
+    "sources": [
+     "com.android.quicksearchbox.util.JavaNetHttpHelper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.connect",
+    "sources": [
+     "com.android.quicksearchbox.google.GoogleSuggestClient",
+     "com.android.quicksearchbox.util.JavaNetHttpHelper"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.HttpURLConnection.disconnect",
+    "sources": [
+     "com.android.quicksearchbox.google.GoogleSuggestClient",
+     "com.android.quicksearchbox.util.JavaNetHttpHelper"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.HttpURLConnection.getInputStream",
+    "sources": [
+     "com.android.quicksearchbox.google.GoogleSuggestClient",
+     "com.android.quicksearchbox.util.JavaNetHttpHelper"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.HttpURLConnection.getResponseCode",
+    "sources": [
+     "com.android.quicksearchbox.google.GoogleSuggestClient",
+     "com.android.quicksearchbox.util.JavaNetHttpHelper"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.HttpURLConnection.getResponseMessage",
+    "sources": [
+     "com.android.quicksearchbox.util.JavaNetHttpHelper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.setConnectTimeout",
+    "sources": [
+     "com.android.quicksearchbox.google.GoogleSuggestClient",
+     "com.android.quicksearchbox.util.JavaNetHttpHelper"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.HttpURLConnection.setDoInput",
+    "sources": [
+     "com.android.quicksearchbox.google.GoogleSuggestClient"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.setReadTimeout",
+    "sources": [
+     "com.android.quicksearchbox.util.JavaNetHttpHelper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.setRequestMethod",
+    "sources": [
+     "com.android.quicksearchbox.google.GoogleSuggestClient",
+     "com.android.quicksearchbox.util.JavaNetHttpHelper"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.HttpURLConnection.setRequestProperty",
+    "sources": [
+     "com.android.quicksearchbox.google.GoogleSuggestClient"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URI.create",
+    "sources": [
+     "com.android.quicksearchbox.google.GoogleSuggestClient"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URI.toURL",
+    "sources": [
+     "com.android.quicksearchbox.google.GoogleSuggestClient"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URL.<init>",
+    "sources": [
+     "com.android.quicksearchbox.util.JavaNetHttpHelper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URL.openConnection",
+    "sources": [
+     "com.android.quicksearchbox.google.GoogleSuggestClient",
+     "com.android.quicksearchbox.util.JavaNetHttpHelper"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.URLEncoder.encode",
+    "sources": [
+     "com.android.quicksearchbox.google.GoogleSearch",
+     "com.android.quicksearchbox.google.GoogleSuggestClient"
+    ],
+    "sourceCount": 2
+   }
+  ],
+  "appMethods": [
+   "com.android.quicksearchbox.AbstractSource.getRoot",
+   "com.android.quicksearchbox.PackageIconLoader.access$getMIconLoaderExecutor$p",
+   "com.android.quicksearchbox.QsbApplication.createIconLoaderExecutor",
+   "com.android.quicksearchbox.QsbApplication.createSourceTaskExecutor",
+   "com.android.quicksearchbox.QsbApplication.getIconLoaderExecutor",
+   "com.android.quicksearchbox.QsbApplication.getSourceTaskExecutor",
+   "com.android.quicksearchbox.SearchSettings.upgradeSettingsIfNeeded",
+   "com.android.quicksearchbox.SearchSettingsImpl.upgradeSettingsIfNeeded",
+   "com.android.quicksearchbox.Source.getRoot",
+   "com.android.quicksearchbox.util.NamedTaskExecutor.execute",
+   "com.android.quicksearchbox.util.PerNameExecutor.execute",
+   "com.android.quicksearchbox.util.SingleThreadNamedTaskExecutor.execute"
+  ],
+  "urls": [
+   {
+    "value": "http://%1$s/m?hl=%2$s",
+    "sources": [
+     "resources.arsc"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "http://%1$s/search?hl=%2$s",
+    "sources": [
+     "resources.arsc"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "http://www.google.com/m?hl=%1$s",
+    "sources": [
+     "resources.arsc"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "http://www.google.com/search?hl=%1$s",
+    "sources": [
+     "resources.arsc"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://www.google.com/complete/search?hl=%1$s&client=android&q=",
+    "sources": [
+     "resources.arsc"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://www.google.com/searchdomaincheck?format=domain",
+    "sources": [
+     "com.android.quicksearchbox.google.SearchBaseUrlHelper"
+    ],
+    "sourceCount": 1
+   }
+  ],
+  "notableStrings": [
+   {
+    "value": ".apk",
+    "sources": [
+     "androidx.profileinstaller.ProfileTranscoder"
+    ],
+    "sourceCount": 1
+   }
+  ],
+  "shortNamedClasses": 1
+ }
+}

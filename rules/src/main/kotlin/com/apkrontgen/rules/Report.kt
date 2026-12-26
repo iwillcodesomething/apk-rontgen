@@ -142,7 +142,7 @@ object Advisor {
     /** Bulgu → kullanıcının izin ekranında göreceği sade ad. */
     private val PERMISSION_NAMES: Map<String, String>
         get() = linkedMapOf(
-            "PERM_SMS" to "SMS", "PERM_CALL_LOG" to t("Arama kayıtları ve telefon", "Call logs and phone"),
+            "PERM_SMS" to "SMS", "PERM_SMS_SEND" to "SMS", "PERM_CALL_LOG" to t("Arama kayıtları ve telefon", "Call logs and phone"),
             "PERM_CONTACTS" to t("Kişiler (rehber)", "Contacts"),
             "PERM_LOCATION" to t("Konum", "Location"), "PERM_BACKGROUND_LOCATION" to t("Konum (her zaman)", "Location (all the time)"),
             "PERM_MICROPHONE" to t("Mikrofon", "Microphone"),

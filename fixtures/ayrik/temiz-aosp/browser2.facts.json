@@ -1,0 +1,717 @@
+{
+ "schemaVersion": 3,
+ "source": {
+  "fileName": "Browser2.apk",
+  "sizeBytes": 75164,
+  "sha256": "2257110474146566dcbf72acf6fa562db3231dfbbe7a9ade02a4d4388baa0203"
+ },
+ "manifest": {
+  "packageName": "org.chromium.webview_shell",
+  "versionCode": 1,
+  "versionName": "1.0",
+  "minSdk": 35,
+  "targetSdk": 29,
+  "label": "WebView Shell",
+  "usesPermissions": [
+   {
+    "name": "android.permission.ACCESS_NETWORK_STATE"
+   },
+   {
+    "name": "android.permission.ACCESS_WIFI_STATE"
+   },
+   {
+    "name": "android.permission.INTERNET"
+   },
+   {
+    "name": "android.permission.MODIFY_AUDIO_SETTINGS"
+   },
+   {
+    "name": "android.permission.USE_CREDENTIALS"
+   },
+   {
+    "name": "android.permission.ACCESS_FINE_LOCATION"
+   },
+   {
+    "name": "android.permission.CAMERA"
+   },
+   {
+    "name": "android.permission.GET_ACCOUNTS"
+   },
+   {
+    "name": "android.permission.READ_EXTERNAL_STORAGE"
+   },
+   {
+    "name": "android.permission.RECORD_AUDIO"
+   },
+   {
+    "name": "android.permission.RUN_INSTRUMENTATION"
+   },
+   {
+    "name": "android.permission.WRITE_EXTERNAL_STORAGE"
+   }
+  ],
+  "application": {
+   "networkSecurityConfig": "res/xml/network_security_config.xml"
+  },
+  "components": [
+   {
+    "kind": "ACTIVITY",
+    "name": "org.chromium.webview_shell.TelemetryActivity",
+    "exportedAttr": true,
+    "exported": true
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "org.chromium.webview_shell.TelemetryMemoryPressureActivity",
+    "exportedAttr": true,
+    "exported": true
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "org.chromium.webview_shell.JankActivity",
+    "exportedAttr": true,
+    "exported": true
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "org.chromium.webview_shell.StartupTimeActivity",
+    "exportedAttr": true,
+    "exported": true
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "org.chromium.webview_shell.WebViewCreateDestroyActivity",
+    "exportedAttr": true,
+    "exported": true
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "org.chromium.webview_shell.WebViewBrowserActivity",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.MAIN"
+      ],
+      "categories": [
+       "android.intent.category.LAUNCHER"
+      ]
+     },
+     {
+      "actions": [
+       "android.intent.action.VIEW"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT",
+       "android.intent.category.BROWSABLE"
+      ],
+      "schemes": [
+       "http",
+       "https"
+      ]
+     },
+     {
+      "actions": [
+       "android.intent.action.VIEW"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT",
+       "android.intent.category.BROWSABLE"
+      ],
+      "schemes": [
+       "http",
+       "https"
+      ],
+      "mimeTypes": [
+       "text/html",
+       "text/plain",
+       "application/xhtml+xml",
+       "application/vnd.wap.xhtml+xml"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "org.chromium.webview_shell.WebViewLayoutTestActivity",
+    "exportedAttr": true,
+    "exported": true
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "org.chromium.webview_shell.WebViewThreadTestActivity",
+    "exportedAttr": true,
+    "exported": true
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "org.chromium.test.broker.OnDeviceInstrumentationBroker",
+    "exportedAttr": true,
+    "exported": true
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "org.chromium.webview_shell.PageCyclerTestActivity",
+    "exportedAttr": true,
+    "exported": true
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "org.chromium.webview_shell.WebViewTracingActivity",
+    "exportedAttr": true,
+    "exported": true
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "org.chromium.webview_shell.WebViewAnimationTestActivity",
+    "exportedAttr": true,
+    "exported": true
+   }
+  ]
+ },
+ "networkSecurity": {
+  "path": "res/xml/network_security_config.xml",
+  "baseCleartextPermitted": true,
+  "trustsUserCertificates": true
+ },
+ "signing": {
+  "verified": true,
+  "schemes": [
+   3
+  ],
+  "certificates": [
+   {
+    "subject": "1.2.840.113549.1.9.1=#1613616e64726f696440616e64726f69642e636f6d,CN=Android,OU=Android,O=Android,L=Mountain View,ST=California,C=US",
+    "issuer": "1.2.840.113549.1.9.1=#1613616e64726f696440616e64726f69642e636f6d,CN=Android,OU=Android,O=Android,L=Mountain View,ST=California,C=US",
+    "sha256": "a40da80a59d170caa950cf15c18c454d47a39b26989d8b640ecd745ba71bf5dc",
+    "notBefore": "2008-02-29",
+    "notAfter": "2035-07-17",
+    "signatureAlgorithm": "SHA1withRSA",
+    "publicKeyAlgorithm": "RSA",
+    "publicKeyBits": 2048
+   }
+  ]
+ },
+ "archive": {
+  "entryCount": 18,
+  "dexFiles": [
+   "classes.dex"
+  ]
+ },
+ "code": {
+  "dexFiles": 1,
+  "classCount": 19,
+  "packages": {
+   "org.chromium.webview_shell": 19
+  },
+  "apiCalls": [
+   {
+    "value": "android.content.Intent.<init>",
+    "sources": [
+     "org.chromium.webview_shell.WebViewBrowserActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.addCategory",
+    "sources": [
+     "org.chromium.webview_shell.WebViewBrowserActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.getDataString",
+    "sources": [
+     "org.chromium.webview_shell.JankActivity",
+     "org.chromium.webview_shell.WebViewBrowserActivity"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.Intent.getSelector",
+    "sources": [
+     "org.chromium.webview_shell.WebViewBrowserActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.getStringExtra",
+    "sources": [
+     "org.chromium.webview_shell.TelemetryActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.parseUri",
+    "sources": [
+     "org.chromium.webview_shell.WebViewBrowserActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.putExtra",
+    "sources": [
+     "org.chromium.webview_shell.WebViewBrowserActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.setComponent",
+    "sources": [
+     "org.chromium.webview_shell.WebViewBrowserActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.IntentFilter.countDataAuthorities",
+    "sources": [
+     "org.chromium.webview_shell.WebViewBrowserActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.IntentFilter.countDataPaths",
+    "sources": [
+     "org.chromium.webview_shell.WebViewBrowserActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.queryIntentActivities",
+    "sources": [
+     "org.chromium.webview_shell.WebViewBrowserActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.CookieManager.setAcceptFileSchemeCookies",
+    "sources": [
+     "org.chromium.webview_shell.JankActivity",
+     "org.chromium.webview_shell.TelemetryActivity",
+     "org.chromium.webview_shell.TelemetryMemoryPressureActivity"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.webkit.GeolocationPermissions$Callback.invoke",
+    "sources": [
+     "org.chromium.webview_shell.WebViewBrowserActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.PermissionRequest.<init>",
+    "sources": [
+     "org.chromium.webview_shell.WebViewBrowserActivity"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.webkit.PermissionRequest.deny",
+    "sources": [
+     "org.chromium.webview_shell.WebViewBrowserActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.PermissionRequest.getResources",
+    "sources": [
+     "org.chromium.webview_shell.WebViewBrowserActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.PermissionRequest.grant",
+    "sources": [
+     "org.chromium.webview_shell.WebViewBrowserActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.TracingConfig$Builder.<init>",
+    "sources": [
+     "org.chromium.webview_shell.WebViewBrowserActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.TracingConfig$Builder.addCategories",
+    "sources": [
+     "org.chromium.webview_shell.WebViewBrowserActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.TracingConfig$Builder.build",
+    "sources": [
+     "org.chromium.webview_shell.WebViewBrowserActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.TracingConfig$Builder.setTracingMode",
+    "sources": [
+     "org.chromium.webview_shell.WebViewBrowserActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.TracingController.getInstance",
+    "sources": [
+     "org.chromium.webview_shell.WebViewBrowserActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.TracingController.start",
+    "sources": [
+     "org.chromium.webview_shell.WebViewBrowserActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.TracingController.stop",
+    "sources": [
+     "org.chromium.webview_shell.WebViewBrowserActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.WebChromeClient.<init>",
+    "sources": [
+     "org.chromium.webview_shell.WebViewBrowserActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.WebSettings.getUserAgentString",
+    "sources": [
+     "org.chromium.webview_shell.WebViewBrowserActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.WebSettings.setDatabaseEnabled",
+    "sources": [
+     "org.chromium.webview_shell.WebViewBrowserActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.WebSettings.setDomStorageEnabled",
+    "sources": [
+     "org.chromium.webview_shell.TelemetryActivity",
+     "org.chromium.webview_shell.WebViewBrowserActivity"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.webkit.WebSettings.setGeolocationDatabasePath",
+    "sources": [
+     "org.chromium.webview_shell.WebViewBrowserActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.WebSettings.setGeolocationEnabled",
+    "sources": [
+     "org.chromium.webview_shell.WebViewBrowserActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.WebSettings.setJavaScriptEnabled",
+    "sources": [
+     "org.chromium.webview_shell.TelemetryActivity",
+     "org.chromium.webview_shell.TelemetryMemoryPressureActivity",
+     "org.chromium.webview_shell.WebViewBrowserActivity"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.webkit.WebSettings.setLayoutAlgorithm",
+    "sources": [
+     "org.chromium.webview_shell.WebViewBrowserActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.WebSettings.setLoadWithOverviewMode",
+    "sources": [
+     "org.chromium.webview_shell.TelemetryActivity",
+     "org.chromium.webview_shell.WebViewBrowserActivity"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.webkit.WebSettings.setMediaPlaybackRequiresUserGesture",
+    "sources": [
+     "org.chromium.webview_shell.TelemetryActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.WebSettings.setUseWideViewPort",
+    "sources": [
+     "org.chromium.webview_shell.TelemetryActivity",
+     "org.chromium.webview_shell.WebViewBrowserActivity"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.webkit.WebSettings.setUserAgentString",
+    "sources": [
+     "org.chromium.webview_shell.TelemetryActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.WebView.<init>",
+    "sources": [
+     "org.chromium.webview_shell.StartupTimeActivity",
+     "org.chromium.webview_shell.TelemetryActivity",
+     "org.chromium.webview_shell.WebViewBrowserActivity"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.webkit.WebView.animate",
+    "sources": [
+     "org.chromium.webview_shell.WebViewAnimationTestActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.WebView.canGoBack",
+    "sources": [
+     "org.chromium.webview_shell.WebViewBrowserActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.WebView.clearCache",
+    "sources": [
+     "org.chromium.webview_shell.WebViewBrowserActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.WebView.createPrintDocumentAdapter",
+    "sources": [
+     "org.chromium.webview_shell.WebViewBrowserActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.WebView.destroy",
+    "sources": [
+     "org.chromium.webview_shell.WebViewBrowserActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.WebView.getRotationX",
+    "sources": [
+     "org.chromium.webview_shell.WebViewAnimationTestActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.WebView.getScaleX",
+    "sources": [
+     "org.chromium.webview_shell.WebViewAnimationTestActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.WebView.getSettings",
+    "sources": [
+     "org.chromium.webview_shell.TelemetryActivity",
+     "org.chromium.webview_shell.TelemetryMemoryPressureActivity",
+     "org.chromium.webview_shell.WebViewBrowserActivity"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.webkit.WebView.getTranslationX",
+    "sources": [
+     "org.chromium.webview_shell.WebViewAnimationTestActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.WebView.getUrl",
+    "sources": [
+     "org.chromium.webview_shell.WebViewBrowserActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.WebView.goBack",
+    "sources": [
+     "org.chromium.webview_shell.WebViewBrowserActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.WebView.loadDataWithBaseURL",
+    "sources": [
+     "org.chromium.webview_shell.WebViewAnimationTestActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.WebView.loadUrl",
+    "sources": [
+     "org.chromium.webview_shell.JankActivity",
+     "org.chromium.webview_shell.TelemetryActivity",
+     "org.chromium.webview_shell.TelemetryMemoryPressureActivity",
+     "org.chromium.webview_shell.WebViewBrowserActivity"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "android.webkit.WebView.reload",
+    "sources": [
+     "org.chromium.webview_shell.WebViewBrowserActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.WebView.requestFocus",
+    "sources": [
+     "org.chromium.webview_shell.WebViewBrowserActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.WebView.restoreState",
+    "sources": [
+     "org.chromium.webview_shell.WebViewBrowserActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.WebView.saveState",
+    "sources": [
+     "org.chromium.webview_shell.WebViewBrowserActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.WebView.setAlpha",
+    "sources": [
+     "org.chromium.webview_shell.WebViewAnimationTestActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.WebView.setBackgroundColor",
+    "sources": [
+     "org.chromium.webview_shell.WebViewAnimationTestActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.WebView.setLayerType",
+    "sources": [
+     "org.chromium.webview_shell.WebViewAnimationTestActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.WebView.setWebChromeClient",
+    "sources": [
+     "org.chromium.webview_shell.WebViewBrowserActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.WebView.setWebContentsDebuggingEnabled",
+    "sources": [
+     "org.chromium.webview_shell.WebViewBrowserActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.WebView.setWebViewClient",
+    "sources": [
+     "org.chromium.webview_shell.JankActivity",
+     "org.chromium.webview_shell.TelemetryActivity",
+     "org.chromium.webview_shell.TelemetryMemoryPressureActivity",
+     "org.chromium.webview_shell.WebViewBrowserActivity"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.webkit.WebViewClient.<init>",
+    "sources": [
+     "org.chromium.webview_shell.JankActivity",
+     "org.chromium.webview_shell.TelemetryActivity",
+     "org.chromium.webview_shell.TelemetryMemoryPressureActivity",
+     "org.chromium.webview_shell.WebViewBrowserActivity"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.webkit.WebViewClient.onPageFinished",
+    "sources": [
+     "org.chromium.webview_shell.TelemetryActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.getPath",
+    "sources": [
+     "org.chromium.webview_shell.WebViewBrowserActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.RuntimeException.<init>",
+    "sources": [
+     "org.chromium.webview_shell.WebViewBrowserActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.reflect.Method.getName",
+    "sources": [
+     "org.chromium.webview_shell.WebViewBrowserActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.reflect.Method.getParameterTypes",
+    "sources": [
+     "org.chromium.webview_shell.WebViewBrowserActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.reflect.Method.getReturnType",
+    "sources": [
+     "org.chromium.webview_shell.WebViewBrowserActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.reflect.Method.invoke",
+    "sources": [
+     "org.chromium.webview_shell.WebViewBrowserActivity"
+    ],
+    "sourceCount": 1
+   }
+  ],
+  "urls": [
+   {
+    "value": "http://foo.bar",
+    "sources": [
+     "org.chromium.webview_shell.WebViewAnimationTestActivity"
+    ],
+    "sourceCount": 1
+   }
+  ]
+ }
+}

@@ -1,0 +1,509 @@
+{
+ "schemaVersion": 3,
+ "source": {
+  "fileName": "HTMLViewer.apk",
+  "sizeBytes": 204567,
+  "sha256": "42fc3f0e19bbc928a2e1effb5ec29cfc303a3b99b271d08b48b8916ca03af15b"
+ },
+ "manifest": {
+  "packageName": "com.android.htmlviewer",
+  "versionCode": 35,
+  "versionName": "15",
+  "minSdk": 35,
+  "targetSdk": 35,
+  "label": "HTML Viewer",
+  "usesPermissions": [
+   {
+    "name": "com.android.htmlviewer.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+   }
+  ],
+  "declaredPermissions": [
+   {
+    "name": "com.android.htmlviewer.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+    "protectionLevel": 2
+   }
+  ],
+  "components": [
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.htmlviewer.HTMLViewerActivity",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.VIEW"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT"
+      ],
+      "schemes": [
+       "content"
+      ],
+      "mimeTypes": [
+       "text/html",
+       "text/plain",
+       "application/xhtml+xml",
+       "application/vnd.wap.xhtml+xml"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "PROVIDER",
+    "name": "androidx.startup.InitializationProvider",
+    "exportedAttr": false,
+    "exported": false,
+    "authorities": "com.android.htmlviewer.androidx-startup"
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "androidx.profileinstaller.ProfileInstallReceiver",
+    "exportedAttr": true,
+    "exported": true,
+    "permission": "android.permission.DUMP",
+    "enabled": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "androidx.profileinstaller.action.INSTALL_PROFILE"
+      ]
+     },
+     {
+      "actions": [
+       "androidx.profileinstaller.action.SKIP_FILE"
+      ]
+     },
+     {
+      "actions": [
+       "androidx.profileinstaller.action.SAVE_PROFILE"
+      ]
+     },
+     {
+      "actions": [
+       "androidx.profileinstaller.action.BENCHMARK_OPERATION"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "signing": {
+  "verified": true,
+  "schemes": [
+   3
+  ],
+  "certificates": [
+   {
+    "subject": "1.2.840.113549.1.9.1=#1613616e64726f696440616e64726f69642e636f6d,CN=Android,OU=Android,O=Android,L=Mountain View,ST=California,C=US",
+    "issuer": "1.2.840.113549.1.9.1=#1613616e64726f696440616e64726f69642e636f6d,CN=Android,OU=Android,O=Android,L=Mountain View,ST=California,C=US",
+    "sha256": "a40da80a59d170caa950cf15c18c454d47a39b26989d8b640ecd745ba71bf5dc",
+    "notBefore": "2008-02-29",
+    "notAfter": "2035-07-17",
+    "signatureAlgorithm": "SHA1withRSA",
+    "publicKeyAlgorithm": "RSA",
+    "publicKeyBits": 2048
+   }
+  ]
+ },
+ "archive": {
+  "entryCount": 84,
+  "dexFiles": [
+   "classes.dex"
+  ]
+ },
+ "code": {
+  "dexFiles": 1,
+  "classCount": 108,
+  "packages": {
+   "android.support.v4.app": 1,
+   "android.support.v4.graphics.drawable": 1,
+   "androidx.annotation": 1,
+   "androidx.collection": 1,
+   "androidx.collection.internal": 1,
+   "androidx.concurrent.futures": 10,
+   "androidx.core": 1,
+   "androidx.core.app": 3,
+   "androidx.core.graphics": 2,
+   "androidx.core.graphics.drawable": 4,
+   "androidx.core.util": 2,
+   "androidx.core.view": 25,
+   "androidx.profileinstaller": 30,
+   "androidx.startup": 5,
+   "androidx.tracing": 2,
+   "androidx.versionedparcelable": 6,
+   "com.android.htmlviewer": 6,
+   "kotlin.collections": 5,
+   "kotlin.jvm.internal": 2
+  },
+  "apiCalls": [
+   {
+    "value": "android.content.Intent.addCategory",
+    "sources": [
+     "com.android.htmlviewer.HTMLViewerActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.getAction",
+    "sources": [
+     "androidx.profileinstaller.ProfileInstallReceiver"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.getData",
+    "sources": [
+     "com.android.htmlviewer.HTMLViewerActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.getExtras",
+    "sources": [
+     "androidx.profileinstaller.ProfileInstallReceiver"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.getSelector",
+    "sources": [
+     "com.android.htmlviewer.HTMLViewerActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.getStringExtra",
+    "sources": [
+     "com.android.htmlviewer.HTMLViewerActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.getType",
+    "sources": [
+     "com.android.htmlviewer.HTMLViewerActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.hasExtra",
+    "sources": [
+     "com.android.htmlviewer.HTMLViewerActivity"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.Intent.parseUri",
+    "sources": [
+     "com.android.htmlviewer.HTMLViewerActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.putExtra",
+    "sources": [
+     "com.android.htmlviewer.HTMLViewerActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.setComponent",
+    "sources": [
+     "com.android.htmlviewer.HTMLViewerActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager$PackageInfoFlags.of",
+    "sources": [
+     "androidx.profileinstaller.ProfileVerifier"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.getPackageInfo",
+    "sources": [
+     "androidx.profileinstaller.ProfileInstaller",
+     "androidx.profileinstaller.ProfileVerifier"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.PackageManager.getProviderInfo",
+    "sources": [
+     "androidx.startup.AppInitializer"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.WebChromeClient.<init>",
+    "sources": [
+     "com.android.htmlviewer.HTMLViewerActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.WebResourceRequest.getUrl",
+    "sources": [
+     "com.android.htmlviewer.HTMLViewerActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.WebResourceResponse.<init>",
+    "sources": [
+     "com.android.htmlviewer.HTMLViewerActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.WebResourceResponse.setStatusCodeAndReasonPhrase",
+    "sources": [
+     "com.android.htmlviewer.HTMLViewerActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.WebSettings.setAllowFileAccess",
+    "sources": [
+     "com.android.htmlviewer.HTMLViewerActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.WebSettings.setBlockNetworkLoads",
+    "sources": [
+     "com.android.htmlviewer.HTMLViewerActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.WebSettings.setBuiltInZoomControls",
+    "sources": [
+     "com.android.htmlviewer.HTMLViewerActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.WebSettings.setDefaultTextEncodingName",
+    "sources": [
+     "com.android.htmlviewer.HTMLViewerActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.WebSettings.setDisplayZoomControls",
+    "sources": [
+     "com.android.htmlviewer.HTMLViewerActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.WebSettings.setJavaScriptEnabled",
+    "sources": [
+     "com.android.htmlviewer.HTMLViewerActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.WebSettings.setSaveFormData",
+    "sources": [
+     "com.android.htmlviewer.HTMLViewerActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.WebSettings.setSavePassword",
+    "sources": [
+     "com.android.htmlviewer.HTMLViewerActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.WebSettings.setSupportZoom",
+    "sources": [
+     "com.android.htmlviewer.HTMLViewerActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.WebSettings.setUseWideViewPort",
+    "sources": [
+     "com.android.htmlviewer.HTMLViewerActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.WebView.destroy",
+    "sources": [
+     "com.android.htmlviewer.HTMLViewerActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.WebView.getContext",
+    "sources": [
+     "com.android.htmlviewer.HTMLViewerActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.WebView.getSettings",
+    "sources": [
+     "com.android.htmlviewer.HTMLViewerActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.WebView.loadUrl",
+    "sources": [
+     "com.android.htmlviewer.HTMLViewerActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.WebView.setWebChromeClient",
+    "sources": [
+     "com.android.htmlviewer.HTMLViewerActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.WebView.setWebViewClient",
+    "sources": [
+     "com.android.htmlviewer.HTMLViewerActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.WebViewClient.<init>",
+    "sources": [
+     "com.android.htmlviewer.HTMLViewerActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.<init>",
+    "sources": [
+     "androidx.profileinstaller.ProfileInstaller",
+     "androidx.profileinstaller.ProfileVerifier"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "java.io.File.canWrite",
+    "sources": [
+     "androidx.profileinstaller.DeviceProfileWriter"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.createNewFile",
+    "sources": [
+     "androidx.profileinstaller.DeviceProfileWriter"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.delete",
+    "sources": [
+     "androidx.profileinstaller.BenchmarkOperation",
+     "androidx.profileinstaller.ProfileInstaller",
+     "androidx.profileinstaller.ProfileVerifier"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.io.File.exists",
+    "sources": [
+     "androidx.profileinstaller.DeviceProfileWriter",
+     "androidx.profileinstaller.ProfileInstaller",
+     "androidx.profileinstaller.ProfileVerifier"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.io.File.getName",
+    "sources": [
+     "androidx.profileinstaller.ProfileInstaller"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.isDirectory",
+    "sources": [
+     "androidx.profileinstaller.BenchmarkOperation"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.length",
+    "sources": [
+     "androidx.profileinstaller.ProfileVerifier"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.listFiles",
+    "sources": [
+     "androidx.profileinstaller.BenchmarkOperation"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.RuntimeException.<init>",
+    "sources": [
+     "androidx.startup.StartupException",
+     "androidx.versionedparcelable.VersionedParcel"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "java.lang.System.arraycopy",
+    "sources": [
+     "kotlin.collections.ArraysKt___ArraysJvmKt"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.System.getProperty",
+    "sources": [
+     "androidx.concurrent.futures.AbstractResolvableFuture"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.System.nanoTime",
+    "sources": [
+     "androidx.concurrent.futures.AbstractResolvableFuture"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.reflect.Method.invoke",
+    "sources": [
+     "androidx.versionedparcelable.VersionedParcel"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URISyntaxException.getMessage",
+    "sources": [
+     "com.android.htmlviewer.HTMLViewerActivity"
+    ],
+    "sourceCount": 1
+   }
+  ],
+  "notableStrings": [
+   {
+    "value": ".apk",
+    "sources": [
+     "androidx.profileinstaller.ProfileTranscoder"
+    ],
+    "sourceCount": 1
+   }
+  ],
+  "shortNamedClasses": 2
+ }
+}

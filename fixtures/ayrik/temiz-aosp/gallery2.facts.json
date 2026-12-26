@@ -1,0 +1,2419 @@
+{
+ "schemaVersion": 3,
+ "source": {
+  "fileName": "Gallery2.apk",
+  "sizeBytes": 7347847,
+  "sha256": "cf4bb5364f34b02e7ff3f59e45430ab1ad5ff2d623774e808d786cefdd13556f"
+ },
+ "manifest": {
+  "packageName": "com.android.gallery3d",
+  "versionCode": 40030,
+  "versionName": "1.1.40030",
+  "minSdk": 35,
+  "targetSdk": 28,
+  "label": "Gallery",
+  "usesPermissions": [
+   {
+    "name": "android.permission.ACCESS_COARSE_LOCATION"
+   },
+   {
+    "name": "android.permission.ACCESS_FINE_LOCATION"
+   },
+   {
+    "name": "android.permission.ACCESS_NETWORK_STATE"
+   },
+   {
+    "name": "android.permission.CAMERA"
+   },
+   {
+    "name": "android.permission.GET_ACCOUNTS"
+   },
+   {
+    "name": "android.permission.INTERNET"
+   },
+   {
+    "name": "android.permission.MANAGE_ACCOUNTS"
+   },
+   {
+    "name": "android.permission.NFC"
+   },
+   {
+    "name": "android.permission.READ_SYNC_SETTINGS"
+   },
+   {
+    "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+   },
+   {
+    "name": "android.permission.RECORD_AUDIO"
+   },
+   {
+    "name": "android.permission.SET_WALLPAPER"
+   },
+   {
+    "name": "android.permission.USE_CREDENTIALS"
+   },
+   {
+    "name": "android.permission.VIBRATE"
+   },
+   {
+    "name": "android.permission.WAKE_LOCK"
+   },
+   {
+    "name": "android.permission.WRITE_EXTERNAL_STORAGE"
+   },
+   {
+    "name": "android.permission.WRITE_SETTINGS"
+   },
+   {
+    "name": "android.permission.WRITE_SYNC_SETTINGS"
+   },
+   {
+    "name": "com.android.gallery3d.permission.GALLERY_PROVIDER"
+   },
+   {
+    "name": "android.permission.POST_NOTIFICATIONS"
+   },
+   {
+    "name": "com.android.gallery3d.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+   }
+  ],
+  "declaredPermissions": [
+   {
+    "name": "com.android.gallery3d.permission.GALLERY_PROVIDER",
+    "protectionLevel": 3
+   },
+   {
+    "name": "com.android.gallery3d.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+    "protectionLevel": 2
+   }
+  ],
+  "application": {
+   "requestLegacyExternalStorage": true,
+   "applicationClass": "com.android.gallery3d.app.GalleryAppImpl"
+  },
+  "components": [
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.gallery3d.app.MovieActivity",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.VIEW"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT",
+       "android.intent.category.BROWSABLE"
+      ],
+      "schemes": [
+       "rtsp"
+      ]
+     },
+     {
+      "actions": [
+       "android.intent.action.VIEW"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT",
+       "android.intent.category.BROWSABLE"
+      ],
+      "schemes": [
+       "http",
+       "https",
+       "content",
+       "file"
+      ],
+      "mimeTypes": [
+       "video/mpeg4",
+       "video/mp4",
+       "video/3gp",
+       "video/3gpp",
+       "video/3gpp2",
+       "video/webm",
+       "video/avi"
+      ]
+     },
+     {
+      "actions": [
+       "android.intent.action.VIEW"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT",
+       "android.intent.category.BROWSABLE"
+      ],
+      "schemes": [
+       "http",
+       "https"
+      ],
+      "mimeTypes": [
+       "audio/x-mpegurl",
+       "audio/mpegurl",
+       "application/vnd.apple.mpegurl",
+       "application/x-mpegurl"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.gallery3d.app.GalleryActivity",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.MAIN"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT",
+       "android.intent.category.LAUNCHER",
+       "android.intent.category.APP_GALLERY"
+      ]
+     },
+     {
+      "actions": [
+       "android.intent.action.GET_CONTENT"
+      ],
+      "categories": [
+       "android.intent.category.OPENABLE"
+      ],
+      "mimeTypes": [
+       "vnd.android.cursor.dir/image"
+      ]
+     },
+     {
+      "actions": [
+       "android.intent.action.GET_CONTENT"
+      ],
+      "categories": [
+       "android.intent.category.OPENABLE",
+       "android.intent.category.DEFAULT"
+      ],
+      "mimeTypes": [
+       "image/*",
+       "video/*"
+      ]
+     },
+     {
+      "actions": [
+       "android.intent.action.PICK"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT"
+      ],
+      "mimeTypes": [
+       "image/*",
+       "video/*"
+      ]
+     },
+     {
+      "actions": [
+       "android.intent.action.PICK"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT"
+      ],
+      "mimeTypes": [
+       "vnd.android.cursor.dir/image",
+       "vnd.android.cursor.dir/video"
+      ]
+     },
+     {
+      "actions": [
+       "android.intent.action.VIEW"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT"
+      ],
+      "mimeTypes": [
+       "vnd.android.cursor.dir/image",
+       "vnd.android.cursor.dir/video"
+      ]
+     },
+     {
+      "actions": [
+       "android.intent.action.VIEW",
+       "com.android.camera.action.REVIEW"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT",
+       "android.intent.category.BROWSABLE"
+      ],
+      "schemes": [
+       "",
+       "http",
+       "https",
+       "content",
+       "file"
+      ],
+      "mimeTypes": [
+       "image/*",
+       "application/vnd.google.panorama360+jpg"
+      ]
+     },
+     {
+      "actions": [
+       "com.android.camera.action.REVIEW"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT",
+       "android.intent.category.BROWSABLE"
+      ],
+      "schemes": [
+       "http",
+       "https",
+       "content",
+       "file"
+      ],
+      "mimeTypes": [
+       "video/mpeg4",
+       "video/mp4",
+       "video/3gp",
+       "video/3gpp",
+       "video/3gpp2"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "ACTIVITY_ALIAS",
+    "name": "com.cooliris.media.Gallery",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.MAIN"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.gallery3d.app.Gallery",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.MAIN"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.camera.CameraActivity",
+    "exported": false
+   },
+   {
+    "kind": "ACTIVITY_ALIAS",
+    "name": "com.android.camera.CameraLauncher",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.MAIN"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.gallery3d.ingest.IngestActivity",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.hardware.usb.action.USB_DEVICE_ATTACHED"
+      ]
+     }
+    ],
+    "metaData": {
+     "android.hardware.usb.action.USB_DEVICE_ATTACHED": "res/xml/device_filter.xml"
+    }
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.android.gallery3d.ingest.IngestService",
+    "exported": false
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.gallery3d.app.Wallpaper",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.SET_WALLPAPER"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT"
+      ]
+     }
+    ],
+    "metaData": {
+     "android.wallpaper.preview": "res/xml/wallpaper_picker_preview.xml"
+    }
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.gallery3d.app.TrimVideo",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "com.android.camera.action.TRIM"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT"
+      ],
+      "schemes": [
+       "content",
+       "file"
+      ],
+      "mimeTypes": [
+       "video/*"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "PROVIDER",
+    "name": "com.android.gallery3d.filtershow.provider.SharedImageProvider",
+    "exported": false,
+    "authorities": "com.android.gallery3d.filtershow.provider.SharedImageProvider"
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.android.gallery3d.filtershow.pipeline.ProcessingService",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "PROVIDER",
+    "name": "androidx.core.content.FileProvider",
+    "exportedAttr": false,
+    "exported": false,
+    "authorities": "com.android.gallery3d.provider",
+    "metaData": {
+     "android.support.FILE_PROVIDER_PATHS": "res/xml/provider_paths.xml"
+    }
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.gallery3d.filtershow.FilterShowActivity",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.EDIT"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT"
+      ],
+      "mimeTypes": [
+       "image/*"
+      ]
+     },
+     {
+      "actions": [
+       "action_nextgen_edit"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT"
+      ],
+      "mimeTypes": [
+       "image/*"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.gallery3d.filtershow.crop.CropActivity",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "com.android.camera.action.CROP"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT",
+       "android.intent.category.ALTERNATIVE",
+       "android.intent.category.SELECTED_ALTERNATIVE"
+      ],
+      "schemes": [
+       "content",
+       "file"
+      ],
+      "mimeTypes": [
+       "image/*"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.gallery3d.settings.GallerySettings",
+    "exported": false
+   },
+   {
+    "kind": "PROVIDER",
+    "name": "com.android.gallery3d.provider.GalleryProvider",
+    "exportedAttr": true,
+    "exported": true,
+    "permission": "com.android.gallery3d.permission.GALLERY_PROVIDER",
+    "authorities": "com.android.gallery3d.provider"
+   },
+   {
+    "kind": "PROVIDER",
+    "name": "com.android.photos.data.PhotoProvider",
+    "exportedAttr": false,
+    "exported": false,
+    "authorities": "com.android.gallery3d.photoprovider"
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.gallery3d.gadget.WidgetClickHandler",
+    "exported": false
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.gallery3d.app.DialogPicker",
+    "exported": false
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.gallery3d.app.AlbumPicker",
+    "exported": false
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.gallery3d.gadget.WidgetTypeChooser",
+    "exported": false
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.android.gallery3d.gadget.PhotoAppWidgetProvider",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.appwidget.action.APPWIDGET_UPDATE"
+      ]
+     }
+    ],
+    "metaData": {
+     "android.appwidget.provider": "res/xml/widget_info.xml"
+    }
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.android.gallery3d.app.PackagesMonitor",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.PACKAGE_ADDED",
+       "android.intent.action.PACKAGE_REMOVED",
+       "android.intent.action.PACKAGE_CHANGED"
+      ],
+      "schemes": [
+       "package"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.android.gallery3d.app.PackagesMonitor$AsyncService",
+    "exportedAttr": true,
+    "exported": true,
+    "permission": "android.permission.BIND_JOB_SERVICE"
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.android.gallery3d.gadget.WidgetService",
+    "exported": false,
+    "permission": "android.permission.BIND_REMOTEVIEWS"
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.gallery3d.gadget.WidgetConfigure",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.appwidget.action.APPWIDGET_CONFIGURE"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.android.gallery3d.app.BatchService",
+    "exported": false
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.android.camera.DisableCameraReceiver",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.BOOT_COMPLETED"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.android.camera.MediaSaveService",
+    "exported": false
+   },
+   {
+    "kind": "PROVIDER",
+    "name": "androidx.startup.InitializationProvider",
+    "exportedAttr": false,
+    "exported": false,
+    "authorities": "com.android.gallery3d.androidx-startup"
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "androidx.profileinstaller.ProfileInstallReceiver",
+    "exportedAttr": true,
+    "exported": true,
+    "permission": "android.permission.DUMP",
+    "enabled": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "androidx.profileinstaller.action.INSTALL_PROFILE"
+      ]
+     },
+     {
+      "actions": [
+       "androidx.profileinstaller.action.SKIP_FILE"
+      ]
+     },
+     {
+      "actions": [
+       "androidx.profileinstaller.action.SAVE_PROFILE"
+      ]
+     },
+     {
+      "actions": [
+       "androidx.profileinstaller.action.BENCHMARK_OPERATION"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "signing": {
+  "verified": true,
+  "schemes": [
+   3
+  ],
+  "certificates": [
+   {
+    "subject": "1.2.840.113549.1.9.1=#1613616e64726f696440616e64726f69642e636f6d,CN=Android,OU=Android,O=Android,L=Mountain View,ST=California,C=US",
+    "issuer": "1.2.840.113549.1.9.1=#1613616e64726f696440616e64726f69642e636f6d,CN=Android,OU=Android,O=Android,L=Mountain View,ST=California,C=US",
+    "sha256": "a40da80a59d170caa950cf15c18c454d47a39b26989d8b640ecd745ba71bf5dc",
+    "notBefore": "2008-02-29",
+    "notAfter": "2035-07-17",
+    "signatureAlgorithm": "SHA1withRSA",
+    "publicKeyAlgorithm": "RSA",
+    "publicKeyBits": 2048
+   }
+  ]
+ },
+ "archive": {
+  "entryCount": 927,
+  "dexFiles": [
+   "classes.dex"
+  ]
+ },
+ "code": {
+  "dexFiles": 1,
+  "classCount": 1968,
+  "packages": {
+   "android.support.v4.app": 6,
+   "android.support.v4.graphics.drawable": 1,
+   "androidx.activity": 47,
+   "androidx.activity.contextaware": 2,
+   "androidx.activity.result": 12,
+   "androidx.activity.result.contract": 5,
+   "androidx.annotation": 1,
+   "androidx.arch.core.executor": 7,
+   "androidx.arch.core.internal": 8,
+   "androidx.collection": 13,
+   "androidx.collection.internal": 1,
+   "androidx.concurrent.futures": 10,
+   "androidx.core": 1,
+   "androidx.core.app": 30,
+   "androidx.core.content": 7,
+   "androidx.core.graphics": 2,
+   "androidx.core.graphics.drawable": 6,
+   "androidx.core.os": 5,
+   "androidx.core.util": 3,
+   "androidx.core.view": 43,
+   "androidx.core.view.accessibility": 16,
+   "androidx.core.widget": 2,
+   "androidx.customview.view": 3,
+   "androidx.fragment": 3,
+   "androidx.fragment.app": 126,
+   "androidx.fragment.app.strictmode": 13,
+   "androidx.legacy.app": 7,
+   "androidx.lifecycle": 69,
+   "androidx.lifecycle.runtime": 1,
+   "androidx.lifecycle.viewmodel": 6,
+   "androidx.lifecycle.viewmodel.internal": 6,
+   "androidx.loader.app": 4,
+   "androidx.print": 11,
+   "androidx.profileinstaller": 30,
+   "androidx.savedstate": 13,
+   "androidx.startup": 5,
+   "androidx.tracing": 2,
+   "androidx.versionedparcelable": 6,
+   "androidx.viewpager.widget": 15,
+   "com.adobe.xmp": 7,
+   "com.adobe.xmp.impl": 12,
+   "com.adobe.xmp.impl.xpath": 4,
+   "com.adobe.xmp.options": 3,
+   "com.adobe.xmp.properties": 1,
+   "com.android.camera": 2,
+   "com.android.gallery3d": 1,
+   "com.android.gallery3d.anim": 6,
+   "com.android.gallery3d.app": 192,
+   "com.android.gallery3d.common": 17,
+   "com.android.gallery3d.data": 119,
+   "com.android.gallery3d.exif": 18,
+   "com.android.gallery3d.filtershow": 13,
+   "com.android.gallery3d.filtershow.cache": 2,
+   "com.android.gallery3d.filtershow.category": 15,
+   "com.android.gallery3d.filtershow.colorpicker": 7,
+   "com.android.gallery3d.filtershow.controller": 19,
+   "com.android.gallery3d.filtershow.crop": 11,
+   "com.android.gallery3d.filtershow.data": 6,
+   "com.android.gallery3d.filtershow.editors": 43,
+   "com.android.gallery3d.filtershow.filters": 39,
+   "com.android.gallery3d.filtershow.history": 2,
+   "com.android.gallery3d.filtershow.imageshow": 31,
+   "com.android.gallery3d.filtershow.info": 3,
+   "com.android.gallery3d.filtershow.pipeline": 36,
+   "com.android.gallery3d.filtershow.presets": 3,
+   "com.android.gallery3d.filtershow.provider": 1,
+   "com.android.gallery3d.filtershow.state": 9,
+   "com.android.gallery3d.filtershow.tools": 10,
+   "com.android.gallery3d.filtershow.ui": 5,
+   "com.android.gallery3d.gadget": 19,
+   "com.android.gallery3d.glrenderer": 37,
+   "com.android.gallery3d.ingest": 13,
+   "com.android.gallery3d.ingest.adapter": 4,
+   "com.android.gallery3d.ingest.data": 17,
+   "com.android.gallery3d.ingest.ui": 9,
+   "com.android.gallery3d.jpegstream": 3,
+   "com.android.gallery3d.onetimeinitializer": 1,
+   "com.android.gallery3d.picasasource": 2,
+   "com.android.gallery3d.provider": 1,
+   "com.android.gallery3d.settings": 1,
+   "com.android.gallery3d.ui": 156,
+   "com.android.gallery3d.util": 42,
+   "com.android.photos": 17,
+   "com.android.photos.adapters": 2,
+   "com.android.photos.data": 11,
+   "com.android.photos.shims": 11,
+   "com.android.photos.util": 3,
+   "com.android.photos.views": 20,
+   "com.coremedia.iso": 12,
+   "com.coremedia.iso.boxes": 79,
+   "com.coremedia.iso.boxes.apple": 43,
+   "com.coremedia.iso.boxes.dece": 2,
+   "com.coremedia.iso.boxes.fragment": 16,
+   "com.coremedia.iso.boxes.h264": 2,
+   "com.coremedia.iso.boxes.mdat": 2,
+   "com.coremedia.iso.boxes.sampleentry": 10,
+   "com.coremedia.iso.boxes.threegpp26244": 1,
+   "com.coremedia.iso.boxes.vodafone": 4,
+   "com.googlecode.mp4parser": 4,
+   "com.googlecode.mp4parser.authoring": 6,
+   "com.googlecode.mp4parser.authoring.builder": 5,
+   "com.googlecode.mp4parser.authoring.container.mp4": 1,
+   "com.googlecode.mp4parser.authoring.tracks": 1,
+   "com.googlecode.mp4parser.boxes": 9,
+   "com.googlecode.mp4parser.boxes.adobe": 1,
+   "com.googlecode.mp4parser.boxes.apple": 6,
+   "com.googlecode.mp4parser.boxes.basemediaformat": 3,
+   "com.googlecode.mp4parser.boxes.cenc": 1,
+   "com.googlecode.mp4parser.boxes.mp4": 3,
+   "com.googlecode.mp4parser.boxes.mp4.objectdescriptors": 15,
+   "com.googlecode.mp4parser.boxes.mp4.samplegrouping": 11,
+   "com.googlecode.mp4parser.boxes.piff": 8,
+   "com.googlecode.mp4parser.boxes.threegpp26244": 2,
+   "com.googlecode.mp4parser.boxes.threegpp26245": 2,
+   "com.googlecode.mp4parser.boxes.ultraviolet": 2,
+   "com.googlecode.mp4parser.util": 4,
+   "kotlin": 11,
+   "kotlin.collections": 39,
+   "kotlin.internal": 3,
+   "kotlin.internal.jdk7": 1,
+   "kotlin.internal.jdk8": 2,
+   "kotlin.jvm": 1,
+   "kotlin.jvm.functions": 23,
+   "kotlin.jvm.internal": 20,
+   "kotlin.jvm.internal.markers": 1,
+   "kotlin.random": 6,
+   "kotlin.random.jdk8": 1,
+   "kotlin.ranges": 8,
+   "kotlin.reflect": 4,
+   "kotlin.sequences": 11,
+   "kotlin.text": 15,
+   "kotlinx.atomicfu": 5,
+   "kotlinx.coroutines.flow": 4,
+   "kotlinx.coroutines.flow.internal": 3,
+   "kotlinx.coroutines.internal": 1
+  },
+  "apiCalls": [
+   {
+    "value": "android.content.Intent.<init>",
+    "sources": [
+     "androidx.core.app.JobIntentService",
+     "com.android.gallery3d.app.MovieActivity",
+     "com.android.gallery3d.app.MuteVideo",
+     "com.android.gallery3d.app.TrimVideo",
+     "com.android.gallery3d.app.Wallpaper"
+    ],
+    "sourceCount": 46
+   },
+   {
+    "value": "android.content.Intent.addFlags",
+    "sources": [
+     "com.android.gallery3d.app.AlbumPage",
+     "com.android.gallery3d.app.PhotoPage",
+     "com.android.gallery3d.app.Wallpaper",
+     "com.android.gallery3d.filtershow.FilterShowActivity",
+     "com.android.gallery3d.ui.ActionModeHandler"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "android.content.Intent.createChooser",
+    "sources": [
+     "com.android.gallery3d.app.MovieActivity",
+     "com.android.gallery3d.app.PhotoPage",
+     "com.android.gallery3d.filtershow.crop.CropActivity",
+     "com.android.gallery3d.ui.MenuExecutor",
+     "com.android.photos.MultiChoiceManager"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "android.content.Intent.getAction",
+    "sources": [
+     "androidx.profileinstaller.ProfileInstallReceiver",
+     "com.android.gallery3d.app.ActivityState",
+     "com.android.gallery3d.app.GalleryActivity",
+     "com.android.gallery3d.app.PackagesMonitor",
+     "com.android.gallery3d.ingest.data.MtpClient"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "android.content.Intent.getBooleanExtra",
+    "sources": [
+     "com.android.gallery3d.app.AlbumSetPage",
+     "com.android.gallery3d.app.MovieActivity",
+     "com.android.gallery3d.filtershow.pipeline.ProcessingService",
+     "com.android.gallery3d.ingest.data.MtpClient",
+     "com.android.gallery3d.util.GalleryUtils"
+    ],
+    "sourceCount": 8
+   },
+   {
+    "value": "android.content.Intent.getData",
+    "sources": [
+     "com.android.gallery3d.app.MovieActivity",
+     "com.android.gallery3d.app.PackagesMonitor",
+     "com.android.gallery3d.app.Wallpaper",
+     "com.android.gallery3d.filtershow.crop.CropActivity",
+     "com.android.gallery3d.gadget.WidgetClickHandler"
+    ],
+    "sourceCount": 11
+   },
+   {
+    "value": "android.content.Intent.getExtras",
+    "sources": [
+     "androidx.activity.ComponentActivity",
+     "androidx.profileinstaller.ProfileInstallReceiver",
+     "com.android.gallery3d.app.GalleryActivity",
+     "com.android.gallery3d.filtershow.crop.CropActivity",
+     "com.android.photos.AlbumActivity"
+    ],
+    "sourceCount": 8
+   },
+   {
+    "value": "android.content.Intent.getFlags",
+    "sources": [
+     "com.android.gallery3d.app.GalleryActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.getFloatExtra",
+    "sources": [
+     "com.android.gallery3d.filtershow.pipeline.ProcessingService"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.getIntArrayExtra",
+    "sources": [
+     "androidx.activity.result.contract.ActivityResultContracts"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.getIntExtra",
+    "sources": [
+     "com.android.gallery3d.app.ActivityState",
+     "com.android.gallery3d.app.MovieActivity",
+     "com.android.gallery3d.filtershow.pipeline.ProcessingService",
+     "com.android.gallery3d.gadget.WidgetConfigure",
+     "com.android.gallery3d.gadget.WidgetService"
+    ],
+    "sourceCount": 8
+   },
+   {
+    "value": "android.content.Intent.getParcelableExtra",
+    "sources": [
+     "com.android.gallery3d.app.MovieActivity",
+     "com.android.gallery3d.gadget.WidgetConfigure",
+     "com.android.gallery3d.ingest.data.MtpClient"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.Intent.getStringArrayExtra",
+    "sources": [
+     "androidx.activity.result.contract.ActivityResultContracts"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.getStringExtra",
+    "sources": [
+     "com.android.gallery3d.app.MovieActivity",
+     "com.android.gallery3d.app.PhotoPage",
+     "com.android.gallery3d.filtershow.pipeline.ProcessingService",
+     "com.android.gallery3d.gadget.WidgetConfigure",
+     "com.android.gallery3d.gadget.WidgetService"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "android.content.Intent.getType",
+    "sources": [
+     "com.android.gallery3d.app.GalleryActivity",
+     "com.android.gallery3d.app.PhotoPage"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.Intent.hasExtra",
+    "sources": [
+     "com.android.gallery3d.app.MovieActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.putExtra",
+    "sources": [
+     "com.android.gallery3d.app.MovieActivity",
+     "com.android.gallery3d.app.MuteVideo",
+     "com.android.gallery3d.app.TrimVideo",
+     "com.android.gallery3d.app.Wallpaper",
+     "com.android.gallery3d.filtershow.crop.CropActivity"
+    ],
+    "sourceCount": 34
+   },
+   {
+    "value": "android.content.Intent.putExtras",
+    "sources": [
+     "com.android.gallery3d.app.AlbumPage"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.putParcelableArrayListExtra",
+    "sources": [
+     "com.android.gallery3d.ui.ActionModeHandler"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.removeExtra",
+    "sources": [
+     "com.android.photos.SelectionManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.resolveType",
+    "sources": [
+     "com.android.gallery3d.util.GalleryUtils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.setAction",
+    "sources": [
+     "com.android.gallery3d.app.PhotoPage",
+     "com.android.gallery3d.filtershow.crop.CropActivity",
+     "com.android.gallery3d.gadget.WidgetConfigure",
+     "com.android.gallery3d.ui.ActionModeHandler",
+     "com.android.photos.SelectionManager"
+    ],
+    "sourceCount": 7
+   },
+   {
+    "value": "android.content.Intent.setClass",
+    "sources": [
+     "com.android.gallery3d.app.PackagesMonitor",
+     "com.android.gallery3d.app.PhotoPage",
+     "com.android.gallery3d.app.Wallpaper",
+     "com.android.photos.AlbumFragment",
+     "com.android.photos.MultiChoiceManager"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "android.content.Intent.setClassName",
+    "sources": [
+     "com.android.gallery3d.util.IntentHelper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.setComponent",
+    "sources": [
+     "com.android.gallery3d.util.GalleryUtils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.setData",
+    "sources": [
+     "com.android.gallery3d.app.PhotoPage",
+     "com.android.gallery3d.filtershow.crop.CropActivity",
+     "com.android.gallery3d.gadget.PhotoAppWidgetProvider",
+     "com.android.gallery3d.gadget.WidgetService",
+     "com.android.photos.MultiChoiceManager"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "android.content.Intent.setDataAndType",
+    "sources": [
+     "com.android.gallery3d.app.MuteVideo",
+     "com.android.gallery3d.app.PhotoPage",
+     "com.android.gallery3d.app.TrimVideo",
+     "com.android.gallery3d.app.Wallpaper",
+     "com.android.gallery3d.ui.MenuExecutor"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "android.content.Intent.setExtrasClassLoader",
+    "sources": [
+     "androidx.core.app.JobIntentService"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.setFlags",
+    "sources": [
+     "com.android.camera.CameraActivity",
+     "com.android.gallery3d.app.Gallery",
+     "com.android.gallery3d.gadget.WidgetClickHandler",
+     "com.android.gallery3d.ui.MenuExecutor",
+     "com.android.gallery3d.util.GalleryUtils"
+    ],
+    "sourceCount": 8
+   },
+   {
+    "value": "android.content.Intent.setType",
+    "sources": [
+     "com.android.gallery3d.app.MovieActivity",
+     "com.android.gallery3d.app.Wallpaper",
+     "com.android.gallery3d.filtershow.crop.CropActivity",
+     "com.android.gallery3d.gadget.WidgetConfigure",
+     "com.android.gallery3d.util.GalleryUtils"
+    ],
+    "sourceCount": 10
+   },
+   {
+    "value": "android.content.Intent.writeToParcel",
+    "sources": [
+     "androidx.activity.result.ActivityResult"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.IntentFilter.<init>",
+    "sources": [
+     "com.android.gallery3d.app.AbstractGalleryActivity",
+     "com.android.gallery3d.app.ActivityState",
+     "com.android.gallery3d.app.MoviePlayer",
+     "com.android.gallery3d.ingest.data.MtpClient"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.content.IntentFilter.addAction",
+    "sources": [
+     "com.android.gallery3d.app.ActivityState",
+     "com.android.gallery3d.ingest.data.MtpClient"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.PackageManager$PackageInfoFlags.of",
+    "sources": [
+     "androidx.profileinstaller.ProfileVerifier"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.getPackageInfo",
+    "sources": [
+     "androidx.profileinstaller.ProfileInstaller",
+     "androidx.profileinstaller.ProfileVerifier"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.PackageManager.getProviderInfo",
+    "sources": [
+     "androidx.startup.AppInitializer"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.queryIntentActivities",
+    "sources": [
+     "com.android.gallery3d.app.PhotoPage",
+     "com.android.gallery3d.util.GalleryUtils"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.PackageManager.resolveContentProvider",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.setComponentEnabledSetting",
+    "sources": [
+     "com.android.camera.DisableCameraReceiver"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ProviderInfo.loadXmlMetaData",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$CameraInfo.<init>",
+    "sources": [
+     "com.android.camera.DisableCameraReceiver"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera.getCameraInfo",
+    "sources": [
+     "com.android.camera.DisableCameraReceiver"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera.getNumberOfCameras",
+    "sources": [
+     "com.android.camera.DisableCameraReceiver"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Address.<init>",
+    "sources": [
+     "com.android.gallery3d.util.ReverseGeocoder"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Address.getAddressLine",
+    "sources": [
+     "com.android.gallery3d.util.ReverseGeocoder"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Address.getAdminArea",
+    "sources": [
+     "com.android.gallery3d.ui.DetailsAddressResolver",
+     "com.android.gallery3d.util.ReverseGeocoder"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.location.Address.getCountryCode",
+    "sources": [
+     "com.android.gallery3d.util.ReverseGeocoder"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Address.getCountryName",
+    "sources": [
+     "com.android.gallery3d.ui.DetailsAddressResolver",
+     "com.android.gallery3d.util.ReverseGeocoder"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.location.Address.getFeatureName",
+    "sources": [
+     "com.android.gallery3d.util.ReverseGeocoder"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Address.getLocale",
+    "sources": [
+     "com.android.gallery3d.util.ReverseGeocoder"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Address.getLocality",
+    "sources": [
+     "com.android.gallery3d.ui.DetailsAddressResolver",
+     "com.android.gallery3d.util.ReverseGeocoder"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.location.Address.getMaxAddressLineIndex",
+    "sources": [
+     "com.android.gallery3d.util.ReverseGeocoder"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Address.getPhone",
+    "sources": [
+     "com.android.gallery3d.util.ReverseGeocoder"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Address.getPostalCode",
+    "sources": [
+     "com.android.gallery3d.ui.DetailsAddressResolver",
+     "com.android.gallery3d.util.ReverseGeocoder"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.location.Address.getPremises",
+    "sources": [
+     "com.android.gallery3d.ui.DetailsAddressResolver"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Address.getSubAdminArea",
+    "sources": [
+     "com.android.gallery3d.ui.DetailsAddressResolver",
+     "com.android.gallery3d.util.ReverseGeocoder"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.location.Address.getSubLocality",
+    "sources": [
+     "com.android.gallery3d.ui.DetailsAddressResolver"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Address.getSubThoroughfare",
+    "sources": [
+     "com.android.gallery3d.ui.DetailsAddressResolver"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Address.getThoroughfare",
+    "sources": [
+     "com.android.gallery3d.ui.DetailsAddressResolver",
+     "com.android.gallery3d.util.ReverseGeocoder"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.location.Address.getUrl",
+    "sources": [
+     "com.android.gallery3d.util.ReverseGeocoder"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Address.setAddressLine",
+    "sources": [
+     "com.android.gallery3d.util.ReverseGeocoder"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Address.setAdminArea",
+    "sources": [
+     "com.android.gallery3d.util.ReverseGeocoder"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Address.setCountryCode",
+    "sources": [
+     "com.android.gallery3d.util.ReverseGeocoder"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Address.setCountryName",
+    "sources": [
+     "com.android.gallery3d.util.ReverseGeocoder"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Address.setFeatureName",
+    "sources": [
+     "com.android.gallery3d.util.ReverseGeocoder"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Address.setLocality",
+    "sources": [
+     "com.android.gallery3d.util.ReverseGeocoder"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Address.setPhone",
+    "sources": [
+     "com.android.gallery3d.util.ReverseGeocoder"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Address.setPostalCode",
+    "sources": [
+     "com.android.gallery3d.util.ReverseGeocoder"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Address.setSubAdminArea",
+    "sources": [
+     "com.android.gallery3d.util.ReverseGeocoder"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Address.setThoroughfare",
+    "sources": [
+     "com.android.gallery3d.util.ReverseGeocoder"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Address.setUrl",
+    "sources": [
+     "com.android.gallery3d.util.ReverseGeocoder"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Geocoder.<init>",
+    "sources": [
+     "com.android.gallery3d.util.ReverseGeocoder"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Geocoder.getFromLocation",
+    "sources": [
+     "com.android.gallery3d.util.ReverseGeocoder"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.distanceBetween",
+    "sources": [
+     "com.android.gallery3d.util.ReverseGeocoder"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.getLatitude",
+    "sources": [
+     "com.android.gallery3d.util.ReverseGeocoder"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.getLongitude",
+    "sources": [
+     "com.android.gallery3d.util.ReverseGeocoder"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.LocationManager.getAllProviders",
+    "sources": [
+     "com.android.gallery3d.util.ReverseGeocoder"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.LocationManager.getLastKnownLocation",
+    "sources": [
+     "com.android.gallery3d.util.ReverseGeocoder"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.MediaStore$Files.getContentUri",
+    "sources": [
+     "com.android.gallery3d.data.BucketHelper",
+     "com.android.gallery3d.data.LocalMergeAlbum",
+     "com.android.photos.data.PhotoSetLoader"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.provider.Settings$System.getInt",
+    "sources": [
+     "com.android.gallery3d.app.OrientationManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.MotionEvent.obtain",
+    "sources": [
+     "com.android.gallery3d.app.GalleryActivity",
+     "com.android.gallery3d.ui.GLRootView",
+     "com.android.gallery3d.ui.GLView",
+     "com.android.gallery3d.ui.GestureRecognizer",
+     "com.android.gallery3d.util.MotionEventHelper"
+    ],
+    "sourceCount": 7
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.getEventType",
+    "sources": [
+     "androidx.viewpager.widget.ViewPager"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setClassName",
+    "sources": [
+     "androidx.viewpager.widget.ViewPager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setFromIndex",
+    "sources": [
+     "androidx.viewpager.widget.ViewPager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setItemCount",
+    "sources": [
+     "androidx.viewpager.widget.ViewPager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setScrollable",
+    "sources": [
+     "androidx.viewpager.widget.ViewPager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setToIndex",
+    "sources": [
+     "androidx.viewpager.widget.ViewPager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$AccessibilityAction.<init>",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$AccessibilityAction.getId",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$AccessibilityAction.getLabel",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.addAction",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.equals",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getActionList",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getBoundsInParent",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getBoundsInScreen",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getBoundsInWindow",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getClassName",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getContainerTitle",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getContentDescription",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getError",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getExtras",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getMaxTextLength",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getPackageName",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getStateDescription",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getText",
+    "sources": [
+     "androidx.core.view.AccessibilityDelegateCompat",
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getTooltipText",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getUniqueId",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getViewIdResourceName",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.hashCode",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isAccessibilityDataSensitive",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isCheckable",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isChecked",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isClickable",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isContextClickable",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isEnabled",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isFocusable",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isFocused",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isImportantForAccessibility",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isLongClickable",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isPassword",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isScrollable",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isSelected",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isTextSelectable",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isVisibleToUser",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.performAction",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setClassName",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setHeading",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setPaneTitle",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setScreenReaderFocusable",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setScrollable",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setStateDescription",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.MimeTypeMap.getFileExtensionFromUrl",
+    "sources": [
+     "com.android.gallery3d.data.UriSource",
+     "com.android.gallery3d.filtershow.cache.ImageLoader"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.webkit.MimeTypeMap.getMimeTypeFromExtension",
+    "sources": [
+     "androidx.core.content.FileProvider",
+     "com.android.gallery3d.data.UriSource",
+     "com.android.gallery3d.filtershow.cache.ImageLoader",
+     "com.android.gallery3d.ingest.data.MtpDeviceIndex"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.webkit.MimeTypeMap.getSingleton",
+    "sources": [
+     "androidx.core.content.FileProvider",
+     "com.android.gallery3d.data.UriSource",
+     "com.android.gallery3d.filtershow.cache.ImageLoader",
+     "com.android.gallery3d.ingest.data.MtpDeviceIndex"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "androidx.core.content.FileProvider$Api21Impl.getExternalMediaDirs",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.FileProvider$PathStrategy.getFileForUri",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.FileProvider$PathStrategy.getUriForFile",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.FileProvider$SimplePathStrategy.<init>",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.FileProvider$SimplePathStrategy.addRoot",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.FileProvider$SimplePathStrategy.belongsToRoot",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.FileProvider.<init>",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.FileProvider.access$000",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.FileProvider.buildPath",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.FileProvider.copyOf",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "androidx.core.content.FileProvider.getFileProviderPathsMetaData",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.FileProvider.getLocalPathStrategy",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.FileProvider.getPathStrategy",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.FileProvider.getUriForFile",
+    "sources": [
+     "com.android.gallery3d.app.MuteVideo",
+     "com.android.gallery3d.app.TrimVideo"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "androidx.core.content.FileProvider.modeToMode",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.FileProvider.parsePathStrategy",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.FileProvider.removeTrailingSlash",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.<init>",
+    "sources": [
+     "androidx.core.content.FileProvider",
+     "androidx.profileinstaller.ProfileInstaller",
+     "androidx.profileinstaller.ProfileVerifier",
+     "com.android.gallery3d.app.VideoUtils",
+     "com.android.gallery3d.common.BlobCache"
+    ],
+    "sourceCount": 25
+   },
+   {
+    "value": "java.io.File.canWrite",
+    "sources": [
+     "androidx.profileinstaller.DeviceProfileWriter",
+     "com.android.gallery3d.filtershow.tools.SaveImage",
+     "com.android.gallery3d.util.SaveVideoFileUtils"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.io.File.createNewFile",
+    "sources": [
+     "androidx.profileinstaller.DeviceProfileWriter",
+     "com.android.gallery3d.app.VideoUtils",
+     "com.android.gallery3d.filtershow.tools.SaveImage"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.io.File.createTempFile",
+    "sources": [
+     "com.android.gallery3d.data.DownloadCache"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.delete",
+    "sources": [
+     "androidx.core.content.FileProvider",
+     "androidx.profileinstaller.BenchmarkOperation",
+     "androidx.profileinstaller.ProfileInstaller",
+     "androidx.profileinstaller.ProfileVerifier",
+     "com.android.gallery3d.common.BlobCache"
+    ],
+    "sourceCount": 9
+   },
+   {
+    "value": "java.io.File.exists",
+    "sources": [
+     "androidx.profileinstaller.DeviceProfileWriter",
+     "androidx.profileinstaller.ProfileInstaller",
+     "androidx.profileinstaller.ProfileVerifier",
+     "com.android.gallery3d.app.VideoUtils",
+     "com.android.gallery3d.filtershow.tools.SaveImage"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "java.io.File.getAbsolutePath",
+    "sources": [
+     "com.android.gallery3d.data.DownloadCache",
+     "com.android.gallery3d.filtershow.provider.SharedImageProvider",
+     "com.android.gallery3d.filtershow.tools.SaveImage",
+     "com.android.gallery3d.filtershow.tools.XmpPresets",
+     "com.android.gallery3d.ingest.data.ImportTask"
+    ],
+    "sourceCount": 15
+   },
+   {
+    "value": "java.io.File.getCanonicalFile",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.getCanonicalPath",
+    "sources": [
+     "androidx.core.content.FileProvider",
+     "com.android.gallery3d.filtershow.provider.SharedImageProvider"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.io.File.getName",
+    "sources": [
+     "androidx.core.content.FileProvider",
+     "androidx.profileinstaller.ProfileInstaller",
+     "com.android.gallery3d.filtershow.provider.SharedImageProvider",
+     "com.android.gallery3d.filtershow.tools.SaveImage",
+     "com.android.gallery3d.util.SaveVideoFileUtils"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "java.io.File.getParentFile",
+    "sources": [
+     "com.android.gallery3d.filtershow.tools.SaveImage",
+     "com.android.gallery3d.util.SaveVideoFileUtils"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.io.File.getPath",
+    "sources": [
+     "androidx.core.content.FileProvider",
+     "com.android.gallery3d.app.VideoUtils",
+     "com.android.gallery3d.filtershow.FilterShowActivity",
+     "com.android.gallery3d.ingest.data.ImportTask",
+     "com.android.gallery3d.util.SaveVideoFileUtils"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "java.io.File.isDirectory",
+    "sources": [
+     "androidx.profileinstaller.BenchmarkOperation",
+     "com.android.gallery3d.app.GalleryAppImpl",
+     "com.android.gallery3d.data.DownloadCache",
+     "com.android.gallery3d.onetimeinitializer.GalleryWidgetMigrator",
+     "com.android.gallery3d.util.GalleryUtils"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "java.io.File.length",
+    "sources": [
+     "androidx.core.content.FileProvider",
+     "androidx.profileinstaller.ProfileVerifier",
+     "com.android.gallery3d.data.DownloadCache",
+     "com.android.gallery3d.filtershow.provider.SharedImageProvider",
+     "com.android.gallery3d.filtershow.tools.SaveImage"
+    ],
+    "sourceCount": 7
+   },
+   {
+    "value": "java.io.File.listFiles",
+    "sources": [
+     "androidx.profileinstaller.BenchmarkOperation",
+     "com.android.gallery3d.data.DownloadCache",
+     "com.android.gallery3d.filtershow.tools.SaveImage",
+     "com.android.gallery3d.onetimeinitializer.GalleryWidgetMigrator",
+     "com.android.gallery3d.util.GalleryUtils"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "java.io.File.mkdirs",
+    "sources": [
+     "com.android.gallery3d.app.GalleryAppImpl",
+     "com.android.gallery3d.data.DownloadCache",
+     "com.android.gallery3d.filtershow.tools.SaveImage",
+     "com.android.gallery3d.ingest.data.ImportTask"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "java.io.File.renameTo",
+    "sources": [
+     "com.android.gallery3d.filtershow.tools.SaveImage"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.Runtime.getRuntime",
+    "sources": [
+     "com.android.gallery3d.filtershow.FilterShowActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.Runtime.maxMemory",
+    "sources": [
+     "com.android.gallery3d.filtershow.FilterShowActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.RuntimeException.<init>",
+    "sources": [
+     "androidx.fragment.app.Fragment",
+     "androidx.fragment.app.strictmode.Violation",
+     "androidx.lifecycle.ClassesInfoCache",
+     "androidx.lifecycle.Lifecycling",
+     "androidx.lifecycle.SavedStateViewModelFactoryKt"
+    ],
+    "sourceCount": 68
+   },
+   {
+    "value": "java.lang.RuntimeException.getMessage",
+    "sources": [
+     "androidx.fragment.app.FragmentManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.System.arraycopy",
+    "sources": [
+     "androidx.core.content.FileProvider",
+     "com.android.gallery3d.exif.ExifData",
+     "com.android.gallery3d.exif.ExifParser",
+     "com.android.gallery3d.exif.ExifTag",
+     "com.android.gallery3d.filtershow.info.HistogramView"
+    ],
+    "sourceCount": 26
+   },
+   {
+    "value": "java.lang.System.currentTimeMillis",
+    "sources": [
+     "androidx.core.app.NotificationCompat",
+     "com.android.gallery3d.data.DownloadCache",
+     "com.android.gallery3d.filtershow.imageshow.ImageShow",
+     "com.android.gallery3d.filtershow.tools.SaveImage",
+     "com.android.gallery3d.ui.MenuExecutor"
+    ],
+    "sourceCount": 13
+   },
+   {
+    "value": "java.lang.System.gc",
+    "sources": [
+     "com.android.gallery3d.filtershow.cache.ImageLoader",
+     "com.android.gallery3d.filtershow.tools.SaveImage"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.lang.System.getProperty",
+    "sources": [
+     "androidx.concurrent.futures.AbstractResolvableFuture"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.System.identityHashCode",
+    "sources": [
+     "androidx.fragment.app.BackStackRecord",
+     "androidx.fragment.app.FragmentManager",
+     "androidx.fragment.app.FragmentManagerViewModel",
+     "androidx.fragment.app.SpecialEffectsController",
+     "androidx.loader.app.LoaderManagerImpl"
+    ],
+    "sourceCount": 8
+   },
+   {
+    "value": "java.lang.System.loadLibrary",
+    "sources": [
+     "com.android.gallery3d.filtershow.pipeline.ProcessingService",
+     "com.android.gallery3d.jpegstream.JPEGInputStream",
+     "com.android.gallery3d.jpegstream.JPEGOutputStream"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.lang.System.nanoTime",
+    "sources": [
+     "androidx.concurrent.futures.AbstractResolvableFuture"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.reflect.Method.getAnnotation",
+    "sources": [
+     "androidx.lifecycle.ClassesInfoCache"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.reflect.Method.getName",
+    "sources": [
+     "androidx.lifecycle.ClassesInfoCache",
+     "com.android.gallery3d.common.ApiHelper"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.lang.reflect.Method.getParameterTypes",
+    "sources": [
+     "androidx.lifecycle.ClassesInfoCache",
+     "com.android.gallery3d.common.ApiHelper"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.lang.reflect.Method.invoke",
+    "sources": [
+     "androidx.lifecycle.ClassesInfoCache",
+     "androidx.versionedparcelable.VersionedParcel",
+     "com.android.gallery3d.common.BitmapUtils"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.lang.reflect.Method.setAccessible",
+    "sources": [
+     "androidx.lifecycle.ClassesInfoCache"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URI.<init>",
+    "sources": [
+     "com.android.gallery3d.data.UriImage"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URI.toURL",
+    "sources": [
+     "com.android.gallery3d.data.UriImage"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URL.<init>",
+    "sources": [
+     "com.android.gallery3d.data.DownloadCache"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URL.openStream",
+    "sources": [
+     "com.android.gallery3d.data.DownloadUtils",
+     "com.coremedia.iso.PropertyBoxParserImpl"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.URLDecoder.decode",
+    "sources": [
+     "com.android.gallery3d.data.UriSource"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URLEncoder.encode",
+    "sources": [
+     "com.android.gallery3d.data.UriSource"
+    ],
+    "sourceCount": 1
+   }
+  ],
+  "appMethods": [
+   "com.adobe.xmp.impl.xpath.XMPPathParser.parseRootNode",
+   "com.adobe.xmp.impl.xpath.XMPPathParser.verifyXPathRoot",
+   "com.android.gallery3d.app.AbstractGalleryActivity.getGLRoot",
+   "com.android.gallery3d.app.AlbumDataLoader.-$$Nest$mexecuteAndWait",
+   "com.android.gallery3d.app.AlbumDataLoader.executeAndWait",
+   "com.android.gallery3d.app.AlbumSetDataLoader.-$$Nest$mexecuteAndWait",
+   "com.android.gallery3d.app.AlbumSetDataLoader.executeAndWait",
+   "com.android.gallery3d.app.GalleryApp.getDownloadCache",
+   "com.android.gallery3d.app.GalleryAppImpl.getDownloadCache",
+   "com.android.gallery3d.app.ManageCachePage.-$$Nest$fgetmRootPane",
+   "com.android.gallery3d.app.PhotoDataAdapter.-$$Nest$mexecuteAndWait",
+   "com.android.gallery3d.app.PhotoDataAdapter.executeAndWait",
+   "com.android.gallery3d.common.EntrySchema.logExecSql",
+   "com.android.gallery3d.data.DownloadCache$DatabaseHelper.onUpgrade",
+   "com.android.gallery3d.data.DownloadCache.-$$Nest$fgetmRoot",
+   "com.android.gallery3d.data.DownloadCache.download",
+   "com.android.gallery3d.data.DownloadUtils.download",
+   "com.android.gallery3d.data.DownloadUtils.requestDownload",
+   "com.android.gallery3d.data.UriImage.openFileOrDownloadTempFile",
+   "com.android.gallery3d.data.UriImage.openOrDownloadInner",
+   "com.android.gallery3d.filtershow.FilterShowActivity$LoadBitmapTask.onPostExecute",
+   "com.android.gallery3d.filtershow.FilterShowActivity$LoadHighresBitmapTask.onPostExecute",
+   "com.android.gallery3d.filtershow.crop.CropActivity$BitmapIOTask.onPostExecute",
+   "com.android.gallery3d.filtershow.crop.CropActivity$LoadBitmapTask.onPostExecute",
+   "com.android.gallery3d.filtershow.data.FilterStackDBHelper.onUpgrade",
+   "com.android.gallery3d.filtershow.info.HistogramView$ComputeHistogramTask.onPostExecute",
+   "com.android.gallery3d.gadget.LocalPhotoSource.getDownloadBucketId",
+   "com.android.gallery3d.gadget.MediaSetSource.monitorRootPath",
+   "com.android.gallery3d.gadget.WidgetDatabaseHelper.onUpgrade",
+   "com.android.gallery3d.ui.GLView.attachToRoot",
+   "com.android.gallery3d.ui.GLView.detachFromRoot",
+   "com.android.gallery3d.ui.GLView.getGLRoot",
+   "com.android.gallery3d.ui.GLView.onAttachToRoot",
+   "com.android.gallery3d.ui.GLView.onDetachFromRoot",
+   "com.android.gallery3d.ui.MenuExecutor.-$$Nest$mexecute",
+   "com.android.gallery3d.ui.MenuExecutor.execute",
+   "com.android.photos.data.PhotoDatabase.onUpgrade"
+  ],
+  "urls": [
+   {
+    "value": "http://iptc.org/std/Iptc4xmpCore/1.0/xmlns/",
+    "sources": [
+     "com.adobe.xmp.impl.XMPSchemaRegistryImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "http://maps.google.com/maps?f=q&q=(%f,%f",
+    "sources": [
+     "com.android.gallery3d.util.GalleryUtils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "http://ns.google.com/photos/1.0/filter/",
+    "sources": [
+     "com.android.gallery3d.filtershow.tools.XmpPresets"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "http://ns.google.com/photos/1.0/panorama/",
+    "sources": [
+     "com.android.gallery3d.filtershow.cache.ImageLoader"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "http://www.aiim.org/pdfa/ns/extension/",
+    "sources": [
+     "com.adobe.xmp.impl.XMPSchemaRegistryImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "http://www.aiim.org/pdfa/ns/field#",
+    "sources": [
+     "com.adobe.xmp.impl.XMPSchemaRegistryImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "http://www.aiim.org/pdfa/ns/id/",
+    "sources": [
+     "com.adobe.xmp.impl.XMPSchemaRegistryImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "http://www.aiim.org/pdfa/ns/property#",
+    "sources": [
+     "com.adobe.xmp.impl.XMPSchemaRegistryImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "http://www.aiim.org/pdfa/ns/schema#",
+    "sources": [
+     "com.adobe.xmp.impl.XMPSchemaRegistryImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "http://www.aiim.org/pdfa/ns/type#",
+    "sources": [
+     "com.adobe.xmp.impl.XMPSchemaRegistryImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "http://www.npes.org/pdfx/ns/id/",
+    "sources": [
+     "com.adobe.xmp.impl.XMPSchemaRegistryImpl"
+    ],
+    "sourceCount": 1
+   }
+  ],
+  "notableStrings": [
+   {
+    "value": ".apk",
+    "sources": [
+     "androidx.profileinstaller.ProfileTranscoder"
+    ],
+    "sourceCount": 1
+   }
+  ],
+  "shortNamedClasses": 10
+ }
+}
