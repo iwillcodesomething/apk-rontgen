@@ -5343,13 +5343,6 @@
   ],
   "notableStrings": [
    {
-    "value": "347835753abee7989f767d3ba5a5a2dd",
-    "sources": [
-     "axx"
-    ],
-    "sourceCount": 1
-   },
-   {
     "value": "FRIDAY",
     "sources": [
      "j"
@@ -5364,6 +5357,15 @@
     "sourceCount": 1
    }
   ],
-  "shortNamedClasses": 1008
+  "shortNamedClasses": 1008,
+  "behaviourClasses": [
+   {
+    "name": "am",
+    "items": [
+     "android.content.pm.PackageManager.setComponentEnabledSetting",
+     "android.view.MotionEvent.obtain"
+    ]
+   }
+  ]
  }
 }

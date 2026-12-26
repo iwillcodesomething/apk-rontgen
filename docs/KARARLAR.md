@@ -483,6 +483,17 @@ Karşılaştırma (S25+ / Tab S10+, One UI 7–8, root yok):
 - Kripto adres doğrulaması (Base58Check, bech32); kod paylaşım kuralında geri döngü/yerel ağ hariç.
 - Uygulama/paket adı muafiyeti, kurulum kaynağı ve yayıncı imzası kullanılmadı.
 
+## 2026-12-26 — V31 (2.10.0): aynı sınıfta davranış birleşimi
+- Düşen on yazar fikstürü tek tek incelendi. Altısında aynı sınıfta birlikte görülen davranış var ve bu birleşim temiz
+  geliştirme kümelerinde hiç görülmüyor: operatöre göre SMS, kilitleme + şifre değiştirme, web sayfasına sahte dokunma,
+  su komutu + dış kod yükleme, telefon uygulaması olmayan arama ekranı + erişilebilirlik. Bunlar ilgili kalıbın kötü
+  niyet işareti oldu; root yükleyici yeni kalıp. Yakalama 8/18 → 14/18 (%78, eşik %80'e ulaşmadı).
+- Çıkarıcı: davranış API'leri sınıf başına sınırsız (`behaviourClasses`), rehber erişimi ve su yolu yeni olgu. Eski
+  olgularda kural en çok 5 kaynaklı listelerin kesişimine bakar (eksik kalabilir).
+- Başlatıcı simgesini gizleme olgusu denendi; temiz 48 uygulamanın 9'unda da var, kural yapılmadı.
+- Yakalanamayan dört örnek (casus, takip yazılımı, SMS solucanı, Joker tipi abonelik) ve gereken olgular degerlendirme.md'de.
+- 49 sınırı gevşetilmedi; temizdeki %0'ı tek başına bu sınır belirliyor (sınırsız ölçüm %45–%88).
+
 ## Lisans envanteri
 | Bileşen | Sürüm | Lisans | Nerede | Not |
 |---|---|---|---|---|

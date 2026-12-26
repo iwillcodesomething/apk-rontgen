@@ -146,6 +146,7 @@
    "com.android.dreams.phototable.PhotoCarousel$PhotoLoadTask.onPostExecute",
    "com.android.dreams.phototable.PhotoTable$LoadNaturalSiblingTask.onPostExecute",
    "com.android.dreams.phototable.PhotoTable$PhotoLaunchTask.onPostExecute"
-  ]
+  ],
+  "behaviourClasses": []
  }
 }

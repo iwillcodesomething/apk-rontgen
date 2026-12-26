@@ -161,6 +161,17 @@ sealed class Condition {
     @Serializable @SerialName("any_of")
     data class AnyOf(val conditions: List<Condition>) : Condition()
 
+    /**
+     * V31: listedeki davranış öğelerinin hepsi aynı sınıfta (iç sınıflar dahil) görülüyorsa ("aynı kod yolunda").
+     * Öğeler: tam API adı, "provider:contacts", "string:su-binary".
+     */
+    @Serializable @SerialName("same_class")
+    data class SameClass(val items: List<String>) : Condition()
+
+    /** V31: belirtilen türdeki bir bileşen, listedeki intent eylemlerinden birini karşılıyorsa. */
+    @Serializable @SerialName("intent_action")
+    data class IntentAction(val actions: List<String>, val kinds: List<String> = listOf("ACTIVITY")) : Condition()
+
     /** APK içinde gömülü başka APK/DEX/JAR var mı. */
     @Serializable @SerialName("embedded_packages")
     data object EmbeddedPackages : Condition()

@@ -18184,27 +18184,6 @@
     "sourceCount": 3
    },
    {
-    "value": "ThirdPartyDeviceManagementRequired",
-    "sources": [
-     "cfbb"
-    ],
-    "sourceCount": 1
-   },
-   {
-    "value": "ToTachygramFinishedSendMessageGrpc",
-    "sources": [
-     "bprj"
-    ],
-    "sourceCount": 1
-   },
-   {
-    "value": "ToTachygramStartingSendMessageGrpc",
-    "sources": [
-     "bprj"
-    ],
-    "sourceCount": 1
-   },
-   {
     "value": "application/vnd.android.package-archive",
     "sources": [
      "bizg",
@@ -18251,6 +18230,29 @@
     "sourceCount": 1
    }
   ],
-  "shortNamedClasses": 1390
+  "shortNamedClasses": 1390,
+  "behaviourClasses": [
+   {
+    "name": "bpjf",
+    "items": [
+     "android.telephony.SmsManager.sendMultipartTextMessage",
+     "android.telephony.SmsManager.sendTextMessage"
+    ]
+   },
+   {
+    "name": "ckre",
+    "items": [
+     "android.telephony.TelephonyManager.getNetworkOperator",
+     "android.telephony.TelephonyManager.getSimOperator"
+    ]
+   },
+   {
+    "name": "com.google.android.libraries.messaging.lighter.ui.conversation.ConversationView",
+    "items": [
+     "android.webkit.WebView.addJavascriptInterface",
+     "android.webkit.WebView.loadUrl"
+    ]
+   }
+  ]
  }
 }

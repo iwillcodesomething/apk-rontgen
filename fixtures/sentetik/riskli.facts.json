@@ -305,6 +305,15 @@
                 ],
                 "sourceCount": 1
             }
+        ],
+        "behaviourClasses": [
+            {
+                "name": "com.example.riskli.MainActivity",
+                "items": [
+                    "android.webkit.WebView.addJavascriptInterface",
+                    "android.webkit.WebView.loadUrl"
+                ]
+            }
         ]
     }
 }

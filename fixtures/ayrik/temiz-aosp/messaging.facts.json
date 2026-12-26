@@ -4966,6 +4966,15 @@
     "sourceCount": 1
    }
   ],
-  "shortNamedClasses": 1037
+  "shortNamedClasses": 1037,
+  "behaviourClasses": [
+   {
+    "name": "com.android.messaging.sms.SmsSender",
+    "items": [
+     "android.telephony.SmsManager.sendMultipartTextMessage",
+     "android.telephony.SmsManager.sendTextMessage"
+    ]
+   }
+  ]
  }
 }

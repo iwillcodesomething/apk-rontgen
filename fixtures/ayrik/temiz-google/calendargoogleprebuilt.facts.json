@@ -8020,13 +8020,6 @@
   ],
   "notableStrings": [
    {
-    "value": "347835753abee7989f767d3ba5a5a2dd",
-    "sources": [
-     "androidx.work.impl.WorkDatabase_Impl"
-    ],
-    "sourceCount": 1
-   },
-   {
     "value": "EditText needs to be an AutoCompleteTextView if an Exposed Dropdown Menu is being used.",
     "sources": [
      "cal.adal"
@@ -8043,13 +8036,6 @@
     "sourceCount": 3
    },
    {
-    "value": "ThirdPartyDeviceManagementRequired",
-    "sources": [
-     "cal.txp"
-    ],
-    "sourceCount": 1
-   },
-   {
     "value": "test-keys",
     "sources": [
      "cal.aaav",
@@ -8059,6 +8045,7 @@
     "sourceCount": 3
    }
   ],
-  "shortNamedClasses": 1348
+  "shortNamedClasses": 1348,
+  "behaviourClasses": []
  }
 }

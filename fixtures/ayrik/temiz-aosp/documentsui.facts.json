@@ -3230,6 +3230,7 @@
     "sourceCount": 1
    }
   ],
-  "shortNamedClasses": 66
+  "shortNamedClasses": 66,
+  "behaviourClasses": []
  }
 }

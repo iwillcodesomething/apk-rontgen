@@ -201,8 +201,66 @@ nötrlenmez. Kurallar değiştirilmeden bir kez ölçülür, ilk sonuç olduğu 
 gibi bulgular var ama kötü niyet işareti yok. Yani bu araçlar "Yüksek" değil, ama "Orta" ile kullanıcıya dikkat diye
 gösteriliyor. Örnek sayısı (4) eşik kararı için yetersiz; Google dışı daha büyük bir gerçek küme bu ortamdan bulunamadı.
 
+## V31 (2.10.0): düşen on örnek tek tek
+V30'da "Yüksek"in altına düşen on yazar fikstürü tek tek incelendi. Soru: elimizdeki olgularda meşru uygulamadan
+ayıran bir davranış birleşimi var mı? Kural: 49 kanıt sınırı gevşetilmedi, izinler yeniden toplanmadı, `kalip`
+fikstürleri değiştirilmedi, yeni zararlı örnek yazılmadı.
+
+**Çıkarıcı genişletildi.** Eski olgularda her API için en çok 5 çağıran sınıf tutuluyordu; büyük uygulamalarda "aynı
+sınıfta" sorusu cevapsız kalıyordu. Artık davranış API'leri (SMS gönderme, operatör okuma, kilitleme, şifre
+değiştirme, sahte dokunma, komut çalıştırma, dış kod yükleme vb.) sınıf başına sınırsız tutuluyor (`behaviourClasses`).
+Yeni olgular: rehber sağlayıcısına erişim (`ContactsContract` statik alanları veya `content://com.android.contacts`) ve
+su dosya yolu. Temiz kümeler (Google 20, AOSP 24, üçüncü küme 4) aynı APK'lerden yeni çıkarıcıyla yeniden çıkarıldı;
+Google kümesinde ayrıca V30 kripto adresi düzeltmesinin elediği yanlış "dikkat çekici string"ler de düştü. Sentetik üç
+fikstür, değişmeyen test APK'lerinden yeniden türetildi (yalnızca yeni alan eklendi; sonuçları önceki olgularla aynı).
+
+| Örnek | Sonuç | Kanıt veya neden |
+|---|---|---|
+| abonelik | **yakalanıyor** (Abonelik kalıbı) | Aynı sınıf SIM operatörünü okuyup SMS gönderiyor (`CODE_SMS_BY_OPERATOR`; varsayılan SMS uygulamasında sayılmaz) |
+| yonetici-fidye | **yakalanıyor** (Yönetici kötüye kullanımı) | Aynı sınıf ekranı kilitliyor ve ekran şifresini değiştiriyor (`CODE_ADMIN_LOCK_RESET`) |
+| kilitleyici | **yakalanıyor** (Yönetici kötüye kullanımı) | Aynı birleşim |
+| reklam-tiklayici | **yakalanıyor** (Reklam dolandırıcılığı) | Aynı sınıf web sayfası açıp ona program içinde üretilmiş dokunma gönderiyor (`CODE_WEBVIEW_TOUCH`) |
+| arama-korsani | **yakalanıyor** (Arama korsanı) | Arama ekranı servisi var ama numara çevirme ekranı yok (telefon uygulaması değil) ve erişilebilirlik servisi var (`COMP_INCALL_NOT_DIALER`) |
+| sentetik/tehlikeli | **yakalanıyor** (yeni: Root yükleyici) | Aynı sınıf su yolunu kullanıp komut çalıştırıyor ve dış kod yüklüyor (`CODE_ROOT_DEX_LOADER`) |
+| sms-solucani | yakalanamıyor | Rehberden SMS'e aynı kod yolu fikstürde yok. Çıkarıcı artık rehber erişimini topluyor ve kural yazıldı (`CODE_CONTACTS_TO_SMS`, SMS solucanı kalıbı); eski fikstür bu olguyu taşımadığı için sayılmıyor |
+| casus | yakalanamıyor | İzinler + bileşen kapatma + ses kaydı; Google uygulaması (Velvet) aynı birleşimi taşıyor. Başlatıcı simgesini gizleme olgusu denendi (bileşen kapatan sınıf başlatıcı ekranı anıyor mu): temiz 48 uygulamanın 9'unda da var, ayırt etmiyor, bırakıldı |
+| takip-yazilimi | yakalanamıyor | Aynı durum; davranışlar ayrı sınıflarda |
+| abonelik-joker | yakalanamıyor | Operatör okuma, web köprüsü, dinamik kod ve bildirim dinleyici ayrı sınıflarda; aynı dört özellik GmsCore ve Google uygulamasında da var. Gereken olgu: web köprüsüne açılan metot adları (`@JavascriptInterface`) veya operatör kodunun adrese aktığı kod yolu; bu sürümde çıkarılmadı |
+
+Her değişiklikten sonra (görülmüş kümeler; kurallar bu kümelere bakılarak seçildi, bağımsız kanıt değildir):
+
+| Adım | Google Yüksek+ | AOSP Yüksek+ (ham) | Üçüncü küme Yüksek+ | Yazar zararlıları Yüksek+ (18) |
+|---|---|---|---|---|
+| 0: V30 (yeni çıkarıcıyla) | 0/20 | 0/24 | 0/4 | 8/18 |
+| 1: operatöre göre SMS | 0/20 | 0/24 | 0/4 | 9/18 |
+| 2: kilitleme + şifre değiştirme | 0/20 | 0/24 | 0/4 | 11/18 |
+| 3: web sayfasına sahte dokunma | 0/20 | 0/24 | 0/4 | 12/18 (Orta altı 0) |
+| 4: root yükleyici | 0/20 | 0/24 | 0/4 | 13/18 |
+| 5: telefon uygulaması olmayan arama ekranı | 0/20 | 0/24 | 0/4 | 14/18 |
+| 6: rehberden SMS | 0/20 | 0/24 | 0/4 | 14/18 |
+
+(18 = `kalip` 5 + `kalip2` 12 + sentetik tehlikeli; sentetik riskli ayrıca Yüksek+.) Altı yeni işaretin hiçbiri temiz
+geliştirme kümelerinde (Google, AOSP, üçüncü küme, gerçek SDK'lı örnekler, gerçek uygulamalar) tetiklenmiyor; bunu
+`AyniSinifTest` denetliyor. Yakalama %80 eşiğine ulaşmadı: 14/18 = %78.
+
+### 49 sınırı temiz sonucu ne kadar tek başına belirliyor
+Aynı kurallarla, kanıt kapısı kapalı (puan sınırsız) ölçüm:
+
+| Küme | Sınırla Yüksek+ | Sınırsız Yüksek+ |
+|---|---|---|
+| Google 20 | 0/20 | 9/20 (%45) |
+| AOSP 24 (ham) | 0/24 | 21/24 (%87,5) |
+| Üçüncü küme 4 | 0/4 | 3/4 |
+| Yazar zararlıları 18 | 14/18 | 18/18 |
+
+Temiz kümelerdeki %0'ı tek başına 49 sınırı belirliyor: hiçbir temiz uygulamada kalıp yok, sınır kalkarsa yanlış alarm
+%45–%88'e döner. Yeni kuralların temiz sonuca katkısı yok (temizde hiç tetiklenmiyorlar); katkıları yalnızca yakalama
+tarafında. Sınırsız ölçümde 18/18 yakalama, izin toplamının "Yüksek" ürettiği eski davranıştır ve aynı toplam temizleri
+de yükseltir.
+
 ## Yeniden çalıştırma
 - Ölçüt testi: `./gradlew :rules:test --tests '*AyrikDegerlendirmeTest*'` (imza nötr yanlış alarm ≤ %5).
+- Adım adım ve sınırsız ölçüm: `./gradlew :rules:test --tests '*OlcumAdim*' -Dadim=/tmp/adim.txt [-Dmodel=puan-modeli.json]`.
 - Üçüncü küme: `./gradlew :rules:measure --args="fixtures/ayrik/temiz-k3 --labels fixtures/ayrik/temiz-k3/etiketler.json"`.
 - İkinci küme: `./gradlew :rules:measure --args="fixtures/ayrik/temiz-google --labels fixtures/ayrik/temiz-google/etiketler.json"`.
 - Tablo: `./gradlew :rules:measure --args="fixtures/ayrik/temiz-aosp --labels fixtures/ayrik/temiz-aosp/etiketler.json"` (ham).

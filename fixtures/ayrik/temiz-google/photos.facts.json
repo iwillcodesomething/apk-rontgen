@@ -13786,20 +13786,6 @@
     "sourceCount": 1
    },
    {
-    "value": "1d1ca42c7b1549ce8bb6a36a6e4f4fb4",
-    "sources": [
-     "zvu"
-    ],
-    "sourceCount": 1
-   },
-   {
-    "value": "347835753abee7989f767d3ba5a5a2dd",
-    "sources": [
-     "fir"
-    ],
-    "sourceCount": 1
-   },
-   {
     "value": "BCLunderexposed_200.emd",
     "sources": [
      "mjh",
@@ -13822,13 +13808,6 @@
      "j"
     ],
     "sourceCount": 3
-   },
-   {
-    "value": "ThirdPartyDeviceManagementRequired",
-    "sources": [
-     "alaf"
-    ],
-    "sourceCount": 1
    },
    {
     "value": "UNDEREXPOSED",
@@ -13861,6 +13840,15 @@
     "sourceCount": 1
    }
   ],
-  "shortNamedClasses": 1390
+  "shortNamedClasses": 1390,
+  "behaviourClasses": [
+   {
+    "name": "bm",
+    "items": [
+     "android.content.pm.PackageManager.setComponentEnabledSetting",
+     "android.view.MotionEvent.obtain"
+    ]
+   }
+  ]
  }
 }

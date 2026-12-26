@@ -68,9 +68,9 @@ class RealAppFixtureTest {
 
     @Test
     fun maliciousStillDetected() {
-        // V30: "tehlikeli" çok yetkili ama kötü niyet işaretsiz; Orta'da kalır (V30Beklenti.dusen).
+        // V31: "tehlikeli" aynı sınıfta su komutu + dış kod yükleme taşıyor → root yükleyici kalıbı.
         val t = ReportBuilder.build(Fixtures.load("sentetik/tehlikeli.facts.json"), Fixtures.ruleSet)
-        assertEquals(RiskLevel.MEDIUM, t.level)
+        assertTrue(t.level >= RiskLevel.HIGH && t.patterns.any { it.id == "PAT_ROOT_LOADER" }, "${t.score} ${t.patterns}")
         val r = ReportBuilder.build(Fixtures.load("sentetik/riskli.facts.json"), Fixtures.ruleSet)
         assertTrue(r.level >= RiskLevel.HIGH, "${r.score}")
     }

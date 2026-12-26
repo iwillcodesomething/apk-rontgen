@@ -7273,13 +7273,6 @@
   ],
   "notableStrings": [
    {
-    "value": "347835753abee7989f767d3ba5a5a2dd",
-    "sources": [
-     "ake"
-    ],
-    "sourceCount": 1
-   },
-   {
     "value": "EditText needs to be an AutoCompleteTextView if an Exposed Dropdown Menu is being used.",
     "sources": [
      "jjg"
@@ -7293,13 +7286,6 @@
      "mkp"
     ],
     "sourceCount": 2
-   },
-   {
-    "value": "ThirdPartyDeviceManagementRequired",
-    "sources": [
-     "gsz"
-    ],
-    "sourceCount": 1
    },
    {
     "value": "android.intent.action.INSTALL_PACKAGE",
@@ -7337,6 +7323,15 @@
     "sourceCount": 1
    }
   ],
-  "shortNamedClasses": 1066
+  "shortNamedClasses": 1066,
+  "behaviourClasses": [
+   {
+    "name": "bo",
+    "items": [
+     "android.content.pm.PackageManager.setComponentEnabledSetting",
+     "android.view.MotionEvent.obtain"
+    ]
+   }
+  ]
  }
 }

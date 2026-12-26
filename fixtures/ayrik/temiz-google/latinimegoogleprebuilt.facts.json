@@ -7477,13 +7477,6 @@
     "sourceCount": 1
    },
    {
-    "value": "347835753abee7989f767d3ba5a5a2dd",
-    "sources": [
-     "bnp"
-    ],
-    "sourceCount": 1
-   },
-   {
     "value": "EditText needs to be an AutoCompleteTextView if an Exposed Dropdown Menu is being used.",
     "sources": [
      "ojx"
@@ -7525,6 +7518,15 @@
     "sourceCount": 1
    }
   ],
-  "shortNamedClasses": 1198
+  "shortNamedClasses": 1198,
+  "behaviourClasses": [
+   {
+    "name": "u",
+    "items": [
+     "android.content.pm.PackageManager.setComponentEnabledSetting",
+     "android.view.MotionEvent.obtain"
+    ]
+   }
+  ]
  }
 }

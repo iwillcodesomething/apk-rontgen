@@ -8089,13 +8089,6 @@
   ],
   "notableStrings": [
    {
-    "value": "347835753abee7989f767d3ba5a5a2dd",
-    "sources": [
-     "enu"
-    ],
-    "sourceCount": 1
-   },
-   {
     "value": "EditText needs to be an AutoCompleteTextView if an Exposed Dropdown Menu is being used.",
     "sources": [
      "qch"
@@ -8119,13 +8112,6 @@
     "sourceCount": 3
    },
    {
-    "value": "ThirdPartyDeviceManagementRequired",
-    "sources": [
-     "lfb"
-    ],
-    "sourceCount": 1
-   },
-   {
     "value": "test-keys",
     "sources": [
      "gns",
@@ -8135,6 +8121,15 @@
     "sourceCount": 3
    }
   ],
-  "shortNamedClasses": 1308
+  "shortNamedClasses": 1308,
+  "behaviourClasses": [
+   {
+    "name": "al",
+    "items": [
+     "android.content.pm.PackageManager.setComponentEnabledSetting",
+     "android.view.MotionEvent.obtain"
+    ]
+   }
+  ]
  }
 }

@@ -11479,13 +11479,6 @@
   ],
   "notableStrings": [
    {
-    "value": "347835753abee7989f767d3ba5a5a2dd",
-    "sources": [
-     "dxq"
-    ],
-    "sourceCount": 1
-   },
-   {
     "value": "EditText needs to be an AutoCompleteTextView if an Exposed Dropdown Menu is being used.",
     "sources": [
      "ptv"
@@ -11506,20 +11499,6 @@
      "tft"
     ],
     "sourceCount": 2
-   },
-   {
-    "value": "ThirdPartyDeviceManagementRequired",
-    "sources": [
-     "kys"
-    ],
-    "sourceCount": 1
-   },
-   {
-    "value": "TransferNotificationActionReceiver",
-    "sources": [
-     "com.google.android.apps.docs.common.sync.content.notifier.TransferNotificationActionReceiver"
-    ],
-    "sourceCount": 1
    },
    {
     "value": "__LEGACY_TABLE_EXPOSED_CONTENT",
@@ -11556,6 +11535,29 @@
     "sourceCount": 3
    }
   ],
-  "shortNamedClasses": 1596
+  "shortNamedClasses": 1596,
+  "behaviourClasses": [
+   {
+    "name": "com.google.android.apps.docs.doclist.documentopener.webview.WebViewOpenActivity",
+    "items": [
+     "android.webkit.WebView.addJavascriptInterface",
+     "android.webkit.WebView.loadUrl"
+    ]
+   },
+   {
+    "name": "com.google.android.libraries.subscriptions.upsell.StorageUpsellFragment",
+    "items": [
+     "android.webkit.WebView.addJavascriptInterface",
+     "android.webkit.WebView.loadUrl"
+    ]
+   },
+   {
+    "name": "com.google.android.libraries.subscriptions.webview.G1WebViewFragment",
+    "items": [
+     "android.webkit.WebView.addJavascriptInterface",
+     "android.webkit.WebView.loadUrl"
+    ]
+   }
+  ]
  }
 }

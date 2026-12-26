@@ -1,5 +1,6 @@
 package com.apkrontgen.core.dex
 
+import com.apkrontgen.core.model.BehaviourClass
 import com.apkrontgen.core.model.CodeFacts
 import com.apkrontgen.core.model.CodeRef
 import com.apkrontgen.core.i18n.t
@@ -14,6 +15,7 @@ class CodeExtractor {
     private val urls = LinkedHashMap<String, Sources>()
     private val notable = LinkedHashMap<String, Sources>()
     private val appMethods = LinkedHashSet<String>()
+    private val behaviour = LinkedHashMap<String, LinkedHashSet<String>>()
     private val packages = HashMap<String, Int>()
     private val errors = mutableListOf<String>()
     private var dexCount = 0
@@ -53,6 +55,7 @@ class CodeExtractor {
                     StringClassifier.urls(s).forEach { u -> urls.getOrPut(u) { Sources() }.add(outer) }
                     if (StringClassifier.isNotable(s)) notable.getOrPut(s) { Sources() }.add(outer)
                 }
+                if (!isFramework(cls.name)) collectBehaviour(dex, cls, outer, ::method)
                 if (!isFramework(cls.name)) for (mi in cls.definedMethods) {
                     val m = method(mi) ?: continue
                     if (appMethods.size < MAX_APP_METHODS && INTERESTING_METHOD.containsMatchIn(m.name)) {
@@ -61,6 +64,25 @@ class CodeExtractor {
                 }
             }
         }.onFailure { errors += t("$name: tarama yarıda kaldı (${it.message})", "$name: scan stopped partway (${it.message})") }
+    }
+
+    /** V31: sınıf düzeyinde birlikte görülen davranış öğeleri (bkz. [BehaviourClass]). */
+    private fun collectBehaviour(dex: DexFile, cls: DexFile.ClassCode, outer: String, method: (Int) -> DexFile.MethodRef?) {
+        val items = LinkedHashSet<String>()
+        for (mi in cls.invokedMethods) {
+            val m = method(mi) ?: continue
+            val full = "${m.className}.${m.name}"
+            if (full in BEHAVIOUR_APIS) items += full
+        }
+        if (cls.staticFieldIds.any { dex.fieldClass(it)?.startsWith("android.provider.ContactsContract") == true }) items += PROVIDER_CONTACTS
+        for (si in cls.stringIds) {
+            val s = dex.string(si) ?: continue
+            if (s.startsWith("content://com.android.contacts")) items += PROVIDER_CONTACTS
+            if (SU_BINARY.matches(s)) items += STRING_SU
+        }
+        if (items.isEmpty()) return
+        val set = behaviour[outer] ?: if (behaviour.size < MAX_BEHAVIOUR_CLASSES) LinkedHashSet<String>().also { behaviour[outer] = it } else return
+        set += items
     }
 
     /** resources.arsc gibi kod dışı kaynaklardaki adresler. */
@@ -82,6 +104,9 @@ class CodeExtractor {
         notableStrings = notable.toRefs(MAX_NOTABLE),
         shortNamedClasses = shortNamed,
         scanErrors = errors.take(20),
+        behaviourClasses = behaviour.entries
+            .filter { (_, v) -> v.size >= 2 }
+            .map { (k, v) -> BehaviourClass(k, v.sorted()) }.sortedBy { it.name },
     )
 
     private fun Map<String, Sources>.toRefs(max: Int) = entries.take(max)
@@ -90,6 +115,24 @@ class CodeExtractor {
 
     companion object {
         private const val MAX_SOURCES = 5
+        private const val MAX_BEHAVIOUR_CLASSES = 20_000
+        const val PROVIDER_CONTACTS = "provider:contacts"
+        const val STRING_SU = "string:su-binary"
+        const val SET_COMPONENT = "android.content.pm.PackageManager.setComponentEnabledSetting"
+        val SU_BINARY = Regex("/(system/(x)?bin|sbin|system/sbin|vendor/bin|su/bin|data/local(/xbin|/bin)?)/su")
+
+        /** "Aynı kod yolunda" kurallarında kullanılan API'ler (tam ad). */
+        val BEHAVIOUR_APIS = setOf(
+            "android.telephony.SmsManager.sendTextMessage", "android.telephony.SmsManager.sendMultipartTextMessage",
+            "android.telephony.TelephonyManager.getSimOperator", "android.telephony.TelephonyManager.getNetworkOperator",
+            "android.app.admin.DevicePolicyManager.lockNow", "android.app.admin.DevicePolicyManager.resetPassword",
+            "android.app.admin.DevicePolicyManager.wipeData",
+            "android.view.MotionEvent.obtain", "android.webkit.WebView.dispatchTouchEvent", "android.webkit.WebView.loadUrl",
+            "android.webkit.WebView.addJavascriptInterface",
+            "java.lang.Runtime.exec", "dalvik.system.DexClassLoader.<init>", "dalvik.system.InMemoryDexClassLoader.<init>",
+            SET_COMPONENT, "android.media.MediaRecorder.start", "android.media.AudioRecord.startRecording",
+            "android.telecom.TelecomManager.placeCall",
+        )
         private const val MAX_API = 3000
         private const val MAX_URLS = 2000
         private const val MAX_NOTABLE = 500
