@@ -47,17 +47,15 @@ object RuleSets {
      * Başarıda kısa açıklama, hatada okunur bir neden döner.
      */
     fun import(ctx: Context, uri: Uri): Result<String> = runCatching {
-        val text = ctx.contentResolver.openInputStream(uri).use { input ->
+        val bytes = ctx.contentResolver.openInputStream(uri).use { input ->
             requireNotNull(input) { t("Dosya açılamadı", "Couldn't open the file") }
-            val bytes = input.readBytes()
-            if (bytes.size > 8 * 1024 * 1024) throw com.apkrontgen.rules.RulePack.InvalidPack(t("Dosya kural paketi için çok büyük.", "The file is too large for a rule pack."))
-            bytes.decodeToString()
+            try { com.apkrontgen.core.io.BoundedCopy.readAll(input, com.apkrontgen.rules.RulePack.MAX_BYTES.toLong()) }
+            catch (_: com.apkrontgen.core.io.BoundedCopy.TooLargeException) {
+                throw com.apkrontgen.rules.RulePack.InvalidPack(t("Dosya kural paketi için çok büyük.", "The file is too large for a rule pack."))
+            }
         }
-        val p = com.apkrontgen.rules.RulePack.verify(text, publicKey())
-        val current = activePack(ctx)
-        if (current != null && p.packVersion <= current.packVersion) throw com.apkrontgen.rules.RulePack.InvalidPack(
-            t("Bu paket (sürüm ${p.packVersion}) kullanılan paketten (sürüm ${current.packVersion}) eski veya aynı.",
-                "This pack (version ${p.packVersion}) is older than or the same as the one in use (version ${current.packVersion})."))
+        val p = com.apkrontgen.rules.RulePack.acceptImport(bytes, publicKey(), activePack(ctx))
+        val text = bytes.decodeToString()
         packFile(ctx).apply { parentFile?.mkdirs() }.writeText(text)
         synchronized(this) { cached = null }
         t("Kural paketi ${p.packVersion} etkin (kurallar ${p.rulesVersion}).", "Rule pack ${p.packVersion} is active (rules ${p.rulesVersion}).")
@@ -73,7 +71,6 @@ object RuleSets {
 object ApkFiles {
     private const val MAX_BYTES = 1536L * 1024 * 1024
 
-    class TooLargeException : RuntimeException()
 
     fun <T> withCopy(ctx: Context, uri: Uri, block: (File) -> T): T {
         val dir = File(ctx.cacheDir, "tarama").apply { mkdirs() }
@@ -81,17 +78,7 @@ object ApkFiles {
         try {
             ctx.contentResolver.openInputStream(uri).use { input ->
                 requireNotNull(input) { t("Dosya açılamadı", "Couldn't open the file") }
-                tmp.outputStream().use { out ->
-                    val buf = ByteArray(256 * 1024)
-                    var total = 0L
-                    while (true) {
-                        val n = input.read(buf)
-                        if (n < 0) break
-                        total += n
-                        if (total > MAX_BYTES) throw TooLargeException()
-                        out.write(buf, 0, n)
-                    }
-                }
+                tmp.outputStream().use { out -> com.apkrontgen.core.io.BoundedCopy.copy(input, out, MAX_BYTES) }
             }
             return block(tmp)
         } finally {
@@ -111,7 +98,7 @@ object ApkFiles {
     }.getOrNull()
 
     fun friendlyError(err: Throwable): String = when (err) {
-        is TooLargeException -> t("Dosya çok büyük (1,5 GB üstü). Bu sürüm bu boyuttaki dosyaları incelemiyor.", "The file is too large (over 1.5 GB). This version doesn't check files this big.")
+        is com.apkrontgen.core.io.BoundedCopy.TooLargeException -> t("Dosya çok büyük (1,5 GB üstü). Bu sürüm bu boyuttaki dosyaları incelemiyor.", "The file is too large (over 1.5 GB). This version doesn't check files this big.")
         is ZipException -> t("Bu dosya geçerli bir APK değil veya bozuk (ZIP olarak açılamadı).", "This file isn't a valid APK or is damaged (it couldn't be opened as a ZIP).")
         is SecurityException -> t("Dosyaya erişim izni alınamadı. Dosyayı yeniden seçin.", "Couldn't get permission to access the file. Choose the file again.")
         is java.io.FileNotFoundException -> t("Dosya bulunamadı veya okunamadı.", "The file wasn't found or couldn't be read.")

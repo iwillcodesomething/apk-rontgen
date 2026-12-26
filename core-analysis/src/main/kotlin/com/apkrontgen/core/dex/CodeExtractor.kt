@@ -1,5 +1,6 @@
 package com.apkrontgen.core.dex
 
+import com.apkrontgen.core.model.BehaviourClass
 import com.apkrontgen.core.model.CodeFacts
 import com.apkrontgen.core.model.CodeRef
 import com.apkrontgen.core.i18n.t
@@ -14,6 +15,7 @@ class CodeExtractor {
     private val urls = LinkedHashMap<String, Sources>()
     private val notable = LinkedHashMap<String, Sources>()
     private val appMethods = LinkedHashSet<String>()
+    private val behaviour = LinkedHashMap<String, LinkedHashSet<String>>()
     private val packages = HashMap<String, Int>()
     private val errors = mutableListOf<String>()
     private var dexCount = 0
@@ -45,7 +47,7 @@ class CodeExtractor {
 
                 for (mi in cls.invokedMethods) {
                     val m = method(mi) ?: continue
-                    if (isWatchedApi(m.className)) apiCalls.getOrPut("${m.className}.${m.name}") { Sources() }.add(outer)
+                    if (isWatchedApi(m.className) || "${m.className}.${m.name}" in WATCHED_METHODS) apiCalls.getOrPut("${m.className}.${m.name}") { Sources() }.add(outer)
                 }
                 for (si in cls.stringIds) {
                     val s = dex.string(si) ?: continue
@@ -53,6 +55,7 @@ class CodeExtractor {
                     StringClassifier.urls(s).forEach { u -> urls.getOrPut(u) { Sources() }.add(outer) }
                     if (StringClassifier.isNotable(s)) notable.getOrPut(s) { Sources() }.add(outer)
                 }
+                if (!isFramework(cls.name)) collectBehaviour(dex, cls, outer, ::method)
                 if (!isFramework(cls.name)) for (mi in cls.definedMethods) {
                     val m = method(mi) ?: continue
                     if (appMethods.size < MAX_APP_METHODS && INTERESTING_METHOD.containsMatchIn(m.name)) {
@@ -61,6 +64,25 @@ class CodeExtractor {
                 }
             }
         }.onFailure { errors += t("$name: tarama yarıda kaldı (${it.message})", "$name: scan stopped partway (${it.message})") }
+    }
+
+    /** V31: sınıf düzeyinde birlikte görülen davranış öğeleri (bkz. [BehaviourClass]). */
+    private fun collectBehaviour(dex: DexFile, cls: DexFile.ClassCode, outer: String, method: (Int) -> DexFile.MethodRef?) {
+        val items = LinkedHashSet<String>()
+        for (mi in cls.invokedMethods) {
+            val m = method(mi) ?: continue
+            val full = "${m.className}.${m.name}"
+            if (full in BEHAVIOUR_APIS) items += full
+        }
+        if (cls.staticFieldIds.any { dex.fieldClass(it)?.startsWith("android.provider.ContactsContract") == true }) items += PROVIDER_CONTACTS
+        for (si in cls.stringIds) {
+            val s = dex.string(si) ?: continue
+            if (s.startsWith("content://com.android.contacts")) items += PROVIDER_CONTACTS
+            if (SU_BINARY.matches(s)) items += STRING_SU
+        }
+        if (items.isEmpty()) return
+        val set = behaviour[outer] ?: if (behaviour.size < MAX_BEHAVIOUR_CLASSES) LinkedHashSet<String>().also { behaviour[outer] = it } else return
+        set += items
     }
 
     /** resources.arsc gibi kod dışı kaynaklardaki adresler. */
@@ -82,6 +104,9 @@ class CodeExtractor {
         notableStrings = notable.toRefs(MAX_NOTABLE),
         shortNamedClasses = shortNamed,
         scanErrors = errors.take(20),
+        behaviourClasses = behaviour.entries
+            .filter { (_, v) -> v.size >= 2 }
+            .map { (k, v) -> BehaviourClass(k, v.sorted()) }.sortedBy { it.name },
     )
 
     private fun Map<String, Sources>.toRefs(max: Int) = entries.take(max)
@@ -90,6 +115,24 @@ class CodeExtractor {
 
     companion object {
         private const val MAX_SOURCES = 5
+        private const val MAX_BEHAVIOUR_CLASSES = 20_000
+        const val PROVIDER_CONTACTS = "provider:contacts"
+        const val STRING_SU = "string:su-binary"
+        const val SET_COMPONENT = "android.content.pm.PackageManager.setComponentEnabledSetting"
+        val SU_BINARY = Regex("/(system/(x)?bin|sbin|system/sbin|vendor/bin|su/bin|data/local(/xbin|/bin)?)/su")
+
+        /** "Aynı kod yolunda" kurallarında kullanılan API'ler (tam ad). */
+        val BEHAVIOUR_APIS = setOf(
+            "android.telephony.SmsManager.sendTextMessage", "android.telephony.SmsManager.sendMultipartTextMessage",
+            "android.telephony.TelephonyManager.getSimOperator", "android.telephony.TelephonyManager.getNetworkOperator",
+            "android.app.admin.DevicePolicyManager.lockNow", "android.app.admin.DevicePolicyManager.resetPassword",
+            "android.app.admin.DevicePolicyManager.wipeData",
+            "android.view.MotionEvent.obtain", "android.webkit.WebView.dispatchTouchEvent", "android.webkit.WebView.loadUrl",
+            "android.webkit.WebView.addJavascriptInterface",
+            "java.lang.Runtime.exec", "dalvik.system.DexClassLoader.<init>", "dalvik.system.InMemoryDexClassLoader.<init>",
+            SET_COMPONENT, "android.media.MediaRecorder.start", "android.media.AudioRecord.startRecording",
+            "android.telecom.TelecomManager.placeCall",
+        )
         private const val MAX_API = 3000
         private const val MAX_URLS = 2000
         private const val MAX_NOTABLE = 500
@@ -117,10 +160,18 @@ class CodeExtractor {
             "android.content.Intent", "android.content.ClipboardManager", "android.app.ActivityManager",
             "androidx.core.content.FileProvider", "androidx.core.content.pm.", "okhttp3.",
             "com.google.android.gms.ads.identifier.", "com.android.installreferrer.", "android.os.Build", "android.os.Debug",
+            // V25: NFC kart okuma/aktarma, arama yönetimi, metin tanıma (OCR).
+            "android.nfc.", "android.telecom.", "com.google.mlkit.vision.text.", "com.google.android.gms.vision.text.",
         )
 
         /** Tam sınıf adıyla izlenenler (önek eşleşmesi çok geniş olacağı için). */
         private val WATCHED_EXACT = setOf("java.io.File")
+
+        /** V27: sınıfın tamamı çok geniş olduğu için yalnızca bu yöntemler izlenir (sahte dokunma üretimi). */
+        private val WATCHED_METHODS = setOf(
+            "android.view.MotionEvent.obtain", "android.view.View.dispatchTouchEvent", "android.view.ViewGroup.dispatchTouchEvent",
+            "android.app.Instrumentation.sendPointerSync",
+        )
 
         fun isWatchedApi(cls: String) = cls in WATCHED_EXACT || WATCHED.any { cls.startsWith(it) }
     }
@@ -170,5 +221,56 @@ object StringClassifier {
         return out
     }
 
-    fun isNotable(s: String): Boolean = s in NOTABLE_EXACT || (s.length in 3..200 && (NOTABLE_REGEX.containsMatchIn(s) || BANK_PACKAGE_REGEX.containsMatchIn(s)))
+    /** V25: kodda sabit yazılmış kripto para adresi adayları (BTC, ETH/BSC, TRON). Kesin karar [isCryptoAddress]. */
+    val CRYPTO_ADDRESS_REGEX =
+        Regex("""^(bc1[ac-hj-np-z02-9]{25,59}|[13][a-km-zA-HJ-NP-Z1-9]{25,34}|0x[a-fA-F0-9]{40}|T[1-9A-HJ-NP-Za-km-z]{33})$""")
+
+    private const val B58 = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"
+    private const val BECH32 = "qpzry9x8gf2tvdw0s3jn54khce6mua7l"
+
+    /**
+     * V30: gerçek bir kripto adresi mi? Biçim tek başına yetmez (onaltılık özetler ve bazı uzun sözcükler BTC/TRON
+     * desenine uyuyor): BTC eski adresleri ve TRON için Base58Check sağlaması, bech32 için bech32/bech32m sağlaması denetlenir.
+     * ETH (0x + 40 onaltılık) sağlama taşımadığından yalnızca tümü sıfır veya tek rakam tekrarı olmayanlar kabul edilir.
+     */
+    fun isCryptoAddress(s: String): Boolean {
+        if (!CRYPTO_ADDRESS_REGEX.matches(s)) return false
+        return when {
+            s.startsWith("bc1") -> bech32Valid(s)
+            s.startsWith("0x") -> s.substring(2).toSet().size > 2
+            s.startsWith("T") -> base58Check(s)?.let { it.size == 21 && it[0] == 0x41.toByte() } ?: false
+            else -> base58Check(s)?.let { it.size == 21 && (it[0] == 0.toByte() || it[0] == 5.toByte()) } ?: false
+        }
+    }
+
+    private fun base58Check(s: String): ByteArray? {
+        var n = java.math.BigInteger.ZERO
+        for (c in s) { val d = B58.indexOf(c); if (d < 0) return null; n = n.multiply(java.math.BigInteger.valueOf(58)).add(java.math.BigInteger.valueOf(d.toLong())) }
+        var bytes = n.toByteArray().let { if (it.size > 1 && it[0] == 0.toByte()) it.copyOfRange(1, it.size) else it }
+        val zeros = s.takeWhile { it == '1' }.length
+        bytes = ByteArray(zeros) + bytes
+        if (bytes.size < 5) return null
+        val payload = bytes.copyOfRange(0, bytes.size - 4)
+        val md = java.security.MessageDigest.getInstance("SHA-256")
+        val sum = md.digest(md.digest(payload))
+        for (i in 0 until 4) if (sum[i] != bytes[bytes.size - 4 + i]) return null
+        return payload
+    }
+
+    private fun bech32Valid(s: String): Boolean {
+        val pos = s.lastIndexOf('1'); if (pos < 1 || pos + 7 > s.length) return false
+        val hrp = s.substring(0, pos); val data = s.substring(pos + 1).map { BECH32.indexOf(it) }
+        if (data.any { it < 0 }) return false
+        val gen = intArrayOf(0x3b6a57b2, 0x26508e6d, 0x1ea119fa, 0x3d4233dd, 0x2a1462b3)
+        var chk = 1
+        val values = hrp.map { it.code shr 5 } + 0 + hrp.map { it.code and 31 } + data
+        for (v in values) { val b = chk ushr 25; chk = ((chk and 0x1ffffff) shl 5) xor v; for (i in 0 until 5) if ((b shr i) and 1 == 1) chk = chk xor gen[i] }
+        return chk == 1 || chk == 0x2bc830a3
+    }
+
+    /** V25: kurtarma ifadesi (seed phrase) anahtar sözcükleri. */
+    val SEED_KEYWORD_REGEX = Regex("""(?i)(mnemonic|seed ?phrase|recovery ?phrase|secret ?phrase|助记词|кодовая фраза|kurtarma ifadesi)""")
+
+    fun isNotable(s: String): Boolean = s in NOTABLE_EXACT || (s.length in 3..200 && (NOTABLE_REGEX.containsMatchIn(s) ||
+        BANK_PACKAGE_REGEX.containsMatchIn(s) || isCryptoAddress(s) || SEED_KEYWORD_REGEX.containsMatchIn(s)))
 }

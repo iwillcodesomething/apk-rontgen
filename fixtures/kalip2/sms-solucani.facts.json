@@ -1,0 +1,144 @@
+{
+ "schemaVersion": 3,
+ "source": {
+  "fileName": "com.ornek.sesmesaji.apk",
+  "sizeBytes": 1000,
+  "sha256": "3bb83b2828686a406ee1483d2e252ca73ebabfd8f8dd723b83ea756dc7ec5498"
+ },
+ "manifest": {
+  "packageName": "com.ornek.sesmesaji",
+  "versionName": "1.0",
+  "minSdk": 24,
+  "targetSdk": 33,
+  "label": "Sesli Mesaj",
+  "usesPermissions": [
+   {
+    "name": "android.permission.INTERNET"
+   },
+   {
+    "name": "android.permission.SEND_SMS"
+   },
+   {
+    "name": "android.permission.READ_SMS"
+   },
+   {
+    "name": "android.permission.READ_CONTACTS"
+   },
+   {
+    "name": "android.permission.READ_PHONE_STATE"
+   },
+   {
+    "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+   }
+  ],
+  "application": {
+   "allowBackup": false
+  },
+  "components": [
+   {
+    "kind": "ACTIVITY",
+    "name": "com.ornek.sesmesaji.Ana",
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.MAIN"
+      ],
+      "categories": [
+       "android.intent.category.LAUNCHER"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.ornek.sesmesaji.Erisim",
+    "exported": true,
+    "exportedAttr": true,
+    "permission": "android.permission.BIND_ACCESSIBILITY_SERVICE",
+    "intentFilters": [
+     {
+      "actions": [
+       "android.accessibilityservice.AccessibilityService"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.ornek.sesmesaji.Bildirim",
+    "exported": true,
+    "exportedAttr": true,
+    "permission": "android.permission.BIND_NOTIFICATION_LISTENER_SERVICE",
+    "intentFilters": [
+     {
+      "actions": [
+       "android.service.notification.NotificationListenerService"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "signing": {
+  "verified": true,
+  "schemes": [
+   2
+  ],
+  "certificates": [
+   {
+    "subject": "CN=Sesli Mesaj",
+    "issuer": "CN=Sesli Mesaj",
+    "sha256": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+    "notBefore": "2025-01-01",
+    "notAfter": "2050-01-01",
+    "signatureAlgorithm": "SHA256withRSA",
+    "publicKeyAlgorithm": "RSA",
+    "publicKeyBits": 2048
+   }
+  ]
+ },
+ "archive": {
+  "entryCount": 6,
+  "dexFiles": [
+   "classes.dex"
+  ],
+  "nativeLibraries": [],
+  "embeddedPackages": []
+ },
+ "code": {
+  "dexFiles": 1,
+  "classCount": 60,
+  "packages": {
+   "com.ornek.sesmesaji": 60
+  },
+  "apiCalls": [
+   {
+    "value": "android.telephony.SmsManager.sendTextMessage",
+    "sources": [
+     "com.ornek.sesmesaji.Sms"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.setComponentEnabledSetting",
+    "sources": [
+     "com.ornek.sesmesaji.Gizle"
+    ],
+    "sourceCount": 1
+   }
+  ],
+  "urls": [
+   {
+    "value": "https://dagit.ornek.invalid/s.php",
+    "sources": [
+     "com.ornek.sesmesaji.Ag"
+    ],
+    "sourceCount": 1
+   }
+  ],
+  "notableStrings": [],
+  "appMethods": []
+ },
+ "deviceAdmins": []
+}

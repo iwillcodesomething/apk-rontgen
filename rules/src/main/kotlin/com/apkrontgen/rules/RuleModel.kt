@@ -32,6 +32,10 @@ data class Rule(
     val en: RuleText? = null,
     /** V12: true ise bilinen kütüphanelerden (kutuphaneler.json) gelen kanıt bu kuralda sayılmaz. */
     val libraryAware: Boolean = false,
+    /** V22: bu koşul sağlanırsa kural tetiklenmez (ör. varsayılan SMS uygulaması rolüne uygun uygulamada SMS izni). */
+    val unless: Condition? = null,
+    /** V32: kuralın eklendiği kural sürümü (ör. "0.14.0"). Eski sürümle dışa aktarılmış ölçüm dosyasında bu bulgu yoktur. */
+    val since: String? = null,
 ) {
     val localTitle: String get() = if (Tr.isEnglish) en?.title ?: title else title
     val localDescription: String get() = if (Tr.isEnglish) en?.description ?: description else description
@@ -106,7 +110,9 @@ sealed class Condition {
 
     /** Dikkat çekici string sabitlerinden biri (tam eşleşme) veya düzenli ifade. */
     @Serializable @SerialName("string_any")
-    data class StringAny(val values: List<String> = emptyList(), val regex: String? = null, val minCount: Int = 1) : Condition()
+    data class StringAny(val values: List<String> = emptyList(), val regex: String? = null, val minCount: Int = 1,
+        /** V30: yalnızca sağlaması doğrulanmış kripto adresleri (biçim tek başına yetmez). */
+        val cryptoAddress: Boolean = false) : Condition()
 
     /** Aynı sınıfta hem dikkat çekici string (values/regex) kullanılıyor hem de apis'teki bir API çağrılıyorsa.
      *  Ör. "/system/xbin/su" stringi + File.exists veya Runtime.exec: gerçek kullanım kanıtı. Yalnızca stringin varlığı yetmez. */
@@ -156,6 +162,17 @@ sealed class Condition {
     /** Alt koşullardan en az biri sağlanırsa; sağlananların kanıtları birleşir. */
     @Serializable @SerialName("any_of")
     data class AnyOf(val conditions: List<Condition>) : Condition()
+
+    /**
+     * V31: listedeki davranış öğelerinin hepsi aynı sınıfta (iç sınıflar dahil) görülüyorsa ("aynı kod yolunda").
+     * Öğeler: tam API adı, "provider:contacts", "string:su-binary".
+     */
+    @Serializable @SerialName("same_class")
+    data class SameClass(val items: List<String>) : Condition()
+
+    /** V31: belirtilen türdeki bir bileşen, listedeki intent eylemlerinden birini karşılıyorsa. */
+    @Serializable @SerialName("intent_action")
+    data class IntentAction(val actions: List<String>, val kinds: List<String> = listOf("ACTIVITY")) : Condition()
 
     /** APK içinde gömülü başka APK/DEX/JAR var mı. */
     @Serializable @SerialName("embedded_packages")

@@ -6,7 +6,7 @@
       "title": "İnternetten indirdiği APK'leri kurdurabilir (mağaza dışı güncelleme)",
       "description": "Uygulama hem başka APK kurma izni istiyor hem de kodunda APK dosyası açtırma/kurdurma adımları var. Bu, mağaza denetiminden geçmeyen \"güncellemelerin\" doğrudan telefona kurulmasını sağlar; sunucudaki dosya ileride zararlı bir sürümle değiştirilirse fark etmeniz zordur.",
       "advice": "Uygulamanın içinden gelen \"güncelleme\" ve \"kur\" isteklerini onaylamayın. Ayarlar > Uygulamalar > Özel erişim > Bilinmeyen uygulamaları yükle bölümünde bu uygulamanın iznini kapalı tutun.",
-      "weight": 35,
+      "weight": 25,
       "evidenceType": "API",
       "category": "INSTALL",
       "condition": {
@@ -133,6 +133,47 @@
         "title": "Can load and run code later",
         "description": "The app can load a code file that is not inside the APK while it is running. The loaded code can't be seen in this report; harmful behavior is often hidden this way.",
         "advice": "This is a blind spot of static analysis. If you don't trust its source, don't install it, or use it in an isolated profile."
+      },
+      "libraryAware": true
+    },
+    {
+      "id": "CODE_CODE_FROM_PASTE",
+      "title": "Kod dosyası paylaşım sitesinden veya doğrudan bir IP adresinden indiriliyor olabilir",
+      "description": "Uygulama, kurulduktan sonra çalıştırılabilir kod (dex/jar/apk) yüklüyor ve kodunda GitHub ham dosya, metin paylaşım sitesi veya doğrudan IP adresi gibi, sahibinin istediği an değiştirebileceği bir indirme adresi var. Mağaza denetiminden geçip zararlı kodu sonradan indiren yükleyiciler bu yolu kullanır.",
+      "advice": "Uygulama bunu neden yaptığını açıkça söylemiyorsa kurmayın; kuruluysa internetini kesin veya kaldırın.",
+      "weight": 15,
+      "evidenceType": "URL",
+      "category": "INSTALL",
+      "condition": {
+        "type": "all_of",
+        "conditions": [
+          {
+            "type": "api_any",
+            "apis": [
+              "dalvik.system.DexClassLoader.<init>",
+              "dalvik.system.InMemoryDexClassLoader.<init>",
+              "dalvik.system.DexFile.loadDex",
+              "dalvik.system.PathClassLoader.<init>"
+            ],
+            "excludeSources": [
+              "com.google.android.gms.",
+              "com.google.firebase.",
+              "androidx.",
+              "kotlin.",
+              "com.google.android.play.core."
+            ]
+          },
+          {
+            "type": "url_match",
+            "regex": "(?i)(raw\\.githubusercontent\\.com|gist\\.githubusercontent\\.com|pastebin\\.com/raw|gitlab\\.com/.+/raw|bitbucket\\.org/.+/raw|^[a-z]+://\\d{1,3}(\\.\\d{1,3}){3}(:\\d+)?/|\\.(dex|jar|apk)([?#]|$))",
+            "excludeRegex": "^[a-z]+://(127\\.|0\\.0\\.0\\.0|10\\.|192\\.168\\.|172\\.(1[6-9]|2\\d|3[01])\\.|localhost)"
+          }
+        ]
+      },
+      "en": {
+        "title": "Code file may be downloaded from a paste site or a bare IP address",
+        "description": "The app loads executable code (dex/jar/apk) after install, and its code contains a download address its owner can change at any time, such as a raw GitHub file, a text-sharing site or a bare IP address. Loaders that pass store review and fetch malicious code later use this route.",
+        "advice": "Don't install it unless the app clearly explains why it does this; if installed, cut its internet or uninstall it."
       },
       "libraryAware": true
     },
@@ -571,6 +612,390 @@
         "description": "The app contains code that runs when you try to turn off its device admin permission. Ransomware and spyware use this to make removal harder.",
         "advice": "Don't install it. If you did, remove its permission in Settings > Security > Device admin apps and uninstall it."
       }
+    },
+    {
+      "id": "CODE_CLIPBOARD_HIJACK",
+      "title": "Panoyu izleyip kripto para adresini değiştirebilir",
+      "description": "Kod hem panoya kopyalanan her şeyi dinliyor hem de panoya yazıyor ve içinde sabit yazılmış kripto para adresleri var. 'Pano korsanı' zararlıları, kopyaladığınız cüzdan adresini sessizce kendi adresleriyle değiştirir; para onlara gider.",
+      "advice": "Kurmayın. Kuruluysa kaldırın; kripto gönderirken yapıştırdığınız adresi her seferinde tam olarak kontrol edin.",
+      "weight": 30,
+      "evidenceType": "API",
+      "category": "PRIVACY",
+      "condition": {
+        "type": "all_of",
+        "conditions": [
+          {
+            "type": "api_any",
+            "apis": [
+              "android.content.ClipboardManager.addPrimaryClipChangedListener"
+            ],
+            "excludeSources": [
+              "com.google.android.gms.",
+              "com.google.firebase.",
+              "androidx."
+            ]
+          },
+          {
+            "type": "api_any",
+            "apis": [
+              "android.content.ClipboardManager.setPrimaryClip",
+              "android.content.ClipboardManager.setText"
+            ],
+            "excludeSources": [
+              "com.google.android.gms.",
+              "com.google.firebase.",
+              "androidx."
+            ]
+          },
+          {
+            "type": "string_any",
+            "minCount": 1,
+            "cryptoAddress": true
+          }
+        ]
+      },
+      "en": {
+        "title": "Can watch the clipboard and swap a crypto address",
+        "description": "The code both listens to everything copied to the clipboard and writes to it, and it contains hard-coded crypto addresses. 'Clipper' malware silently replaces a wallet address you copy with its own; the money goes to them.",
+        "advice": "Don't install it. If installed, uninstall it; when sending crypto, check the pasted address in full every time."
+      },
+      "libraryAware": true
+    },
+    {
+      "id": "CODE_SEED_OCR",
+      "title": "Galerideki fotoğraflarda yazı arayıp kurtarma ifadesi toplayabilir",
+      "description": "Uygulama fotoğraflarınızı okuyabiliyor, görüntüdeki yazıyı tanıyan (OCR) bir bileşen kullanıyor ve kodunda kripto cüzdanı 'kurtarma ifadesi' anahtar sözcükleri var. SparkCat türü zararlılar galerideki ekran görüntülerinden cüzdan kurtarma ifadelerini bulup gönderir.",
+      "advice": "Fotoğraf izni vermeyin; kurtarma ifadenizi telefonda fotoğraf veya ekran görüntüsü olarak tutmayın.",
+      "weight": 30,
+      "evidenceType": "API",
+      "category": "PRIVACY",
+      "condition": {
+        "type": "all_of",
+        "conditions": [
+          {
+            "type": "permission_any",
+            "permissions": [
+              "android.permission.READ_MEDIA_IMAGES",
+              "android.permission.READ_EXTERNAL_STORAGE",
+              "android.permission.MANAGE_EXTERNAL_STORAGE"
+            ]
+          },
+          {
+            "type": "api_any",
+            "apis": [
+              "com.google.mlkit.vision.text.TextRecognition.getClient",
+              "com.google.mlkit.vision.text.TextRecognizer.process",
+              "com.google.android.gms.vision.text.TextRecognizer.detect"
+            ]
+          },
+          {
+            "type": "string_any",
+            "regex": "(?i)(mnemonic|seed ?phrase|recovery ?phrase|secret ?phrase|助记词|кодовая фраза|kurtarma ifadesi)",
+            "minCount": 1
+          }
+        ]
+      },
+      "en": {
+        "title": "May scan your photos for text to collect recovery phrases",
+        "description": "The app can read your photos, uses a text-recognition (OCR) component, and its code contains crypto-wallet 'recovery phrase' keywords. SparkCat-type malware finds wallet recovery phrases in gallery screenshots and sends them out.",
+        "advice": "Don't grant photo access; don't keep your recovery phrase as a photo or screenshot on the phone."
+      },
+      "libraryAware": true
+    },
+    {
+      "id": "CODE_NFC_CARD_READ",
+      "title": "Temassız (NFC) kartları okuyabilir",
+      "description": "Kod, NFC ile bir kartla doğrudan komut alışverişi yapıyor (banka kartı, kimlik kartı). Kimlik doğrulama ve kart okuyucu uygulamalarında normaldir; kart bilgisini ağ üzerinden başka bir cihaza aktaran (NGate, SuperCard X) zararlılar da bunu kullanır.",
+      "advice": "Uygulama bir banka veya kimlik doğrulama uygulaması değilse kartınızı telefona yaklaştırmayın ve kart PIN'inizi uygulamaya girmeyin.",
+      "weight": 10,
+      "evidenceType": "API",
+      "category": "PRIVACY",
+      "condition": {
+        "type": "api_any",
+        "apis": [
+          "android.nfc.tech.IsoDep.transceive",
+          "android.nfc.tech.IsoDep.get",
+          "android.nfc.NfcAdapter.enableReaderMode"
+        ],
+        "excludeSources": [
+          "com.google.android.gms.",
+          "com.google.firebase.",
+          "androidx."
+        ]
+      },
+      "en": {
+        "title": "Can read contactless (NFC) cards",
+        "description": "The code exchanges commands directly with a card over NFC (bank card, ID card). That's normal for ID-verification and card-reader apps; malware that relays card data over the network to another device (NGate, SuperCard X) uses it too.",
+        "advice": "Unless it's a bank or ID-verification app, don't hold your card to the phone and don't enter your card PIN in the app."
+      },
+      "libraryAware": true
+    },
+    {
+      "id": "CODE_TOUCH_INJECTION",
+      "title": "Kendi kendine dokunma (tıklama) üretebilir",
+      "description": "Kod sahte dokunma olayları üretip ekrandaki bir görünüme, çoğunlukla bir web sayfasına gönderebiliyor. Reklam dolandırıcılığı yapan zararlılar arka planda görünmez reklamlara kendi kendine tıklar; bazı oyunlar ve okuyucu uygulamaları da sayfa çevirmek gibi işler için kullanır.",
+      "advice": "Telefon sebepsiz ısınıyor, pil veya mobil veri hızlı bitiyorsa bu uygulamayı kaldırmayı düşünün.",
+      "weight": 12,
+      "evidenceType": "API",
+      "category": "CONTROL",
+      "condition": {
+        "type": "all_of",
+        "conditions": [
+          {
+            "type": "api_any",
+            "apis": [
+              "android.view.MotionEvent.obtain"
+            ],
+            "excludeSources": [
+              "androidx.",
+              "com.google.android.gms.",
+              "com.google.android.material."
+            ]
+          },
+          {
+            "type": "api_any",
+            "apis": [
+              "android.view.View.dispatchTouchEvent",
+              "android.view.ViewGroup.dispatchTouchEvent",
+              "android.webkit.WebView.dispatchTouchEvent",
+              "android.app.Instrumentation.sendPointerSync"
+            ],
+            "excludeSources": [
+              "androidx.",
+              "com.google.android.gms.",
+              "com.google.android.material."
+            ]
+          }
+        ]
+      },
+      "en": {
+        "title": "Can generate touches (taps) by itself",
+        "description": "The code can create fake touch events and send them to a view on screen, usually a web page. Ad-fraud malware taps invisible ads by itself in the background; some games and reader apps also use it for things like turning pages.",
+        "advice": "If the phone gets warm for no reason or the battery or mobile data drains fast, consider uninstalling this app."
+      },
+      "libraryAware": true
+    },
+    {
+      "id": "CODE_SMS_BY_OPERATOR",
+      "title": "Operatöre göre SMS gönderen kod",
+      "description": "Aynı sınıf hem SIM operatörünü okuyor hem SMS gönderiyor. Abonelik dolandırıcılığı yapan uygulamalar ücretli SMS aboneliğini operatöre göre seçip kullanıcıya göstermeden başlatır. Varsayılan SMS uygulamalarında sayılmaz.",
+      "advice": "Uygulama sizden habersiz SMS gönderebilir; faturanızda bilmediğiniz abonelik varsa operatörünüzü arayın ve uygulamayı kaldırın.",
+      "weight": 10,
+      "evidenceType": "API",
+      "category": "PRIVACY",
+      "libraryAware": true,
+      "condition": {
+        "type": "any_of",
+        "conditions": [
+          {
+            "type": "same_class",
+            "items": [
+              "android.telephony.SmsManager.sendTextMessage",
+              "android.telephony.TelephonyManager.getSimOperator"
+            ]
+          },
+          {
+            "type": "same_class",
+            "items": [
+              "android.telephony.SmsManager.sendTextMessage",
+              "android.telephony.TelephonyManager.getNetworkOperator"
+            ]
+          },
+          {
+            "type": "same_class",
+            "items": [
+              "android.telephony.SmsManager.sendMultipartTextMessage",
+              "android.telephony.TelephonyManager.getSimOperator"
+            ]
+          },
+          {
+            "type": "same_class",
+            "items": [
+              "android.telephony.SmsManager.sendMultipartTextMessage",
+              "android.telephony.TelephonyManager.getNetworkOperator"
+            ]
+          }
+        ]
+      },
+      "unless": {
+        "type": "component_with_permission",
+        "kinds": [
+          "RECEIVER"
+        ],
+        "permission": "android.permission.BROADCAST_SMS"
+      },
+      "en": {
+        "title": "Code that sends SMS based on the carrier",
+        "description": "The same class both reads the SIM carrier and sends SMS. Subscription-fraud apps pick a paid SMS subscription by carrier and start it without showing the user. Not counted for default SMS apps.",
+        "advice": "The app may send SMS without telling you; if your bill shows a subscription you don't know, call your carrier and uninstall the app."
+      },
+      "since": "0.14.0"
+    },
+    {
+      "id": "CODE_ADMIN_LOCK_RESET",
+      "title": "Ekranı kilitleyip şifreyi değiştiren kod",
+      "description": "Aynı sınıf cihaz yöneticisi yetkisiyle hem ekranı kilitliyor hem ekran şifresini değiştiriyor. Fidye yazılımları telefonu bu şekilde sahibine kilitler.",
+      "advice": "Cihaz yöneticisi izni vermeyin. Verdiyseniz Ayarlar > Güvenlik > Cihaz yöneticisi uygulamaları'ndan kaldırın.",
+      "weight": 10,
+      "evidenceType": "API",
+      "category": "CONTROL",
+      "libraryAware": true,
+      "condition": {
+        "type": "same_class",
+        "items": [
+          "android.app.admin.DevicePolicyManager.lockNow",
+          "android.app.admin.DevicePolicyManager.resetPassword"
+        ]
+      },
+      "en": {
+        "title": "Code that locks the screen and changes the password",
+        "description": "The same class uses device admin power both to lock the screen and to change the screen password. Ransomware locks the owner out of the phone this way.",
+        "advice": "Don't grant device admin. If you did, remove it in Settings > Security > Device admin apps."
+      },
+      "since": "0.14.0"
+    },
+    {
+      "id": "CODE_WEBVIEW_TOUCH",
+      "title": "Web sayfasına sahte dokunma üreten kod",
+      "description": "Aynı sınıf bir web sayfası açıp ona program içinde üretilmiş dokunma olayları gönderiyor. Reklam dolandırıcılığı yapan uygulamalar reklamlara kullanıcı yerine böyle tıklar.",
+      "advice": "Pil ve veri kullanımı beklenmedik biçimde artıyorsa uygulamayı kaldırın.",
+      "weight": 10,
+      "evidenceType": "API",
+      "category": "TRACKING",
+      "libraryAware": true,
+      "condition": {
+        "type": "same_class",
+        "items": [
+          "android.view.MotionEvent.obtain",
+          "android.webkit.WebView.dispatchTouchEvent",
+          "android.webkit.WebView.loadUrl"
+        ]
+      },
+      "en": {
+        "title": "Code that fakes taps on a web page",
+        "description": "The same class opens a web page and sends it touch events made by the program. Ad-fraud apps click ads this way instead of the user.",
+        "advice": "If battery or data use rises unexpectedly, uninstall the app."
+      },
+      "since": "0.14.0"
+    },
+    {
+      "id": "CODE_ROOT_DEX_LOADER",
+      "title": "Root komutu çalıştırıp dışarıdan kod yükleyen kod",
+      "description": "Aynı sınıf su (root) dosya yolunu kullanıp komut çalıştırıyor ve dışarıdan kod yüklüyor. Cihazın en üst yetkisini alıp sonradan kod indiren zararlıların tipik davranışı.",
+      "advice": "Kurmayın. Kurduysanız kaldırın; cihaz rootluysa root yetkisini geri alın.",
+      "weight": 10,
+      "evidenceType": "API",
+      "category": "INSTALL",
+      "libraryAware": true,
+      "condition": {
+        "type": "any_of",
+        "conditions": [
+          {
+            "type": "same_class",
+            "items": [
+              "java.lang.Runtime.exec",
+              "string:su-binary",
+              "dalvik.system.DexClassLoader.<init>"
+            ]
+          },
+          {
+            "type": "same_class",
+            "items": [
+              "java.lang.Runtime.exec",
+              "string:su-binary",
+              "dalvik.system.InMemoryDexClassLoader.<init>"
+            ]
+          }
+        ]
+      },
+      "en": {
+        "title": "Code that runs a root command and loads outside code",
+        "description": "The same class uses the su (root) file path to run commands and loads code from outside. Typical of malware that takes full control of the device and downloads code later.",
+        "advice": "Don't install it. If you did, uninstall it; if the device is rooted, revoke root access."
+      },
+      "since": "0.14.0"
+    },
+    {
+      "id": "COMP_INCALL_NOT_DIALER",
+      "title": "Arama ekranını ele geçirmeye çalışan bileşen",
+      "description": "Uygulama arama ekranı servisi tanımlıyor ama telefon uygulaması değil (numara çevirme ekranı yok) ve bir de erişilebilirlik servisi istiyor. Arama korsanları bankayı aradığınızda aramayı kendi numaralarına yönlendirip sahte arama ekranı gösterir.",
+      "advice": "Kurmayın. Kurduysanız erişilebilirlik iznini kapatıp uygulamayı kaldırın.",
+      "weight": 10,
+      "evidenceType": "COMPONENT",
+      "category": "CONTROL",
+      "condition": {
+        "type": "all_of",
+        "conditions": [
+          {
+            "type": "component_with_permission",
+            "kinds": [
+              "SERVICE"
+            ],
+            "permission": "android.permission.BIND_INCALL_SERVICE"
+          },
+          {
+            "type": "component_with_permission",
+            "kinds": [
+              "SERVICE"
+            ],
+            "permission": "android.permission.BIND_ACCESSIBILITY_SERVICE"
+          }
+        ]
+      },
+      "unless": {
+        "type": "intent_action",
+        "actions": [
+          "android.intent.action.DIAL"
+        ]
+      },
+      "en": {
+        "title": "Component that tries to take over the call screen",
+        "description": "The app declares a call screen service but isn't a phone app (it has no dialer screen), and it also asks for an accessibility service. Call hijackers redirect your call to the bank to their own number and show a fake call screen.",
+        "advice": "Don't install it. If you did, turn off its accessibility access and uninstall it."
+      },
+      "since": "0.14.0"
+    },
+    {
+      "id": "CODE_CONTACTS_TO_SMS",
+      "title": "Rehberdeki kişilere SMS gönderen kod",
+      "description": "Aynı sınıf rehberi okuyor ve SMS gönderiyor. SMS solucanları rehberdeki herkese kendi indirme bağlantısını böyle yayar. Varsayılan SMS uygulamalarında sayılmaz.",
+      "advice": "Uygulama sizin adınıza toplu SMS gönderebilir; kaldırın ve tanıdıklarınızı uyarın.",
+      "weight": 10,
+      "evidenceType": "API",
+      "category": "PRIVACY",
+      "libraryAware": true,
+      "condition": {
+        "type": "any_of",
+        "conditions": [
+          {
+            "type": "same_class",
+            "items": [
+              "provider:contacts",
+              "android.telephony.SmsManager.sendTextMessage"
+            ]
+          },
+          {
+            "type": "same_class",
+            "items": [
+              "provider:contacts",
+              "android.telephony.SmsManager.sendMultipartTextMessage"
+            ]
+          }
+        ]
+      },
+      "unless": {
+        "type": "component_with_permission",
+        "kinds": [
+          "RECEIVER"
+        ],
+        "permission": "android.permission.BROADCAST_SMS"
+      },
+      "en": {
+        "title": "Code that sends SMS to your contacts",
+        "description": "The same class reads contacts and sends SMS. SMS worms spread their download link to everyone in the contacts this way. Not counted for default SMS apps.",
+        "advice": "The app may send bulk SMS in your name; uninstall it and warn your contacts."
+      },
+      "since": "0.14.0"
     }
   ]
 }

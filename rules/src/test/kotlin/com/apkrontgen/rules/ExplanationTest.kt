@@ -15,7 +15,8 @@ class ExplanationTest {
     fun patternSamplesHaveCompleteChain() {
         val files = all("kalip")
         assertTrue(files.size >= 5)
-        files.forEach { f ->
+        // V30: kalıp yalnızca kötü niyet işareti olan fikstürlerde (V30Beklenti); diğerleri gösterge temelli açıklanır.
+        files.filter { "kalip/" + it.name.removeSuffix(".facts.json") in V30Beklenti.yuksek }.forEach { f ->
             val r = reportOf(f)
             val ex = r.explanation
             assertEquals(Explanation.Basis.PATTERN, ex.basis, f.name)
@@ -55,7 +56,8 @@ class ExplanationTest {
         }
         texts.forEach { s -> banned.forEach { b -> assertTrue(!s.contains(b, ignoreCase = true), "Yasak ifade: $b") } }
         // Kaynak dosyalardaki kullanıcıya görünen metinler.
-        val src = File(root(), "app/src").walkTopDown().filter { it.extension == "kt" || it.extension == "xml" } +
+        // Testler yasak ifadeyi denetlemek için adıyla yazar; yalnızca uygulama kaynakları taranır.
+        val src = File(root(), "app/src").walkTopDown().filter { (it.extension == "kt" || it.extension == "xml") && "/src/test" !in it.invariantSeparatorsPath } +
             File(root(), "rules/src/main").walkTopDown().filter { it.extension == "kt" || it.extension == "json" }
         src.forEach { f ->
             f.readLines().filter { "t(\"" in it || "Text(" in it || "\"title\"" in it || "\"description\"" in it }.forEach { line ->

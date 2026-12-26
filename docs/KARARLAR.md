@@ -373,6 +373,136 @@ Karşılaştırma (S25+ / Tab S10+, One UI 7–8, root yok):
   Toplu tarama zaten iki bölmeliydi.
 - Öneri metinlerinde "iş profili / Güvenli Klasör" yerine raporun altındaki koruma seçenekleri önerilir (Ekrem: iş profili verimsiz).
 
+## 2026-12-23 — V22 (2.1.0): ölçüm kümesi ve ayar (V16'nın cihazsız kısmı)
+- Temiz küme için üçüncü taraf APK'lara erişim kapalı (F-Droid, GitHub depoları; bir depoyu oturuma ekleme isteği de
+  reddedildi). Yerine gerçek SDK'larla derlenen 10 meşru örnek uygulama: ebeveyn denetimi ve uygulama deposu tasarımı
+  gereği "riskli" etiketli. Uygulamalar dağıtılmaz; repoda kaynak ve çıkarılmış olgular var.
+- Zararlı küme: kamuya açık raporlardaki davranışlara göre sentetik fikstür üreteci (gerçek örnekten kod veya ikili yok).
+- Karartılmış kaynak kuralı, SMS varsayılan uygulama istisnası, ağırlık ve kalıp değişiklikleri: docs/olcum.md (V22).
+- Asıl doğrulama hâlâ Ekrem'in telefonundaki gerçek uygulamalarla yapılacak (V16'nın cihaz kısmı).
+
+## 2026-12-23 — V23 (2.2.0): bozuk ve kasıtlı bozulmuş girdilere dayanıklılık
+- Kendi fuzz aracımız (`core-analysis` `Fuzz`, `./gradlew :core-analysis:fuzz`): tohum APK'lerin manifest, resources.arsc,
+  classes.dex parçaları ve APK'nin kendisi (ZIP merkezi dizini dahil) rastgele bozulur; 7 mutasyon türü (bit çevirme,
+  rastgele bayt, sayaç/ofset alanlarına uç değerler, kesme, çoğaltma, silme, sıfırlama). Ölçüt: yalnızca kontrollü
+  istisna (OutOfMemoryError / StackOverflowError yok), her girdi 3 s içinde, 256 MB yığın ve 1 MB iş parçacığı yığını.
+- Bulunan ve düzeltilen hatalar:
+  1. DEX: bozuk sınıf verisi milyonlarca metodu aynı koda gösterebiliyordu (dakikalarca tarama). Aynı kod bir kez taranır,
+     toplam iş dosya boyutuyla sınırlı ("DEX iş sınırı"), sayılar kalan bayta göre denetlenir.
+  2. DEX: bozuk payload boyutunda program sayacı taşıp sonsuz döngüye girebiliyordu. Genişlik kalan koddan büyükse durur.
+  3. Manifest: 200 000 seviye iç içe XML'de ağaçta gezinme yığını taşırabilir ve karesel sürebilirdi. Gezinme yinelemeli;
+     256 seviyeden derin elemanlar ağaca alınmaz ve raporda "olağandışı derin iç içe" uyarısı çıkar.
+- Özel saldırgan girdiler de sınanır: 200 MB'a açılan zip/dex bombası, 60 000 dosya, 200 DEX, derin manifest.
+- Sonuç: 40 000 rastgele bozuk girdi (6 tohum, 3'ü gerçek SDK'lı örnek uygulama) + 5 özel girdi, 0 hata; en yavaş 0,8 s.
+  CI'da her derlemede sabit tohumla 1 200 girdi + özel girdiler (`DayaniklilikTest`).
+
+## 2026-12-23 — V24 (2.3.0): büyük APK, bölünmüş APK ve paketler
+- Ölçüm aracı: `./gradlew :core-analysis:perf --args="<apk>..." -PperfHeap=64m` (3 tarama, süre ve tepe yığın).
+- Sentetik büyük APK (bu ortamda gerçek büyük APK'lere erişim yok): 109 MB, 15 DEX (gerçek SDK'lı örnek uygulamaların
+  DEX'leri), 43 884 sınıf, 70 MB sıkıştırılamaz varlık, 24 MB yerel kütüphane, v2/v3 imzalı.
+  Geliştirici makinesinde ~1,2–1,8 s; 24 MB yığınla bile tamamlanıyor (DEX'ler sırayla okunuyor, tek seferde biri bellekte).
+  Telefonda (ARM, daha yavaş disk) kabaca 3–5 kat daha uzun sürmesi beklenir; bu tahmin, cihazda ölçülmedi.
+- Kurulu uygulamalar: önceden yalnızca ana APK (base.apk) taranıyordu. Özellik modülleri kendi DEX'lerini parça APK'lerde
+  (splitSourceDirs) taşıyabilir; artık parçaların DEX'leri, yerel kütüphaneleri ve gömülü paketleri de taranıyor.
+  Parçalardan biri ana APK'den farklı anahtarla imzalıysa raporda uyarı çıkar.
+- APKS/XAPK/APKM paketleri (APK siteleri böyle dağıtır): kökte manifest yoksa ve içinde APK'ler varsa paket geçici klasöre
+  açılır (en çok 64 parça, toplam 1 GB), ana APK (base.apk veya config/split olmayan ilk APK) ve parçalar birlikte incelenir,
+  geçici klasör hemen silinir. Dosya seçici, klasör taraması ve paylaşım menüsü bu uzantıları kabul eder.
+
+## 2026-12-23 — V25 (2.4.0): yeni zararlı kalıplar (açık raporlardan)
+- Kaynak yalnızca kamuya açık araştırma raporlarındaki davranış tarifleri; ikili dosya, hash listesi veya örnek indirilmedi
+  (bu ortamdan örnek kümelerine erişim yok; ayrıca kural 8). Fikstürler sentetik ve zararsız.
+- Yeni kurallar: CODE_CLIPBOARD_HIJACK (30), CODE_SEED_OCR (30), CODE_NFC_CARD_READ (10, bilgi), COMP_INCALL_SERVICE (15, bilgi).
+  Yeni kalıplar: PAT_CLIPPER, PAT_SEED_STEALER, PAT_NFC_RELAY, PAT_CALL_HIJACK (her biri en az 70 puan).
+- PERM_CALL_LOG, uygulama arama servisi (BIND_INCALL_SERVICE) taşıyorsa sayılmaz: arama geçmişi arama uygulamasının işi.
+  PERM_SMS için böyle bir istisna yok (FakeCall da SMS ister); olcum.md'de sınır olarak yazıldı.
+- İzlenen API'lere android.nfc., android.telecom. ve metin tanıma (ML Kit / GMS Vision) eklendi; dikkat çeken dizgilere
+  kripto adresleri ve kurtarma ifadesi sözcükleri eklendi (raporda kanıt olarak görünür).
+- Yanlış alarm kontrolü: her aile için gerçek SDK'larla derlenmiş meşru karşılık (arama uygulaması, kripto cüzdan,
+  NFC'li kimlik okuyucu). Ölçüm: temiz 19 örnekte Yüksek+ %0, zararlı 17 örnekte Orta altı %0.
+
+## 2026-12-23 — V26 (2.5.0): test kapsamı
+- Kapsam ölçümü JaCoCo ile (EPL-2.0, yalnızca derleme aracı; APK'ye girmez, JUnit gibi Lisanslar ekranında yok).
+  `./gradlew jacocoTestReport` ve özet için `python3 tools/kapsam.py` (`--kacan <Sınıf>` kaçan satırları listeler).
+- CI'da alt sınır: core-analysis satır %94 / dal %74, rules %88 / %70, cleaner %88 / %60 (ölçülenin biraz altı).
+  Kapsam düşerse derleme kırmızı olur; HTML raporu "test-kapsami" olarak yüklenir, özet iş özetine yazılır.
+- Uygulama katmanı için Robolectric denendi: Maven Central, Android çerçevesi jar'larını bu ortama indirtmiyor
+  (IP başına indirme sınırı). Bunun yerine Android'e bağlı olmayan karar mantığı test edilebilir modüllere taşındı:
+  - Tarama geçmişi dosya düzeni → `rules/HistoryRepository` (tekrar kaydı önleme, paket başına ve toplam sınır,
+    sayısal sıralama, aynı milisaniyede iki tarama, bozuk kayıt, kötü niyetli paket adının kök dışına çıkamaması).
+    Düzeltilen iki hata: zaman damgaları metin olarak sıralanıyordu (basamak sayısı değişince yanlış sıra);
+    aynı milisaniyedeki ikinci tarama ilkinin üzerine yazıyordu.
+  - Kural paketi içe aktarma kararı → `RulePack.acceptImport` (boyut, imza, geri alma koruması).
+  - Sınırlı dosya kopyalama → `core/io/BoundedCopy` (sonsuz akışta durma).
+- Maven Central hem bu ortamda hem GitHub Actions'ta zaman zaman 429 döndürüyor (V26'nın ilk CI'ı bu yüzden kırmızı).
+  Depolara Maven Central'ın Google aynası (maven-central.storage-download.googleapis.com) eklendi; Maven Central yedek
+  olarak kalıyor. Aynı paketler, aynı sürümler; Gradle'ın sağlama denetimi değişmedi.
+- Yeni testler: İngilizce rapor kapsamı (her fikstürde kural, kalıp ve birleşim metinleri İngilizce), temiz kopyanın
+  hata yolları (manifest yok, ZIP değil, bozuk manifest; yarım dosya kalmaz), iki dilde uyarılar.
+
+## 2026-12-23 — V27 (2.6.0): reklam dolandırıcılığı kalıbı
+- Yeni kural CODE_TOUCH_INJECTION (12): uygulamanın kendi kodu hem MotionEvent.obtain hem dispatchTouchEvent
+  (View/ViewGroup/WebView) veya Instrumentation.sendPointerSync kullanıyor. Bunun için yalnızca bu yöntemler izleniyor
+  (MotionEvent ve View sınıflarının tamamını izlemek her uygulamada çok sayıda kayıt üretirdi).
+- Yeni kalıp PAT_AD_FRAUD (en az 55): dokunma üretimi + reklam ağı veya web köprüsü + simge gizleme veya bindirme.
+- Kalıp gruplarına `certainOnly` seçeneği eklendi: grup yalnızca kaynağı belirsiz olmayan bulguları sayar. Nedeni:
+  AdMob'un kendi (karartılmış) kodu web köprüsü ve bileşen açma/kapama içeriyor; meşru reklamlı okuyucu kalıba giriyordu.
+  Bedeli: kendi kodunu da karartan zararlı kalıba girmeyebilir (olcum.md'de sınır olarak yazıldı).
+- Ölçüm: temiz 20 örnekte Yüksek+ %0 (reklamlı okuyucu 44, Orta), zararlı 18 örnekte Orta altı %0.
+
+## 2026-12-23 — V28 (2.7.0): uygulama katmanı testleri
+- Robolectric (MIT) ve Compose UI test kütüphaneleri (Apache-2.0) yalnızca testlerde; yayın APK'lerine girmez
+  (ui-test-manifest yalnızca hata ayıklama derlemesinde). V26'da indirilemeyen Robolectric, Android çerçevesini
+  Maven Central'ın Google aynasından alacak şekilde ayarlandı (`robolectric.dependency.repo.url`).
+- Yeni testler (her iki sürüm): tarama geçmişi uygulama klasöründe kalır; kural paketi uçtan uca içe aktarma, geri alma
+  reddi, bozuk paketin etkin paketi bozmaması, yerleşik kurallara dönüş; dışarıdan gelen APK'nin geçici kopyasının
+  hata olsa da silinmesi; okunur hata cümleleri; paylaşılan metin raporu ("kesin güvenli" yok, önbellekte birikmez);
+  izin önerileri yalnızca bildirilmiş çalışma anı izinleri; rapor ekranı telefon ve tablet (iki bölme) düzeni.
+  GitHub sürümüne özel: koruma ayarlarının saklanma biçimi.
+- Kural paketi testi, CI'da sır varsa gerçek kural anahtarıyla (geçici dosya), yoksa repodaki test anahtarıyla imzalar.
+- Düzeltme: PDF rapor üretiminde hata olursa yerel PDF belleği artık her durumda bırakılıyor.
+- PDF çizimi Robolectric'te desteklenmiyor; PDF yalnızca cihazda denenebilir (S25-DENEME'deki paylaşım adımı).
+
+## 2026-12-26 — V29 (2.8.0): ayrık değerlendirme
+- Ölçüt önce yazıldı (docs/degerlendirme.md): ayrık temiz kümede Yüksek+ ≤ %5, ayrık zararlıda Orta altı ≤ %10 ve Yüksek+ ≥ %80.
+- Ayrık temiz küme: Android SDK öykünücü kalıbındaki (android-35, AOSP, Apache-2.0) 24 kullanıcı uygulamasının olgu
+  dosyaları (fixtures/ayrik/temiz-aosp). APK'lar repoya girmedi. F-Droid bu ortamdan erişilemiyor.
+- Ayrık zararlı küme ölçülemedi: gerçek örneğe erişim yok; kuralları görmeyen ayrı bir çalışmayla açık raporlardan olgu
+  dosyası yazdırma denemesi bir güvenlik denetimince durduruldu ve başka yoldan denenmedi. Eksik olarak yazıldı.
+- İlk temas (imza nötr): %12,5 yanlış alarm, eşik aşıldı. Düzeltmeler: PERM_SMS yalnızca okuma/alma; yeni PERM_SMS_SEND (15,
+  arama uygulaması ve varsayılan SMS uygulamasında sayılmaz); CODE_TOUCH_INJECTION bilgi notu. Sonrası %4,2 (küme artık görülmüş).
+- Genel test anahtarı kuralı (SIG_PUBLIC_TEST_KEY) değişmedi: kullanıcının kurduğu bir uygulama için bu anahtar, imzayı
+  herkesin atabileceği anlamına gelir. Değerlendirmede ayrı raporlanıyor.
+- Model 2.5, kurallar 0.12.0.
+
+## 2026-12-26 — V30 (2.9.0): kanıt kapısı ve kötü niyet işaretleri
+- İkinci ayrık temiz kümede (Google imzalı 20 uygulama) ilk ölçüm %75 yanlış alarm verdi. Nedeni: puan, izin ve yetkilerin
+  toplamından "Yüksek" üretiyordu. Model 3.0: kalıp yoksa puan en çok 49; kalıplar bir kötü niyet işareti ister
+  (ayrıntı ve önce/sonra tablosu docs/degerlendirme.md).
+- Bedel: yazar zararlı fikstürlerinde Yüksek+ 18/18 → 8/18. Düşenler V30Beklenti.kt'de nedeniyle; testler bunu doğrular.
+- Kripto adres doğrulaması (Base58Check, bech32); kod paylaşım kuralında geri döngü/yerel ağ hariç.
+- Uygulama/paket adı muafiyeti, kurulum kaynağı ve yayıncı imzası kullanılmadı.
+
+## 2026-12-26 — V31 (2.10.0): aynı sınıfta davranış birleşimi
+- Düşen on yazar fikstürü tek tek incelendi. Altısında aynı sınıfta birlikte görülen davranış var ve bu birleşim temiz
+  geliştirme kümelerinde hiç görülmüyor: operatöre göre SMS, kilitleme + şifre değiştirme, web sayfasına sahte dokunma,
+  su komutu + dış kod yükleme, telefon uygulaması olmayan arama ekranı + erişilebilirlik. Bunlar ilgili kalıbın kötü
+  niyet işareti oldu; root yükleyici yeni kalıp. Yakalama 8/18 → 14/18 (%78, eşik %80'e ulaşmadı).
+- Çıkarıcı: davranış API'leri sınıf başına sınırsız (`behaviourClasses`), rehber erişimi ve su yolu yeni olgu. Eski
+  olgularda kural en çok 5 kaynaklı listelerin kesişimine bakar (eksik kalabilir).
+- Başlatıcı simgesini gizleme olgusu denendi; temiz 48 uygulamanın 9'unda da var, kural yapılmadı.
+- Yakalanamayan dört örnek (casus, takip yazılımı, SMS solucanı, Joker tipi abonelik) ve gereken olgular degerlendirme.md'de.
+- 49 sınırı gevşetilmedi; temizdeki %0'ı tek başına bu sınır belirliyor (sınırsız ölçüm %45–%88).
+
+## 2026-12-26 — V32 (2.11.0): ölçüm hattı ve rapor dili
+- Kural ayarı durdu: eldeki kümeler görülmüş; yeni kural için telefon ölçüm dosyası beklenecek. Yöntem ölçümden önce
+  degerlendirme.md'ye yazıldı ("temiz" etiketi varsayım).
+- Ölçüm dosyası gzip'li JSON Lines; her kayıt taramanın tüm olgularını taşır, ölçüm güncel kurallarla yeniden yapılır.
+  Olgusuz eski dosyada o sürümde olmayan kurallar adıyla bildirilir (kurallara `since` alanı). Dosya yalnızca
+  kullanıcı paylaşırsa çıkar; ekrandaki açıklama teknik olguları da sayıyor.
+- Kalıpsız ama en az 5 izleme yetkisi birleşen raporda başlık ve özet bunu söyler; puan/seviye/öneri değişmez,
+  yalıtma önerilmez.
+
 ## Lisans envanteri
 | Bileşen | Sürüm | Lisans | Nerede | Not |
 |---|---|---|---|---|
@@ -382,6 +512,9 @@ Karşılaştırma (S25+ / Tab S10+, One UI 7–8, root yok):
 | Jetpack Compose + Material 3 (BOM 2026.12.00, Material 3 1.5.0) | — | Apache-2.0 | app | |
 | apksig | 9.5.3 | Apache-2.0 | core-analysis | İmza doğrulama (v1–v4), sertifika okuma |
 | JUnit 4 | 4.13.2 | EPL-1.0 | yalnızca testler | APK'ye girmez |
+| JaCoCo | 0.8.14 | EPL-2.0 | yalnızca derleme (test kapsamı) | APK'ye girmez |
+| Robolectric | 4.18.1 | MIT | yalnızca testler (app) | APK'ye girmez |
+| Compose UI Test (ui-test-junit4, ui-test-manifest) | BOM 2026.12.00 | Apache-2.0 | yalnızca testler / hata ayıklama derlemesi | Yayın APK'sine girmez |
 | dexlib2 (smali) | 3.0.10 | BSD-3-Clause | cleaner (yalnızca GitHub sürümü) | DEX okuma/yazma, derin temizlik |
 | Guava + failureaccess | 31.1-android / 1.0.1 | Apache-2.0 | cleaner (GitHub) | dexlib2 bağımlılığı |
 | jsr305, error_prone_annotations, j2objc-annotations | 3.0.2 / 2.11.0 / 1.3 | Apache-2.0 | cleaner (GitHub) | yalnızca ek açıklamalar |

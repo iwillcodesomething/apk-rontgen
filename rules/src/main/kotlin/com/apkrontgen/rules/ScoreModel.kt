@@ -34,6 +34,14 @@ data class ScoreModelFile(
     val severityCaps: List<SeverityCap> = emptyList(),
     /** V15: zararlı davranış kalıpları (banka truva atı, dropper, casus, abonelik dolandırıcılığı, cihaz yöneticisi). */
     val patterns: List<Pattern> = emptyList(),
+    /**
+     * V30 kanıt kapısı: hiçbir zararlı davranış kalıbı eşleşmediyse puan bu değeri aşamaz (Orta'nın üst sınırı).
+     * İzinler ve yaygın kod özellikleri toplanarak "Yüksek" üretmez; "Yüksek" ve üstü birlikte görülen davranış kanıtı ister.
+     * İmzası bozuk dosya gibi bütünlük alt sınırları ([floors]) kapıdan sonra uygulanır.
+     */
+    val evidenceGateCap: Int? = null,
+    /** V30: kötü niyet işaretleri (temiz geliştirme kümelerinde neredeyse hiç görülmeyen, komuta/hedef kanıtı). Kalıplar bunlardan birini ister. */
+    val intentMarkers: List<String> = emptyList(),
 ) {
     /** Kalıp: her grubun [Group.anyOf] listesinden en az [Group.min] bulgu bulunmalı. Eşleşince [points] eklenir ve puan en az [minScore] olur. */
     @Serializable
@@ -47,7 +55,8 @@ data class ScoreModelFile(
         val points: Double,
         val minScore: Int,
     ) {
-        @Serializable data class Group(val anyOf: List<String>, val min: Int = 1)
+        /** [certainOnly]: yalnızca kaynağı belirsiz olmayan (kütüphaneye ait olabileceği düşünülmeyen) bulgular sayılır. */
+        @Serializable data class Group(val anyOf: List<String>, val min: Int = 1, val certainOnly: Boolean = false)
         val localTitle: String get() = if (com.apkrontgen.core.i18n.Tr.isEnglish) titleEn ?: title else title
         val localDescription: String get() = if (com.apkrontgen.core.i18n.Tr.isEnglish) descriptionEn ?: description else description
     }
@@ -128,6 +137,7 @@ class ScoreModel(private val m: ScoreModelFile) {
             total += catSum
         }
         val ids = findings.map { it.ruleId }.toSet()
+        val certainIds = findings.filterNot { it.uncertainOrigin }.map { it.ruleId }.toSet()
         val combos = m.combos.mapNotNull { c ->
             if (!ids.containsAll(c.requires)) return@mapNotNull null
             val extra = c.anyOf.filter { it in ids }
@@ -136,7 +146,7 @@ class ScoreModel(private val m: ScoreModelFile) {
         }
         total += combos.sumOf { it.points }
         val patterns = m.patterns.mapNotNull { p ->
-            val hits = p.groups.map { g -> g.anyOf.filter { it in ids } }
+            val hits = p.groups.map { g -> g.anyOf.filter { if (g.certainOnly) it in certainIds else it in ids } }
             if (p.groups.zip(hits).any { (g, h) -> h.size < g.min }) null
             else PatternHit(p.id, p.localTitle, p.localDescription, p.points, hits.flatten().distinct(), hits)
         }
@@ -152,6 +162,12 @@ class ScoreModel(private val m: ScoreModelFile) {
             }
         }
         var floorReason: String? = null
+        if (m.evidenceGateCap != null && patterns.isEmpty() && score > m.evidenceGateCap) {
+            score = m.evidenceGateCap
+            floorReason = com.apkrontgen.core.i18n.t(
+                "Zararlı davranış kalıbı ve kötü niyet işareti bulunmadığı için puan Orta ile sınırlandı; izinler ve yetkiler tek başına \"Yüksek\" sayılmaz.",
+                "No malicious behaviour pattern or intent marker was found, so the score is capped at Medium; permissions and capabilities alone don't count as \"High\".")
+        }
         for (fl in m.floors) {
             val hit = (fl.anyOf.isNotEmpty() && fl.anyOf.any { it in ids }) ||
                 (fl.minWeight != null && indicators.any { it.weight >= fl.minWeight })

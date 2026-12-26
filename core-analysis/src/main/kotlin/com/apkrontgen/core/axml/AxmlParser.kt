@@ -18,6 +18,9 @@ object AxmlParser {
     private const val RES_XML_CDATA = 0x0104
     private const val RES_XML_START_NAMESPACE = 0x0100
 
+    /** V23: gerçek manifestler 10 seviyeyi geçmez; daha derindeki elemanlar ağaca eklenmez (yığın ve süre güvenliği). */
+    const val MAX_DEPTH = 256
+
     fun parse(bytes: ByteArray): XmlElement = parseDocument(bytes).root
 
     /** Kök eleman + ad alanı bildirimleri (yeniden yazmak için gerekir). */
@@ -33,6 +36,8 @@ object AxmlParser {
         val stack = ArrayDeque<XmlElement>()
         var root: XmlElement? = null
         val namespaces = mutableListOf<Pair<String, String>>()
+        var skipDepth = 0
+        var skipped = 0
 
         while (off + 8 <= r.size) {
             val chunkType = r.u16(off)
@@ -54,7 +59,7 @@ object AxmlParser {
                     val uri = str(pool, r.i32(off + headerSize + 4)) ?: ""
                     if (uri.isNotEmpty() && namespaces.none { it.second == uri }) namespaces += prefix to uri
                 }
-                RES_XML_START_ELEMENT -> {
+                RES_XML_START_ELEMENT -> if (stack.size >= MAX_DEPTH || skipDepth > 0) { skipDepth++; skipped++ } else {
                     val el = readStartElement(r, off, headerSize, pool, resMap)
                     el.line = r.i32(off + 8)
                     if (stack.isEmpty()) {
@@ -62,7 +67,7 @@ object AxmlParser {
                     } else stack.last().children.add(el)
                     stack.addLast(el)
                 }
-                RES_XML_END_ELEMENT -> if (stack.isNotEmpty()) stack.removeLast()
+                RES_XML_END_ELEMENT -> if (skipDepth > 0) skipDepth-- else if (stack.isNotEmpty()) stack.removeLast()
                 RES_XML_CDATA -> if (stack.isNotEmpty()) {
                     val t = str(pool, r.i32(off + headerSize))
                     if (t != null) stack.last().text = (stack.last().text ?: "") + t
@@ -71,7 +76,7 @@ object AxmlParser {
             }
             off += chunkSize
         }
-        return AxmlDocument(root ?: throw MalformedDataException(t("AXML'de kök eleman yok", "No root element in AXML")), namespaces)
+        return AxmlDocument(root ?: throw MalformedDataException(t("AXML'de kök eleman yok", "No root element in AXML")), namespaces, skipped)
     }
 
     private fun readStartElement(r: LeReader, off: Int, headerSize: Int, pool: StringPool?, resMap: IntArray): XmlElement {

@@ -75,6 +75,7 @@
         "classCount": 1,
         "packages": {
             "com.example.temiz": 1
-        }
+        },
+        "behaviourClasses": []
     }
 }

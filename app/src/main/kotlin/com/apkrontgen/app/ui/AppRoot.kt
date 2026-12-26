@@ -24,6 +24,10 @@ private val APK_MIME_TYPES = arrayOf(
     "application/vnd.android.package-archive",
     "application/octet-stream",
     "application/zip",
+    // V24: bölünmüş APK paketleri (APKS, XAPK, APKM)
+    "application/x-zip-compressed",
+    "application/vnd.apkm",
+    "application/xapk-package-archive",
 )
 
 /** Basit, kütüphanesiz gezinme. */

@@ -1,0 +1,123 @@
+{
+ "schemaVersion": 3,
+ "source": {
+  "fileName": "com.ornek.videooynatici.apk",
+  "sizeBytes": 1000,
+  "sha256": "dadd52b483d3e77c96457b8b837ca61e97bdd9d46d74610a4a0c0eceee2d3a22"
+ },
+ "manifest": {
+  "packageName": "com.ornek.videooynatici",
+  "versionName": "1.0",
+  "minSdk": 24,
+  "targetSdk": 33,
+  "label": "Video Oynatıcı",
+  "usesPermissions": [
+   {
+    "name": "android.permission.INTERNET"
+   },
+   {
+    "name": "android.permission.SYSTEM_ALERT_WINDOW"
+   },
+   {
+    "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+   }
+  ],
+  "application": {
+   "allowBackup": false
+  },
+  "components": [
+   {
+    "kind": "ACTIVITY",
+    "name": "com.ornek.videooynatici.Ana",
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.MAIN"
+      ],
+      "categories": [
+       "android.intent.category.LAUNCHER"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.ornek.videooynatici.Yonetici",
+    "exported": true,
+    "exportedAttr": true,
+    "permission": "android.permission.BIND_DEVICE_ADMIN",
+    "intentFilters": [
+     {
+      "actions": [
+       "android.app.action.DEVICE_ADMIN_ENABLED"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "signing": {
+  "verified": true,
+  "schemes": [
+   2
+  ],
+  "certificates": [
+   {
+    "subject": "CN=Video Oynatıcı",
+    "issuer": "CN=Video Oynatıcı",
+    "sha256": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+    "notBefore": "2025-01-01",
+    "notAfter": "2050-01-01",
+    "signatureAlgorithm": "SHA256withRSA",
+    "publicKeyAlgorithm": "RSA",
+    "publicKeyBits": 2048
+   }
+  ]
+ },
+ "archive": {
+  "entryCount": 6,
+  "dexFiles": [
+   "classes.dex"
+  ],
+  "nativeLibraries": [],
+  "embeddedPackages": []
+ },
+ "code": {
+  "dexFiles": 1,
+  "classCount": 60,
+  "packages": {
+   "com.ornek.videooynatici": 60
+  },
+  "apiCalls": [
+   {
+    "value": "android.app.admin.DevicePolicyManager.lockNow",
+    "sources": [
+     "com.ornek.videooynatici.Kilit"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.app.admin.DevicePolicyManager.resetPassword",
+    "sources": [
+     "com.ornek.videooynatici.Kilit"
+    ],
+    "sourceCount": 1
+   }
+  ],
+  "urls": [],
+  "notableStrings": [],
+  "appMethods": [
+   "com.ornek.videooynatici.Yonetici.onDisableRequested"
+  ]
+ },
+ "deviceAdmins": [
+  {
+   "receiver": "com.ornek.videooynatici.Yonetici",
+   "policies": [
+    "force-lock",
+    "wipe-data"
+   ]
+  }
+ ]
+}

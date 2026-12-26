@@ -17,19 +17,40 @@ class RuleEngine(
     fun detectTrackers(facts: ApkFacts): List<DetectedTracker> = trackerDetector.detect(facts)
 
 
-    fun evaluate(facts: ApkFacts, trackers: List<DetectedTracker> = detectTrackers(facts)): List<Finding> = rules.mapNotNull { rule ->
-        val evidence = evidenceFor(rule.condition, facts, trackers, if (rule.libraryAware) libraryPrefixes else emptyList()).distinct()
-        if (evidence.isEmpty()) null else Finding(
-            ruleId = rule.id,
-            title = rule.localTitle,
-            description = rule.localDescription,
-            advice = rule.localAdvice,
-            weight = rule.weight,
-            severity = Severity.fromWeight(rule.weight),
-            category = rule.category,
-            evidence = evidence,
-        )
-    }.sortedWith(compareByDescending<Finding> { it.weight }.thenBy { it.ruleId })
+    fun evaluate(facts: ApkFacts, trackers: List<DetectedTracker> = detectTrackers(facts)): List<Finding> {
+        val sdk = hasSdkFootprint(facts, trackers)
+        return rules.mapNotNull { rule ->
+            val libs = if (rule.libraryAware) libraryPrefixes else emptyList()
+            val evidence = evidenceFor(rule.condition, facts, trackers, libs).distinct()
+            if (evidence.isEmpty()) return@mapNotNull null
+            if (rule.unless != null && evidenceFor(rule.unless, facts, trackers, libs).isNotEmpty()) return@mapNotNull null
+            // V22: küçültülmüş (R8) uygulamalarda kütüphane sınıfları da kısa adlar alır; önek listesi onları tanıyamaz.
+            val code = evidence.filter { it.sources != null }
+            val uncertain = rule.libraryAware && sdk && code.isNotEmpty() && code.size == evidence.size &&
+                code.all { e -> e.sources!!.isNotEmpty() && e.sources.all(::isObfuscatedName) }
+            val weight = if (uncertain) (rule.weight + 1) / 2 else rule.weight
+            Finding(
+                ruleId = rule.id,
+                title = rule.localTitle,
+                description = rule.localDescription,
+                advice = rule.localAdvice,
+                weight = weight,
+                severity = Severity.fromWeight(weight),
+                category = rule.category,
+                evidence = if (!uncertain) evidence else evidence.map { e ->
+                    e.copy(detail = listOfNotNull(e.detail, t("karartılmış sınıf; uygulamadaki bir kütüphaneye ait olabilir", "obfuscated class; may belong to a library in the app")).joinToString(" · "))
+                },
+                uncertainOrigin = uncertain,
+            )
+        }.sortedWith(compareByDescending<Finding> { it.weight }.thenBy { it.ruleId })
+    }
+
+    /** Uygulamada bilinen bir kütüphane veya takip bileşeni izi var mı (karartılmış kanıtın kütüphaneden gelme olasılığı). */
+    private fun hasSdkFootprint(f: ApkFacts, trackers: List<DetectedTracker>): Boolean =
+        trackers.isNotEmpty() || f.code?.packages.orEmpty().keys.any { p -> libraryPrefixes.any { lib -> "$p.".startsWith(lib) && !lib.startsWith("kotlin") && !lib.startsWith("androidx.") } }
+
+    /** R8/ProGuard ile kısaltılmış sınıf adı mı (ör. "o51", "a.b.c"): her parça en çok 3 karakter. */
+    fun isObfuscatedName(cls: String): Boolean = cls.split('.', '$').all { it.length in 1..3 }
 
     /** Kaynak sınıf bilinen bir kütüphaneye (veya [extra] öneklerine) mi ait. */
     private fun isLib(src: String, libs: List<String>, extra: List<String> = emptyList()) =
@@ -100,17 +121,18 @@ class RuleEngine(
             val src = call.sources.filter { s -> !isLib(s, libs, c.excludeSources) }
             // Kaynakların hepsi dışlanan kütüphanelerdense say(ma); kaynak listesi kesilmişse (5'ten fazla) temkinli davran.
             if (src.isEmpty() && call.sourceCount <= call.sources.size) null
-            else Evidence(EvidenceType.API, call.value, t("çağıran: ", "called by: ") + src.ifEmpty { call.sources }.joinToString())
+            else src.ifEmpty { call.sources }.let { s -> Evidence(EvidenceType.API, call.value, t("çağıran: ", "called by: ") + s.joinToString(), sources = if (call.sourceCount <= call.sources.size) s else null) }
         }
 
         is Condition.StringAny -> {
             val re = c.regex?.let { Regex(it) }
             f.code?.notableStrings.orEmpty()
-                .filter { it.value in c.values || (re != null && re.containsMatchIn(it.value)) }
+                .filter { it.value in c.values || (re != null && re.containsMatchIn(it.value)) ||
+                    (c.cryptoAddress && com.apkrontgen.core.dex.StringClassifier.isCryptoAddress(it.value)) }
                 .mapNotNull { ref ->
                     val src = ref.sources.filter { s -> !isLib(s, libs) }
                     if (src.isEmpty() && ref.sources.isNotEmpty() && ref.sourceCount <= ref.sources.size) null
-                    else Evidence(EvidenceType.STRING, ref.value, t("kullanan: ", "used by: ") + src.ifEmpty { ref.sources }.joinToString())
+                    else src.ifEmpty { ref.sources }.let { s -> Evidence(EvidenceType.STRING, ref.value, t("kullanan: ", "used by: ") + s.joinToString(), sources = s.takeIf { ref.sourceCount <= ref.sources.size }) }
                 }
                 // V15: en az minCount farklı değer gerekir (ör. 3 farklı banka uygulaması adı).
                 .let { ev -> if (ev.map { it.value }.distinct().size >= c.minCount) ev else emptyList() }
@@ -144,7 +166,7 @@ class RuleEngine(
                     if (src.isEmpty() && ref.sources.isNotEmpty() && ref.sourceCount <= ref.sources.size) null else ref.copy(sources = src.ifEmpty { ref.sources })
                 }
                 .take(c.max)
-                .map { Evidence(EvidenceType.URL, it.value, t("geçtiği yer: ", "found in: ") + it.sources.joinToString()) }
+                .map { Evidence(EvidenceType.URL, it.value, t("geçtiği yer: ", "found in: ") + it.sources.joinToString(), sources = it.sources.takeIf { s -> it.sourceCount <= s.size && s.none { x -> '/' in x || x.endsWith(".arsc") } }) }
         }
 
         is Condition.DomainList -> {
@@ -201,7 +223,36 @@ class RuleEngine(
         is Condition.TrackerCount -> if (trackers.size >= c.min)
             listOf(Evidence(EvidenceType.TRACKER, t("${trackers.size} takipçi", "${trackers.size} trackers"), trackers.joinToString { it.name })) else emptyList()
 
+        is Condition.SameClass -> sameClassEvidence(c, f, libs)
+
+        is Condition.IntentAction -> f.manifest.components
+            .filter { it.kind.matches(c.kinds) && it.intentFilters.any { i -> i.actions.any { a -> a in c.actions } } }
+            .take(10).map { Evidence(EvidenceType.COMPONENT, it.name, t("${it.kind.tr()}, karşıladığı eylem: ", "${it.kind.tr()}, handles action: ") + c.actions.joinToString()) }
+
         Condition.EmbeddedPackages -> f.archive.embeddedPackages.take(20).map { Evidence(EvidenceType.STRING, it, t("APK içinde gömülü paket/kod dosyası", "package/code file embedded in the APK")) }
+    }
+
+    /**
+     * V31: "aynı kod yolunda" kanıtı. Yeni çıkarılmış olgularda [com.apkrontgen.core.model.CodeFacts.behaviourClasses]
+     * kullanılır (kaynak sınırı yok). Eski olgularda API çağıran sınıfların (en çok 5) kesişimine bakılır; liste
+     * kesilmişse kesişim eksik kalabilir, bu yüzden eski olgular bu kurallarda temkinli (eksik) sonuç verir.
+     */
+    private fun sameClassEvidence(c: Condition.SameClass, f: ApkFacts, libs: List<String>): List<Evidence> {
+        val code = f.code ?: return emptyList()
+        fun detail(items: Collection<String>) = items.joinToString { it.substringAfterLast('.').let { n -> if (it.startsWith("android.") || it.startsWith("java.") || it.startsWith("dalvik.")) it.substringBeforeLast('.').substringAfterLast('.') + "." + n else it } }
+        val classes: List<Pair<String, Set<String>>> = code.behaviourClasses?.map { it.name to it.items.toSet() } ?: run {
+            val by = HashMap<String, MutableSet<String>>()
+            code.apiCalls.filter { it.value in c.items }.forEach { call -> call.sources.forEach { by.getOrPut(it) { HashSet() } += call.value } }
+            if (com.apkrontgen.core.dex.CodeExtractor.STRING_SU in c.items) code.notableStrings
+                .filter { com.apkrontgen.core.dex.CodeExtractor.SU_BINARY.matches(it.value) }
+                .forEach { s -> s.sources.forEach { by.getOrPut(it) { HashSet() } += com.apkrontgen.core.dex.CodeExtractor.STRING_SU } }
+            by.map { it.key to it.value }
+        }
+        return classes.filter { (name, items) ->
+            !isLib(name, libs) && items.containsAll(c.items)
+        }.take(10).map { (name, _) ->
+            Evidence(EvidenceType.API, name, t("aynı sınıfta birlikte: ", "together in the same class: ") + detail(c.items), sources = listOf(name))
+        }
     }
 
     private fun cleartextEvidence(f: ApkFacts): List<Evidence> {

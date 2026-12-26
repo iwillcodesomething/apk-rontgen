@@ -74,6 +74,22 @@ object RulePack {
         return p
     }
 
+    /** İçe aktarılabilecek en büyük paket. */
+    const val MAX_BYTES = 8 * 1024 * 1024
+
+    /**
+     * V26: içe aktarma kararı (uygulamadan ayrıldı, testlenebilir). Boyut, imza ve içerik doğrulanır;
+     * kullanılan paketten eski veya aynı sürümdeki paket (geri alma saldırısı) reddedilir.
+     */
+    fun acceptImport(bytes: ByteArray, publicKey: PublicKey, current: Payload?): Payload {
+        if (bytes.size > MAX_BYTES) throw InvalidPack(t("Dosya kural paketi için çok büyük.", "The file is too large for a rule pack."))
+        val p = verify(bytes.decodeToString(), publicKey)
+        if (current != null && p.packVersion <= current.packVersion) throw InvalidPack(
+            t("Bu paket (sürüm ${p.packVersion}) kullanılan paketten (sürüm ${current.packVersion}) eski veya aynı.",
+                "This pack (version ${p.packVersion}) is older than or the same as the one in use (version ${current.packVersion})."))
+        return p
+    }
+
     fun source(p: Payload): RuleSource = RuleSource { name -> p.files[name] ?: error(t("Kural dosyası pakette yok: $name", "Rule file missing from the pack: $name")) }
 
     fun publicKey(base64Der: String): PublicKey =

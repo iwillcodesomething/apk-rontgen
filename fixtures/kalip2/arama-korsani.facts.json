@@ -1,0 +1,133 @@
+{
+ "schemaVersion": 3,
+ "source": {
+  "fileName": "com.ornek.krediteklif.apk",
+  "sizeBytes": 1000,
+  "sha256": "dc957bd9e28d1bdf07aac4ae09cc6b2d2bac65920276cc9191c9a3255f9a7655"
+ },
+ "manifest": {
+  "packageName": "com.ornek.krediteklif",
+  "versionName": "1.0",
+  "minSdk": 24,
+  "targetSdk": 33,
+  "label": "Kredi Teklifi",
+  "usesPermissions": [
+   {
+    "name": "android.permission.INTERNET"
+   },
+   {
+    "name": "android.permission.CALL_PHONE"
+   },
+   {
+    "name": "android.permission.READ_CALL_LOG"
+   },
+   {
+    "name": "android.permission.SYSTEM_ALERT_WINDOW"
+   },
+   {
+    "name": "android.permission.READ_PHONE_STATE"
+   }
+  ],
+  "application": {
+   "allowBackup": false
+  },
+  "components": [
+   {
+    "kind": "ACTIVITY",
+    "name": "com.ornek.krediteklif.Ana",
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.MAIN"
+      ],
+      "categories": [
+       "android.intent.category.LAUNCHER"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.ornek.krediteklif.Arama",
+    "exported": true,
+    "exportedAttr": true,
+    "permission": "android.permission.BIND_INCALL_SERVICE",
+    "intentFilters": [
+     {
+      "actions": [
+       "android.telecom.InCallService"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.ornek.krediteklif.Erisim",
+    "exported": true,
+    "exportedAttr": true,
+    "permission": "android.permission.BIND_ACCESSIBILITY_SERVICE",
+    "intentFilters": [
+     {
+      "actions": [
+       "android.accessibilityservice.AccessibilityService"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "signing": {
+  "verified": true,
+  "schemes": [
+   2
+  ],
+  "certificates": [
+   {
+    "subject": "CN=Kredi Teklifi",
+    "issuer": "CN=Kredi Teklifi",
+    "sha256": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+    "notBefore": "2025-01-01",
+    "notAfter": "2050-01-01",
+    "signatureAlgorithm": "SHA256withRSA",
+    "publicKeyAlgorithm": "RSA",
+    "publicKeyBits": 2048
+   }
+  ]
+ },
+ "archive": {
+  "entryCount": 6,
+  "dexFiles": [
+   "classes.dex"
+  ],
+  "nativeLibraries": [],
+  "embeddedPackages": []
+ },
+ "code": {
+  "dexFiles": 1,
+  "classCount": 60,
+  "packages": {
+   "com.ornek.krediteklif": 60
+  },
+  "apiCalls": [
+   {
+    "value": "android.content.pm.PackageManager.setComponentEnabledSetting",
+    "sources": [
+     "com.ornek.krediteklif.Gizle"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.TelecomManager.placeCall",
+    "sources": [
+     "com.ornek.krediteklif.Arama"
+    ],
+    "sourceCount": 1
+   }
+  ],
+  "urls": [],
+  "notableStrings": [],
+  "appMethods": []
+ },
+ "deviceAdmins": []
+}

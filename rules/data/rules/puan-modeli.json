@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "modelVersion": "2.1",
+  "modelVersion": "3.1",
   "saturationK": 55,
   "decay": 0.5,
   "informationalCap": 10,
@@ -50,7 +50,11 @@
     "TRK_CRASH",
     "TRK_MANY",
     "TRK_AD_ID_CODE",
-    "CODE_OPERATOR_CHECK"
+    "CODE_OPERATOR_CHECK",
+    "PERM_SMS_DEFAULT_APP",
+    "CODE_NFC_CARD_READ",
+    "COMP_INCALL_SERVICE",
+    "CODE_TOUCH_INJECTION"
   ],
   "categoryCaps": {
     "CONTROL": 60,
@@ -71,12 +75,6 @@
       "minScore": 75,
       "reason": "İmzası doğrulanamayan dosya",
       "reasonEn": "File whose signature could not be verified"
-    },
-    {
-      "minWeight": 40,
-      "minScore": 50,
-      "reason": "Çok yüksek önemde en az bir bulgu",
-      "reasonEn": "At least one finding of very high importance"
     }
   ],
   "combos": [
@@ -164,9 +162,22 @@
             "PERM_OVERLAY",
             "PERM_SMS",
             "COMP_NOTIFICATION_LISTENER",
-            "CODE_BANK_TARGETS"
+            "CODE_BANK_TARGETS",
+            "PERM_SMS_DEFAULT_APP",
+            "PERM_SMS_SEND"
           ],
           "min": 2
+        },
+        {
+          "anyOf": [
+            "CODE_BANK_TARGETS",
+            "NET_IP_PORT",
+            "CODE_UPDATE_SOURCE",
+            "CODE_CODE_FROM_PASTE",
+            "CODE_CLIPBOARD_HIJACK",
+            "CODE_SEED_OCR"
+          ],
+          "min": 1
         }
       ],
       "points": 25,
@@ -175,9 +186,9 @@
     {
       "id": "PAT_DROPPER",
       "title": "Yükleyici (dropper) kalıbı",
-      "description": "Uygulama kendi içinden başka APK kurdurabiliyor ve kurulacak kodu gizli tutuyor (gömülü paket, sonradan kod yükleme, paketleyici) veya şifresiz/doğrudan IP adresinden indiriyor. Zararlılar asıl yükü sonradan böyle kurar.",
+      "description": "Uygulama kendi içinden başka APK kurdurabiliyor ve kurulacak kodu gizli tutuyor (gömülü paket, sonradan kod yükleme, paketleyici), şifresiz/doğrudan IP adresinden indiriyor veya kurulumu erişilebilirlik ile kendisi onaylayıp simgesini gizleyebiliyor. Zararlılar asıl yükü sonradan böyle kurar.",
       "titleEn": "Dropper pattern",
-      "descriptionEn": "The app can get other APKs installed from inside itself and keeps the code to install hidden (embedded package, code loaded later, packer) or downloads it over unencrypted/direct IP addresses. Malware installs its real payload this way.",
+      "descriptionEn": "The app can get other APKs installed from inside itself and keeps the code to install hidden (embedded package, code loaded later, packer), downloads it over unencrypted/direct IP addresses, or can approve the install itself through accessibility and hide its icon. Malware installs its real payload this way.",
       "groups": [
         {
           "anyOf": [
@@ -191,12 +202,49 @@
             "CODE_DYNAMIC_LOADING",
             "BLIND_PACKER",
             "NET_IP_PORT",
-            "NET_HTTP_URLS"
+            "NET_HTTP_URLS",
+            "COMP_ACCESSIBILITY",
+            "CODE_HIDE_ICON"
           ],
           "min": 2
+        },
+        {
+          "anyOf": [
+            "CODE_BANK_TARGETS",
+            "NET_IP_PORT",
+            "CODE_UPDATE_SOURCE",
+            "CODE_CODE_FROM_PASTE",
+            "CODE_CLIPBOARD_HIJACK",
+            "CODE_SEED_OCR",
+            "BLIND_EMBEDDED"
+          ],
+          "min": 1
         }
       ],
       "points": 20,
+      "minScore": 60
+    },
+    {
+      "id": "PAT_STAGED_LOADER",
+      "title": "Sonradan kod indiren yükleyici kalıbı",
+      "description": "Uygulama kurulduktan sonra çalıştırılabilir kod yüklüyor ve bu kodu sahibinin istediği an değiştirebileceği bir adresten (GitHub ham dosya, metin paylaşım sitesi, doğrudan IP) alıyor. Mağazaya temiz görünen sürümle girip zararlı kısmı sonradan indiren yükleyiciler böyle çalışır; asıl yük bu raporda görülemez.",
+      "titleEn": "Staged loader pattern",
+      "descriptionEn": "After install the app loads executable code and fetches it from an address its owner can change at any time (raw GitHub file, text-sharing site, bare IP). Loaders that enter the store looking clean and download the malicious part later work this way; the real payload can't be seen in this report.",
+      "groups": [
+        {
+          "anyOf": [
+            "CODE_CODE_FROM_PASTE"
+          ],
+          "min": 1
+        },
+        {
+          "anyOf": [
+            "CODE_DYNAMIC_LOADING"
+          ],
+          "min": 1
+        }
+      ],
+      "points": 15,
       "minScore": 60
     },
     {
@@ -213,15 +261,19 @@
             "PERM_BACKGROUND_LOCATION",
             "COMP_NOTIFICATION_LISTENER",
             "CODE_SCREEN_CAPTURE",
-            "COMP_ACCESSIBILITY"
+            "COMP_ACCESSIBILITY",
+            "PERM_MICROPHONE",
+            "PERM_SMS_SEND"
           ],
-          "min": 2
+          "min": 3
         },
         {
           "anyOf": [
-            "PERM_MICROPHONE",
             "PERM_CONTACTS",
-            "PERM_LOCATION"
+            "PERM_LOCATION",
+            "PERM_CAMERA",
+            "PERM_MICROPHONE",
+            "PERM_CALL_LOG"
           ],
           "min": 1
         },
@@ -229,6 +281,17 @@
           "anyOf": [
             "CODE_HIDE_ICON",
             "PERM_BOOT"
+          ],
+          "min": 1
+        },
+        {
+          "anyOf": [
+            "CODE_BANK_TARGETS",
+            "NET_IP_PORT",
+            "CODE_UPDATE_SOURCE",
+            "CODE_CODE_FROM_PASTE",
+            "CODE_CLIPBOARD_HIJACK",
+            "CODE_SEED_OCR"
           ],
           "min": 1
         }
@@ -247,7 +310,9 @@
           "anyOf": [
             "CODE_SMS_SEND",
             "PERM_SMS",
-            "COMP_NOTIFICATION_LISTENER"
+            "COMP_NOTIFICATION_LISTENER",
+            "PERM_SMS_DEFAULT_APP",
+            "PERM_SMS_SEND"
           ],
           "min": 1
         },
@@ -260,6 +325,18 @@
         {
           "anyOf": [
             "CODE_OPERATOR_CHECK"
+          ],
+          "min": 1
+        },
+        {
+          "anyOf": [
+            "CODE_BANK_TARGETS",
+            "NET_IP_PORT",
+            "CODE_UPDATE_SOURCE",
+            "CODE_CODE_FROM_PASTE",
+            "CODE_CLIPBOARD_HIJACK",
+            "CODE_SEED_OCR",
+            "CODE_SMS_BY_OPERATOR"
           ],
           "min": 1
         }
@@ -287,10 +364,228 @@
             "ADMIN_DISABLE_RESIST"
           ],
           "min": 2
+        },
+        {
+          "anyOf": [
+            "CODE_BANK_TARGETS",
+            "NET_IP_PORT",
+            "CODE_UPDATE_SOURCE",
+            "CODE_CODE_FROM_PASTE",
+            "CODE_CLIPBOARD_HIJACK",
+            "CODE_SEED_OCR",
+            "CODE_ADMIN_LOCK_RESET"
+          ],
+          "min": 1
         }
       ],
       "points": 25,
       "minScore": 80
+    },
+    {
+      "id": "PAT_CLIPPER",
+      "title": "Pano korsanı kalıbı",
+      "description": "Panoyu sürekli izliyor, panoya yazıyor ve içinde sabit kripto adresleri var: kopyaladığınız cüzdan adresini kendi adresiyle değiştiren zararlıların yapısı.",
+      "titleEn": "Clipboard hijacker pattern",
+      "descriptionEn": "It watches the clipboard all the time, writes to it and carries hard-coded crypto addresses: the structure of malware that swaps a wallet address you copy with its own.",
+      "groups": [
+        {
+          "anyOf": [
+            "CODE_CLIPBOARD_HIJACK"
+          ],
+          "min": 1
+        }
+      ],
+      "points": 15,
+      "minScore": 70
+    },
+    {
+      "id": "PAT_SEED_STEALER",
+      "title": "Kurtarma ifadesi hırsızı kalıbı",
+      "description": "Fotoğraflarınızda yazı arayıp kripto cüzdanı kurtarma ifadelerini bulan ve internete gönderebilen yapı (SparkCat türü).",
+      "titleEn": "Recovery-phrase stealer pattern",
+      "descriptionEn": "A structure that searches your photos for text, finds crypto-wallet recovery phrases and can send them online (SparkCat type).",
+      "groups": [
+        {
+          "anyOf": [
+            "CODE_SEED_OCR"
+          ],
+          "min": 1
+        }
+      ],
+      "points": 15,
+      "minScore": 70
+    },
+    {
+      "id": "PAT_NFC_RELAY",
+      "title": "NFC kart aktarma kalıbı",
+      "description": "Temassız kartınızı okuyup verisini doğrudan bir IP adresine aktarabilen yapı. Dolandırıcı, kartınızı başka bir telefonda taklit edip ATM'den veya ödeme noktasından para çekebilir (NGate, SuperCard X türü).",
+      "titleEn": "NFC card relay pattern",
+      "descriptionEn": "A structure that can read your contactless card and relay its data straight to an IP address. The fraudster can then emulate your card on another phone at an ATM or payment terminal (NGate, SuperCard X type).",
+      "groups": [
+        {
+          "anyOf": [
+            "CODE_NFC_CARD_READ"
+          ],
+          "min": 1
+        },
+        {
+          "anyOf": [
+            "NET_IP_PORT"
+          ],
+          "min": 1
+        }
+      ],
+      "points": 20,
+      "minScore": 70
+    },
+    {
+      "id": "PAT_CALL_HIJACK",
+      "title": "Arama ele geçirme kalıbı",
+      "description": "Varsayılan arama uygulaması olup aramaları yönetebiliyor ve kendini gizleme, erişilebilirlik veya banka uygulaması listesi gibi işaretler taşıyor. Bankanızı aradığınızda aramayı dolandırıcıya yönlendiren zararlılar (FakeCall türü) böyledir.",
+      "titleEn": "Call hijacking pattern",
+      "descriptionEn": "It can become the default phone app and manage calls, and carries signs such as hiding itself, accessibility or a list of bank apps. Malware that redirects your call to your bank to a fraudster (FakeCall type) looks like this.",
+      "groups": [
+        {
+          "anyOf": [
+            "COMP_INCALL_SERVICE"
+          ],
+          "min": 1
+        },
+        {
+          "anyOf": [
+            "COMP_ACCESSIBILITY",
+            "CODE_HIDE_ICON",
+            "CODE_BANK_TARGETS"
+          ],
+          "min": 1
+        },
+        {
+          "anyOf": [
+            "PERM_OVERLAY",
+            "PERM_SMS",
+            "PERM_CALL_LOG",
+            "PERM_CALL_PHONE",
+            "PERM_SMS_SEND"
+          ],
+          "min": 1
+        },
+        {
+          "anyOf": [
+            "CODE_BANK_TARGETS",
+            "NET_IP_PORT",
+            "CODE_UPDATE_SOURCE",
+            "CODE_CODE_FROM_PASTE",
+            "CODE_CLIPBOARD_HIJACK",
+            "CODE_SEED_OCR",
+            "COMP_INCALL_NOT_DIALER"
+          ],
+          "min": 1
+        }
+      ],
+      "points": 20,
+      "minScore": 70
+    },
+    {
+      "id": "PAT_AD_FRAUD",
+      "title": "Reklam dolandırıcılığı kalıbı",
+      "description": "Kendi kendine dokunma üretebiliyor, reklam veya web sayfası gösteriyor ve simgesini gizleyebiliyor ya da başka uygulamaların üstünde pencere açabiliyor. Arka planda görünmez reklamlara tıklayıp pilinizi ve verinizi tüketen zararlıların yapısı. Reklam kütüphanesinin kendi kodundan gelen işaretler bu kalıba sayılmaz.",
+      "titleEn": "Ad fraud pattern",
+      "descriptionEn": "It can generate touches by itself, shows ads or web pages, and can hide its icon or open windows over other apps. The structure of malware that taps invisible ads in the background and drains your battery and data. Signs that come from the ad library's own code don't count toward this pattern.",
+      "groups": [
+        {
+          "anyOf": [
+            "CODE_TOUCH_INJECTION"
+          ],
+          "min": 1,
+          "certainOnly": true
+        },
+        {
+          "anyOf": [
+            "TRK_ADS",
+            "WEB_JS_BRIDGE"
+          ],
+          "min": 1
+        },
+        {
+          "anyOf": [
+            "CODE_HIDE_ICON",
+            "PERM_OVERLAY"
+          ],
+          "min": 1,
+          "certainOnly": true
+        },
+        {
+          "anyOf": [
+            "CODE_BANK_TARGETS",
+            "NET_IP_PORT",
+            "CODE_UPDATE_SOURCE",
+            "CODE_CODE_FROM_PASTE",
+            "CODE_CLIPBOARD_HIJACK",
+            "CODE_SEED_OCR",
+            "CODE_WEBVIEW_TOUCH"
+          ],
+          "min": 1
+        }
+      ],
+      "points": 15,
+      "minScore": 55
+    },
+    {
+      "id": "PAT_ROOT_LOADER",
+      "title": "Root yetkisiyle kod yükleyici kalıbı",
+      "description": "Aynı kod hem su (root) komutu çalıştırıyor hem dışarıdan kod yüklüyor. Cihazın en üst yetkisini alıp sonradan zararlı kod getiren uygulamaların tipik davranışı.",
+      "titleEn": "Root code loader pattern",
+      "descriptionEn": "The same code both runs su (root) commands and loads outside code. Typical of apps that take full control of the device and bring in harmful code later.",
+      "groups": [
+        {
+          "anyOf": [
+            "CODE_ROOT_DEX_LOADER"
+          ],
+          "min": 1
+        }
+      ],
+      "points": 20,
+      "minScore": 70
+    },
+    {
+      "id": "PAT_SMS_WORM",
+      "title": "SMS solucanı kalıbı",
+      "description": "Aynı kod rehberi okuyup SMS gönderiyor; uygulama ayrıca ekranı denetleyebiliyor, bildirimleri okuyabiliyor veya simgesini gizleyebiliyor. Kendini rehberdeki herkese SMS ile yayan zararlıların tipik davranışı.",
+      "titleEn": "SMS worm pattern",
+      "descriptionEn": "The same code reads contacts and sends SMS, and the app can also control the screen, read notifications or hide its icon. Typical of malware that spreads itself to everyone in the contacts by SMS.",
+      "groups": [
+        {
+          "anyOf": [
+            "CODE_CONTACTS_TO_SMS"
+          ],
+          "min": 1
+        },
+        {
+          "anyOf": [
+            "COMP_ACCESSIBILITY",
+            "COMP_NOTIFICATION_LISTENER",
+            "CODE_HIDE_ICON"
+          ],
+          "min": 1
+        }
+      ],
+      "points": 20,
+      "minScore": 70
     }
+  ],
+  "evidenceGateCap": 49,
+  "intentMarkers": [
+    "CODE_BANK_TARGETS",
+    "NET_IP_PORT",
+    "CODE_UPDATE_SOURCE",
+    "CODE_CODE_FROM_PASTE",
+    "CODE_CLIPBOARD_HIJACK",
+    "CODE_SEED_OCR",
+    "CODE_SMS_BY_OPERATOR",
+    "CODE_ADMIN_LOCK_RESET",
+    "CODE_WEBVIEW_TOUCH",
+    "CODE_ROOT_DEX_LOADER",
+    "COMP_INCALL_NOT_DIALER",
+    "CODE_CONTACTS_TO_SMS"
   ]
 }

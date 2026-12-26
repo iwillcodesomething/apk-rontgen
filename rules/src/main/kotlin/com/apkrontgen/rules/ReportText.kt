@@ -24,6 +24,7 @@ object ReportText {
             f.source.fileName,
         ).joinToString(" · ")))
         add(Block.Paragraph("SHA-256: ${f.source.sha256}"))
+        if (f.archive.splits.isNotEmpty()) add(Block.Paragraph(t("Ana APK ve ${f.archive.splits.size} parça birlikte incelendi: ", "Base APK and ${f.archive.splits.size} parts inspected together: ") + f.archive.splits.joinToString()))
         add(Block.Paragraph(t("Oluşturuldu: $generatedAt · APK Röntgen $appVersion · kurallar ${report.rulesVersion}",
             "Generated: $generatedAt · APK Röntgen $appVersion · rules ${report.rulesVersion}")))
 

@@ -7,13 +7,18 @@ import kotlin.test.assertTrue
 class PatternTest {
     private fun report(path: String) = ReportBuilder.build(Fixtures.load(path), Fixtures.ruleSet)
 
-    private val expected = mapOf(
-        "kalip/banka-truva" to "PAT_BANKER",
-        "kalip/dropper" to "PAT_DROPPER",
-        "kalip/casus" to "PAT_SPYWARE",
-        "kalip/abonelik" to "PAT_SUBSCRIPTION",
-        "kalip/yonetici-fidye" to "PAT_ADMIN_ABUSE",
-    )
+    // V30: kalıp yalnızca kötü niyet işareti olan fikstürlerde; düşenler V30Beklenti.dusen'de nedeniyle.
+    private val expected = V30Beklenti.yuksek
+
+    @Test
+    fun droppedSamplesStayMediumWithoutPattern() {
+        for ((path, why) in V30Beklenti.dusen) {
+            val r = report("$path.facts.json")
+            assertTrue(r.patterns.isEmpty(), "$path: $why")
+            assertTrue(r.level <= RiskLevel.MEDIUM, "$path: ${r.score}")
+            assertTrue(r.findings.isNotEmpty(), "$path: bulgular raporda görünmeli")
+        }
+    }
 
     @Test
     fun eachPatternCaught() {

@@ -70,9 +70,15 @@ data class XmlElement(
 
     fun childrenNamed(n: String): List<XmlElement> = children.filter { it.name == n }
 
+    /** Ön sıralı gezinme. V23: yinelemeli (açık yığınla); kasıtlı derin iç içe dosyada yığın taşmaz, süre doğrusal. */
     fun walk(): Sequence<XmlElement> = sequence {
-        yield(this@XmlElement)
-        children.forEach { yieldAll(it.walk()) }
+        val stack = ArrayDeque<XmlElement>()
+        stack.addLast(this@XmlElement)
+        while (stack.isNotEmpty()) {
+            val el = stack.removeLast()
+            yield(el)
+            for (i in el.children.indices.reversed()) stack.addLast(el.children[i])
+        }
     }
 
     /** İnsan okuyabilir XML (fikstür ve hata ayıklama için). */
@@ -94,4 +100,4 @@ data class XmlElement(
 }
 
 /** Ayrıştırılmış AXML belgesi: kök + ad alanı bildirimleri (önek → URI). */
-data class AxmlDocument(val root: XmlElement, val namespaces: List<Pair<String, String>>)
+data class AxmlDocument(val root: XmlElement, val namespaces: List<Pair<String, String>>, val skippedDeepElements: Int = 0)

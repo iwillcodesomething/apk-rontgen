@@ -88,7 +88,9 @@ class CleanerTest {
         val ids = after.findings.map { it.ruleId }.toSet()
         for (id in listOf("CODE_EXEC", "CODE_DYNAMIC_LOADING", "CODE_SMS_SEND", "COMP_ACCESSIBILITY", "PERM_SMS"))
             assertTrue(id !in ids, "Derin temizlikten sonra kalmamalıydı: $id (${ids})")
-        assertTrue(after.score < before.score)
+        // V30: kanıt kapısı nedeniyle iki puan da Orta sınırında olabilir; risk ağırlığı toplamı düşmeli, puan artmamalı.
+        assertTrue(after.score <= before.score)
+        assertTrue(after.findings.sumOf { it.weight } < before.findings.sumOf { it.weight })
         println("tehlikeli: ${before.score} → ${after.score}; kalan: $ids")
         result.changes.forEach { println("  - $it") }
         java.io.File("/tmp/tehlikeli-temiz.apk").writeBytes(result.output.readBytes())

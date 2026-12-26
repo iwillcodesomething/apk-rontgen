@@ -135,6 +135,8 @@ data class ArchiveFacts(
     val nativeLibraries: List<String> = emptyList(),
     /** APK içine gömülü başka APK/JAR/DEX dosyaları (assets içinde vb.). */
     val embeddedPackages: List<String> = emptyList(),
+    /** V24: kurulu uygulamanın bölünmüş APK parçaları (split) veya APKS/XAPK paketindeki parçalar. */
+    val splits: List<String> = emptyList(),
 )
 
 /** DEX taramasından çıkan olgular (V2). Bayt kodu çözülmez; çağrılar ve string sabitleri sınıf bazında okunur. */
@@ -155,7 +157,16 @@ data class CodeFacts(
     /** Basit adı 1–2 harfli sınıf sayısı (karartma göstergesi). */
     val shortNamedClasses: Int = 0,
     val scanErrors: List<String> = emptyList(),
+    /**
+     * V31: aynı sınıfta (iç sınıflar dahil) birlikte görülen davranış öğeleri. Kaynak sınırı (5) olmadan tutulur;
+     * "aynı kod yolunda" kurallarının kanıtı. null: bu alan yokken çıkarılmış eski fikstür.
+     */
+    val behaviourClasses: List<BehaviourClass>? = null,
 )
+
+/** Bir sınıfın davranış öğeleri: izlenen API'ler, "provider:contacts", "string:su-binary". */
+@Serializable
+data class BehaviourClass(val name: String, val items: List<String>)
 
 /** Bir değer (API, adres, string) ve onu kullanan sınıflar. */
 @Serializable

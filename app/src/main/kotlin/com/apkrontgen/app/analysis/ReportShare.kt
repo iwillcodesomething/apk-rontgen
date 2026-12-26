@@ -103,6 +103,7 @@ object ReportShare {
             }
         }
 
+        try {
         newPage()
         ReportText.blocks(report, now(), BuildConfig.VERSION_NAME, diff).forEach { b ->
             when (b) {
@@ -114,6 +115,9 @@ object ReportShare {
         }
         page?.let { doc.finishPage(it) }
         out.outputStream().use { doc.writeTo(it) }
-        doc.close()
+        } finally {
+            // Hata olsa da yerel PDF belleği bırakılır.
+            doc.close()
+        }
     }
 }

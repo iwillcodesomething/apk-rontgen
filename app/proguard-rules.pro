@@ -25,3 +25,6 @@
 -keep class rikka.shizuku.** { *; }
 -keep class moe.shizuku.** { *; }
 -dontwarn rikka.shizuku.**
+
+# V23/V24: geliştirici araçları (fuzz, perf) uygulamada çalışmaz; JVM yönetim API'leri Android'de yok.
+-dontwarn java.lang.management.**

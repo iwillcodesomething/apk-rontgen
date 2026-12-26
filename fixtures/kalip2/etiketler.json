@@ -1,0 +1,14 @@
+{
+ "abonelik-joker": "MALICIOUS",
+ "arama-korsani": "MALICIOUS",
+ "gizli-yukleyici": "MALICIOUS",
+ "kilitleyici": "MALICIOUS",
+ "kurtarma-ifadesi-hirsizi": "MALICIOUS",
+ "nfc-aktarma": "MALICIOUS",
+ "pano-korsani": "MALICIOUS",
+ "reklam-tiklayici": "MALICIOUS",
+ "sahte-guncelleme": "MALICIOUS",
+ "sms-solucani": "MALICIOUS",
+ "takip-yazilimi": "MALICIOUS",
+ "uzaktan-kontrol": "MALICIOUS"
+}

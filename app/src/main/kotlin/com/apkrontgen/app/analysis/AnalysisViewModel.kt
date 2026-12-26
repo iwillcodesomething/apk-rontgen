@@ -82,7 +82,7 @@ class AnalysisViewModel(app: Application) : AndroidViewModel(app) {
                     val pm = ctx.packageManager
                     val ai = pm.getApplicationInfo(pkg, 0)
                     val name = pm.getApplicationLabel(ai).toString()
-                    val facts = ApkAnalyzer.analyze(java.io.File(ai.sourceDir), name).facts
+                    val facts = ApkAnalyzer.analyze(java.io.File(ai.sourceDir), name, ai.splitSourceDirs.orEmpty().map { java.io.File(it) }).facts
                     val installer = runCatching {
                         if (android.os.Build.VERSION.SDK_INT >= 30) pm.getInstallSourceInfo(pkg).installingPackageName
                         else @Suppress("DEPRECATION") pm.getInstallerPackageName(pkg)

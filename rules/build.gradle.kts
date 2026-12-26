@@ -1,4 +1,5 @@
 plugins {
+    jacoco
     alias(libs.plugins.kotlin.jvm)
     alias(libs.plugins.kotlin.serialization)
 }
@@ -24,6 +25,13 @@ dependencies {
 
 tasks.withType<Test>().configureEach {
     systemProperty("fixtures.dir", rootProject.file("fixtures").absolutePath)
+    System.getProperty("siklik")?.let { systemProperty("siklik", it) }
+    System.getProperty("kurallar")?.let { systemProperty("kurallar", it) }
+    System.getProperty("adim")?.let { systemProperty("adim", it) }
+    System.getProperty("model")?.let { systemProperty("model", it) }
+    // ExplanationTest uygulama kaynaklarındaki metinleri de tarar: onlar değişince test yeniden çalışsın.
+    inputs.dir(rootProject.file("app/src/main")).withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs.dir(rootProject.file("fixtures")).withPathSensitivity(PathSensitivity.RELATIVE)
 }
 
 tasks.register<JavaExec>("report") {
@@ -59,4 +67,23 @@ tasks.register<JavaExec>("pack") {
     mainClass.set("com.apkrontgen.rules.tools.PackCliKt")
     jvmArgs("-Dfile.encoding=UTF-8", "-Dstdout.encoding=UTF-8")
     workingDir = rootProject.projectDir
+}
+
+// V26: test kapsamı (JaCoCo, EPL-2.0, yalnızca derleme aracı; APK'ye girmez).
+jacoco { toolVersion = "0.8.14" }
+tasks.named<JacocoReport>("jacocoTestReport") {
+    dependsOn(tasks.named("test"))
+    reports { xml.required.set(true); html.required.set(true); csv.required.set(true) }
+    classDirectories.setFrom(files(classDirectories.files.map { fileTree(it) { exclude("**/tools/**") } }))
+}
+// Kapsam alt sınırı: ölçülen değerin biraz altında; düşerse CI kırmızı olur (yeni kod testsiz kalmasın).
+tasks.named<JacocoCoverageVerification>("jacocoTestCoverageVerification") {
+    dependsOn(tasks.named("jacocoTestReport"))
+    classDirectories.setFrom(files(classDirectories.files.map { fileTree(it) { exclude("**/tools/**") } }))
+    violationRules {
+        rule {
+            limit { counter = "LINE"; minimum = "0.88".toBigDecimal() }
+            limit { counter = "BRANCH"; minimum = "0.7".toBigDecimal() }
+        }
+    }
 }

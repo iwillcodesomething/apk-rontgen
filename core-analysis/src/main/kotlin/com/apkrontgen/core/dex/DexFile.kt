@@ -14,6 +14,8 @@ class DexFile private constructor(private val r: LeReader) {
     private val stringIdsOff = r.u32(60).toInt()
     val typeCount = r.u32(64).toInt()
     private val typeIdsOff = r.u32(68).toInt()
+    val fieldCount = r.u32(80).toInt()
+    private val fieldIdsOff = r.u32(84).toInt()
     val methodCount = r.u32(88).toInt()
     private val methodIdsOff = r.u32(92).toInt()
     val classDefCount = r.u32(96).toInt()
@@ -21,8 +23,23 @@ class DexFile private constructor(private val r: LeReader) {
 
     private val stringCache = arrayOfNulls<String>(stringCount.coerceIn(0, 5_000_000))
 
+    /**
+     * V23: iş bütçesi. Geçerli bir DEX'te her metot kendi kodunu taşır; toplam taranan komut birimi dosya boyutunu
+     * aşamaz. Bozuk bir dosya aynı kodu milyonlarca metoda gösterebilir; aynı kod bir kez taranır ve toplam iş
+     * dosya boyutuyla sınırlanır (zaman sınırı: kötü niyetli dosya taramayı kilitleyemez).
+     */
+    private var budget: Long = 4L * r.size + 1_000_000
+    private class CodeScan(val invoked: IntArray, val strings: IntArray, val fields: IntArray)
+    private val codeCache = HashMap<Int, CodeScan>()
+
+    private fun spend(n: Long) {
+        budget -= n
+        if (budget < 0) throw MalformedDataException(t("DEX iş sınırı aşıldı (bozuk veya kasıtlı şişirilmiş dosya)", "DEX work limit exceeded (corrupt or deliberately inflated file)"))
+    }
+
     init {
-        if (stringCount !in 0..5_000_000 || typeCount !in 0..1_000_000 || methodCount !in 0..1_000_000 || classDefCount !in 0..1_000_000)
+        if (stringCount !in 0..5_000_000 || typeCount !in 0..1_000_000 || methodCount !in 0..1_000_000 || classDefCount !in 0..1_000_000 ||
+            fieldCount !in 0..1_000_000)
             throw MalformedDataException(t("DEX tablo boyutları geçersiz", "Invalid DEX table sizes"))
     }
 
@@ -57,24 +74,39 @@ class DexFile private constructor(private val r: LeReader) {
         return MethodRef(descriptorToClassName(cls), name)
     }
 
-    /** Tanımlı her sınıf için: ad, çağırdığı metotlar, kullandığı string sabitleri. */
+    /** V31: statik alan okumasının (sget) ait olduğu sınıf, ör. android.provider.ContactsContract${'$'}Contacts. */
+    fun fieldClass(idx: Int): String? {
+        if (idx !in 0 until fieldCount) return null
+        return runCatching { typeDescriptor(r.u16(fieldIdsOff + idx * 8))?.let(::descriptorToClassName) }.getOrNull()
+    }
+
+    /** Tanımlı her sınıf için: ad, çağırdığı metotlar, kullandığı string sabitleri ve okuduğu statik alanlar. */
     fun forEachClass(block: (ClassCode) -> Unit) {
         for (i in 0 until classDefCount) {
             val o = classDefsOff + i * 32
             val name = typeDescriptor(r.i32(o))?.let(::descriptorToClassName) ?: continue
             val classDataOff = r.u32(o + 24).toInt()
-            val invoked = HashSet<Int>()
-            val strings = HashSet<Int>()
+            val sc = Scan()
             val defined = ArrayList<Int>()
-            if (classDataOff != 0) runCatching { scanClassData(classDataOff, invoked, strings, defined) }
-            block(ClassCode(name, invoked, strings, defined))
+            if (classDataOff != 0) runCatching { scanClassData(classDataOff, sc, defined) }
+            block(ClassCode(name, sc.invoked, sc.strings, defined, sc.fields))
         }
     }
 
-    private fun scanClassData(off: Int, invoked: MutableSet<Int>, strings: MutableSet<Int>, defined: MutableList<Int>) {
+    private class Scan {
+        val invoked = HashSet<Int>(); val strings = HashSet<Int>(); val fields = HashSet<Int>()
+    }
+
+    private fun scanClassData(off: Int, sc: Scan, defined: MutableList<Int>) {
         val p = intArrayOf(off)
         val staticFields = uleb(p); val instanceFields = uleb(p)
         val direct = uleb(p); val virtual = uleb(p)
+        // Her alan/metot kaydı en az 2-3 bayt tutar: kalan bayttan fazla kayıt olamaz.
+        val left = (r.size - off).toLong()
+        if (staticFields < 0 || instanceFields < 0 || direct < 0 || virtual < 0 ||
+            2L * (staticFields.toLong() + instanceFields) + 3L * (direct.toLong() + virtual) > left)
+            throw MalformedDataException(t("DEX sınıf verisi sayıları geçersiz", "Invalid DEX class data counts"))
+        spend(staticFields.toLong() + instanceFields + direct + virtual)
         repeat(staticFields + instanceFields) { uleb(p); uleb(p) }
         for (list in listOf(direct, virtual)) {
             var idx = 0
@@ -82,15 +114,29 @@ class DexFile private constructor(private val r: LeReader) {
                 idx += uleb(p); uleb(p) // method_idx_diff, access_flags
                 defined += idx
                 val codeOff = uleb(p)
-                if (codeOff != 0) scanCode(codeOff, invoked, strings)
+                if (codeOff != 0) scanCode(codeOff, sc)
             }
         }
     }
 
-    private fun scanCode(codeOff: Int, invoked: MutableSet<Int>, strings: MutableSet<Int>) {
+    private fun scanCode(codeOff: Int, sc: Scan) {
+        codeCache[codeOff]?.let { c ->
+            c.invoked.forEach { sc.invoked += it }; c.strings.forEach { sc.strings += it }
+            c.fields.forEach { sc.fields += it }; spend(1); return
+        }
+        val one = Scan()
+        try { scanCodeOnce(codeOff, one) } finally {
+            if (codeCache.size < 200_000) codeCache[codeOff] = CodeScan(one.invoked.toIntArray(), one.strings.toIntArray(), one.fields.toIntArray())
+            sc.invoked += one.invoked; sc.strings += one.strings; sc.fields += one.fields
+        }
+    }
+
+    private fun scanCodeOnce(codeOff: Int, sc: Scan) {
+        val invoked = sc.invoked; val strings = sc.strings
         val insnsSize = r.u32(codeOff + 12).toInt()
         val base = codeOff + 16
         if (insnsSize < 0 || !r.inBounds(base, insnsSize * 2)) return
+        spend(insnsSize.toLong())
         var pc = 0
         while (pc < insnsSize) {
             val unit = r.u16(base + pc * 2)
@@ -102,9 +148,11 @@ class DexFile private constructor(private val r: LeReader) {
             when (op) {
                 0x1a -> strings += r.u16(base + pc * 2 + 2)
                 0x1b -> strings += r.i32(base + pc * 2 + 2)
+                in 0x60..0x66 -> sc.fields += r.u16(base + pc * 2 + 2)
                 in 0x6e..0x72, in 0x74..0x78, 0xfa, 0xfb -> invoked += r.u16(base + pc * 2 + 2)
             }
-            if (width <= 0) return
+            // Taşmaya karşı: genişlik kalan koddan büyükse (bozuk payload boyutu) dur.
+            if (width <= 0 || width > insnsSize - pc) return
             pc += width
         }
     }
@@ -134,7 +182,10 @@ class DexFile private constructor(private val r: LeReader) {
         override fun toString() = "$className.$name"
     }
 
-    class ClassCode(val name: String, val invokedMethods: Set<Int>, val stringIds: Set<Int>, val definedMethods: List<Int>)
+    class ClassCode(
+        val name: String, val invokedMethods: Set<Int>, val stringIds: Set<Int>, val definedMethods: List<Int>,
+        val staticFieldIds: Set<Int> = emptySet(),
+    )
 
     companion object {
         fun parse(bytes: ByteArray): DexFile {

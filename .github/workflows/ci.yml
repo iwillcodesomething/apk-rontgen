@@ -76,6 +76,17 @@ jobs:
           done
           exit 1
 
+      - name: Test kapsamı (alt sınır denetimi)
+        run: |
+          ./gradlew --no-daemon -q jacocoTestReport jacocoTestCoverageVerification
+          { echo "### Test kapsamı"; python3 tools/kapsam.py --kisa; } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: test-kapsami
+          path: "*/build/reports/jacoco/test/html/**"
+          retention-days: 14
+
       - name: İzin kontrolü (internet yok; Play sürümünde kurma izni yok)
         run: |
           tools/izin-kontrol.sh app/build/outputs/apk/github/release/*.apk

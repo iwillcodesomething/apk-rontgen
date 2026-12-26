@@ -142,7 +142,7 @@ object Advisor {
     /** Bulgu → kullanıcının izin ekranında göreceği sade ad. */
     private val PERMISSION_NAMES: Map<String, String>
         get() = linkedMapOf(
-            "PERM_SMS" to "SMS", "PERM_CALL_LOG" to t("Arama kayıtları ve telefon", "Call logs and phone"),
+            "PERM_SMS" to "SMS", "PERM_SMS_SEND" to "SMS", "PERM_CALL_LOG" to t("Arama kayıtları ve telefon", "Call logs and phone"),
             "PERM_CONTACTS" to t("Kişiler (rehber)", "Contacts"),
             "PERM_LOCATION" to t("Konum", "Location"), "PERM_BACKGROUND_LOCATION" to t("Konum (her zaman)", "Location (all the time)"),
             "PERM_MICROPHONE" to t("Mikrofon", "Microphone"),
@@ -155,6 +155,28 @@ object Advisor {
             "COMP_NOTIFICATION_LISTENER" to t("Bildirim erişimi", "Notification access"), "COMP_VPN" to t("VPN bağlantısı", "VPN connection"),
             "CODE_SCREEN_CAPTURE" to t("Ekran kaydı / paylaşımı", "Screen recording / sharing"),
         )
+
+    /** V32: birlikte görüldüğünde geniş izleme imkânı veren yetkiler (kanıt değil; yalnızca raporun dili için). */
+    private val MONITORING: Map<String, String>
+        get() = linkedMapOf(
+            "PERM_SMS" to t("SMS okuma", "reading SMS"), "PERM_SMS_SEND" to t("SMS gönderme", "sending SMS"),
+            "PERM_CALL_LOG" to t("arama geçmişi", "call history"), "PERM_CONTACTS" to t("rehber", "contacts"),
+            "PERM_BACKGROUND_LOCATION" to t("arka planda konum", "background location"), "PERM_MICROPHONE" to t("mikrofon", "microphone"),
+            "PERM_CAMERA" to t("kamera", "camera"), "COMP_NOTIFICATION_LISTENER" to t("tüm bildirimleri okuma", "reading all notifications"),
+            "COMP_ACCESSIBILITY" to t("ekranı okuma ve dokunma (erişilebilirlik)", "reading and tapping the screen (accessibility)"),
+            "CODE_SCREEN_CAPTURE" to t("ekran kaydı", "screen recording"),
+        )
+
+    /** V32: kalıp yokken en az bu kadar izleme yetkisi birleşirse rapor bunu açıkça söyler (puan değişmez). */
+    const val MONITORING_MIN = 5
+
+    /** Kalıp ve kötü niyet kanıtı yokken birleşen izleme yetkileri (sade adlarıyla); yoksa boş. */
+    fun monitoringCombination(findings: List<Finding>, patterns: List<PatternHit>): List<String> {
+        if (patterns.isNotEmpty()) return emptyList()
+        val ids = findings.filter { !it.uncertainOrigin }.map { it.ruleId }.toSet()
+        val names = MONITORING.filterKeys { it in ids }.values.distinct()
+        return if (names.size >= MONITORING_MIN) names else emptyList()
+    }
 
     /**
      * V12: Öneri zararlı yazılım belirtilerine göre verilir. Belirti yoksa (Düşük/Orta) "kurmayın", yalıtma veya
@@ -170,7 +192,15 @@ object Advisor {
         val deny = if (serious) PERMISSION_NAMES.filterKeys { it in ids }.values.toList() else emptyList()
         val steps = mutableListOf<String>()
         val inst = ctx.installed
-        val (headline, summary, isolate) = when (level) {
+        val monitoring = if (serious) emptyList() else monitoringCombination(findings, patterns)
+        val (headline, summary, isolate) = if (monitoring.isNotEmpty()) Triple(
+            // V32: "güvenli" gibi okunmasın; hangi yetkilerin birleştiği ve kanıt bulunmadığı açıkça söylenir. Puan ve seviye
+            // değişmez; zararlı belirti olmadığı için internet kesme veya yalıtma önerilmez.
+            t("Kötü niyet kanıtı bulunmadı; ama izleme yetkileri bir arada", "No evidence of bad intent; but monitoring powers are combined"),
+            t("Bu uygulama şu yetkileri birlikte istiyor: ${monitoring.joinToString()}. Bu birleşim kişisel verilerinizin geniş bir bölümüne erişim verir; casus ve takip yazılımları da aynı birleşimi kullanır. Bu incelemede kötü niyet kanıtı (komuta adresi, banka hedef listesi, gizli kod indirme gibi) bulunmadı; bu, uygulamanın zararsız olduğunu kanıtlamaz. Uygulamanın bu yetkilere neden ihtiyaç duyduğunu biliyorsanız kullanabilirsiniz.",
+                "This app asks for these powers together: ${monitoring.joinToString()}. Together they give access to a large part of your personal data; spyware and stalkerware use the same combination. This check found no evidence of bad intent (such as a command address, a list of bank targets or hidden code downloads); that doesn't prove the app is harmless. If you know why the app needs these powers, you can use it."),
+            false,
+        ) else when (level) {
             RiskLevel.VERY_HIGH -> Triple(
                 if (inst) t("Kaldırmanızı öneriyoruz", "We recommend uninstalling it") else t("Kurmanızı önermiyoruz", "We don't recommend installing it"),
                 t("Zararlı yazılımlarda görülen güçlü belirtiler var. Kişisel verileriniz veya telefonunuzun kontrolü tehlikeye girebilir.", "It shows strong signs seen in malware. Your personal data or control of your phone could be at risk."),

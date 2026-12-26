@@ -28,7 +28,7 @@ import com.apkrontgen.core.i18n.t
 /** Toplu tarama kaynağı: SAF ile seçilen dosya veya telefonda kurulu bir uygulamanın APK'si. */
 sealed interface ItemSource {
     data class Document(val uri: Uri) : ItemSource
-    data class Installed(val packageName: String, val apkPath: String) : ItemSource
+    data class Installed(val packageName: String, val apkPath: String, val splitPaths: List<String> = emptyList()) : ItemSource
 }
 
 sealed interface ItemStatus {
@@ -72,6 +72,8 @@ class BatchViewModel private constructor(private val app: Application) {
 
         private const val KEY_FOLDER = "klasor"
         const val APK_MIME = "application/vnd.android.package-archive"
+        /** V24: bölünmüş APK paketleri. */
+        val BUNDLE_EXT = listOf(".apks", ".xapk", ".apkm")
     }
 
     private val _state = MutableStateFlow(BatchState())
@@ -121,7 +123,11 @@ class BatchViewModel private constructor(private val app: Application) {
     fun measurementShareIntent(): Intent? {
         val ctx = getApplication<Application>()
         val pm = ctx.packageManager
-        val lines = _state.value.items.mapNotNull { item ->
+        val items = _state.value.items.filter { reports[it.id] != null }
+        if (items.isEmpty()) return null
+        val appVersion = runCatching { pm.getPackageInfo(ctx.packageName, 0).versionName }.getOrNull()
+        // V32: satır satır, gzip'li; her kayıt taramanın tüm olgularını da taşır (ölçüm güncel kurallarla yeniden yapılabilsin).
+        val records = items.asSequence().mapNotNull { item ->
             val r = reports[item.id] ?: return@mapNotNull null
             val pkg = (item.source as? ItemSource.Installed)?.packageName
             val installer = pkg?.let { p ->
@@ -131,15 +137,15 @@ class BatchViewModel private constructor(private val app: Application) {
                 }.getOrNull()
             }
             val system = pkg?.let { p -> runCatching { pm.getApplicationInfo(p, 0).flags and ApplicationInfo.FLAG_SYSTEM != 0 }.getOrDefault(false) } ?: false
-            val rec = com.apkrontgen.rules.Measurement.DeviceRecord(com.apkrontgen.rules.ScanSummary.of(r, System.currentTimeMillis(), pkg != null), installer, system)
-            com.apkrontgen.rules.RuleJson.json.encodeToString(com.apkrontgen.rules.Measurement.DeviceRecord.serializer(), rec)
+            com.apkrontgen.rules.Measurement.DeviceRecord(com.apkrontgen.rules.ScanSummary.of(r, System.currentTimeMillis(), pkg != null), installer, system, r.facts, appVersion)
         }
-        if (lines.isEmpty()) return null
         val dir = File(ctx.cacheDir, "paylas").apply { mkdirs() }
-        val f = File(dir, "apk-rontgen-olcum-${System.currentTimeMillis()}.jsonl").apply { writeText(lines.joinToString("\n") + "\n") }
+        val f = File(dir, "apk-rontgen-olcum-${System.currentTimeMillis()}.jsonl.gz")
+        val n = runCatching { f.outputStream().use { com.apkrontgen.rules.Measurement.writeExport(records, it) } }.getOrElse { f.delete(); return null }
+        if (n == 0) { f.delete(); return null }
         val uri = androidx.core.content.FileProvider.getUriForFile(ctx, "${ctx.packageName}.yalitim", f)
-        val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_STREAM, uri)
-            .putExtra(Intent.EXTRA_SUBJECT, f.nameWithoutExtension).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        val send = Intent(Intent.ACTION_SEND).setType("application/gzip").putExtra(Intent.EXTRA_STREAM, uri)
+            .putExtra(Intent.EXTRA_SUBJECT, f.name.removeSuffix(".jsonl.gz")).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         return Intent.createChooser(send, t("Ölçüm dosyasını paylaş", "Share measurement file")).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
     }
 
@@ -170,7 +176,7 @@ class BatchViewModel private constructor(private val app: Application) {
                 val result = withContext(Dispatchers.IO) {
                     runCatching {
                         val facts = when (val src = item.source) {
-                            is ItemSource.Installed -> ApkAnalyzer.analyze(File(src.apkPath), item.title).facts
+                            is ItemSource.Installed -> ApkAnalyzer.analyze(File(src.apkPath), item.title, src.splitPaths.map(::File)).facts
                             is ItemSource.Document -> ApkFiles.withCopy(getApplication(), src.uri) { f -> ApkAnalyzer.analyze(f, item.title).facts }
                         }
                         val ctx = (item.source as? ItemSource.Installed)?.let { com.apkrontgen.rules.ScanContext(true, installerOf(it.packageName)) }
@@ -239,7 +245,7 @@ class BatchViewModel private constructor(private val app: Application) {
                     val id = c.getString(0); val name = c.getString(1) ?: continue; val mime = c.getString(2)
                     if (mime == DocumentsContract.Document.MIME_TYPE_DIR) {
                         if (depth < 2) walk(id, depth + 1, "$path$name/")
-                    } else if (name.endsWith(".apk", true) || mime == APK_MIME) {
+                    } else if (name.endsWith(".apk", true) || mime == APK_MIME || BUNDLE_EXT.any { name.endsWith(it, true) }) {
                         val uri = DocumentsContract.buildDocumentUriUsingTree(tree, id)
                         val size = if (c.isNull(3)) null else c.getLong(3)
                         out += BatchItem(uri.toString(), name, path + (size?.let { " · ${it / 1024 / 1024} MB" } ?: ""), ItemSource.Document(uri))
@@ -268,7 +274,7 @@ class BatchViewModel private constructor(private val app: Application) {
                     id = "pkg:" + ai.packageName,
                     title = label,
                     subtitle = ai.packageName + if (splits > 0) t(" · +$splits parça", " · +$splits parts") else "",
-                    source = ItemSource.Installed(ai.packageName, ai.sourceDir),
+                    source = ItemSource.Installed(ai.packageName, ai.sourceDir, ai.splitSourceDirs.orEmpty().toList()),
                     status = restoredStatus(ai.packageName) ?: ItemStatus.Waiting,
                 )
             }
