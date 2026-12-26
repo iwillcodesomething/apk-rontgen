@@ -315,8 +315,18 @@ değiştirilmeden bir kez ölçülür; ayrıca 49 tavanı olmadan (aynı kuralla
 "Yüksek" çıkacağı yazılır. Küme %5 eşiğini sınamak için çok küçüktür: 0/6 bile %95 güven aralığında %0–%46 demektir.
 Sonuç bilgi amaçlıdır; eşik aşılırsa düzeltme genel davranış düzeyinde yapılır ve küme görülmüş sayılır.
 
+### Dördüncü küme sonucu (tek ölçüm, kurallar değiştirilmeden)
+**Yüksek+: 0/6 (%0).** Beşi Orta (49, kanıt kapısında), STFService Düşük (17). Küme küçük: %95 güven aralığı (Clopper–Pearson)
+%0–%46; yani bu sonuç %5 eşiğinin tutulduğunu kanıtlamaz, yalnızca çelişmez. Eşik aşılmadığı için kural değişmedi.
+
+**49 tavanı olmasaydı:** aynı kurallarla 5/6 Yüksek+ (%83): Poco servisi 87, Espresso sunucusu 71, Unicode IME 60,
+Unlock 60, UiAutomator 58. En çok katkı: hata ayıklanabilir derleme (MAN_DEBUGGABLE), hata ayıklama sertifikası,
+dinamik kod yükleme, cihaz yöneticisi. Hiçbirinde zararlı davranış kalıbı yok; "temiz" sonucu yine tamamen tavana dayanıyor.
+Bu araçların çoğu hata ayıklama derlemesi olduğu için mağaza uygulamalarını temsil etmez.
+
 ## Yeniden çalıştırma
 - Ölçüt testi: `./gradlew :rules:test --tests '*AyrikDegerlendirmeTest*'` (imza nötr yanlış alarm ≤ %5).
+- Dördüncü küme: `./gradlew :rules:measure --args="fixtures/ayrik/temiz-k4 --labels fixtures/ayrik/temiz-k4/etiketler.json"`.
 - Telefon dosyası: `./gradlew :rules:measure --args="<dosya>.jsonl.gz --out sonuc.md"` (eksik olgular varsa çıktıda yazılır).
 - Adım adım ve sınırsız ölçüm: `./gradlew :rules:test --tests '*OlcumAdim*' -Dadim=/tmp/adim.txt [-Dmodel=puan-modeli.json]`.
 - Üçüncü küme: `./gradlew :rules:measure --args="fixtures/ayrik/temiz-k3 --labels fixtures/ayrik/temiz-k3/etiketler.json"`.

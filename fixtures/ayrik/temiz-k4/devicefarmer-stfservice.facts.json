@@ -1,0 +1,5354 @@
+{
+ "schemaVersion": 3,
+ "source": {
+  "fileName": "devicefarmer-stfservice.apk",
+  "sizeBytes": 1704219,
+  "sha256": "c3dda49ea7c68319e3d54e127a7a2f4a2e46b57a377567e7d38ab2d3908fccb6"
+ },
+ "manifest": {
+  "packageName": "jp.co.cyberagent.stf",
+  "versionCode": 20,
+  "versionName": "3.0.0",
+  "minSdk": 16,
+  "targetSdk": 35,
+  "label": "STFService",
+  "usesPermissions": [
+   {
+    "name": "android.permission.DISABLE_KEYGUARD"
+   },
+   {
+    "name": "android.permission.READ_PHONE_STATE"
+   },
+   {
+    "name": "android.permission.WAKE_LOCK"
+   },
+   {
+    "name": "android.permission.INTERNET"
+   },
+   {
+    "name": "android.permission.ACCESS_NETWORK_STATE"
+   },
+   {
+    "name": "android.permission.WRITE_EXTERNAL_STORAGE"
+   },
+   {
+    "name": "android.permission.GET_ACCOUNTS"
+   },
+   {
+    "name": "android.permission.MANAGE_ACCOUNTS"
+   },
+   {
+    "name": "android.permission.CHANGE_WIFI_STATE"
+   },
+   {
+    "name": "android.permission.ACCESS_WIFI_STATE"
+   },
+   {
+    "name": "android.permission.ACCESS_COARSE_LOCATION"
+   },
+   {
+    "name": "android.permission.ACCESS_FINE_LOCATION"
+   },
+   {
+    "name": "android.permission.DUMP"
+   },
+   {
+    "name": "android.permission.BLUETOOTH_CONNECT"
+   },
+   {
+    "name": "android.permission.BLUETOOTH"
+   },
+   {
+    "name": "android.permission.BLUETOOTH_ADMIN"
+   },
+   {
+    "name": "android.permission.FOREGROUND_SERVICE"
+   },
+   {
+    "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
+   },
+   {
+    "name": "android.permission.SYSTEM_ALERT_WINDOW"
+   },
+   {
+    "name": "jp.co.cyberagent.stf.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+   }
+  ],
+  "declaredPermissions": [
+   {
+    "name": "jp.co.cyberagent.stf.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+    "protectionLevel": 2
+   }
+  ],
+  "application": {
+   "allowBackup": true
+  },
+  "components": [
+   {
+    "kind": "SERVICE",
+    "name": "jp.co.cyberagent.stf.Service",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "jp.co.cyberagent.stf.ACTION_START",
+       "jp.co.cyberagent.stf.ACTION_STOP"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "jp.co.cyberagent.stf.IdentityActivity",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "jp.co.cyberagent.stf.ACTION_IDENTIFY"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "jp.co.cyberagent.stf.IconActivity",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "jp.co.cyberagent.stf.ACTION_ICON"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT"
+      ],
+      "schemes": [
+       "package"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "signing": {
+  "verified": true,
+  "schemes": [
+   1,
+   2
+  ],
+  "certificates": [
+   {
+    "subject": "CN=STF,OU=Unknown,O=CyberAgent\\, Inc.,L=Shibuya-ku,ST=Tokyo,C=JP",
+    "issuer": "CN=STF,OU=Unknown,O=CyberAgent\\, Inc.,L=Shibuya-ku,ST=Tokyo,C=JP",
+    "sha256": "bc42a3e1d3554dec88f90cd4bf8ddc2e4b6b6437ad17da569fa3f39a09c22009",
+    "notBefore": "2014-06-25",
+    "notAfter": "2041-11-10",
+    "signatureAlgorithm": "SHA256withRSA",
+    "publicKeyAlgorithm": "RSA",
+    "publicKeyBits": 2048
+   }
+  ]
+ },
+ "archive": {
+  "entryCount": 118,
+  "dexFiles": [
+   "classes.dex"
+  ]
+ },
+ "code": {
+  "dexFiles": 1,
+  "classCount": 3141,
+  "packages": {
+   "android.support.v4.app": 6,
+   "android.support.v4.graphics.drawable": 1,
+   "android.support.v4.os": 14,
+   "android.system": 1,
+   "androidx.annotation": 77,
+   "androidx.annotation.experimental": 4,
+   "androidx.arch.core": 1,
+   "androidx.arch.core.executor": 6,
+   "androidx.arch.core.internal": 8,
+   "androidx.arch.core.util": 1,
+   "androidx.collection": 17,
+   "androidx.concurrent.futures": 20,
+   "androidx.core": 11,
+   "androidx.core.accessibilityservice": 1,
+   "androidx.core.app": 233,
+   "androidx.core.app.unusedapprestrictions": 8,
+   "androidx.core.content": 73,
+   "androidx.core.content.pm": 19,
+   "androidx.core.content.res": 30,
+   "androidx.core.database": 4,
+   "androidx.core.database.sqlite": 2,
+   "androidx.core.graphics": 42,
+   "androidx.core.graphics.drawable": 20,
+   "androidx.core.hardware.display": 2,
+   "androidx.core.hardware.fingerprint": 6,
+   "androidx.core.internal": 1,
+   "androidx.core.internal.view": 4,
+   "androidx.core.location": 59,
+   "androidx.core.math": 1,
+   "androidx.core.net": 11,
+   "androidx.core.os": 50,
+   "androidx.core.provider": 37,
+   "androidx.core.service.quicksettings": 5,
+   "androidx.core.telephony": 6,
+   "androidx.core.telephony.mbms": 2,
+   "androidx.core.text": 24,
+   "androidx.core.text.method": 1,
+   "androidx.core.text.util": 19,
+   "androidx.core.util": 28,
+   "androidx.core.view": 195,
+   "androidx.core.view.accessibility": 49,
+   "androidx.core.view.animation": 3,
+   "androidx.core.view.autofill": 1,
+   "androidx.core.view.contentcapture": 4,
+   "androidx.core.view.inputmethod": 12,
+   "androidx.core.widget": 55,
+   "androidx.interpolator": 1,
+   "androidx.interpolator.view.animation": 4,
+   "androidx.lifecycle": 29,
+   "androidx.lifecycle.runtime": 2,
+   "androidx.versionedparcelable": 16,
+   "com.google.common.util.concurrent": 1,
+   "com.google.protobuf": 532,
+   "jp.co.cyberagent.stf": 27,
+   "jp.co.cyberagent.stf.compat": 26,
+   "jp.co.cyberagent.stf.io": 7,
+   "jp.co.cyberagent.stf.monitor": 15,
+   "jp.co.cyberagent.stf.proto": 185,
+   "jp.co.cyberagent.stf.query": 30,
+   "jp.co.cyberagent.stf.util": 10,
+   "kotlin": 120,
+   "kotlin.annotation": 6,
+   "kotlin.collections": 133,
+   "kotlin.collections.builders": 23,
+   "kotlin.collections.jdk8": 1,
+   "kotlin.collections.unsigned": 11,
+   "kotlin.comparisons": 23,
+   "kotlin.concurrent": 6,
+   "kotlin.concurrent.atomics": 7,
+   "kotlin.concurrent.internal": 2,
+   "kotlin.contracts": 11,
+   "kotlin.coroutines": 24,
+   "kotlin.coroutines.cancellation": 1,
+   "kotlin.coroutines.intrinsics": 12,
+   "kotlin.coroutines.jvm.internal": 18,
+   "kotlin.enums": 6,
+   "kotlin.experimental": 6,
+   "kotlin.internal": 23,
+   "kotlin.internal.jdk7": 2,
+   "kotlin.internal.jdk8": 4,
+   "kotlin.io": 38,
+   "kotlin.io.encoding": 10,
+   "kotlin.io.path": 34,
+   "kotlin.jdk7": 3,
+   "kotlin.js": 5,
+   "kotlin.jvm": 25,
+   "kotlin.jvm.functions": 24,
+   "kotlin.jvm.internal": 93,
+   "kotlin.jvm.internal.markers": 9,
+   "kotlin.jvm.internal.unsafe": 1,
+   "kotlin.jvm.jdk8": 1,
+   "kotlin.jvm.optionals": 1,
+   "kotlin.math": 5,
+   "kotlin.properties": 8,
+   "kotlin.random": 15,
+   "kotlin.random.jdk8": 1,
+   "kotlin.ranges": 42,
+   "kotlin.reflect": 51,
+   "kotlin.sequences": 87,
+   "kotlin.streams.jdk8": 6,
+   "kotlin.system": 2,
+   "kotlin.text": 83,
+   "kotlin.text.jdk8": 1,
+   "kotlin.time": 55,
+   "kotlin.time.jdk8": 2,
+   "kotlin.uuid": 9,
+   "org.intellij.lang.annotations": 25,
+   "org.jetbrains.annotations": 7
+  },
+  "apiCalls": [
+   {
+    "value": "android.accessibilityservice.AccessibilityServiceInfo.getCanRetrieveWindowContent",
+    "sources": [
+     "androidx.core.accessibilityservice.AccessibilityServiceInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.accessibilityservice.AccessibilityServiceInfo.getCapabilities",
+    "sources": [
+     "androidx.core.app.NotificationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.accessibilityservice.AccessibilityServiceInfo.loadDescription",
+    "sources": [
+     "androidx.core.accessibilityservice.AccessibilityServiceInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.app.ActivityManager.getLauncherLargeIconSize",
+    "sources": [
+     "androidx.core.graphics.drawable.IconCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.app.ActivityManager.isLowRamDevice",
+    "sources": [
+     "androidx.core.app.NotificationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.bluetooth.BluetoothAdapter.disable",
+    "sources": [
+     "jp.co.cyberagent.stf.query.SetBluetoothEnabledResponder"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.bluetooth.BluetoothAdapter.enable",
+    "sources": [
+     "jp.co.cyberagent.stf.query.SetBluetoothEnabledResponder"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.bluetooth.BluetoothAdapter.getBondedDevices",
+    "sources": [
+     "jp.co.cyberagent.stf.query.DoCleanBluetoothBondedDevicesResponder"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.bluetooth.BluetoothAdapter.isEnabled",
+    "sources": [
+     "jp.co.cyberagent.stf.query.GetBluetoothStatusResponder"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.bluetooth.BluetoothDevice.getAddress",
+    "sources": [
+     "jp.co.cyberagent.stf.query.DoCleanBluetoothBondedDevicesResponder"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.bluetooth.BluetoothManager.getAdapter",
+    "sources": [
+     "jp.co.cyberagent.stf.Service"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.ClipboardManager.getPrimaryClip",
+    "sources": [
+     "jp.co.cyberagent.stf.query.GetClipboardResponder"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.ClipboardManager.setPrimaryClip",
+    "sources": [
+     "jp.co.cyberagent.stf.query.SetClipboardResponder"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent$ShortcutIconResource.fromContext",
+    "sources": [
+     "androidx.core.graphics.drawable.IconCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.<init>",
+    "sources": [
+     "androidx.core.app.JobIntentService",
+     "androidx.core.app.NavUtils",
+     "androidx.core.app.NotificationManagerCompat",
+     "androidx.core.app.RemoteInput",
+     "androidx.core.app.ShareCompat"
+    ],
+    "sourceCount": 19
+   },
+   {
+    "value": "android.content.Intent.addCategory",
+    "sources": [
+     "androidx.core.content.IntentSanitizer",
+     "androidx.core.content.pm.ShortcutXmlParser"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.Intent.addFlags",
+    "sources": [
+     "androidx.core.app.ShareCompat",
+     "androidx.core.app.TaskStackBuilder",
+     "jp.co.cyberagent.stf.IdentityActivity",
+     "jp.co.cyberagent.stf.query.DoAddAccountMenuResponder"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "android.content.Intent.createChooser",
+    "sources": [
+     "androidx.core.app.ShareCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.getAction",
+    "sources": [
+     "androidx.core.app.AppLaunchChecker",
+     "androidx.core.app.NotificationCompatSideChannelService",
+     "androidx.core.app.ShareCompat",
+     "androidx.core.content.IntentSanitizer",
+     "androidx.core.widget.TextViewCompat"
+    ],
+    "sourceCount": 7
+   },
+   {
+    "value": "android.content.Intent.getBooleanExtra",
+    "sources": [
+     "jp.co.cyberagent.stf.monitor.AirplaneModeMonitor"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.getBundleExtra",
+    "sources": [
+     "androidx.core.app.RemoteInput"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.getCategories",
+    "sources": [
+     "androidx.core.content.IntentSanitizer"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.getCharSequenceExtra",
+    "sources": [
+     "androidx.core.app.ShareCompat"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.Intent.getClipData",
+    "sources": [
+     "androidx.core.app.RemoteInput",
+     "androidx.core.content.IntentSanitizer"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.Intent.getComponent",
+    "sources": [
+     "androidx.core.app.TaskStackBuilder",
+     "androidx.core.content.IntentSanitizer"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.Intent.getData",
+    "sources": [
+     "androidx.core.content.IntentSanitizer",
+     "jp.co.cyberagent.stf.IconActivity",
+     "jp.co.cyberagent.stf.monitor.BrowserPackageMonitor"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.Intent.getExtras",
+    "sources": [
+     "androidx.core.app.RemoteInput",
+     "androidx.core.content.IntentSanitizer"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.Intent.getFlags",
+    "sources": [
+     "androidx.core.app.ShareCompat",
+     "androidx.core.content.IntentSanitizer"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.Intent.getIdentifier",
+    "sources": [
+     "androidx.core.content.IntentSanitizer"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.getIntExtra",
+    "sources": [
+     "jp.co.cyberagent.stf.monitor.BatteryMonitor"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.getPackage",
+    "sources": [
+     "androidx.core.content.IntentSanitizer"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.getParcelableArrayExtra",
+    "sources": [
+     "androidx.core.content.IntentCompat"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.Intent.getParcelableArrayListExtra",
+    "sources": [
+     "androidx.core.app.ShareCompat",
+     "androidx.core.content.IntentCompat"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.Intent.getParcelableExtra",
+    "sources": [
+     "androidx.core.app.ActivityCompat",
+     "androidx.core.app.ShareCompat",
+     "androidx.core.content.IntentCompat",
+     "androidx.core.net.ConnectivityManagerCompat"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "android.content.Intent.getSelector",
+    "sources": [
+     "androidx.core.content.IntentSanitizer"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.getSourceBounds",
+    "sources": [
+     "androidx.core.content.IntentSanitizer"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.getStringArrayExtra",
+    "sources": [
+     "androidx.core.app.ShareCompat"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.Intent.getStringExtra",
+    "sources": [
+     "androidx.core.app.ActivityCompat",
+     "androidx.core.app.ShareCompat",
+     "jp.co.cyberagent.stf.IdentityActivity",
+     "jp.co.cyberagent.stf.Service",
+     "jp.co.cyberagent.stf.monitor.BatteryMonitor"
+    ],
+    "sourceCount": 7
+   },
+   {
+    "value": "android.content.Intent.getType",
+    "sources": [
+     "androidx.core.app.ShareCompat",
+     "androidx.core.content.IntentSanitizer"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.Intent.hasCategory",
+    "sources": [
+     "androidx.core.app.AppLaunchChecker"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.hasExtra",
+    "sources": [
+     "androidx.core.app.ShareCompat"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.Intent.makeMainActivity",
+    "sources": [
+     "androidx.core.app.NavUtils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.makeMainSelectorActivity",
+    "sources": [
+     "androidx.core.content.IntentCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.putExtra",
+    "sources": [
+     "androidx.core.app.RemoteInput",
+     "androidx.core.app.ShareCompat",
+     "androidx.core.content.IntentSanitizer",
+     "androidx.core.content.pm.ShortcutInfoCompat",
+     "androidx.core.graphics.drawable.IconCompat"
+    ],
+    "sourceCount": 14
+   },
+   {
+    "value": "android.content.Intent.putParcelableArrayListExtra",
+    "sources": [
+     "androidx.core.app.ShareCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.removeExtra",
+    "sources": [
+     "androidx.core.app.ShareCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.resolveActivity",
+    "sources": [
+     "androidx.core.app.TaskStackBuilder"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.setAction",
+    "sources": [
+     "androidx.core.app.NotificationManagerCompat",
+     "androidx.core.app.ShareCompat",
+     "androidx.core.content.IntentSanitizer",
+     "androidx.core.widget.TextViewCompat"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.content.Intent.setClassName",
+    "sources": [
+     "androidx.core.widget.TextViewCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.setClipData",
+    "sources": [
+     "androidx.core.app.RemoteInput",
+     "androidx.core.app.ShareCompat",
+     "androidx.core.content.IntentSanitizer"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.Intent.setComponent",
+    "sources": [
+     "androidx.core.app.JobIntentService",
+     "androidx.core.app.NavUtils",
+     "androidx.core.app.NotificationManagerCompat",
+     "androidx.core.content.IntentSanitizer"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.content.Intent.setData",
+    "sources": [
+     "androidx.core.content.IntentCompat",
+     "androidx.core.content.IntentSanitizer",
+     "androidx.core.content.PackageManagerCompat"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.Intent.setDataAndType",
+    "sources": [
+     "androidx.core.content.IntentSanitizer"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.setExtrasClassLoader",
+    "sources": [
+     "androidx.core.app.JobIntentService"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.setFlags",
+    "sources": [
+     "androidx.core.app.ShareCompat",
+     "androidx.core.content.IntentSanitizer"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.Intent.setIdentifier",
+    "sources": [
+     "androidx.core.content.IntentSanitizer"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.setPackage",
+    "sources": [
+     "androidx.core.content.IntentCompat",
+     "androidx.core.content.IntentSanitizer",
+     "androidx.core.content.UnusedAppRestrictionsBackportServiceConnection",
+     "androidx.core.content.pm.ShortcutManagerCompat",
+     "androidx.core.content.pm.ShortcutXmlParser"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "android.content.Intent.setSelector",
+    "sources": [
+     "androidx.core.content.IntentSanitizer"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.setSourceBounds",
+    "sources": [
+     "androidx.core.content.IntentSanitizer"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.setType",
+    "sources": [
+     "androidx.core.app.ShareCompat",
+     "androidx.core.widget.TextViewCompat"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.IntentFilter.<init>",
+    "sources": [
+     "jp.co.cyberagent.stf.monitor.AirplaneModeMonitor",
+     "jp.co.cyberagent.stf.monitor.BatteryMonitor",
+     "jp.co.cyberagent.stf.monitor.BrowserPackageMonitor",
+     "jp.co.cyberagent.stf.monitor.ConnectivityMonitor"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "android.content.IntentFilter.addAction",
+    "sources": [
+     "jp.co.cyberagent.stf.monitor.BrowserPackageMonitor"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.IntentFilter.addDataScheme",
+    "sources": [
+     "jp.co.cyberagent.stf.monitor.BrowserPackageMonitor"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.IntentSender.sendIntent",
+    "sources": [
+     "androidx.core.content.pm.ShortcutManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ActivityInfo.loadXmlMetaData",
+    "sources": [
+     "androidx.core.content.pm.ShortcutXmlParser"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ApplicationInfo.loadIcon",
+    "sources": [
+     "androidx.core.content.pm.ShortcutInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageInfo.getLongVersionCode",
+    "sources": [
+     "androidx.core.content.pm.PackageInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager$NameNotFoundException.<init>",
+    "sources": [
+     "androidx.core.provider.FontProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager$ResolveInfoFlags.of",
+    "sources": [
+     "jp.co.cyberagent.stf.Service"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.checkPermission",
+    "sources": [
+     "androidx.core.app.ActivityCompat",
+     "androidx.core.content.PackageManagerCompat"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.PackageManager.getActivityIcon",
+    "sources": [
+     "androidx.core.app.ShareCompat",
+     "androidx.core.content.pm.ShortcutInfoCompat"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.PackageManager.getActivityInfo",
+    "sources": [
+     "androidx.core.app.NavUtils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.getApplicationIcon",
+    "sources": [
+     "androidx.core.app.ShareCompat",
+     "jp.co.cyberagent.stf.IconActivity"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.PackageManager.getApplicationInfo",
+    "sources": [
+     "androidx.core.app.ShareCompat",
+     "androidx.core.graphics.drawable.IconCompat"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.PackageManager.getApplicationLabel",
+    "sources": [
+     "androidx.core.app.ShareCompat",
+     "jp.co.cyberagent.stf.monitor.BrowserPackageMonitor",
+     "jp.co.cyberagent.stf.query.GetBrowsersResponder"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.pm.PackageManager.getPackageInfo",
+    "sources": [
+     "androidx.core.content.pm.PackageInfoCompat",
+     "androidx.core.provider.FontProvider"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.PackageManager.getPackagesForUid",
+    "sources": [
+     "androidx.core.app.NotificationCompatSideChannelService",
+     "androidx.core.content.PermissionChecker"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.PackageManager.getResourcesForApplication",
+    "sources": [
+     "androidx.core.graphics.drawable.IconCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.hasSigningCertificate",
+    "sources": [
+     "androidx.core.content.pm.PackageInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.hasSystemFeature",
+    "sources": [
+     "androidx.core.hardware.fingerprint.FingerprintManagerCompat",
+     "androidx.core.view.DisplayCompat"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.PackageManager.isAutoRevokeWhitelisted",
+    "sources": [
+     "androidx.core.content.PackageManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.queryBroadcastReceivers",
+    "sources": [
+     "androidx.core.content.pm.ShortcutManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.queryIntentActivities",
+    "sources": [
+     "androidx.core.content.PackageManagerCompat",
+     "androidx.core.content.pm.ShortcutManagerCompat",
+     "androidx.core.content.pm.ShortcutXmlParser",
+     "androidx.core.widget.TextViewCompat",
+     "jp.co.cyberagent.stf.Service"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "android.content.pm.PackageManager.queryIntentServices",
+    "sources": [
+     "androidx.core.app.NotificationManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.resolveActivity",
+    "sources": [
+     "jp.co.cyberagent.stf.Service",
+     "jp.co.cyberagent.stf.util.BrowserUtil"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.PackageManager.resolveContentProvider",
+    "sources": [
+     "androidx.core.content.FileProvider",
+     "androidx.core.provider.FontProvider"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.PermissionInfo.getProtection",
+    "sources": [
+     "androidx.core.content.pm.PermissionInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PermissionInfo.getProtectionFlags",
+    "sources": [
+     "androidx.core.content.pm.PermissionInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ProviderInfo.loadXmlMetaData",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ResolveInfo.loadLabel",
+    "sources": [
+     "androidx.core.widget.TextViewCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo$Builder.<init>",
+    "sources": [
+     "androidx.core.content.pm.ShortcutInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo$Builder.build",
+    "sources": [
+     "androidx.core.app.NotificationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo$Builder.setActivity",
+    "sources": [
+     "androidx.core.app.NotificationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo$Builder.setCategories",
+    "sources": [
+     "androidx.core.app.NotificationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo$Builder.setDisabledMessage",
+    "sources": [
+     "androidx.core.app.NotificationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo$Builder.setExcludedFromSurfaces",
+    "sources": [
+     "androidx.core.content.pm.ShortcutInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo$Builder.setExtras",
+    "sources": [
+     "androidx.core.app.NotificationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo$Builder.setIcon",
+    "sources": [
+     "androidx.core.app.NotificationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo$Builder.setIntents",
+    "sources": [
+     "androidx.core.app.NotificationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo$Builder.setLocusId",
+    "sources": [
+     "androidx.core.app.NotificationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo$Builder.setLongLabel",
+    "sources": [
+     "androidx.core.app.NotificationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo$Builder.setLongLived",
+    "sources": [
+     "androidx.core.app.NotificationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo$Builder.setPersons",
+    "sources": [
+     "androidx.core.app.NotificationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo$Builder.setRank",
+    "sources": [
+     "androidx.core.app.NotificationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo$Builder.setShortLabel",
+    "sources": [
+     "androidx.core.app.NotificationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo.getActivity",
+    "sources": [
+     "androidx.core.app.NotificationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo.getCategories",
+    "sources": [
+     "androidx.core.app.NotificationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo.getDisabledMessage",
+    "sources": [
+     "androidx.core.app.NotificationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo.getDisabledReason",
+    "sources": [
+     "androidx.core.app.NotificationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo.getExtras",
+    "sources": [
+     "androidx.core.app.NotificationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo.getId",
+    "sources": [
+     "androidx.core.app.NotificationCompat",
+     "androidx.core.content.pm.ShortcutManagerCompat"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo.getIntents",
+    "sources": [
+     "androidx.core.app.NotificationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo.getLastChangedTimestamp",
+    "sources": [
+     "androidx.core.app.NotificationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo.getLocusId",
+    "sources": [
+     "androidx.core.app.NotificationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo.getLongLabel",
+    "sources": [
+     "androidx.core.app.NotificationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo.getPackage",
+    "sources": [
+     "androidx.core.app.NotificationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo.getRank",
+    "sources": [
+     "androidx.core.app.NotificationCompat",
+     "androidx.core.content.pm.ShortcutManagerCompat"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo.getShortLabel",
+    "sources": [
+     "androidx.core.app.NotificationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo.getUserHandle",
+    "sources": [
+     "androidx.core.app.NotificationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo.hasKeyFieldsOnly",
+    "sources": [
+     "androidx.core.app.NotificationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo.isCached",
+    "sources": [
+     "androidx.core.app.NotificationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo.isDeclaredInManifest",
+    "sources": [
+     "androidx.core.app.NotificationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo.isDynamic",
+    "sources": [
+     "androidx.core.app.NotificationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo.isEnabled",
+    "sources": [
+     "androidx.core.app.NotificationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo.isImmutable",
+    "sources": [
+     "androidx.core.app.NotificationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo.isPinned",
+    "sources": [
+     "androidx.core.app.NotificationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutManager.addDynamicShortcuts",
+    "sources": [
+     "androidx.core.os.TraceCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutManager.createShortcutResultIntent",
+    "sources": [
+     "androidx.core.os.TraceCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutManager.disableShortcuts",
+    "sources": [
+     "androidx.core.os.TraceCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutManager.enableShortcuts",
+    "sources": [
+     "androidx.core.os.TraceCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutManager.getDynamicShortcuts",
+    "sources": [
+     "androidx.core.os.TraceCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutManager.getIconMaxHeight",
+    "sources": [
+     "androidx.core.os.TraceCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutManager.getIconMaxWidth",
+    "sources": [
+     "androidx.core.os.TraceCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutManager.getManifestShortcuts",
+    "sources": [
+     "androidx.core.os.TraceCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutManager.getMaxShortcutCountPerActivity",
+    "sources": [
+     "androidx.core.os.TraceCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutManager.getPinnedShortcuts",
+    "sources": [
+     "androidx.core.os.TraceCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutManager.getShortcuts",
+    "sources": [
+     "androidx.core.os.TraceCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutManager.isRateLimitingActive",
+    "sources": [
+     "androidx.core.os.TraceCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutManager.isRequestPinShortcutSupported",
+    "sources": [
+     "androidx.core.os.TraceCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutManager.pushDynamicShortcut",
+    "sources": [
+     "androidx.core.os.TraceCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutManager.removeAllDynamicShortcuts",
+    "sources": [
+     "androidx.core.os.TraceCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutManager.removeDynamicShortcuts",
+    "sources": [
+     "androidx.core.os.TraceCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutManager.removeLongLivedShortcuts",
+    "sources": [
+     "androidx.core.os.TraceCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutManager.reportShortcutUsed",
+    "sources": [
+     "androidx.core.os.TraceCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutManager.requestPinShortcut",
+    "sources": [
+     "androidx.core.os.TraceCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutManager.setDynamicShortcuts",
+    "sources": [
+     "androidx.core.os.TraceCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutManager.updateShortcuts",
+    "sources": [
+     "androidx.core.os.TraceCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.Signature.<init>",
+    "sources": [
+     "androidx.core.content.pm.PackageInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.Signature.toByteArray",
+    "sources": [
+     "androidx.core.content.pm.PackageInfoCompat",
+     "androidx.core.provider.FontProvider"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.SigningInfo.getApkContentsSigners",
+    "sources": [
+     "androidx.core.content.pm.PackageInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.SigningInfo.getSigningCertificateHistory",
+    "sources": [
+     "androidx.core.content.pm.PackageInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.SigningInfo.hasMultipleSigners",
+    "sources": [
+     "androidx.core.content.pm.PackageInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.GnssMeasurementsEvent$Callback.<init>",
+    "sources": [
+     "androidx.core.location.LocationManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.GnssMeasurementsEvent$Callback.onGnssMeasurementsReceived",
+    "sources": [
+     "androidx.core.os.TraceCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.GnssMeasurementsEvent$Callback.onStatusChanged",
+    "sources": [
+     "androidx.core.os.TraceCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.GnssStatus$Callback.<init>",
+    "sources": [
+     "androidx.core.location.LocationManagerCompat"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.location.GnssStatus.equals",
+    "sources": [
+     "androidx.core.os.TraceCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.GnssStatus.getAzimuthDegrees",
+    "sources": [
+     "androidx.core.os.TraceCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.GnssStatus.getBasebandCn0DbHz",
+    "sources": [
+     "androidx.core.location.GnssStatusWrapper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.GnssStatus.getCarrierFrequencyHz",
+    "sources": [
+     "androidx.core.location.GnssStatusWrapper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.GnssStatus.getCn0DbHz",
+    "sources": [
+     "androidx.core.os.TraceCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.GnssStatus.getConstellationType",
+    "sources": [
+     "androidx.core.os.TraceCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.GnssStatus.getElevationDegrees",
+    "sources": [
+     "androidx.core.os.TraceCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.GnssStatus.getSatelliteCount",
+    "sources": [
+     "androidx.core.os.TraceCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.GnssStatus.getSvid",
+    "sources": [
+     "androidx.core.os.TraceCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.GnssStatus.hasAlmanacData",
+    "sources": [
+     "androidx.core.os.TraceCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.GnssStatus.hasBasebandCn0DbHz",
+    "sources": [
+     "androidx.core.location.GnssStatusWrapper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.GnssStatus.hasCarrierFrequencyHz",
+    "sources": [
+     "androidx.core.location.GnssStatusWrapper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.GnssStatus.hasEphemerisData",
+    "sources": [
+     "androidx.core.os.TraceCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.GnssStatus.hashCode",
+    "sources": [
+     "androidx.core.os.TraceCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.GnssStatus.usedInFix",
+    "sources": [
+     "androidx.core.os.TraceCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.GpsSatellite.getAzimuth",
+    "sources": [
+     "androidx.core.location.GpsStatusWrapper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.GpsSatellite.getElevation",
+    "sources": [
+     "androidx.core.location.GpsStatusWrapper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.GpsSatellite.getPrn",
+    "sources": [
+     "androidx.core.location.GpsStatusWrapper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.GpsSatellite.getSnr",
+    "sources": [
+     "androidx.core.location.GpsStatusWrapper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.GpsSatellite.hasAlmanac",
+    "sources": [
+     "androidx.core.location.GpsStatusWrapper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.GpsSatellite.hasEphemeris",
+    "sources": [
+     "androidx.core.location.GpsStatusWrapper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.GpsSatellite.usedInFix",
+    "sources": [
+     "androidx.core.location.GpsStatusWrapper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.GpsStatus.getSatellites",
+    "sources": [
+     "androidx.core.location.GpsStatusWrapper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.GpsStatus.getTimeToFirstFix",
+    "sources": [
+     "androidx.core.location.LocationManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.getAccuracy",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.getAltitude",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.getBearing",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.getBearingAccuracyDegrees",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.location.Location.getElapsedRealtimeNanos",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.location.Location.getElapsedRealtimeUncertaintyNanos",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.getExtras",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.location.Location.getLatitude",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.getLongitude",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.getMslAltitudeAccuracyMeters",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.getMslAltitudeMeters",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.getProvider",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.getSpeed",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.getSpeedAccuracyMetersPerSecond",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.location.Location.getTime",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.location.Location.getVerticalAccuracyMeters",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.location.Location.hasAccuracy",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.hasAltitude",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.hasBearing",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.hasBearingAccuracy",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.location.Location.hasMslAltitude",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.hasMslAltitudeAccuracy",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.hasSpeed",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.hasSpeedAccuracy",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.location.Location.hasVerticalAccuracy",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.location.Location.isFromMockProvider",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.removeBearingAccuracy",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.removeMslAltitude",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.removeMslAltitudeAccuracy",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.removeSpeedAccuracy",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.removeVerticalAccuracy",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.reset",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.setAccuracy",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.setAltitude",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.setBearing",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.setBearingAccuracyDegrees",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.location.Location.setElapsedRealtimeNanos",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.setElapsedRealtimeUncertaintyNanos",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.setExtras",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.location.Location.setLatitude",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.setLongitude",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.setMslAltitudeAccuracyMeters",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.setMslAltitudeMeters",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.setProvider",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.setSpeed",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.setSpeedAccuracyMetersPerSecond",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.location.Location.setTime",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.setVerticalAccuracyMeters",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.location.LocationManager.addGpsStatusListener",
+    "sources": [
+     "androidx.core.location.LocationManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.LocationManager.getAllProviders",
+    "sources": [
+     "androidx.core.location.LocationManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.LocationManager.getCurrentLocation",
+    "sources": [
+     "androidx.core.location.LocationManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.LocationManager.getGnssHardwareModelName",
+    "sources": [
+     "androidx.core.location.LocationManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.LocationManager.getGnssYearOfHardware",
+    "sources": [
+     "androidx.core.location.LocationManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.LocationManager.getGpsStatus",
+    "sources": [
+     "androidx.core.location.LocationManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.LocationManager.getLastKnownLocation",
+    "sources": [
+     "androidx.core.location.LocationManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.LocationManager.getProvider",
+    "sources": [
+     "androidx.core.location.LocationManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.LocationManager.hasProvider",
+    "sources": [
+     "androidx.core.location.LocationManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.LocationManager.isLocationEnabled",
+    "sources": [
+     "androidx.core.location.LocationManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.LocationManager.isProviderEnabled",
+    "sources": [
+     "androidx.core.location.LocationManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.LocationManager.registerGnssMeasurementsCallback",
+    "sources": [
+     "androidx.core.location.LocationManagerCompat"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.location.LocationManager.registerGnssStatusCallback",
+    "sources": [
+     "androidx.core.location.LocationManagerCompat"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.location.LocationManager.removeGpsStatusListener",
+    "sources": [
+     "androidx.core.location.LocationManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.LocationManager.removeUpdates",
+    "sources": [
+     "androidx.core.location.LocationManagerCompat"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.location.LocationManager.requestLocationUpdates",
+    "sources": [
+     "androidx.core.location.LocationManagerCompat"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.location.LocationManager.unregisterGnssMeasurementsCallback",
+    "sources": [
+     "androidx.core.location.LocationManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.LocationManager.unregisterGnssStatusCallback",
+    "sources": [
+     "androidx.core.location.LocationManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.LocationRequest$Builder.<init>",
+    "sources": [
+     "androidx.core.location.LocationRequestCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.LocationRequest$Builder.build",
+    "sources": [
+     "androidx.core.location.LocationRequestCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.LocationRequest$Builder.setDurationMillis",
+    "sources": [
+     "androidx.core.location.LocationRequestCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.LocationRequest$Builder.setMaxUpdateDelayMillis",
+    "sources": [
+     "androidx.core.location.LocationRequestCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.LocationRequest$Builder.setMaxUpdates",
+    "sources": [
+     "androidx.core.location.LocationRequestCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.LocationRequest$Builder.setMinUpdateDistanceMeters",
+    "sources": [
+     "androidx.core.location.LocationRequestCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.LocationRequest$Builder.setMinUpdateIntervalMillis",
+    "sources": [
+     "androidx.core.location.LocationRequestCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.LocationRequest$Builder.setQuality",
+    "sources": [
+     "androidx.core.location.LocationRequestCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.net.wifi.WifiManager.isWifiEnabled",
+    "sources": [
+     "jp.co.cyberagent.stf.query.GetWifiStatusResponder"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.net.wifi.WifiManager.setWifiEnabled",
+    "sources": [
+     "jp.co.cyberagent.stf.query.SetWifiEnabledResponder"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.DocumentsContract.buildChildDocumentsUri",
+    "sources": [
+     "androidx.core.provider.DocumentsContractCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.DocumentsContract.buildChildDocumentsUriUsingTree",
+    "sources": [
+     "androidx.core.provider.DocumentsContractCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.DocumentsContract.buildDocumentUri",
+    "sources": [
+     "androidx.core.provider.DocumentsContractCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.DocumentsContract.buildDocumentUriUsingTree",
+    "sources": [
+     "androidx.core.provider.DocumentsContractCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.DocumentsContract.buildTreeDocumentUri",
+    "sources": [
+     "androidx.core.provider.DocumentsContractCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.DocumentsContract.createDocument",
+    "sources": [
+     "androidx.core.provider.DocumentsContractCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.DocumentsContract.deleteDocument",
+    "sources": [
+     "androidx.core.provider.DocumentsContractCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.DocumentsContract.getDocumentId",
+    "sources": [
+     "androidx.core.provider.DocumentsContractCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.DocumentsContract.getTreeDocumentId",
+    "sources": [
+     "androidx.core.provider.DocumentsContractCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.DocumentsContract.isDocumentUri",
+    "sources": [
+     "androidx.core.provider.DocumentsContractCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.DocumentsContract.isTreeUri",
+    "sources": [
+     "androidx.core.provider.DocumentsContractCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.DocumentsContract.removeDocument",
+    "sources": [
+     "androidx.core.provider.DocumentsContractCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.DocumentsContract.renameDocument",
+    "sources": [
+     "androidx.core.provider.DocumentsContractCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.Settings$Global.getInt",
+    "sources": [
+     "jp.co.cyberagent.stf.Service"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.Settings$Secure.getInt",
+    "sources": [
+     "androidx.core.location.LocationManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.Settings$Secure.getString",
+    "sources": [
+     "androidx.core.app.NotificationManagerCompat",
+     "androidx.core.location.LocationManagerCompat"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.provider.Settings$System.getInt",
+    "sources": [
+     "jp.co.cyberagent.stf.monitor.AirplaneModeMonitor"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.PhoneStateListener.<init>",
+    "sources": [
+     "jp.co.cyberagent.stf.monitor.PhoneStateMonitor"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.ServiceState.getIsManualSelection",
+    "sources": [
+     "jp.co.cyberagent.stf.monitor.PhoneStateMonitor"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.ServiceState.getOperatorAlphaLong",
+    "sources": [
+     "jp.co.cyberagent.stf.monitor.PhoneStateMonitor"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.ServiceState.getState",
+    "sources": [
+     "jp.co.cyberagent.stf.monitor.PhoneStateMonitor"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.SubscriptionManager.getSlotIndex",
+    "sources": [
+     "androidx.core.telephony.SubscriptionManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.TelephonyManager.getDeviceId",
+    "sources": [
+     "androidx.core.telephony.TelephonyManagerCompat",
+     "jp.co.cyberagent.stf.compat.TelephonyManagerWrapper",
+     "jp.co.cyberagent.stf.query.GetPropertiesResponder"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.telephony.TelephonyManager.getImei",
+    "sources": [
+     "androidx.core.telephony.TelephonyManagerCompat",
+     "jp.co.cyberagent.stf.Service"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.telephony.TelephonyManager.getLine1Number",
+    "sources": [
+     "jp.co.cyberagent.stf.IdentityActivity",
+     "jp.co.cyberagent.stf.compat.TelephonyManagerWrapper",
+     "jp.co.cyberagent.stf.query.GetPropertiesResponder"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.telephony.TelephonyManager.getNetworkOperatorName",
+    "sources": [
+     "jp.co.cyberagent.stf.query.GetPropertiesResponder"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.TelephonyManager.getNetworkType",
+    "sources": [
+     "jp.co.cyberagent.stf.query.GetPropertiesResponder"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.TelephonyManager.getPhoneType",
+    "sources": [
+     "jp.co.cyberagent.stf.query.GetPropertiesResponder"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.TelephonyManager.getSimOperatorName",
+    "sources": [
+     "jp.co.cyberagent.stf.IdentityActivity",
+     "jp.co.cyberagent.stf.query.GetPropertiesResponder"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.telephony.TelephonyManager.getSimSerialNumber",
+    "sources": [
+     "jp.co.cyberagent.stf.compat.TelephonyManagerWrapper",
+     "jp.co.cyberagent.stf.query.GetPropertiesResponder"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.telephony.TelephonyManager.getSubscriberId",
+    "sources": [
+     "jp.co.cyberagent.stf.compat.TelephonyManagerWrapper",
+     "jp.co.cyberagent.stf.query.GetPropertiesResponder"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.telephony.TelephonyManager.getSubscriptionId",
+    "sources": [
+     "androidx.core.telephony.TelephonyManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.TelephonyManager.listen",
+    "sources": [
+     "jp.co.cyberagent.stf.monitor.PhoneStateMonitor"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.mbms.ServiceInfo.getNameForLocale",
+    "sources": [
+     "androidx.core.telephony.mbms.MbmsHelper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.mbms.ServiceInfo.getNamedContentLocales",
+    "sources": [
+     "androidx.core.telephony.mbms.MbmsHelper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.MotionEvent.obtain",
+    "sources": [
+     "androidx.core.view.GestureDetectorCompat",
+     "androidx.core.widget.AutoScrollHelper",
+     "androidx.core.widget.NestedScrollView",
+     "jp.co.cyberagent.stf.MinitouchAgent"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.appendRecord",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityEventCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.getAction",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityEventCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.getContentChangeTypes",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityEventCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.getMovementGranularity",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityEventCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.getRecord",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityEventCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.getRecordCount",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityEventCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.getText",
+    "sources": [
+     "androidx.core.view.ViewCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.isAccessibilityDataSensitive",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityEventCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.obtain",
+    "sources": [
+     "androidx.core.view.ViewCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setAccessibilityDataSensitive",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityEventCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setAction",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityEventCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setClassName",
+    "sources": [
+     "androidx.core.widget.NestedScrollView"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setContentChangeTypes",
+    "sources": [
+     "androidx.core.view.ViewCompat",
+     "androidx.core.view.accessibility.AccessibilityEventCompat"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setEventType",
+    "sources": [
+     "androidx.core.view.ViewCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setMovementGranularity",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityEventCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setScrollX",
+    "sources": [
+     "androidx.core.widget.NestedScrollView"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setScrollY",
+    "sources": [
+     "androidx.core.widget.NestedScrollView"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setScrollable",
+    "sources": [
+     "androidx.core.widget.NestedScrollView"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setSource",
+    "sources": [
+     "androidx.core.view.ViewCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityManager.addAccessibilityStateChangeListener",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityManager.addTouchExplorationStateChangeListener",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityManager.getEnabledAccessibilityServiceList",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityManager.getInstalledAccessibilityServiceList",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityManager.isEnabled",
+    "sources": [
+     "androidx.core.view.ViewCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityManager.isRequestFromAccessibilityTool",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityManager.isTouchExplorationEnabled",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityManager.removeAccessibilityStateChangeListener",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityManager.removeTouchExplorationStateChangeListener",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityManager.sendAccessibilityEvent",
+    "sources": [
+     "androidx.core.view.ViewCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$AccessibilityAction.<init>",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$AccessibilityAction.getId",
+    "sources": [
+     "androidx.core.view.WindowInsetsControllerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$AccessibilityAction.getLabel",
+    "sources": [
+     "androidx.core.view.WindowInsetsControllerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionInfo.getColumnCount",
+    "sources": [
+     "kotlin.io.path.PathTreeWalk"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionInfo.getRowCount",
+    "sources": [
+     "kotlin.io.path.PathTreeWalk"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionInfo.getSelectionMode",
+    "sources": [
+     "kotlin.io.path.PathTreeWalk"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionInfo.isHierarchical",
+    "sources": [
+     "kotlin.io.path.PathTreeWalk"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionInfo.obtain",
+    "sources": [
+     "kotlin.io.path.PathTreeWalk"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo$Builder.<init>",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo$Builder.build",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo$Builder.setColumnIndex",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo$Builder.setColumnSpan",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo$Builder.setColumnTitle",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo$Builder.setHeading",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo$Builder.setRowIndex",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo$Builder.setRowSpan",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo$Builder.setRowTitle",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo$Builder.setSelected",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo.getColumnIndex",
+    "sources": [
+     "kotlin.io.path.PathTreeWalk"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo.getColumnSpan",
+    "sources": [
+     "kotlin.io.path.PathTreeWalk"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo.getColumnTitle",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo.getRowIndex",
+    "sources": [
+     "kotlin.io.path.PathTreeWalk"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo.getRowSpan",
+    "sources": [
+     "kotlin.io.path.PathTreeWalk"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo.getRowTitle",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo.isHeading",
+    "sources": [
+     "kotlin.io.path.PathTreeWalk"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo.isSelected",
+    "sources": [
+     "kotlin.io.path.PathTreeWalk"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo.obtain",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat",
+     "kotlin.io.path.PathTreeWalk"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$RangeInfo.<init>",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$RangeInfo.getCurrent",
+    "sources": [
+     "kotlin.io.path.PathTreeWalk"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$RangeInfo.getMax",
+    "sources": [
+     "kotlin.io.path.PathTreeWalk"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$RangeInfo.getMin",
+    "sources": [
+     "kotlin.io.path.PathTreeWalk"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$RangeInfo.getType",
+    "sources": [
+     "kotlin.io.path.PathTreeWalk"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$RangeInfo.obtain",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat",
+     "kotlin.io.path.PathTreeWalk"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$TouchDelegateInfo.<init>",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$TouchDelegateInfo.getRegionAt",
+    "sources": [
+     "kotlin.io.path.PathTreeWalk"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$TouchDelegateInfo.getRegionCount",
+    "sources": [
+     "kotlin.io.path.PathTreeWalk"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$TouchDelegateInfo.getTargetForRegion",
+    "sources": [
+     "kotlin.io.path.PathTreeWalk"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.addAction",
+    "sources": [
+     "androidx.core.view.WindowInsetsControllerCompat",
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.addChild",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.canOpenPopup",
+    "sources": [
+     "androidx.core.view.WindowInsetsControllerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.equals",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.findAccessibilityNodeInfosByText",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.findAccessibilityNodeInfosByViewId",
+    "sources": [
+     "androidx.core.view.WindowInsetsControllerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.findFocus",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.focusSearch",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getActionList",
+    "sources": [
+     "androidx.core.view.WindowInsetsControllerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getActions",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getAvailableExtraData",
+    "sources": [
+     "androidx.core.view.WindowInsetsControllerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getBoundsInParent",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getBoundsInScreen",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getBoundsInWindow",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getChild",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getChildCount",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getClassName",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getCollectionInfo",
+    "sources": [
+     "androidx.core.view.WindowInsetsControllerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getCollectionItemInfo",
+    "sources": [
+     "androidx.core.view.WindowInsetsControllerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getContainerTitle",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getContentDescription",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getDrawingOrder",
+    "sources": [
+     "androidx.core.view.WindowInsetsControllerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getError",
+    "sources": [
+     "androidx.core.view.WindowInsetsControllerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getExtraRenderingInfo",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getExtras",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getHintText",
+    "sources": [
+     "androidx.core.view.WindowInsetsControllerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getInputType",
+    "sources": [
+     "androidx.core.view.WindowInsetsControllerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getLabelFor",
+    "sources": [
+     "androidx.core.view.WindowInsetsControllerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getLabeledBy",
+    "sources": [
+     "androidx.core.view.WindowInsetsControllerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getLiveRegion",
+    "sources": [
+     "androidx.core.view.WindowInsetsControllerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getMaxTextLength",
+    "sources": [
+     "androidx.core.view.WindowInsetsControllerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getMinDurationBetweenContentChanges",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getMovementGranularities",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getPackageName",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getPaneTitle",
+    "sources": [
+     "androidx.core.view.WindowInsetsControllerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getParent",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getRangeInfo",
+    "sources": [
+     "androidx.core.view.WindowInsetsControllerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getStateDescription",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getText",
+    "sources": [
+     "androidx.core.view.AccessibilityDelegateCompat",
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getTextSelectionEnd",
+    "sources": [
+     "androidx.core.view.WindowInsetsControllerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getTextSelectionStart",
+    "sources": [
+     "androidx.core.view.WindowInsetsControllerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getTooltipText",
+    "sources": [
+     "androidx.core.view.WindowInsetsControllerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getTouchDelegateInfo",
+    "sources": [
+     "androidx.core.view.WindowInsetsControllerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getTraversalAfter",
+    "sources": [
+     "androidx.core.view.WindowInsetsControllerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getTraversalBefore",
+    "sources": [
+     "androidx.core.view.WindowInsetsControllerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getUniqueId",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getViewIdResourceName",
+    "sources": [
+     "androidx.core.view.WindowInsetsControllerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getWindow",
+    "sources": [
+     "androidx.core.view.WindowInsetsControllerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getWindowId",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.hasRequestInitialAccessibilityFocus",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.hashCode",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isAccessibilityDataSensitive",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isAccessibilityFocused",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isCheckable",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isChecked",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isClickable",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isContentInvalid",
+    "sources": [
+     "androidx.core.view.WindowInsetsControllerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isContextClickable",
+    "sources": [
+     "androidx.core.view.WindowInsetsControllerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isDismissable",
+    "sources": [
+     "androidx.core.view.WindowInsetsControllerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isEditable",
+    "sources": [
+     "androidx.core.view.WindowInsetsControllerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isEnabled",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isFocusable",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isFocused",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isHeading",
+    "sources": [
+     "androidx.core.view.WindowInsetsControllerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isImportantForAccessibility",
+    "sources": [
+     "androidx.core.view.WindowInsetsControllerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isLongClickable",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isMultiLine",
+    "sources": [
+     "androidx.core.view.WindowInsetsControllerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isPassword",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isScreenReaderFocusable",
+    "sources": [
+     "androidx.core.view.WindowInsetsControllerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isScrollable",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isSelected",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isShowingHintText",
+    "sources": [
+     "androidx.core.view.WindowInsetsControllerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isTextEntryKey",
+    "sources": [
+     "androidx.core.view.WindowInsetsControllerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isTextSelectable",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isVisibleToUser",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.obtain",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.performAction",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.refresh",
+    "sources": [
+     "androidx.core.view.WindowInsetsControllerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.removeAction",
+    "sources": [
+     "androidx.core.view.WindowInsetsControllerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.removeChild",
+    "sources": [
+     "androidx.core.view.WindowInsetsControllerCompat"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setAccessibilityDataSensitive",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setAccessibilityFocused",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setAvailableExtraData",
+    "sources": [
+     "androidx.core.view.WindowInsetsControllerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setBoundsInParent",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setBoundsInScreen",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setBoundsInWindow",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setCanOpenPopup",
+    "sources": [
+     "androidx.core.view.WindowInsetsControllerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setCheckable",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setChecked",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setClassName",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setClickable",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setCollectionInfo",
+    "sources": [
+     "androidx.core.view.WindowInsetsControllerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setCollectionItemInfo",
+    "sources": [
+     "androidx.core.view.WindowInsetsControllerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setContainerTitle",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setContentDescription",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setContentInvalid",
+    "sources": [
+     "androidx.core.view.WindowInsetsControllerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setContextClickable",
+    "sources": [
+     "androidx.core.view.WindowInsetsControllerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setDismissable",
+    "sources": [
+     "androidx.core.view.WindowInsetsControllerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setDrawingOrder",
+    "sources": [
+     "androidx.core.view.WindowInsetsControllerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setEditable",
+    "sources": [
+     "androidx.core.view.WindowInsetsControllerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setEnabled",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setError",
+    "sources": [
+     "androidx.core.view.WindowInsetsControllerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setFocusable",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setFocused",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setHeading",
+    "sources": [
+     "androidx.core.view.WindowInsetsControllerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setHintText",
+    "sources": [
+     "androidx.core.view.WindowInsetsControllerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setImportantForAccessibility",
+    "sources": [
+     "androidx.core.view.WindowInsetsControllerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setInputType",
+    "sources": [
+     "androidx.core.view.WindowInsetsControllerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setLabelFor",
+    "sources": [
+     "androidx.core.view.WindowInsetsControllerCompat"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setLabeledBy",
+    "sources": [
+     "androidx.core.view.WindowInsetsControllerCompat"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setLiveRegion",
+    "sources": [
+     "androidx.core.view.WindowInsetsControllerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setLongClickable",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setMaxTextLength",
+    "sources": [
+     "androidx.core.view.WindowInsetsControllerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setMinDurationBetweenContentChanges",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setMovementGranularities",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setMultiLine",
+    "sources": [
+     "androidx.core.view.WindowInsetsControllerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setPackageName",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setPaneTitle",
+    "sources": [
+     "androidx.core.view.WindowInsetsControllerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setParent",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setPassword",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setQueryFromAppProcessEnabled",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setRangeInfo",
+    "sources": [
+     "androidx.core.view.WindowInsetsControllerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setRequestInitialAccessibilityFocus",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setScreenReaderFocusable",
+    "sources": [
+     "androidx.core.view.WindowInsetsControllerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setScrollable",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setSelected",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setShowingHintText",
+    "sources": [
+     "androidx.core.view.WindowInsetsControllerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setSource",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setStateDescription",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setText",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setTextEntryKey",
+    "sources": [
+     "androidx.core.view.WindowInsetsControllerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setTextSelectable",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setTextSelection",
+    "sources": [
+     "androidx.core.view.WindowInsetsControllerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setTooltipText",
+    "sources": [
+     "androidx.core.view.WindowInsetsControllerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setTouchDelegateInfo",
+    "sources": [
+     "androidx.core.view.WindowInsetsControllerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setTraversalAfter",
+    "sources": [
+     "androidx.core.view.WindowInsetsControllerCompat"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setTraversalBefore",
+    "sources": [
+     "androidx.core.view.WindowInsetsControllerCompat"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setUniqueId",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setViewIdResourceName",
+    "sources": [
+     "androidx.core.view.WindowInsetsControllerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setVisibleToUser",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeProvider.<init>",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityNodeProviderCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityRecord.getAddedCount",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityRecordCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityRecord.getBeforeText",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityRecordCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityRecord.getClassName",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityRecordCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityRecord.getContentDescription",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityRecordCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityRecord.getCurrentItemIndex",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityRecordCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityRecord.getFromIndex",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityRecordCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityRecord.getItemCount",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityRecordCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityRecord.getMaxScrollX",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityRecordCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityRecord.getMaxScrollY",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityRecordCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityRecord.getParcelableData",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityRecordCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityRecord.getRemovedCount",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityRecordCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityRecord.getScrollX",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityRecordCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityRecord.getScrollY",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityRecordCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityRecord.getSource",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityRecordCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityRecord.getText",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityRecordCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityRecord.getToIndex",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityRecordCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityRecord.getWindowId",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityRecordCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityRecord.isChecked",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityRecordCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityRecord.isEnabled",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityRecordCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityRecord.isFullScreen",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityRecordCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityRecord.isPassword",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityRecordCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityRecord.isScrollable",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityRecordCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityRecord.obtain",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityRecordCompat"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityRecord.recycle",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityRecordCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityRecord.setAddedCount",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityRecordCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityRecord.setBeforeText",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityRecordCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityRecord.setChecked",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityRecordCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityRecord.setClassName",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityRecordCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityRecord.setContentDescription",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityRecordCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityRecord.setCurrentItemIndex",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityRecordCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityRecord.setEnabled",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityRecordCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityRecord.setFromIndex",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityRecordCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityRecord.setFullScreen",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityRecordCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityRecord.setItemCount",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityRecordCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityRecord.setMaxScrollX",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityRecordCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityRecord.setMaxScrollY",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityRecordCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityRecord.setParcelableData",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityRecordCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityRecord.setPassword",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityRecordCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityRecord.setRemovedCount",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityRecordCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityRecord.setScrollX",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityRecordCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityRecord.setScrollY",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityRecordCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityRecord.setScrollable",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityRecordCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityRecord.setSource",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityRecordCompat"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityRecord.setToIndex",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityRecordCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityWindowInfo.<init>",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityWindowInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityWindowInfo.getAnchor",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityWindowInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityWindowInfo.getBoundsInScreen",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityWindowInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityWindowInfo.getChild",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityWindowInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityWindowInfo.getChildCount",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityWindowInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityWindowInfo.getDisplayId",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityWindowInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityWindowInfo.getId",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityWindowInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityWindowInfo.getLayer",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityWindowInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityWindowInfo.getLocales",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityWindowInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityWindowInfo.getParent",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityWindowInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityWindowInfo.getRegionInScreen",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityWindowInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityWindowInfo.getRoot",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityWindowInfoCompat"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityWindowInfo.getTitle",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityWindowInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityWindowInfo.getTransitionTimeMillis",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityWindowInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityWindowInfo.getType",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityWindowInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityWindowInfo.isAccessibilityFocused",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityWindowInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityWindowInfo.isActive",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityWindowInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityWindowInfo.isFocused",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityWindowInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityWindowInfo.isInPictureInPictureMode",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityWindowInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityWindowInfo.obtain",
+    "sources": [
+     "androidx.core.view.accessibility.AccessibilityWindowInfoCompat"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.webkit.MimeTypeMap.getMimeTypeFromExtension",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.MimeTypeMap.getSingleton",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.WebView.findAddress",
+    "sources": [
+     "androidx.core.text.util.LinkifyCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.FileProvider$Api21Impl.getExternalMediaDirs",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.FileProvider$PathStrategy.getFileForUri",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.FileProvider$PathStrategy.getUriForFile",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.FileProvider$SimplePathStrategy.<init>",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.FileProvider$SimplePathStrategy.addRoot",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.FileProvider.buildPath",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.FileProvider.copyOf",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "androidx.core.content.FileProvider.getContext",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.FileProvider.getFileProviderPathsMetaData",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.FileProvider.getLocalPathStrategy",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.FileProvider.getPathStrategy",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.FileProvider.getUriForFile",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.FileProvider.modeToMode",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.FileProvider.parsePathStrategy",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.pm.PackageInfoCompat$Api28Impl.getApkContentsSigners",
+    "sources": [
+     "androidx.core.content.pm.PackageInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.pm.PackageInfoCompat$Api28Impl.getLongVersionCode",
+    "sources": [
+     "androidx.core.content.pm.PackageInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.pm.PackageInfoCompat$Api28Impl.getSigningCertificateHistory",
+    "sources": [
+     "androidx.core.content.pm.PackageInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.pm.PackageInfoCompat$Api28Impl.hasMultipleSigners",
+    "sources": [
+     "androidx.core.content.pm.PackageInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.pm.PackageInfoCompat$Api28Impl.hasSigningCertificate",
+    "sources": [
+     "androidx.core.content.pm.PackageInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.pm.PackageInfoCompat.byteArrayContains",
+    "sources": [
+     "androidx.core.content.pm.PackageInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.pm.PackageInfoCompat.computeSHA256Digest",
+    "sources": [
+     "androidx.core.content.pm.PackageInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.pm.PackageInfoCompat.getSignatures",
+    "sources": [
+     "androidx.core.content.pm.PackageInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.pm.PermissionInfoCompat$Api28Impl.getProtection",
+    "sources": [
+     "androidx.core.content.pm.PermissionInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.pm.PermissionInfoCompat$Api28Impl.getProtectionFlags",
+    "sources": [
+     "androidx.core.content.pm.PermissionInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.pm.ShortcutInfoChangeListener.onAllShortcutsRemoved",
+    "sources": [
+     "androidx.core.content.pm.ShortcutManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.pm.ShortcutInfoChangeListener.onShortcutAdded",
+    "sources": [
+     "androidx.core.content.pm.ShortcutManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.pm.ShortcutInfoChangeListener.onShortcutRemoved",
+    "sources": [
+     "androidx.core.content.pm.ShortcutManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.pm.ShortcutInfoChangeListener.onShortcutUpdated",
+    "sources": [
+     "androidx.core.content.pm.ShortcutManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.pm.ShortcutInfoChangeListener.onShortcutUsageReported",
+    "sources": [
+     "androidx.core.content.pm.ShortcutManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.pm.ShortcutInfoCompat$Api33Impl.setExcludedFromSurfaces",
+    "sources": [
+     "androidx.core.content.pm.ShortcutInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.pm.ShortcutInfoCompat$Builder.<init>",
+    "sources": [
+     "androidx.core.content.pm.ShortcutInfoCompat",
+     "androidx.core.content.pm.ShortcutManagerCompat"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "androidx.core.content.pm.ShortcutInfoCompat$Builder.addCapabilityBinding",
+    "sources": [
+     "androidx.core.content.pm.ShortcutInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.pm.ShortcutInfoCompat$Builder.build",
+    "sources": [
+     "androidx.core.content.pm.ShortcutInfoCompat",
+     "androidx.core.content.pm.ShortcutManagerCompat"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "androidx.core.content.pm.ShortcutInfoCompat$Builder.setIntents",
+    "sources": [
+     "androidx.core.content.pm.ShortcutInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.pm.ShortcutInfoCompat$Builder.setPersons",
+    "sources": [
+     "androidx.core.content.pm.ShortcutInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.pm.ShortcutInfoCompat.<init>",
+    "sources": [
+     "androidx.core.content.pm.ShortcutInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.pm.ShortcutInfoCompat.addToIntent",
+    "sources": [
+     "androidx.core.content.pm.ShortcutManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.pm.ShortcutInfoCompat.buildLegacyExtrasBundle",
+    "sources": [
+     "androidx.core.content.pm.ShortcutInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.pm.ShortcutInfoCompat.fromShortcuts",
+    "sources": [
+     "androidx.core.content.pm.ShortcutManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.pm.ShortcutInfoCompat.getId",
+    "sources": [
+     "androidx.core.app.NotificationCompat",
+     "androidx.core.content.pm.ShortcutManagerCompat"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "androidx.core.content.pm.ShortcutInfoCompat.getLocusId",
+    "sources": [
+     "androidx.core.app.NotificationCompat",
+     "androidx.core.content.pm.ShortcutInfoCompat"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "androidx.core.content.pm.ShortcutInfoCompat.getLocusIdFromExtra",
+    "sources": [
+     "androidx.core.content.pm.ShortcutInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.pm.ShortcutInfoCompat.getPersonsFromExtra",
+    "sources": [
+     "androidx.core.content.pm.ShortcutInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.pm.ShortcutInfoCompat.getRank",
+    "sources": [
+     "androidx.core.content.pm.ShortcutManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.pm.ShortcutInfoCompat.getShortLabel",
+    "sources": [
+     "androidx.core.app.NotificationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.pm.ShortcutInfoCompat.isExcludedFromSurfaces",
+    "sources": [
+     "androidx.core.content.pm.ShortcutManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.pm.ShortcutInfoCompat.toShortcutInfo",
+    "sources": [
+     "androidx.core.content.pm.ShortcutManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.pm.ShortcutInfoCompatSaver$NoopImpl.<init>",
+    "sources": [
+     "androidx.core.content.pm.ShortcutManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.pm.ShortcutInfoCompatSaver$NoopImpl.addShortcuts",
+    "sources": [
+     "androidx.core.content.pm.ShortcutInfoCompatSaver"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.pm.ShortcutInfoCompatSaver$NoopImpl.removeAllShortcuts",
+    "sources": [
+     "androidx.core.content.pm.ShortcutInfoCompatSaver"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.pm.ShortcutInfoCompatSaver$NoopImpl.removeShortcuts",
+    "sources": [
+     "androidx.core.content.pm.ShortcutInfoCompatSaver"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.pm.ShortcutInfoCompatSaver.<init>",
+    "sources": [
+     "androidx.core.content.pm.ShortcutInfoCompatSaver"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.pm.ShortcutInfoCompatSaver.addShortcuts",
+    "sources": [
+     "androidx.core.content.pm.ShortcutManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.pm.ShortcutInfoCompatSaver.getShortcuts",
+    "sources": [
+     "androidx.core.content.pm.ShortcutManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.pm.ShortcutInfoCompatSaver.removeAllShortcuts",
+    "sources": [
+     "androidx.core.content.pm.ShortcutManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.pm.ShortcutInfoCompatSaver.removeShortcuts",
+    "sources": [
+     "androidx.core.content.pm.ShortcutManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.pm.ShortcutManagerCompat$1.<init>",
+    "sources": [
+     "androidx.core.content.pm.ShortcutManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.pm.ShortcutManagerCompat$Api25Impl.getShortcutInfoWithLowestRank",
+    "sources": [
+     "androidx.core.content.pm.ShortcutManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.pm.ShortcutManagerCompat.convertUriIconToBitmapIcon",
+    "sources": [
+     "androidx.core.content.pm.ShortcutManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.pm.ShortcutManagerCompat.convertUriIconsToBitmapIcons",
+    "sources": [
+     "androidx.core.content.pm.ShortcutManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.pm.ShortcutManagerCompat.getIconDimensionInternal",
+    "sources": [
+     "androidx.core.content.pm.ShortcutManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.pm.ShortcutManagerCompat.getMaxShortcutCountPerActivity",
+    "sources": [
+     "androidx.core.content.pm.ShortcutManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.pm.ShortcutManagerCompat.getShortcutInfoCompatWithLowestRank",
+    "sources": [
+     "androidx.core.content.pm.ShortcutManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.pm.ShortcutManagerCompat.getShortcutInfoListeners",
+    "sources": [
+     "androidx.core.content.pm.ShortcutManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.pm.ShortcutManagerCompat.getShortcutInfoSaverInstance",
+    "sources": [
+     "androidx.core.content.pm.ShortcutManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.pm.ShortcutManagerCompat.getShortcuts",
+    "sources": [
+     "androidx.core.content.pm.ShortcutManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.pm.ShortcutManagerCompat.isRequestPinShortcutSupported",
+    "sources": [
+     "androidx.core.content.pm.ShortcutManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.pm.ShortcutManagerCompat.removeDynamicShortcuts",
+    "sources": [
+     "androidx.core.content.pm.ShortcutManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.pm.ShortcutManagerCompat.removeShortcutsExcludedFromSurface",
+    "sources": [
+     "androidx.core.content.pm.ShortcutManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.pm.ShortcutManagerCompat.reportShortcutUsed",
+    "sources": [
+     "androidx.core.content.pm.ShortcutManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.pm.ShortcutXmlParser.getAttributeValue",
+    "sources": [
+     "androidx.core.content.pm.ShortcutXmlParser"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.pm.ShortcutXmlParser.getXmlResourceParser",
+    "sources": [
+     "androidx.core.content.pm.ShortcutXmlParser"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.pm.ShortcutXmlParser.parseShortcutIds",
+    "sources": [
+     "androidx.core.content.pm.ShortcutXmlParser"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.io.File.<init>",
+    "sources": [
+     "androidx.core.content.ContextCompat",
+     "androidx.core.content.FileProvider",
+     "androidx.core.graphics.TypefaceCompatApi21Impl",
+     "androidx.core.graphics.TypefaceCompatUtil",
+     "androidx.core.graphics.drawable.IconCompat"
+    ],
+    "sourceCount": 16
+   },
+   {
+    "value": "java.io.File.canRead",
+    "sources": [
+     "androidx.core.graphics.TypefaceCompatApi21Impl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.createNewFile",
+    "sources": [
+     "androidx.core.graphics.TypefaceCompatUtil"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.createTempFile",
+    "sources": [
+     "kotlin.io.FilesKt__UtilsKt"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.delete",
+    "sources": [
+     "androidx.core.content.FileProvider",
+     "androidx.core.graphics.TypefaceCompatApi21Impl",
+     "androidx.core.graphics.TypefaceCompatBaseImpl",
+     "androidx.core.graphics.TypefaceCompatUtil",
+     "androidx.core.util.AtomicFile"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "java.io.File.exists",
+    "sources": [
+     "androidx.core.content.ContextCompat",
+     "androidx.core.util.AtomicFile",
+     "jp.co.cyberagent.stf.query.GetRootStatusResponder",
+     "kotlin.io.FilesKt__UtilsKt"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "java.io.File.getAbsolutePath",
+    "sources": [
+     "jp.co.cyberagent.stf.IconActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.getCanonicalFile",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.getCanonicalPath",
+    "sources": [
+     "androidx.core.content.FileProvider",
+     "androidx.core.os.EnvironmentCompat"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.io.File.getName",
+    "sources": [
+     "androidx.core.content.FileProvider",
+     "kotlin.io.FilesKt__UtilsKt"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.io.File.getParentFile",
+    "sources": [
+     "androidx.core.util.AtomicFile",
+     "kotlin.io.FilesKt__UtilsKt"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.io.File.getPath",
+    "sources": [
+     "androidx.core.content.ContextCompat",
+     "androidx.core.content.FileProvider",
+     "androidx.core.graphics.TypefaceCompatApi21Impl",
+     "androidx.core.graphics.TypefaceCompatBaseImpl",
+     "androidx.core.util.AtomicFile"
+    ],
+    "sourceCount": 9
+   },
+   {
+    "value": "java.io.File.hashCode",
+    "sources": [
+     "kotlin.io.FilePathComponents"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.isDirectory",
+    "sources": [
+     "androidx.core.util.AtomicFile",
+     "kotlin.io.FileTreeWalk",
+     "kotlin.io.FilesKt__UtilsKt"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.io.File.isFile",
+    "sources": [
+     "kotlin.io.FileTreeWalk"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.length",
+    "sources": [
+     "androidx.core.content.FileProvider",
+     "kotlin.io.FilesKt__FileReadWriteKt",
+     "kotlin.io.FilesKt__UtilsKt"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.io.File.listFiles",
+    "sources": [
+     "kotlin.io.FileTreeWalk"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.io.File.mkdir",
+    "sources": [
+     "kotlin.io.FilesKt__UtilsKt"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.mkdirs",
+    "sources": [
+     "androidx.core.content.ContextCompat",
+     "androidx.core.util.AtomicFile",
+     "kotlin.io.FilesKt__UtilsKt"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.io.File.renameTo",
+    "sources": [
+     "androidx.core.util.AtomicFile"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.toString",
+    "sources": [
+     "kotlin.io.ExceptionsKt",
+     "kotlin.io.FilesKt__UtilsKt"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.lang.Runtime.exec",
+    "sources": [
+     "jp.co.cyberagent.stf.Service",
+     "jp.co.cyberagent.stf.query.GetRootStatusResponder"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.lang.Runtime.getRuntime",
+    "sources": [
+     "jp.co.cyberagent.stf.Service",
+     "jp.co.cyberagent.stf.query.GetRootStatusResponder"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.lang.RuntimeException.<init>",
+    "sources": [
+     "androidx.collection.CircularArray",
+     "androidx.collection.CircularIntArray",
+     "androidx.core.app.AppComponentFactory",
+     "androidx.core.content.ContextCompat",
+     "androidx.core.content.pm.PackageInfoCompat"
+    ],
+    "sourceCount": 62
+   },
+   {
+    "value": "java.lang.RuntimeException.getCause",
+    "sources": [
+     "com.google.protobuf.GeneratedMessageLite"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.lang.RuntimeException.getMessage",
+    "sources": [
+     "androidx.core.app.ActivityRecreator"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.RuntimeException.printStackTrace",
+    "sources": [
+     "jp.co.cyberagent.stf.Agent"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.System.arraycopy",
+    "sources": [
+     "androidx.collection.ArraySet",
+     "androidx.collection.CircularArray",
+     "androidx.collection.CircularIntArray",
+     "androidx.collection.LongSparseArray",
+     "androidx.collection.SimpleArrayMap"
+    ],
+    "sourceCount": 36
+   },
+   {
+    "value": "java.lang.System.currentTimeMillis",
+    "sources": [
+     "androidx.core.app.NotificationCompat",
+     "androidx.core.location.LocationCompat",
+     "androidx.core.widget.ContentLoadingProgressBar",
+     "androidx.versionedparcelable.VersionedParcel",
+     "jp.co.cyberagent.stf.Service"
+    ],
+    "sourceCount": 8
+   },
+   {
+    "value": "java.lang.System.exit",
+    "sources": [
+     "jp.co.cyberagent.stf.Agent",
+     "jp.co.cyberagent.stf.MinitouchAgent",
+     "kotlin.system.ProcessKt"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.lang.System.getProperty",
+    "sources": [
+     "androidx.concurrent.futures.AbstractResolvableFuture",
+     "kotlin.text.SystemProperties"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.lang.System.getenv",
+    "sources": [
+     "com.google.protobuf.RuntimeVersion",
+     "jp.co.cyberagent.stf.query.GetSdStatusResponder"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.lang.System.identityHashCode",
+    "sources": [
+     "androidx.core.util.DebugUtils",
+     "androidx.core.widget.NestedScrollView",
+     "com.google.protobuf.ByteString",
+     "com.google.protobuf.ExtensionRegistryLite"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "java.lang.System.nanoTime",
+    "sources": [
+     "androidx.concurrent.futures.AbstractResolvableFuture",
+     "androidx.core.location.LocationManagerCompat",
+     "kotlin.system.TimingKt",
+     "kotlin.time.MonotonicTimeSource"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "java.lang.reflect.Method.getAnnotation",
+    "sources": [
+     "androidx.lifecycle.ClassesInfoCache"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.reflect.Method.getModifiers",
+    "sources": [
+     "com.google.protobuf.MessageLiteToString"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.reflect.Method.getName",
+    "sources": [
+     "androidx.lifecycle.ClassesInfoCache",
+     "com.google.protobuf.MessageLiteToString",
+     "jp.co.cyberagent.stf.compat.ClipboardManagerWrapper",
+     "kotlin.internal.PlatformImplementations",
+     "kotlin.jvm.internal.ClassReference"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "java.lang.reflect.Method.getParameterTypes",
+    "sources": [
+     "androidx.lifecycle.ClassesInfoCache",
+     "com.google.protobuf.MessageLiteToString",
+     "jp.co.cyberagent.stf.compat.ClipboardManagerWrapper",
+     "kotlin.internal.PlatformImplementations"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "java.lang.reflect.Method.getReturnType",
+    "sources": [
+     "com.google.protobuf.MessageLiteToString"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.reflect.Method.invoke",
+    "sources": [
+     "androidx.core.app.ActivityCompat",
+     "androidx.core.app.ActivityRecreator",
+     "androidx.core.app.NotificationManagerCompat",
+     "androidx.core.app.PendingIntentCompat",
+     "androidx.core.content.pm.ShortcutManagerCompat"
+    ],
+    "sourceCount": 65
+   },
+   {
+    "value": "java.lang.reflect.Method.isAnnotationPresent",
+    "sources": [
+     "com.google.protobuf.MessageLiteToString"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.reflect.Method.setAccessible",
+    "sources": [
+     "androidx.core.app.ActivityRecreator",
+     "androidx.core.content.res.ResourcesCompat",
+     "androidx.core.graphics.TypefaceCompatApi26Impl",
+     "androidx.core.graphics.TypefaceCompatApi28Impl",
+     "androidx.core.graphics.WeightTypefaceApi21"
+    ],
+    "sourceCount": 19
+   },
+   {
+    "value": "java.net.DatagramSocket.getLocalPort",
+    "sources": [
+     "androidx.core.net.DatagramSocketWrapper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.Socket.<init>",
+    "sources": [
+     "androidx.core.net.DatagramSocketWrapper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.SocketImpl.<init>",
+    "sources": [
+     "androidx.core.net.DatagramSocketWrapper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URL.openStream",
+    "sources": [
+     "kotlin.io.TextStreamsKt"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URLEncoder.encode",
+    "sources": [
+     "androidx.core.text.util.LinkifyCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.UnknownHostException.getMessage",
+    "sources": [
+     "jp.co.cyberagent.stf.Service"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.UnknownHostException.printStackTrace",
+    "sources": [
+     "jp.co.cyberagent.stf.Agent"
+    ],
+    "sourceCount": 1
+   }
+  ],
+  "appMethods": [
+   "com.google.protobuf.CodedInputStream$ArrayDecoder.checkPackedFixedPayload",
+   "com.google.protobuf.CodedInputStream$ArrayDecoder.checkPackedVarintPayload",
+   "com.google.protobuf.Mixin$Builder.clearRoot",
+   "com.google.protobuf.Mixin$Builder.getRoot",
+   "com.google.protobuf.Mixin$Builder.getRootBytes",
+   "com.google.protobuf.Mixin$Builder.setRoot",
+   "com.google.protobuf.Mixin$Builder.setRootBytes",
+   "com.google.protobuf.Mixin.clearRoot",
+   "com.google.protobuf.Mixin.getRoot",
+   "com.google.protobuf.Mixin.getRootBytes",
+   "com.google.protobuf.Mixin.setRoot",
+   "com.google.protobuf.Mixin.setRootBytes",
+   "com.google.protobuf.MixinOrBuilder.getRoot",
+   "com.google.protobuf.MixinOrBuilder.getRootBytes",
+   "jp.co.cyberagent.stf.MinitouchAgent.injectEvent",
+   "jp.co.cyberagent.stf.MinitouchAgent.injectTouch",
+   "jp.co.cyberagent.stf.MinitouchAgent.lambda$injectEvent$0$jp-co-cyberagent-stf-MinitouchAgent",
+   "jp.co.cyberagent.stf.compat.InputManagerWrapper$EventInjector.injectInputEvent",
+   "jp.co.cyberagent.stf.compat.InputManagerWrapper$EventInjector.injectKeyEvent",
+   "jp.co.cyberagent.stf.compat.InputManagerWrapper$InputManagerEventInjector.injectInputEvent",
+   "jp.co.cyberagent.stf.compat.InputManagerWrapper$InputManagerEventInjector.injectKeyEvent",
+   "jp.co.cyberagent.stf.compat.InputManagerWrapper$InputManagerGlobalEventInjector.injectInputEvent",
+   "jp.co.cyberagent.stf.compat.InputManagerWrapper$InputManagerGlobalEventInjector.injectKeyEvent",
+   "jp.co.cyberagent.stf.compat.InputManagerWrapper$WindowManagerEventInjector.injectInputEvent",
+   "jp.co.cyberagent.stf.compat.InputManagerWrapper$WindowManagerEventInjector.injectKeyEvent",
+   "jp.co.cyberagent.stf.compat.InputManagerWrapper.injectInputEvent",
+   "jp.co.cyberagent.stf.compat.InputManagerWrapper.injectKeyEvent",
+   "jp.co.cyberagent.stf.query.GetRootStatusResponder.checkRootMethod1",
+   "jp.co.cyberagent.stf.query.GetRootStatusResponder.checkRootMethod2",
+   "jp.co.cyberagent.stf.query.GetRootStatusResponder.checkRootMethod3",
+   "jp.co.cyberagent.stf.query.GetRootStatusResponder.isDeviceRooted"
+  ],
+  "urls": [
+   {
+    "value": "http://localhost",
+    "sources": [
+     "jp.co.cyberagent.stf.util.BrowserUtil"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://youtrack.jetbrains.com/issue/KT-55980",
+    "sources": [
+     "kotlin.jvm.internal.PropertyReference"
+    ],
+    "sourceCount": 1
+   }
+  ],
+  "notableStrings": [
+   {
+    "value": "/sbin/su",
+    "sources": [
+     "jp.co.cyberagent.stf.query.GetRootStatusResponder"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "/system/app/Superuser.apk",
+    "sources": [
+     "jp.co.cyberagent.stf.query.GetRootStatusResponder"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "/system/bin/su",
+    "sources": [
+     "jp.co.cyberagent.stf.query.GetRootStatusResponder"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "/system/xbin/su",
+    "sources": [
+     "jp.co.cyberagent.stf.query.GetRootStatusResponder"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "su",
+    "sources": [
+     "jp.co.cyberagent.stf.query.GetRootStatusResponder"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "test-keys",
+    "sources": [
+     "jp.co.cyberagent.stf.query.GetRootStatusResponder"
+    ],
+    "sourceCount": 1
+   }
+  ],
+  "shortNamedClasses": 21,
+  "behaviourClasses": [
+   {
+    "name": "jp.co.cyberagent.stf.query.GetRootStatusResponder",
+    "items": [
+     "java.lang.Runtime.exec",
+     "string:su-binary"
+    ]
+   }
+  ]
+ }
+}
