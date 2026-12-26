@@ -220,6 +220,17 @@
                 ],
                 "sourceCount": 1
             }
+        ],
+        "behaviourClasses": [
+            {
+                "name": "com.example.tehlikeli.Casus",
+                "items": [
+                    "android.telephony.SmsManager.sendTextMessage",
+                    "dalvik.system.DexClassLoader.<init>",
+                    "java.lang.Runtime.exec",
+                    "string:su-binary"
+                ]
+            }
         ]
     },
     "deviceAdmins": [

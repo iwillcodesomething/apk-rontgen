@@ -157,7 +157,16 @@ data class CodeFacts(
     /** Basit adı 1–2 harfli sınıf sayısı (karartma göstergesi). */
     val shortNamedClasses: Int = 0,
     val scanErrors: List<String> = emptyList(),
+    /**
+     * V31: aynı sınıfta (iç sınıflar dahil) birlikte görülen davranış öğeleri. Kaynak sınırı (5) olmadan tutulur;
+     * "aynı kod yolunda" kurallarının kanıtı. null: bu alan yokken çıkarılmış eski fikstür.
+     */
+    val behaviourClasses: List<BehaviourClass>? = null,
 )
+
+/** Bir sınıfın davranış öğeleri: izlenen API'ler, "provider:contacts", "string:su-binary". */
+@Serializable
+data class BehaviourClass(val name: String, val items: List<String>)
 
 /** Bir değer (API, adres, string) ve onu kullanan sınıflar. */
 @Serializable

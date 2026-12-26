@@ -188,6 +188,7 @@
   ],
   "appMethods": [
    "com.android.music.MediaPlaybackService.onGetRoot"
-  ]
+  ],
+  "behaviourClasses": []
  }
 }

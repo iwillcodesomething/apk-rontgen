@@ -8890,13 +8890,6 @@
     "sourceCount": 1
    },
    {
-    "value": "347835753abee7989f767d3ba5a5a2dd",
-    "sources": [
-     "dxx"
-    ],
-    "sourceCount": 1
-   },
-   {
     "value": "EditText needs to be an AutoCompleteTextView if an Exposed Dropdown Menu is being used.",
     "sources": [
      "asis"
@@ -8925,13 +8918,6 @@
     "sourceCount": 1
    },
    {
-    "value": "ThirdPartyDeviceManagementRequired",
-    "sources": [
-     "qyk"
-    ],
-    "sourceCount": 1
-   },
-   {
     "value": "su",
     "sources": [
      "ajwo"
@@ -8953,6 +8939,22 @@
     "sourceCount": 1
    }
   ],
-  "shortNamedClasses": 1208
+  "shortNamedClasses": 1208,
+  "behaviourClasses": [
+   {
+    "name": "aiho",
+    "items": [
+     "android.webkit.WebView.addJavascriptInterface",
+     "android.webkit.WebView.loadUrl"
+    ]
+   },
+   {
+    "name": "akfm",
+    "items": [
+     "android.telephony.TelephonyManager.getNetworkOperator",
+     "android.telephony.TelephonyManager.getSimOperator"
+    ]
+   }
+  ]
  }
 }

@@ -58,8 +58,8 @@ class SyntheticFixtureTest {
         )) assertTrue(id in ids, "Bulunmalıydı: $id (bulunanlar: $ids)")
         assertTrue("SDK_TARGET_OLD" !in ids)
         val report = ReportBuilder.build(Fixtures.load("sentetik/tehlikeli.facts.json"), Fixtures.ruleSet)
-        // V30: kötü niyet işareti yok → kanıt kapısı Orta (bulguların hepsi yine raporda).
-        assertEquals(RiskLevel.MEDIUM, report.level)
+        // V31: aynı sınıfta su komutu + dış kod yükleme → root yükleyici kalıbı.
+        assertEquals(RiskLevel.VERY_HIGH, report.level)
     }
 
     @Test

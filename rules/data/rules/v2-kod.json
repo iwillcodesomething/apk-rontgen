@@ -774,6 +774,222 @@
         "advice": "If the phone gets warm for no reason or the battery or mobile data drains fast, consider uninstalling this app."
       },
       "libraryAware": true
+    },
+    {
+      "id": "CODE_SMS_BY_OPERATOR",
+      "title": "Operatöre göre SMS gönderen kod",
+      "description": "Aynı sınıf hem SIM operatörünü okuyor hem SMS gönderiyor. Abonelik dolandırıcılığı yapan uygulamalar ücretli SMS aboneliğini operatöre göre seçip kullanıcıya göstermeden başlatır. Varsayılan SMS uygulamalarında sayılmaz.",
+      "advice": "Uygulama sizden habersiz SMS gönderebilir; faturanızda bilmediğiniz abonelik varsa operatörünüzü arayın ve uygulamayı kaldırın.",
+      "weight": 10,
+      "evidenceType": "API",
+      "category": "PRIVACY",
+      "libraryAware": true,
+      "condition": {
+        "type": "any_of",
+        "conditions": [
+          {
+            "type": "same_class",
+            "items": [
+              "android.telephony.SmsManager.sendTextMessage",
+              "android.telephony.TelephonyManager.getSimOperator"
+            ]
+          },
+          {
+            "type": "same_class",
+            "items": [
+              "android.telephony.SmsManager.sendTextMessage",
+              "android.telephony.TelephonyManager.getNetworkOperator"
+            ]
+          },
+          {
+            "type": "same_class",
+            "items": [
+              "android.telephony.SmsManager.sendMultipartTextMessage",
+              "android.telephony.TelephonyManager.getSimOperator"
+            ]
+          },
+          {
+            "type": "same_class",
+            "items": [
+              "android.telephony.SmsManager.sendMultipartTextMessage",
+              "android.telephony.TelephonyManager.getNetworkOperator"
+            ]
+          }
+        ]
+      },
+      "unless": {
+        "type": "component_with_permission",
+        "kinds": [
+          "RECEIVER"
+        ],
+        "permission": "android.permission.BROADCAST_SMS"
+      },
+      "en": {
+        "title": "Code that sends SMS based on the carrier",
+        "description": "The same class both reads the SIM carrier and sends SMS. Subscription-fraud apps pick a paid SMS subscription by carrier and start it without showing the user. Not counted for default SMS apps.",
+        "advice": "The app may send SMS without telling you; if your bill shows a subscription you don't know, call your carrier and uninstall the app."
+      }
+    },
+    {
+      "id": "CODE_ADMIN_LOCK_RESET",
+      "title": "Ekranı kilitleyip şifreyi değiştiren kod",
+      "description": "Aynı sınıf cihaz yöneticisi yetkisiyle hem ekranı kilitliyor hem ekran şifresini değiştiriyor. Fidye yazılımları telefonu bu şekilde sahibine kilitler.",
+      "advice": "Cihaz yöneticisi izni vermeyin. Verdiyseniz Ayarlar > Güvenlik > Cihaz yöneticisi uygulamaları'ndan kaldırın.",
+      "weight": 10,
+      "evidenceType": "API",
+      "category": "CONTROL",
+      "libraryAware": true,
+      "condition": {
+        "type": "same_class",
+        "items": [
+          "android.app.admin.DevicePolicyManager.lockNow",
+          "android.app.admin.DevicePolicyManager.resetPassword"
+        ]
+      },
+      "en": {
+        "title": "Code that locks the screen and changes the password",
+        "description": "The same class uses device admin power both to lock the screen and to change the screen password. Ransomware locks the owner out of the phone this way.",
+        "advice": "Don't grant device admin. If you did, remove it in Settings > Security > Device admin apps."
+      }
+    },
+    {
+      "id": "CODE_WEBVIEW_TOUCH",
+      "title": "Web sayfasına sahte dokunma üreten kod",
+      "description": "Aynı sınıf bir web sayfası açıp ona program içinde üretilmiş dokunma olayları gönderiyor. Reklam dolandırıcılığı yapan uygulamalar reklamlara kullanıcı yerine böyle tıklar.",
+      "advice": "Pil ve veri kullanımı beklenmedik biçimde artıyorsa uygulamayı kaldırın.",
+      "weight": 10,
+      "evidenceType": "API",
+      "category": "TRACKING",
+      "libraryAware": true,
+      "condition": {
+        "type": "same_class",
+        "items": [
+          "android.view.MotionEvent.obtain",
+          "android.webkit.WebView.dispatchTouchEvent",
+          "android.webkit.WebView.loadUrl"
+        ]
+      },
+      "en": {
+        "title": "Code that fakes taps on a web page",
+        "description": "The same class opens a web page and sends it touch events made by the program. Ad-fraud apps click ads this way instead of the user.",
+        "advice": "If battery or data use rises unexpectedly, uninstall the app."
+      }
+    },
+    {
+      "id": "CODE_ROOT_DEX_LOADER",
+      "title": "Root komutu çalıştırıp dışarıdan kod yükleyen kod",
+      "description": "Aynı sınıf su (root) dosya yolunu kullanıp komut çalıştırıyor ve dışarıdan kod yüklüyor. Cihazın en üst yetkisini alıp sonradan kod indiren zararlıların tipik davranışı.",
+      "advice": "Kurmayın. Kurduysanız kaldırın; cihaz rootluysa root yetkisini geri alın.",
+      "weight": 10,
+      "evidenceType": "API",
+      "category": "INSTALL",
+      "libraryAware": true,
+      "condition": {
+        "type": "any_of",
+        "conditions": [
+          {
+            "type": "same_class",
+            "items": [
+              "java.lang.Runtime.exec",
+              "string:su-binary",
+              "dalvik.system.DexClassLoader.<init>"
+            ]
+          },
+          {
+            "type": "same_class",
+            "items": [
+              "java.lang.Runtime.exec",
+              "string:su-binary",
+              "dalvik.system.InMemoryDexClassLoader.<init>"
+            ]
+          }
+        ]
+      },
+      "en": {
+        "title": "Code that runs a root command and loads outside code",
+        "description": "The same class uses the su (root) file path to run commands and loads code from outside. Typical of malware that takes full control of the device and downloads code later.",
+        "advice": "Don't install it. If you did, uninstall it; if the device is rooted, revoke root access."
+      }
+    },
+    {
+      "id": "COMP_INCALL_NOT_DIALER",
+      "title": "Arama ekranını ele geçirmeye çalışan bileşen",
+      "description": "Uygulama arama ekranı servisi tanımlıyor ama telefon uygulaması değil (numara çevirme ekranı yok) ve bir de erişilebilirlik servisi istiyor. Arama korsanları bankayı aradığınızda aramayı kendi numaralarına yönlendirip sahte arama ekranı gösterir.",
+      "advice": "Kurmayın. Kurduysanız erişilebilirlik iznini kapatıp uygulamayı kaldırın.",
+      "weight": 10,
+      "evidenceType": "COMPONENT",
+      "category": "CONTROL",
+      "condition": {
+        "type": "all_of",
+        "conditions": [
+          {
+            "type": "component_with_permission",
+            "kinds": [
+              "SERVICE"
+            ],
+            "permission": "android.permission.BIND_INCALL_SERVICE"
+          },
+          {
+            "type": "component_with_permission",
+            "kinds": [
+              "SERVICE"
+            ],
+            "permission": "android.permission.BIND_ACCESSIBILITY_SERVICE"
+          }
+        ]
+      },
+      "unless": {
+        "type": "intent_action",
+        "actions": [
+          "android.intent.action.DIAL"
+        ]
+      },
+      "en": {
+        "title": "Component that tries to take over the call screen",
+        "description": "The app declares a call screen service but isn't a phone app (it has no dialer screen), and it also asks for an accessibility service. Call hijackers redirect your call to the bank to their own number and show a fake call screen.",
+        "advice": "Don't install it. If you did, turn off its accessibility access and uninstall it."
+      }
+    },
+    {
+      "id": "CODE_CONTACTS_TO_SMS",
+      "title": "Rehberdeki kişilere SMS gönderen kod",
+      "description": "Aynı sınıf rehberi okuyor ve SMS gönderiyor. SMS solucanları rehberdeki herkese kendi indirme bağlantısını böyle yayar. Varsayılan SMS uygulamalarında sayılmaz.",
+      "advice": "Uygulama sizin adınıza toplu SMS gönderebilir; kaldırın ve tanıdıklarınızı uyarın.",
+      "weight": 10,
+      "evidenceType": "API",
+      "category": "PRIVACY",
+      "libraryAware": true,
+      "condition": {
+        "type": "any_of",
+        "conditions": [
+          {
+            "type": "same_class",
+            "items": [
+              "provider:contacts",
+              "android.telephony.SmsManager.sendTextMessage"
+            ]
+          },
+          {
+            "type": "same_class",
+            "items": [
+              "provider:contacts",
+              "android.telephony.SmsManager.sendMultipartTextMessage"
+            ]
+          }
+        ]
+      },
+      "unless": {
+        "type": "component_with_permission",
+        "kinds": [
+          "RECEIVER"
+        ],
+        "permission": "android.permission.BROADCAST_SMS"
+      },
+      "en": {
+        "title": "Code that sends SMS to your contacts",
+        "description": "The same class reads contacts and sends SMS. SMS worms spread their download link to everyone in the contacts this way. Not counted for default SMS apps.",
+        "advice": "The app may send bulk SMS in your name; uninstall it and warn your contacts."
+      }
     }
   ]
 }

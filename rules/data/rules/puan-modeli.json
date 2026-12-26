@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "modelVersion": "3.0",
+  "modelVersion": "3.1",
   "saturationK": 55,
   "decay": 0.5,
   "informationalCap": 10,
@@ -335,7 +335,8 @@
             "CODE_UPDATE_SOURCE",
             "CODE_CODE_FROM_PASTE",
             "CODE_CLIPBOARD_HIJACK",
-            "CODE_SEED_OCR"
+            "CODE_SEED_OCR",
+            "CODE_SMS_BY_OPERATOR"
           ],
           "min": 1
         }
@@ -371,7 +372,8 @@
             "CODE_UPDATE_SOURCE",
             "CODE_CODE_FROM_PASTE",
             "CODE_CLIPBOARD_HIJACK",
-            "CODE_SEED_OCR"
+            "CODE_SEED_OCR",
+            "CODE_ADMIN_LOCK_RESET"
           ],
           "min": 1
         }
@@ -474,7 +476,8 @@
             "CODE_UPDATE_SOURCE",
             "CODE_CODE_FROM_PASTE",
             "CODE_CLIPBOARD_HIJACK",
-            "CODE_SEED_OCR"
+            "CODE_SEED_OCR",
+            "COMP_INCALL_NOT_DIALER"
           ],
           "min": 1
         }
@@ -518,13 +521,56 @@
             "CODE_UPDATE_SOURCE",
             "CODE_CODE_FROM_PASTE",
             "CODE_CLIPBOARD_HIJACK",
-            "CODE_SEED_OCR"
+            "CODE_SEED_OCR",
+            "CODE_WEBVIEW_TOUCH"
           ],
           "min": 1
         }
       ],
       "points": 15,
       "minScore": 55
+    },
+    {
+      "id": "PAT_ROOT_LOADER",
+      "title": "Root yetkisiyle kod yükleyici kalıbı",
+      "description": "Aynı kod hem su (root) komutu çalıştırıyor hem dışarıdan kod yüklüyor. Cihazın en üst yetkisini alıp sonradan zararlı kod getiren uygulamaların tipik davranışı.",
+      "titleEn": "Root code loader pattern",
+      "descriptionEn": "The same code both runs su (root) commands and loads outside code. Typical of apps that take full control of the device and bring in harmful code later.",
+      "groups": [
+        {
+          "anyOf": [
+            "CODE_ROOT_DEX_LOADER"
+          ],
+          "min": 1
+        }
+      ],
+      "points": 20,
+      "minScore": 70
+    },
+    {
+      "id": "PAT_SMS_WORM",
+      "title": "SMS solucanı kalıbı",
+      "description": "Aynı kod rehberi okuyup SMS gönderiyor; uygulama ayrıca ekranı denetleyebiliyor, bildirimleri okuyabiliyor veya simgesini gizleyebiliyor. Kendini rehberdeki herkese SMS ile yayan zararlıların tipik davranışı.",
+      "titleEn": "SMS worm pattern",
+      "descriptionEn": "The same code reads contacts and sends SMS, and the app can also control the screen, read notifications or hide its icon. Typical of malware that spreads itself to everyone in the contacts by SMS.",
+      "groups": [
+        {
+          "anyOf": [
+            "CODE_CONTACTS_TO_SMS"
+          ],
+          "min": 1
+        },
+        {
+          "anyOf": [
+            "COMP_ACCESSIBILITY",
+            "COMP_NOTIFICATION_LISTENER",
+            "CODE_HIDE_ICON"
+          ],
+          "min": 1
+        }
+      ],
+      "points": 20,
+      "minScore": 70
     }
   ],
   "evidenceGateCap": 49,
@@ -534,6 +580,12 @@
     "CODE_UPDATE_SOURCE",
     "CODE_CODE_FROM_PASTE",
     "CODE_CLIPBOARD_HIJACK",
-    "CODE_SEED_OCR"
+    "CODE_SEED_OCR",
+    "CODE_SMS_BY_OPERATOR",
+    "CODE_ADMIN_LOCK_RESET",
+    "CODE_WEBVIEW_TOUCH",
+    "CODE_ROOT_DEX_LOADER",
+    "COMP_INCALL_NOT_DIALER",
+    "CODE_CONTACTS_TO_SMS"
   ]
 }

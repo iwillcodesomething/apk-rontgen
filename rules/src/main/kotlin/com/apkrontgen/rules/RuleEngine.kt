@@ -223,7 +223,36 @@ class RuleEngine(
         is Condition.TrackerCount -> if (trackers.size >= c.min)
             listOf(Evidence(EvidenceType.TRACKER, t("${trackers.size} takipçi", "${trackers.size} trackers"), trackers.joinToString { it.name })) else emptyList()
 
+        is Condition.SameClass -> sameClassEvidence(c, f, libs)
+
+        is Condition.IntentAction -> f.manifest.components
+            .filter { it.kind.matches(c.kinds) && it.intentFilters.any { i -> i.actions.any { a -> a in c.actions } } }
+            .take(10).map { Evidence(EvidenceType.COMPONENT, it.name, t("${it.kind.tr()}, karşıladığı eylem: ", "${it.kind.tr()}, handles action: ") + c.actions.joinToString()) }
+
         Condition.EmbeddedPackages -> f.archive.embeddedPackages.take(20).map { Evidence(EvidenceType.STRING, it, t("APK içinde gömülü paket/kod dosyası", "package/code file embedded in the APK")) }
+    }
+
+    /**
+     * V31: "aynı kod yolunda" kanıtı. Yeni çıkarılmış olgularda [com.apkrontgen.core.model.CodeFacts.behaviourClasses]
+     * kullanılır (kaynak sınırı yok). Eski olgularda API çağıran sınıfların (en çok 5) kesişimine bakılır; liste
+     * kesilmişse kesişim eksik kalabilir, bu yüzden eski olgular bu kurallarda temkinli (eksik) sonuç verir.
+     */
+    private fun sameClassEvidence(c: Condition.SameClass, f: ApkFacts, libs: List<String>): List<Evidence> {
+        val code = f.code ?: return emptyList()
+        fun detail(items: Collection<String>) = items.joinToString { it.substringAfterLast('.').let { n -> if (it.startsWith("android.") || it.startsWith("java.") || it.startsWith("dalvik.")) it.substringBeforeLast('.').substringAfterLast('.') + "." + n else it } }
+        val classes: List<Pair<String, Set<String>>> = code.behaviourClasses?.map { it.name to it.items.toSet() } ?: run {
+            val by = HashMap<String, MutableSet<String>>()
+            code.apiCalls.filter { it.value in c.items }.forEach { call -> call.sources.forEach { by.getOrPut(it) { HashSet() } += call.value } }
+            if (com.apkrontgen.core.dex.CodeExtractor.STRING_SU in c.items) code.notableStrings
+                .filter { com.apkrontgen.core.dex.CodeExtractor.SU_BINARY.matches(it.value) }
+                .forEach { s -> s.sources.forEach { by.getOrPut(it) { HashSet() } += com.apkrontgen.core.dex.CodeExtractor.STRING_SU } }
+            by.map { it.key to it.value }
+        }
+        return classes.filter { (name, items) ->
+            !isLib(name, libs) && items.containsAll(c.items)
+        }.take(10).map { (name, _) ->
+            Evidence(EvidenceType.API, name, t("aynı sınıfta birlikte: ", "together in the same class: ") + detail(c.items), sources = listOf(name))
+        }
     }
 
     private fun cleartextEvidence(f: ApkFacts): List<Evidence> {

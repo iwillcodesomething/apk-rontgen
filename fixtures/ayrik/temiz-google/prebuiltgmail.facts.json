@@ -17877,13 +17877,6 @@
   ],
   "notableStrings": [
    {
-    "value": "347835753abee7989f767d3ba5a5a2dd",
-    "sources": [
-     "androidx.work.impl.WorkDatabase_Impl"
-    ],
-    "sourceCount": 1
-   },
-   {
     "value": "EditText needs to be an AutoCompleteTextView if an Exposed Dropdown Menu is being used.",
     "sources": [
      "ajzr"
@@ -17903,20 +17896,6 @@
     "value": "NEXT_FRIDAY",
     "sources": [
      "baar"
-    ],
-    "sourceCount": 1
-   },
-   {
-    "value": "TachyonAutoMigrationStateDataStore",
-    "sources": [
-     "wyu"
-    ],
-    "sourceCount": 1
-   },
-   {
-    "value": "ThirdPartyDeviceManagementRequired",
-    "sources": [
-     "tsy"
     ],
     "sourceCount": 1
    },
@@ -17962,7 +17941,23 @@
     "sourceCount": 3
    }
   ],
-  "shortNamedClasses": 1434
+  "shortNamedClasses": 1434,
+  "behaviourClasses": [
+   {
+    "name": "bh",
+    "items": [
+     "android.content.pm.PackageManager.setComponentEnabledSetting",
+     "android.view.MotionEvent.obtain"
+    ]
+   },
+   {
+    "name": "ssj",
+    "items": [
+     "android.webkit.WebView.addJavascriptInterface",
+     "android.webkit.WebView.loadUrl"
+    ]
+   }
+  ]
  },
  "deviceAdmins": [
   {

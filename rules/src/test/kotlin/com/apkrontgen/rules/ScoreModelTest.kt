@@ -15,7 +15,7 @@ class ScoreModelTest {
     fun syntheticBands() {
         fun level(name: String) = ReportBuilder.build(Fixtures.load("sentetik/$name.facts.json"), Fixtures.ruleSet)
         assertEquals(RiskLevel.VERY_HIGH, level("riskli").level)
-        assertEquals(RiskLevel.MEDIUM, level("tehlikeli").level) // V30: kanıt kapısı
+        assertEquals(RiskLevel.VERY_HIGH, level("tehlikeli").level) // V31: root yükleyici kalıbı
         val temiz = level("temiz")
         assertEquals(RiskLevel.LOW, temiz.level)
         assertTrue(temiz.score < 10, "temiz puanı: ${temiz.score}")

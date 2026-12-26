@@ -16898,13 +16898,6 @@
     "sourceCount": 5
    },
    {
-    "value": "347835753abee7989f767d3ba5a5a2dd",
-    "sources": [
-     "giz"
-    ],
-    "sourceCount": 1
-   },
-   {
     "value": "EditText needs to be an AutoCompleteTextView if an Exposed Dropdown Menu is being used.",
     "sources": [
      "bjci"
@@ -16927,13 +16920,6 @@
      "j"
     ],
     "sourceCount": 4
-   },
-   {
-    "value": "ThirdPartyDeviceManagementRequired",
-    "sources": [
-     "awya"
-    ],
-    "sourceCount": 1
    },
    {
     "value": "VISITED_ON_FRIDAY",
@@ -16969,6 +16955,22 @@
     "sourceCount": 1
    }
   ],
-  "shortNamedClasses": 1240
+  "shortNamedClasses": 1240,
+  "behaviourClasses": [
+   {
+    "name": "av",
+    "items": [
+     "android.content.pm.PackageManager.setComponentEnabledSetting",
+     "android.view.MotionEvent.obtain"
+    ]
+   },
+   {
+    "name": "bfmg",
+    "items": [
+     "android.webkit.WebView.addJavascriptInterface",
+     "android.webkit.WebView.loadUrl"
+    ]
+   }
+  ]
  }
 }
