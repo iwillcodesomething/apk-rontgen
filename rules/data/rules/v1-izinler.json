@@ -3,8 +3,8 @@
   "rules": [
     {
       "id": "PERM_SMS",
-      "title": "SMS mesajlarınızı okuyabilir veya gönderebilir",
-      "description": "Gelen SMS'leri, bankanızın gönderdiği tek kullanımlık doğrulama kodları dahil, okuyabilir ve sizin adınıza (ücretli numaralara da) SMS gönderebilir. Banka dolandırıcılığı yapan uygulamaların en sık istediği izindir.",
+      "title": "SMS mesajlarınızı okuyabilir",
+      "description": "Gelen SMS'leri, bankanızın gönderdiği tek kullanımlık doğrulama kodları dahil, okuyabilir. Banka dolandırıcılığı yapan uygulamaların en sık istediği izindir.",
       "advice": "Bu uygulama bir mesajlaşma uygulaması değilse kurmayın. Kurduysanız bu izni verme isteğini reddedin.",
       "weight": 35,
       "evidenceType": "PERMISSION",
@@ -14,14 +14,13 @@
         "permissions": [
           "android.permission.READ_SMS",
           "android.permission.RECEIVE_SMS",
-          "android.permission.SEND_SMS",
           "android.permission.RECEIVE_MMS",
           "android.permission.RECEIVE_WAP_PUSH"
         ]
       },
       "en": {
-        "title": "Can read or send your SMS messages",
-        "description": "It can read incoming SMS messages, including the one-time verification codes your bank sends, and send SMS messages on your behalf (including to premium-rate numbers). This is the permission most often requested by apps that commit bank fraud.",
+        "title": "Can read your SMS messages",
+        "description": "It can read incoming SMS messages, including the one-time verification codes your bank sends. This is the permission most often requested by apps that commit bank fraud.",
         "advice": "Don't install it unless it is a messaging app. If you already installed it, deny the request to grant this permission."
       },
       "unless": {
@@ -30,6 +29,45 @@
           "RECEIVER"
         ],
         "permission": "android.permission.BROADCAST_SMS"
+      }
+    },
+    {
+      "id": "PERM_SMS_SEND",
+      "title": "SMS gönderebilir",
+      "description": "Uygulama sizin adınıza SMS gönderme izni istiyor (gelen mesajları okuma izni yok). Arama uygulamalarında 'mesajla yanıtla' için normaldir; ücretli SMS ile abonelik dolandırıcılığı yapan zararlılar da kullanır.",
+      "advice": "Uygulamanın SMS göndermesi için açık bir nedeni yoksa bu izni vermeyin; faturanızda beklenmedik ücretlere dikkat edin.",
+      "weight": 15,
+      "evidenceType": "PERMISSION",
+      "category": "PRIVACY",
+      "condition": {
+        "type": "permission_any",
+        "permissions": [
+          "android.permission.SEND_SMS"
+        ]
+      },
+      "unless": {
+        "type": "any_of",
+        "conditions": [
+          {
+            "type": "component_with_permission",
+            "kinds": [
+              "RECEIVER"
+            ],
+            "permission": "android.permission.BROADCAST_SMS"
+          },
+          {
+            "type": "component_with_permission",
+            "kinds": [
+              "SERVICE"
+            ],
+            "permission": "android.permission.BIND_INCALL_SERVICE"
+          }
+        ]
+      },
+      "en": {
+        "title": "Can send SMS",
+        "description": "The app asks to send SMS on your behalf (it has no permission to read incoming messages). That's normal for phone apps' 'reply with a message'; malware that commits subscription fraud with premium SMS uses it too.",
+        "advice": "If the app has no clear reason to send SMS, don't grant this permission; watch your bill for unexpected charges."
       }
     },
     {

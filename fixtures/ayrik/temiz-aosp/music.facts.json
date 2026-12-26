@@ -1,0 +1,193 @@
+{
+ "schemaVersion": 3,
+ "source": {
+  "fileName": "Music.apk",
+  "sizeBytes": 788310,
+  "sha256": "1ae9e773f239e56eb26b254228cd1886e070699a42a30baf7ea76c23f7117b7a"
+ },
+ "manifest": {
+  "packageName": "com.android.music",
+  "versionCode": 35,
+  "versionName": "15",
+  "minSdk": 35,
+  "targetSdk": 30,
+  "label": "Android Open Source Music Player",
+  "usesPermissions": [
+   {
+    "name": "android.permission.READ_EXTERNAL_STORAGE"
+   }
+  ],
+  "application": {
+   "allowBackup": true,
+   "requestLegacyExternalStorage": true
+  },
+  "components": [
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.music.AudioPreview",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.VIEW"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT"
+      ],
+      "schemes": [
+       "file"
+      ],
+      "mimeTypes": [
+       "audio/*",
+       "application/ogg",
+       "application/x-ogg",
+       "application/itunes"
+      ]
+     },
+     {
+      "actions": [
+       "android.intent.action.VIEW"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT",
+       "android.intent.category.BROWSABLE"
+      ],
+      "schemes": [
+       "http"
+      ],
+      "mimeTypes": [
+       "audio/*",
+       "application/ogg",
+       "application/x-ogg",
+       "application/itunes"
+      ]
+     },
+     {
+      "actions": [
+       "android.intent.action.VIEW"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT",
+       "android.intent.category.BROWSABLE"
+      ],
+      "schemes": [
+       "content"
+      ],
+      "mimeTypes": [
+       "audio/*",
+       "application/ogg",
+       "application/x-ogg",
+       "application/itunes"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.music.MusicPicker",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.GET_CONTENT"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT",
+       "android.intent.category.OPENABLE"
+      ],
+      "mimeTypes": [
+       "audio/*",
+       "application/ogg",
+       "application/x-ogg"
+      ]
+     },
+     {
+      "actions": [
+       "android.intent.action.PICK"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT",
+       "android.intent.category.OPENABLE"
+      ],
+      "mimeTypes": [
+       "vnd.android.cursor.dir/audio"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.android.music.MediaPlaybackService",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.media.browse.MediaBrowserService"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "signing": {
+  "verified": true,
+  "schemes": [
+   3
+  ],
+  "certificates": [
+   {
+    "subject": "1.2.840.113549.1.9.1=#1613616e64726f696440616e64726f69642e636f6d,CN=Android,OU=Android,O=Android,L=Mountain View,ST=California,C=US",
+    "issuer": "1.2.840.113549.1.9.1=#1613616e64726f696440616e64726f69642e636f6d,CN=Android,OU=Android,O=Android,L=Mountain View,ST=California,C=US",
+    "sha256": "a40da80a59d170caa950cf15c18c454d47a39b26989d8b640ecd745ba71bf5dc",
+    "notBefore": "2008-02-29",
+    "notAfter": "2035-07-17",
+    "signatureAlgorithm": "SHA1withRSA",
+    "publicKeyAlgorithm": "RSA",
+    "publicKeyBits": 2048
+   }
+  ]
+ },
+ "archive": {
+  "entryCount": 184,
+  "dexFiles": [
+   "classes.dex"
+  ]
+ },
+ "code": {
+  "dexFiles": 1,
+  "classCount": 10,
+  "packages": {
+   "com.android.music": 10
+  },
+  "apiCalls": [
+   {
+    "value": "android.content.Intent.<init>",
+    "sources": [
+     "com.android.music.MediaPlaybackService"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.getAction",
+    "sources": [
+     "com.android.music.MusicPicker"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.getData",
+    "sources": [
+     "com.android.music.AudioPreview",
+     "com.android.music.MusicPicker"
+    ],
+    "sourceCount": 2
+   }
+  ],
+  "appMethods": [
+   "com.android.music.MediaPlaybackService.onGetRoot"
+  ]
+ }
+}

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "modelVersion": "2.4",
+  "modelVersion": "2.5",
   "saturationK": 55,
   "decay": 0.5,
   "informationalCap": 10,
@@ -53,7 +53,8 @@
     "CODE_OPERATOR_CHECK",
     "PERM_SMS_DEFAULT_APP",
     "CODE_NFC_CARD_READ",
-    "COMP_INCALL_SERVICE"
+    "COMP_INCALL_SERVICE",
+    "CODE_TOUCH_INJECTION"
   ],
   "categoryCaps": {
     "CONTROL": 60,
@@ -168,7 +169,8 @@
             "PERM_SMS",
             "COMP_NOTIFICATION_LISTENER",
             "CODE_BANK_TARGETS",
-            "PERM_SMS_DEFAULT_APP"
+            "PERM_SMS_DEFAULT_APP",
+            "PERM_SMS_SEND"
           ],
           "min": 2
         }
@@ -243,7 +245,8 @@
             "COMP_NOTIFICATION_LISTENER",
             "CODE_SCREEN_CAPTURE",
             "COMP_ACCESSIBILITY",
-            "PERM_MICROPHONE"
+            "PERM_MICROPHONE",
+            "PERM_SMS_SEND"
           ],
           "min": 3
         },
@@ -280,7 +283,8 @@
             "CODE_SMS_SEND",
             "PERM_SMS",
             "COMP_NOTIFICATION_LISTENER",
-            "PERM_SMS_DEFAULT_APP"
+            "PERM_SMS_DEFAULT_APP",
+            "PERM_SMS_SEND"
           ],
           "min": 1
         },
@@ -408,7 +412,8 @@
             "PERM_OVERLAY",
             "PERM_SMS",
             "PERM_CALL_LOG",
-            "PERM_CALL_PHONE"
+            "PERM_CALL_PHONE",
+            "PERM_SMS_SEND"
           ],
           "min": 1
         }

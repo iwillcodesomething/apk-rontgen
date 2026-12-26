@@ -1,0 +1,78 @@
+{
+ "schemaVersion": 3,
+ "source": {
+  "fileName": "BasicDreams.apk",
+  "sizeBytes": 189578,
+  "sha256": "88a234980ef3a15e65f67fa23c12f3f4105e5c7080730c03492ddc6b2a29b0d3"
+ },
+ "manifest": {
+  "packageName": "com.android.dreams.basic",
+  "versionCode": 35,
+  "versionName": "15",
+  "minSdk": 35,
+  "targetSdk": 35,
+  "label": "Basic Daydreams",
+  "components": [
+   {
+    "kind": "SERVICE",
+    "name": "com.android.dreams.basic.Colors",
+    "exportedAttr": true,
+    "exported": true,
+    "permission": "android.permission.BIND_DREAM_SERVICE",
+    "intentFilters": [
+     {
+      "actions": [
+       "android.service.dreams.DreamService"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT"
+      ]
+     }
+    ],
+    "metaData": {
+     "android.service.dream": "res/xml/screensaver_info.xml"
+    }
+   }
+  ]
+ },
+ "signing": {
+  "verified": true,
+  "schemes": [
+   3
+  ],
+  "certificates": [
+   {
+    "subject": "1.2.840.113549.1.9.1=#1613616e64726f696440616e64726f69642e636f6d,CN=Android,OU=Android,O=Android,L=Mountain View,ST=California,C=US",
+    "issuer": "1.2.840.113549.1.9.1=#1613616e64726f696440616e64726f69642e636f6d,CN=Android,OU=Android,O=Android,L=Mountain View,ST=California,C=US",
+    "sha256": "a40da80a59d170caa950cf15c18c454d47a39b26989d8b640ecd745ba71bf5dc",
+    "notBefore": "2008-02-29",
+    "notAfter": "2035-07-17",
+    "signatureAlgorithm": "SHA1withRSA",
+    "publicKeyAlgorithm": "RSA",
+    "publicKeyBits": 2048
+   }
+  ]
+ },
+ "archive": {
+  "entryCount": 15,
+  "dexFiles": [
+   "classes.dex"
+  ]
+ },
+ "code": {
+  "dexFiles": 1,
+  "classCount": 6,
+  "packages": {
+   "com.android.dreams.basic": 6
+  },
+  "apiCalls": [
+   {
+    "value": "java.lang.RuntimeException.<init>",
+    "sources": [
+     "com.android.dreams.basic.ColorsGLRenderer"
+    ],
+    "sourceCount": 1
+   }
+  ]
+ }
+}

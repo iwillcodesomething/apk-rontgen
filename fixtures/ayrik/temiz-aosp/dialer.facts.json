@@ -1,0 +1,6504 @@
+{
+ "schemaVersion": 3,
+ "source": {
+  "fileName": "Dialer.apk",
+  "sizeBytes": 12155511,
+  "sha256": "b1ed65cde414404325f94b50b5628589cb637d908ae9094815c1113f9395d397"
+ },
+ "manifest": {
+  "packageName": "com.android.dialer",
+  "versionCode": 2900000,
+  "versionName": "23.0",
+  "minSdk": 35,
+  "targetSdk": 30,
+  "label": "Phone",
+  "usesPermissions": [
+   {
+    "name": "android.permission.POST_NOTIFICATIONS"
+   },
+   {
+    "name": "android.permission.CALL_PHONE"
+   },
+   {
+    "name": "android.permission.READ_CONTACTS"
+   },
+   {
+    "name": "android.permission.WRITE_CONTACTS"
+   },
+   {
+    "name": "android.permission.READ_CALL_LOG"
+   },
+   {
+    "name": "android.permission.WRITE_CALL_LOG"
+   },
+   {
+    "name": "android.permission.READ_PROFILE"
+   },
+   {
+    "name": "android.permission.MANAGE_ACCOUNTS"
+   },
+   {
+    "name": "android.permission.GET_ACCOUNTS"
+   },
+   {
+    "name": "android.permission.GET_ACCOUNTS_PRIVILEGED"
+   },
+   {
+    "name": "android.permission.ACCESS_FINE_LOCATION"
+   },
+   {
+    "name": "android.permission.ACCESS_COARSE_LOCATION"
+   },
+   {
+    "name": "android.permission.INTERNET"
+   },
+   {
+    "name": "android.permission.PROCESS_OUTGOING_CALLS"
+   },
+   {
+    "name": "android.permission.NFC"
+   },
+   {
+    "name": "android.permission.READ_PHONE_STATE"
+   },
+   {
+    "name": "android.permission.MODIFY_AUDIO_SETTINGS"
+   },
+   {
+    "name": "android.permission.MODIFY_PHONE_STATE"
+   },
+   {
+    "name": "android.permission.WAKE_LOCK"
+   },
+   {
+    "name": "android.permission.WRITE_EXTERNAL_STORAGE"
+   },
+   {
+    "name": "android.permission.WRITE_SETTINGS"
+   },
+   {
+    "name": "android.permission.USE_CREDENTIALS"
+   },
+   {
+    "name": "android.permission.VIBRATE"
+   },
+   {
+    "name": "android.permission.BLUETOOTH"
+   },
+   {
+    "name": "android.permission.READ_SYNC_SETTINGS"
+   },
+   {
+    "name": "com.android.voicemail.permission.ADD_VOICEMAIL"
+   },
+   {
+    "name": "com.android.voicemail.permission.WRITE_VOICEMAIL"
+   },
+   {
+    "name": "com.android.voicemail.permission.READ_VOICEMAIL"
+   },
+   {
+    "name": "android.permission.ALLOW_ANY_CODEC_FOR_PLAYBACK"
+   },
+   {
+    "name": "com.android.launcher.permission.INSTALL_SHORTCUT"
+   },
+   {
+    "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+   },
+   {
+    "name": "android.permission.BROADCAST_STICKY"
+   },
+   {
+    "name": "android.permission.ACCESS_WIFI_STATE"
+   },
+   {
+    "name": "android.permission.SEND_SMS"
+   },
+   {
+    "name": "android.permission.SYSTEM_ALERT_WINDOW"
+   },
+   {
+    "name": "android.permission.CONNECTIVITY_USE_RESTRICTED_NETWORKS"
+   },
+   {
+    "name": "android.permission.USE_FULL_SCREEN_INTENT"
+   },
+   {
+    "name": "android.permission.READ_PRIVILEGED_PHONE_STATE"
+   },
+   {
+    "name": "android.permission.CONTROL_INCALL_EXPERIENCE"
+   },
+   {
+    "name": "android.permission.STATUS_BAR"
+   },
+   {
+    "name": "android.permission.CAMERA"
+   },
+   {
+    "name": "android.permission.STOP_APP_SWITCHES"
+   },
+   {
+    "name": "com.android.dialer.permission.DIALER_ORIGIN"
+   },
+   {
+    "name": "com.sec.android.provider.badge.permission.READ"
+   },
+   {
+    "name": "com.sec.android.provider.badge.permission.WRITE"
+   },
+   {
+    "name": "com.htc.launcher.permission.READ_SETTINGS"
+   },
+   {
+    "name": "com.htc.launcher.permission.UPDATE_SHORTCUT"
+   },
+   {
+    "name": "com.sonyericsson.home.permission.BROADCAST_BADGE"
+   },
+   {
+    "name": "com.sonymobile.home.permission.PROVIDER_INSERT_BADGE"
+   },
+   {
+    "name": "com.anddoes.launcher.permission.UPDATE_COUNT"
+   },
+   {
+    "name": "com.majeur.launcher.permission.UPDATE_BADGE"
+   },
+   {
+    "name": "com.huawei.android.launcher.permission.CHANGE_BADGE"
+   },
+   {
+    "name": "com.huawei.android.launcher.permission.READ_SETTINGS"
+   },
+   {
+    "name": "com.huawei.android.launcher.permission.WRITE_SETTINGS"
+   },
+   {
+    "name": "android.permission.READ_APP_BADGE"
+   },
+   {
+    "name": "com.oppo.launcher.permission.READ_SETTINGS"
+   },
+   {
+    "name": "com.oppo.launcher.permission.WRITE_SETTINGS"
+   },
+   {
+    "name": "android.permission.READ_EXTERNAL_STORAGE"
+   },
+   {
+    "name": "com.cequint.ecid.CALLER_ID_LOOKUP"
+   },
+   {
+    "name": "com.motorola.incallui.permission.INCOMING_CALL_VISIBILITY_CHANGED"
+   },
+   {
+    "name": "android.permission.FOREGROUND_SERVICE"
+   },
+   {
+    "name": "android.permission.BLUETOOTH_ADMIN"
+   },
+   {
+    "name": "android.permission.CHANGE_NETWORK_STATE"
+   },
+   {
+    "name": "android.permission.ACCESS_NETWORK_STATE"
+   }
+  ],
+  "application": {
+   "usesCleartextTraffic": false,
+   "applicationClass": "com.android.dialer.binary.aosp.AospDialerApplication"
+  },
+  "components": [
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.contacts.common.dialog.CallSubjectDialog",
+    "exportedAttr": false,
+    "exported": false,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.VIEW"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.dialer.about.LicenseMenuActivity",
+    "exportedAttr": true,
+    "exported": true
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.dialer.about.LicenseActivity",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.dialer.app.filterednumber.BlockedNumbersSettingsActivity",
+    "exportedAttr": false,
+    "exported": false,
+    "intentFilters": [
+     {
+      "actions": [
+       "com.android.dialer.action.BLOCKED_NUMBERS_SETTINGS"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.dialer.app.calllog.CallLogActivity",
+    "exported": false
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.android.dialer.app.calllog.CallLogReceiver",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.NEW_VOICEMAIL"
+      ],
+      "schemes": [
+       "content",
+       "content"
+      ],
+      "hosts": [
+       "com.android.voicemail",
+       "com.android.voicemail"
+      ],
+      "mimeTypes": [
+       "vnd.android.cursor.item/voicemail",
+       "vnd.android.cursor.dir/voicemails"
+      ]
+     },
+     {
+      "actions": [
+       "android.intent.action.BOOT_COMPLETED"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.dialer.app.calllog.CallLogNotificationsActivity",
+    "exported": false
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.android.dialer.app.calllog.CallLogNotificationsService",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.android.dialer.app.calllog.VoicemailNotificationJobService",
+    "exported": false,
+    "permission": "android.permission.BIND_JOB_SERVICE"
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.android.dialer.app.calllog.MissedCallNotificationReceiver",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.telecom.action.SHOW_MISSED_CALLS_NOTIFICATION"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.android.dialer.app.voicemail.LegacyVoicemailNotificationReceiver",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.telephony.action.SHOW_VOICEMAIL_NOTIFICATION"
+      ]
+     },
+     {
+      "actions": [
+       "com.android.voicemail.VoicemailClient.ACTION_SHOW_LEGACY_VOICEMAIL"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.android.dialer.commandline.CommandLineReceiver",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "PROVIDER",
+    "name": "android.support.v4.content.FileProvider",
+    "exportedAttr": false,
+    "exported": false,
+    "authorities": "com.android.dialer.files",
+    "metaData": {
+     "android.support.FILE_PROVIDER_PATHS": "res/xml/file_paths.xml"
+    }
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.dialer.app.settings.DialerSettingsActivity",
+    "exportedAttr": false,
+    "exported": false,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.VIEW"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT"
+      ],
+      "schemes": [
+       "header"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.dialer.assisteddialing.ui.AssistedDialingSettingActivity",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "com.android.dialer.app.settings.SHOW_ASSISTED_DIALING_SETTINGS"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "PROVIDER",
+    "name": "com.android.dialer.blocking.FilteredNumberProvider",
+    "exportedAttr": false,
+    "exported": false,
+    "authorities": "com.android.dialer.blocking.filterednumberprovider"
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.dialer.callcomposer.CallComposerActivity",
+    "exportedAttr": true,
+    "exported": true
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.dialer.calldetails.OldCallDetailsActivity",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.dialer.calldetails.CallDetailsActivity",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.android.dialer.calllog.CallLogConfig$PollingJob",
+    "exportedAttr": false,
+    "exported": false,
+    "permission": "android.permission.BIND_JOB_SERVICE"
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.android.dialer.calllog.config.CallLogConfigImpl$PollingJob",
+    "exportedAttr": false,
+    "exported": false,
+    "permission": "android.permission.BIND_JOB_SERVICE"
+   },
+   {
+    "kind": "PROVIDER",
+    "name": "com.android.dialer.calllog.database.AnnotatedCallLogContentProvider",
+    "exportedAttr": false,
+    "exported": false,
+    "authorities": "com.android.dialer.annotatedcalllog"
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.android.dialer.configprovider.SharedPrefConfigProvider$Service",
+    "exported": false
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.dialer.enrichedcall.simulator.EnrichedCallSimulatorActivity",
+    "exported": false
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.android.dialer.interactions.ContactUpdateService",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.android.dialer.interactions.UndemoteOutgoingCallReceiver",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.NEW_OUTGOING_CALL"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.android.dialer.location.CountryDetector$LocationChangedReceiver",
+    "exported": false
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.dialer.main.impl.MainActivity",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "com.android.dialer.main.impl.MAIN"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT"
+      ]
+     },
+     {
+      "actions": [
+       "android.intent.action.DIAL"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT",
+       "android.intent.category.BROWSABLE"
+      ],
+      "mimeTypes": [
+       "vnd.android.cursor.item/phone",
+       "vnd.android.cursor.item/person"
+      ]
+     },
+     {
+      "actions": [
+       "android.intent.action.DIAL"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT",
+       "android.intent.category.BROWSABLE"
+      ],
+      "schemes": [
+       "voicemail"
+      ]
+     },
+     {
+      "actions": [
+       "android.intent.action.DIAL"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT"
+      ]
+     },
+     {
+      "actions": [
+       "android.intent.action.MAIN"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT",
+       "android.intent.category.LAUNCHER",
+       "android.intent.category.BROWSABLE"
+      ]
+     },
+     {
+      "actions": [
+       "android.intent.action.VIEW",
+       "android.intent.action.DIAL"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT",
+       "android.intent.category.BROWSABLE"
+      ],
+      "schemes": [
+       "tel"
+      ]
+     },
+     {
+      "actions": [
+       "android.intent.action.VIEW"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT",
+       "android.intent.category.BROWSABLE"
+      ],
+      "mimeTypes": [
+       "vnd.android.cursor.dir/calls"
+      ]
+     },
+     {
+      "actions": [
+       "android.intent.action.CALL_BUTTON"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT",
+       "android.intent.category.BROWSABLE"
+      ]
+     },
+     {
+      "actions": [
+       "com.android.phone.action.TOUCH_DIALER"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT",
+       "android.intent.category.TAB"
+      ]
+     },
+     {
+      "actions": [
+       "com.android.phone.action.RECENT_CALLS"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT",
+       "android.intent.category.TAB"
+      ]
+     }
+    ],
+    "metaData": {
+     "com.android.keyguard.layout": "res/layout/keyguard_preview.xml"
+    }
+   },
+   {
+    "kind": "ACTIVITY_ALIAS",
+    "name": "com.android.dialer.app.DialtactsActivity",
+    "exportedAttr": true,
+    "exported": true
+   },
+   {
+    "kind": "PROVIDER",
+    "name": "com.android.dialer.phonelookup.database.PhoneLookupHistoryContentProvider",
+    "exportedAttr": false,
+    "exported": false,
+    "authorities": "com.android.dialer.phonelookuphistory"
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.dialer.postcall.PostCallActivity",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.dialer.precall.externalreceiver.LaunchPreCallActivity",
+    "exportedAttr": true,
+    "exported": true,
+    "permission": "android.permission.CALL_PHONE",
+    "intentFilters": [
+     {
+      "actions": [
+       "com.android.dialer.LAUNCH_PRE_CALL"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT"
+      ],
+      "schemes": [
+       "tel"
+      ]
+     },
+     {
+      "actions": [
+       "com.android.dialer.LAUNCH_PRE_CALL"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT"
+      ],
+      "schemes": [
+       "voicemail"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.dialer.precall.impl.PreCallActivity",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "PROVIDER",
+    "name": "com.android.dialer.preferredsim.impl.PreferredSimFallbackProvider",
+    "exportedAttr": true,
+    "exported": true,
+    "authorities": "com.android.dialer.preferredsimfallback"
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.dialer.rtt.RttTranscriptActivity",
+    "exported": false
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.android.dialer.shortcuts.PeriodicJobService",
+    "exportedAttr": false,
+    "exported": false,
+    "permission": "android.permission.BIND_JOB_SERVICE"
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.dialer.shortcuts.CallContactActivity",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.android.dialer.simulator.impl.SimulatorConnectionService",
+    "exportedAttr": true,
+    "exported": true,
+    "permission": "android.permission.BIND_CONNECTION_SERVICE",
+    "intentFilters": [
+     {
+      "actions": [
+       "android.telecomm.ConnectionService"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.android.dialer.simulator.service.SimulatorService",
+    "exportedAttr": true,
+    "exported": true
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.dialer.voicemail.settings.VoicemailChangePinActivity",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.dialer.voicemail.settings.RecordVoicemailGreetingActivity",
+    "exported": false
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.dialer.voicemail.settings.CurrentVoicemailGreetingActivity",
+    "exportedAttr": true,
+    "exported": true
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.incallui.InCallActivity",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.incallui.ManageConferenceActivity",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.android.incallui.InCallServiceImpl",
+    "exportedAttr": true,
+    "exported": true,
+    "permission": "android.permission.BIND_INCALL_SERVICE",
+    "intentFilters": [
+     {
+      "actions": [
+       "android.telecom.InCallService"
+      ]
+     }
+    ],
+    "metaData": {
+     "android.telecom.IN_CALL_SERVICE_UI": "true",
+     "android.telecom.IN_CALL_SERVICE_RINGING": "false",
+     "android.telecom.INCLUDE_EXTERNAL_CALLS": "true"
+    }
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.incallui.AudioRouteSelectorActivity",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.incallui.PostCharDialogActivity",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.android.incallui.NotificationBroadcastReceiver",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.android.incallui.ReturnToCallActionReceiver",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.android.incallui.answer.impl.hint.PawSecretCodeListener",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.provider.Telephony.SECRET_CODE"
+      ],
+      "schemes": [
+       "android_secret_code"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.incallui.callpending.CallPendingActivity",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.incallui.spam.SpamNotificationActivity",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.android.incallui.spam.SpamNotificationService",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.incallui.telecomeventui.InternationalCallOnWifiDialogActivity",
+    "exportedAttr": true,
+    "exported": true
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.android.voicemail.VoicemailSecretCodeReceiver",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.provider.Telephony.SECRET_CODE"
+      ],
+      "schemes": [
+       "android_secret_code"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.android.voicemail.VoicemailPowerCycleReceiver",
+    "exportedAttr": false,
+    "exported": false,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.BOOT_COMPLETED",
+       "android.intent.action.ACTION_SHUTDOWN"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.android.voicemail.impl.sms.OmtpMessageReceiver",
+    "exportedAttr": false,
+    "exported": false,
+    "intentFilters": [
+     {
+      "actions": [
+       "com.android.vociemailomtp.sms.sms_received"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.android.voicemail.impl.VoicemailClientReceiver",
+    "exportedAttr": false,
+    "exported": false,
+    "intentFilters": [
+     {
+      "actions": [
+       "com.android.voicemail.VoicemailClient.ACTION_UPLOAD"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.android.voicemail.impl.fetch.FetchVoicemailReceiver",
+    "exportedAttr": true,
+    "exported": true,
+    "permission": "com.android.voicemail.permission.READ_VOICEMAIL",
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.FETCH_VOICEMAIL"
+      ],
+      "schemes": [
+       "content"
+      ],
+      "hosts": [
+       "com.android.voicemail"
+      ],
+      "mimeTypes": [
+       "vnd.android.cursor.item/voicemail"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.android.voicemail.impl.sync.OmtpVvmSyncReceiver",
+    "exportedAttr": true,
+    "exported": true,
+    "permission": "com.android.voicemail.permission.READ_VOICEMAIL",
+    "intentFilters": [
+     {
+      "actions": [
+       "android.provider.action.SYNC_VOICEMAIL"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.android.voicemail.impl.sync.VoicemailProviderChangeReceiver",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.PROVIDER_CHANGED"
+      ],
+      "schemes": [
+       "content"
+      ],
+      "hosts": [
+       "com.android.voicemail"
+      ],
+      "mimeTypes": [
+       "vnd.android.cursor.dir/voicemails"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.android.voicemail.impl.scheduling.TaskReceiver",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.android.voicemail.impl.scheduling.TaskSchedulerJobService",
+    "exportedAttr": false,
+    "exported": false,
+    "permission": "android.permission.BIND_JOB_SERVICE"
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.android.voicemail.impl.StatusCheckJobService",
+    "exportedAttr": false,
+    "exported": false,
+    "permission": "android.permission.BIND_JOB_SERVICE"
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.android.voicemail.impl.DeviceProvisionedJobService",
+    "exportedAttr": false,
+    "exported": false,
+    "permission": "android.permission.BIND_JOB_SERVICE"
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.android.voicemail.impl.transcribe.TranscriptionService",
+    "exportedAttr": false,
+    "exported": false,
+    "permission": "android.permission.BIND_JOB_SERVICE"
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.android.voicemail.impl.transcribe.TranscriptionBackfillService",
+    "exportedAttr": false,
+    "exported": false,
+    "permission": "android.permission.BIND_JOB_SERVICE"
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.android.voicemail.impl.transcribe.TranscriptionRatingService",
+    "exportedAttr": false,
+    "exported": false,
+    "permission": "android.permission.BIND_JOB_SERVICE"
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.android.voicemail.impl.OmtpService",
+    "exportedAttr": true,
+    "exported": true,
+    "permission": "android.permission.BIND_VISUAL_VOICEMAIL_SERVICE",
+    "intentFilters": [
+     {
+      "actions": [
+       "android.telephony.VisualVoicemailService"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.voicemail.impl.settings.VoicemailChangePinActivity",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.android.voicemail.impl.PackageReplacedReceiver",
+    "exportedAttr": false,
+    "exported": false,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.MY_PACKAGE_REPLACED"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.android.voicemail.impl.CarrierVvmPackageInstalledReceiver",
+    "exportedAttr": true,
+    "exported": true,
+    "permission": "android.permission.BIND_VISUAL_VOICEMAIL_SERVICE",
+    "intentFilters": [
+     {
+      "actions": [
+       "com.android.internal.telephony.CARRIER_VVM_PACKAGE_INSTALLED"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.android.voicemail.impl.transcribe.GetTranscriptReceiver",
+    "exportedAttr": false,
+    "exported": false,
+    "intentFilters": [
+     {
+      "actions": [
+       "com.android.voicemail.impl.transcribe.GetTranscriptReceiver.POLL_ALARM"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.voicemail.impl.configui.VoicemailSecretCodeActivity",
+    "exportedAttr": false,
+    "exported": false
+   }
+  ]
+ },
+ "signing": {
+  "verified": true,
+  "schemes": [
+   3
+  ],
+  "certificates": [
+   {
+    "subject": "1.2.840.113549.1.9.1=#1613616e64726f696440616e64726f69642e636f6d,CN=Android,OU=Android,O=Android,L=Mountain View,ST=California,C=US",
+    "issuer": "1.2.840.113549.1.9.1=#1613616e64726f696440616e64726f69642e636f6d,CN=Android,OU=Android,O=Android,L=Mountain View,ST=California,C=US",
+    "sha256": "28bbfe4a7b97e74681dc55c2fbb6ccb8d6c74963733f6af6ae74d8c3a6e879fd",
+    "notBefore": "2008-07-23",
+    "notAfter": "2035-12-09",
+    "signatureAlgorithm": "MD5withRSA",
+    "publicKeyAlgorithm": "RSA",
+    "publicKeyBits": 2048
+   }
+  ]
+ },
+ "archive": {
+  "entryCount": 3102,
+  "dexFiles": [
+   "classes.dex"
+  ]
+ },
+ "code": {
+  "dexFiles": 1,
+  "classCount": 3920,
+  "packages": {
+   "android.arch.core.executor": 3,
+   "android.arch.core.internal": 6,
+   "android.arch.lifecycle": 27,
+   "android.support.annotation": 1,
+   "android.support.compat": 1,
+   "android.support.coordinatorlayout": 1,
+   "android.support.design": 1,
+   "android.support.design.animation": 8,
+   "android.support.design.behavior": 2,
+   "android.support.design.bottomappbar": 2,
+   "android.support.design.button": 3,
+   "android.support.design.expandable": 2,
+   "android.support.design.internal": 6,
+   "android.support.design.resources": 1,
+   "android.support.design.ripple": 1,
+   "android.support.design.snackbar": 1,
+   "android.support.design.stateful": 2,
+   "android.support.design.theme": 1,
+   "android.support.design.transformation": 10,
+   "android.support.design.widget": 81,
+   "android.support.graphics.drawable": 1,
+   "android.support.transition": 39,
+   "android.support.v13.app": 1,
+   "android.support.v4.app": 69,
+   "android.support.v4.content": 19,
+   "android.support.v4.content.res": 7,
+   "android.support.v4.graphics": 5,
+   "android.support.v4.graphics.drawable": 3,
+   "android.support.v4.internal.view": 1,
+   "android.support.v4.media": 16,
+   "android.support.v4.media.session": 11,
+   "android.support.v4.os": 8,
+   "android.support.v4.provider": 15,
+   "android.support.v4.util": 20,
+   "android.support.v4.view": 33,
+   "android.support.v4.view.accessibility": 3,
+   "android.support.v4.view.animation": 4,
+   "android.support.v4.widget": 14,
+   "android.support.v7.app": 39,
+   "android.support.v7.appcompat": 1,
+   "android.support.v7.cardview": 1,
+   "android.support.v7.content.res": 1,
+   "android.support.v7.graphics.drawable": 1,
+   "android.support.v7.recyclerview": 1,
+   "android.support.v7.view": 13,
+   "android.support.v7.view.menu": 40,
+   "android.support.v7.widget": 182,
+   "android.support.v7.widget.helper": 9,
+   "com.android.bubble": 6,
+   "com.android.bubble.stub": 2,
+   "com.android.common.io": 1,
+   "com.android.contacts.common": 5,
+   "com.android.contacts.common.database": 4,
+   "com.android.contacts.common.dialog": 9,
+   "com.android.contacts.common.extensions": 3,
+   "com.android.contacts.common.list": 11,
+   "com.android.contacts.common.model": 15,
+   "com.android.contacts.common.model.account": 22,
+   "com.android.contacts.common.model.dataitem": 17,
+   "com.android.contacts.common.util": 6,
+   "com.android.contacts.common.widget": 14,
+   "com.android.dialer": 10,
+   "com.android.dialer.about": 9,
+   "com.android.dialer.activecalls": 1,
+   "com.android.dialer.activecalls.impl": 2,
+   "com.android.dialer.animation": 4,
+   "com.android.dialer.app": 13,
+   "com.android.dialer.app.alert": 1,
+   "com.android.dialer.app.calllog": 84,
+   "com.android.dialer.app.calllog.calllogcache": 1,
+   "com.android.dialer.app.contactinfo": 7,
+   "com.android.dialer.app.filterednumber": 11,
+   "com.android.dialer.app.legacybindings": 1,
+   "com.android.dialer.app.list": 30,
+   "com.android.dialer.app.settings": 5,
+   "com.android.dialer.app.voicemail": 25,
+   "com.android.dialer.app.widget": 11,
+   "com.android.dialer.assisteddialing": 6,
+   "com.android.dialer.assisteddialing.ui": 4,
+   "com.android.dialer.binary.aosp": 5,
+   "com.android.dialer.blocking": 33,
+   "com.android.dialer.blockreportspam": 18,
+   "com.android.dialer.buildtype": 3,
+   "com.android.dialer.callcomposer": 23,
+   "com.android.dialer.callcomposer.camera": 20,
+   "com.android.dialer.callcomposer.camera.camerafocus": 11,
+   "com.android.dialer.callcomposer.camera.exif": 12,
+   "com.android.dialer.callcomposer.cameraui": 2,
+   "com.android.dialer.callcomposer.util": 1,
+   "com.android.dialer.calldetails": 31,
+   "com.android.dialer.callintent": 10,
+   "com.android.dialer.calllog": 41,
+   "com.android.dialer.calllog.config": 9,
+   "com.android.dialer.calllog.database": 16,
+   "com.android.dialer.calllog.database.contract": 2,
+   "com.android.dialer.calllog.datasources": 2,
+   "com.android.dialer.calllog.datasources.phonelookup": 9,
+   "com.android.dialer.calllog.datasources.systemcalllog": 5,
+   "com.android.dialer.calllog.datasources.voicemail": 3,
+   "com.android.dialer.calllog.model": 2,
+   "com.android.dialer.calllog.notifier": 2,
+   "com.android.dialer.calllog.observer": 2,
+   "com.android.dialer.calllog.ui": 22,
+   "com.android.dialer.calllog.ui.menu": 3,
+   "com.android.dialer.calllogutils": 13,
+   "com.android.dialer.clipboard": 1,
+   "com.android.dialer.commandline": 9,
+   "com.android.dialer.commandline.impl": 16,
+   "com.android.dialer.common": 8,
+   "com.android.dialer.common.concurrent": 42,
+   "com.android.dialer.common.database": 3,
+   "com.android.dialer.common.preference": 3,
+   "com.android.dialer.compat.telephony": 1,
+   "com.android.dialer.configprovider": 6,
+   "com.android.dialer.constants": 2,
+   "com.android.dialer.contactphoto": 9,
+   "com.android.dialer.contacts": 1,
+   "com.android.dialer.contacts.displaypreference": 10,
+   "com.android.dialer.contacts.hiresphoto": 5,
+   "com.android.dialer.contacts.resources": 1,
+   "com.android.dialer.contactsfragment": 11,
+   "com.android.dialer.database": 14,
+   "com.android.dialer.databasepopulator": 12,
+   "com.android.dialer.dialercontact": 4,
+   "com.android.dialer.dialpadview": 42,
+   "com.android.dialer.duo.stub": 2,
+   "com.android.dialer.enrichedcall": 2,
+   "com.android.dialer.enrichedcall.historyquery.proto": 4,
+   "com.android.dialer.enrichedcall.simulator": 3,
+   "com.android.dialer.enrichedcall.stub": 4,
+   "com.android.dialer.feedback.stub": 2,
+   "com.android.dialer.function": 2,
+   "com.android.dialer.glide": 4,
+   "com.android.dialer.glidephotomanager": 3,
+   "com.android.dialer.glidephotomanager.impl": 2,
+   "com.android.dialer.historyitemactions": 17,
+   "com.android.dialer.i18n": 2,
+   "com.android.dialer.inject": 3,
+   "com.android.dialer.interactions": 10,
+   "com.android.dialer.lettertile": 1,
+   "com.android.dialer.location": 7,
+   "com.android.dialer.logging": 12,
+   "com.android.dialer.main": 2,
+   "com.android.dialer.main.impl": 29,
+   "com.android.dialer.main.impl.bottomnav": 8,
+   "com.android.dialer.main.impl.toolbar": 10,
+   "com.android.dialer.metrics": 7,
+   "com.android.dialer.metrics.jank": 1,
+   "com.android.dialer.multimedia": 3,
+   "com.android.dialer.notification": 6,
+   "com.android.dialer.notification.missedcalls": 1,
+   "com.android.dialer.oem": 8,
+   "com.android.dialer.performancereport": 2,
+   "com.android.dialer.persistentlog": 7,
+   "com.android.dialer.phonelookup": 26,
+   "com.android.dialer.phonelookup.blockednumber": 3,
+   "com.android.dialer.phonelookup.cequint": 5,
+   "com.android.dialer.phonelookup.cnap": 3,
+   "com.android.dialer.phonelookup.composite": 7,
+   "com.android.dialer.phonelookup.consolidator": 1,
+   "com.android.dialer.phonelookup.cp2": 32,
+   "com.android.dialer.phonelookup.database": 4,
+   "com.android.dialer.phonelookup.database.contract": 2,
+   "com.android.dialer.phonelookup.emergency": 3,
+   "com.android.dialer.phonelookup.spam": 5,
+   "com.android.dialer.phonenumbercache": 6,
+   "com.android.dialer.phonenumbergeoutil.impl": 2,
+   "com.android.dialer.phonenumberproto": 2,
+   "com.android.dialer.phonenumberutil": 1,
+   "com.android.dialer.postcall": 4,
+   "com.android.dialer.precall": 2,
+   "com.android.dialer.precall.externalreceiver": 1,
+   "com.android.dialer.precall.impl": 20,
+   "com.android.dialer.preferredsim": 7,
+   "com.android.dialer.preferredsim.impl": 5,
+   "com.android.dialer.preferredsim.suggestion": 1,
+   "com.android.dialer.preferredsim.suggestion.stub": 2,
+   "com.android.dialer.proguard": 1,
+   "com.android.dialer.promotion": 3,
+   "com.android.dialer.promotion.impl": 5,
+   "com.android.dialer.protos": 1,
+   "com.android.dialer.rtt": 11,
+   "com.android.dialer.searchfragment.common": 5,
+   "com.android.dialer.searchfragment.cp2": 3,
+   "com.android.dialer.searchfragment.directories": 5,
+   "com.android.dialer.searchfragment.list": 12,
+   "com.android.dialer.searchfragment.nearbyplaces": 3,
+   "com.android.dialer.shortcuts": 12,
+   "com.android.dialer.simulator": 1,
+   "com.android.dialer.simulator.impl": 51,
+   "com.android.dialer.simulator.service": 3,
+   "com.android.dialer.simulator.stub": 2,
+   "com.android.dialer.smartdial": 2,
+   "com.android.dialer.smartdial.map": 6,
+   "com.android.dialer.smartdial.util": 5,
+   "com.android.dialer.spam.promo": 3,
+   "com.android.dialer.spam.status": 2,
+   "com.android.dialer.spam.stub": 5,
+   "com.android.dialer.spannable": 1,
+   "com.android.dialer.speeddial": 25,
+   "com.android.dialer.speeddial.database": 5,
+   "com.android.dialer.speeddial.draghelper": 4,
+   "com.android.dialer.speeddial.loader": 8,
+   "com.android.dialer.storage": 1,
+   "com.android.dialer.strictmode": 2,
+   "com.android.dialer.strictmode.impl": 4,
+   "com.android.dialer.telecom": 3,
+   "com.android.dialer.theme.base.impl": 2,
+   "com.android.dialer.time": 1,
+   "com.android.dialer.util": 16,
+   "com.android.dialer.voicemail.listui": 25,
+   "com.android.dialer.voicemail.listui.error": 19,
+   "com.android.dialer.voicemail.listui.menu": 1,
+   "com.android.dialer.voicemail.model": 2,
+   "com.android.dialer.voicemail.settings": 19,
+   "com.android.dialer.voicemailstatus": 4,
+   "com.android.dialer.widget": 13,
+   "com.android.incallui": 114,
+   "com.android.incallui.answer.impl": 32,
+   "com.android.incallui.answer.impl.affordance": 13,
+   "com.android.incallui.answer.impl.answermethod": 16,
+   "com.android.incallui.answer.impl.classifier": 25,
+   "com.android.incallui.answer.impl.hint": 9,
+   "com.android.incallui.answer.impl.utils": 5,
+   "com.android.incallui.answer.protocol": 3,
+   "com.android.incallui.answerproximitysensor": 6,
+   "com.android.incallui.audiomode": 2,
+   "com.android.incallui.audioroute": 4,
+   "com.android.incallui.autoresizetext": 2,
+   "com.android.incallui.baseui": 3,
+   "com.android.incallui.bindings": 1,
+   "com.android.incallui.call": 16,
+   "com.android.incallui.call.state": 1,
+   "com.android.incallui.calllocation.stub": 1,
+   "com.android.incallui.callpending": 3,
+   "com.android.incallui.contactgrid": 4,
+   "com.android.incallui.disconnectdialog": 7,
+   "com.android.incallui.hold": 2,
+   "com.android.incallui.incall.impl": 26,
+   "com.android.incallui.incall.protocol": 15,
+   "com.android.incallui.incalluilock": 1,
+   "com.android.incallui.latencyreport": 1,
+   "com.android.incallui.legacyblocking": 5,
+   "com.android.incallui.maps.stub": 2,
+   "com.android.incallui.multisim": 2,
+   "com.android.incallui.ringtone": 1,
+   "com.android.incallui.rtt.impl": 21,
+   "com.android.incallui.rtt.protocol": 3,
+   "com.android.incallui.sessiondata": 3,
+   "com.android.incallui.spam": 14,
+   "com.android.incallui.speakeasy": 4,
+   "com.android.incallui.telecomeventui": 3,
+   "com.android.incallui.util": 1,
+   "com.android.incallui.video.impl": 16,
+   "com.android.incallui.video.protocol": 2,
+   "com.android.incallui.videosurface.bindings": 1,
+   "com.android.incallui.videosurface.impl": 3,
+   "com.android.incallui.videotech": 1,
+   "com.android.incallui.videotech.duo": 1,
+   "com.android.incallui.videotech.empty": 1,
+   "com.android.incallui.videotech.ims": 3,
+   "com.android.incallui.videotech.utils": 1,
+   "com.android.voicemail": 5,
+   "com.android.voicemail.impl": 30,
+   "com.android.voicemail.impl.configui": 4,
+   "com.android.voicemail.impl.fetch": 5,
+   "com.android.voicemail.impl.imap": 4,
+   "com.android.voicemail.impl.mail": 17,
+   "com.android.voicemail.impl.mail.internet": 9,
+   "com.android.voicemail.impl.mail.store": 6,
+   "com.android.voicemail.impl.mail.store.imap": 17,
+   "com.android.voicemail.impl.mail.utils": 2,
+   "com.android.voicemail.impl.protocol": 11,
+   "com.android.voicemail.impl.scheduling": 21,
+   "com.android.voicemail.impl.settings": 3,
+   "com.android.voicemail.impl.sms": 9,
+   "com.android.voicemail.impl.sync": 15,
+   "com.android.voicemail.impl.transcribe": 25,
+   "com.android.voicemail.impl.transcribe.grpc": 9,
+   "com.android.voicemail.impl.utils": 4,
+   "com.android.voicemail.stub": 1,
+   "com.android.volley": 26,
+   "com.android.volley.toolbox": 17,
+   "com.bumptech.glide": 22,
+   "com.bumptech.glide.disklrucache": 9,
+   "com.bumptech.glide.gifdecoder": 4,
+   "com.bumptech.glide.load": 16,
+   "com.bumptech.glide.load.data": 20,
+   "com.bumptech.glide.load.data.mediastore": 6,
+   "com.bumptech.glide.load.engine": 44,
+   "com.bumptech.glide.load.engine.bitmap_recycle": 19,
+   "com.bumptech.glide.load.engine.cache": 15,
+   "com.bumptech.glide.load.engine.executor": 4,
+   "com.bumptech.glide.load.model": 52,
+   "com.bumptech.glide.load.model.stream": 10,
+   "com.bumptech.glide.load.resource": 1,
+   "com.bumptech.glide.load.resource.bitmap": 34,
+   "com.bumptech.glide.load.resource.bytes": 3,
+   "com.bumptech.glide.load.resource.drawable": 6,
+   "com.bumptech.glide.load.resource.file": 2,
+   "com.bumptech.glide.load.resource.gif": 16,
+   "com.bumptech.glide.load.resource.transcode": 8,
+   "com.bumptech.glide.manager": 20,
+   "com.bumptech.glide.module": 2,
+   "com.bumptech.glide.provider": 9,
+   "com.bumptech.glide.request": 6,
+   "com.bumptech.glide.request.target": 8,
+   "com.bumptech.glide.request.transition": 6,
+   "com.bumptech.glide.signature": 3,
+   "com.bumptech.glide.util": 12,
+   "com.bumptech.glide.util.pool": 6,
+   "com.google.common.base": 49,
+   "com.google.common.collect": 120,
+   "com.google.common.io": 7,
+   "com.google.common.math": 2,
+   "com.google.common.util.concurrent": 60,
+   "com.google.i18n.phonenumbers": 18,
+   "com.google.i18n.phonenumbers.geocoding": 1,
+   "com.google.i18n.phonenumbers.internal": 4,
+   "com.google.i18n.phonenumbers.metadata": 1,
+   "com.google.i18n.phonenumbers.metadata.init": 2,
+   "com.google.i18n.phonenumbers.metadata.source": 10,
+   "com.google.i18n.phonenumbers.prefixmapper": 6,
+   "com.google.internal.communications.voicemailtranscription.v1": 28,
+   "com.google.protobuf": 93,
+   "com.google.zxing": 2,
+   "com.google.zxing.common": 1,
+   "com.google.zxing.oned": 2,
+   "com.squareup.okhttp": 11,
+   "com.squareup.okhttp.internal": 1,
+   "com.squareup.okhttp.internal.http": 1,
+   "dagger": 1,
+   "dagger.internal": 4,
+   "io.grpc": 39,
+   "io.grpc.internal": 98,
+   "io.grpc.okhttp": 34,
+   "io.grpc.okhttp.internal": 13,
+   "io.grpc.okhttp.internal.framed": 14,
+   "io.grpc.protobuf.lite": 3,
+   "io.grpc.stub": 4,
+   "javax.inject": 1,
+   "me.leolin.shortcutbadger": 3,
+   "me.leolin.shortcutbadger.impl": 13,
+   "me.leolin.shortcutbadger.util": 1,
+   "okio": 19,
+   "org.apache.commons.io": 1,
+   "org.apache.commons.io.output": 2,
+   "org.apache.james.mime4j": 2,
+   "org.apache.james.mime4j.codec": 8,
+   "org.apache.james.mime4j.dom": 1,
+   "org.apache.james.mime4j.dom.datetime": 1,
+   "org.apache.james.mime4j.dom.field": 2,
+   "org.apache.james.mime4j.field": 33,
+   "org.apache.james.mime4j.field.datetime.parser": 7,
+   "org.apache.james.mime4j.io": 9,
+   "org.apache.james.mime4j.stream": 18,
+   "org.apache.james.mime4j.util": 6
+  },
+  "apiCalls": [
+   {
+    "value": "android.app.ActivityManager$AppTask.getTaskInfo",
+    "sources": [
+     "com.android.incallui.InCallActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.app.ActivityManager$AppTask.setExcludeFromRecents",
+    "sources": [
+     "com.android.incallui.InCallActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.app.ActivityManager$TaskDescription.<init>",
+    "sources": [
+     "com.android.incallui.InCallActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.app.ActivityManager.getAppTasks",
+    "sources": [
+     "com.android.incallui.InCallActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.app.ActivityManager.getMemoryClass",
+    "sources": [
+     "com.bumptech.glide.load.engine.cache.MemorySizeCalculator"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.app.ActivityManager.getRunningAppProcesses",
+    "sources": [
+     "com.android.dialer.simulator.service.SimulatorService"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.app.ActivityManager.isLowRamDevice",
+    "sources": [
+     "com.android.dialer.contactphoto.ContactPhotoManagerImpl",
+     "com.bumptech.glide.load.engine.cache.MemorySizeCalculator"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.app.admin.DevicePolicyManager.getResources",
+    "sources": [
+     "com.android.dialer.app.calllog.MissedCallNotifier",
+     "com.android.incallui.StatusBarNotifier"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.app.admin.DevicePolicyResourcesManager.getString",
+    "sources": [
+     "com.android.dialer.app.calllog.MissedCallNotifier",
+     "com.android.incallui.StatusBarNotifier"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.bluetooth.BluetoothDevice.getName",
+    "sources": [
+     "com.android.incallui.audioroute.AudioRouteSelectorDialogFragment"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.ClipboardManager.setPrimaryClip",
+    "sources": [
+     "com.android.dialer.clipboard.ClipboardUtils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.<init>",
+    "sources": [
+     "android.support.v4.app.NavUtils",
+     "android.support.v7.view.menu.MenuBuilder",
+     "com.android.contacts.common.dialog.CallSubjectDialog",
+     "com.android.contacts.common.model.ContactLoader",
+     "com.android.dialer.about.AboutPhoneFragment"
+    ],
+    "sourceCount": 118
+   },
+   {
+    "value": "android.content.Intent.addCategory",
+    "sources": [
+     "com.android.dialer.callcomposer.GalleryComposerFragment",
+     "com.android.dialer.preferredsim.impl.PreferredAccountWorkerImpl",
+     "me.leolin.shortcutbadger.ShortcutBadger",
+     "me.leolin.shortcutbadger.impl.XiaomiHomeBadger"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.content.Intent.addFlags",
+    "sources": [
+     "com.android.contacts.common.model.ContactLoader",
+     "com.android.dialer.oem.MotorolaHiddenMenuKeySequence",
+     "com.android.dialer.util.IntentUtil",
+     "com.android.incallui.NotificationBroadcastReceiver",
+     "com.android.incallui.ReturnToCallActionReceiver"
+    ],
+    "sourceCount": 14
+   },
+   {
+    "value": "android.content.Intent.createChooser",
+    "sources": [
+     "com.android.dialer.app.voicemail.VoicemailPlaybackPresenter"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.getAction",
+    "sources": [
+     "android.support.v4.content.LocalBroadcastManager",
+     "com.android.dialer.app.calllog.CallLogNotificationsService",
+     "com.android.dialer.app.calllog.CallLogReceiver",
+     "com.android.dialer.app.calllog.MissedCallNotificationReceiver",
+     "com.android.dialer.app.voicemail.LegacyVoicemailNotificationReceiver"
+    ],
+    "sourceCount": 29
+   },
+   {
+    "value": "android.content.Intent.getBooleanExtra",
+    "sources": [
+     "com.android.dialer.app.voicemail.LegacyVoicemailNotificationReceiver",
+     "com.android.dialer.calllog.RefreshAnnotatedCallLogReceiver",
+     "com.android.dialer.dialpadview.DialpadFragment",
+     "com.android.dialer.precall.externalreceiver.LaunchPreCallActivity",
+     "com.android.voicemail.impl.sync.VoicemailProviderChangeReceiver"
+    ],
+    "sourceCount": 11
+   },
+   {
+    "value": "android.content.Intent.getBundleExtra",
+    "sources": [
+     "com.android.incallui.InCallServiceImpl",
+     "com.android.incallui.spam.SpamNotificationActivity"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.Intent.getByteArrayExtra",
+    "sources": [
+     "com.android.voicemail.impl.transcribe.TranscriptionRatingService"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.getCategories",
+    "sources": [
+     "android.support.v4.content.LocalBroadcastManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.getComponent",
+    "sources": [
+     "android.support.v7.app.AppCompatActivity",
+     "com.android.dialer.app.calllog.CallLogListItemViewHolder",
+     "me.leolin.shortcutbadger.ShortcutBadger"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.Intent.getData",
+    "sources": [
+     "android.support.v4.content.LocalBroadcastManager",
+     "com.android.dialer.app.calllog.CallLogNotificationsService",
+     "com.android.dialer.app.settings.DialerSettingsActivity",
+     "com.android.dialer.precall.externalreceiver.LaunchPreCallActivity",
+     "com.android.dialer.util.DialerUtils"
+    ],
+    "sourceCount": 17
+   },
+   {
+    "value": "android.content.Intent.getDataString",
+    "sources": [
+     "com.android.dialer.callcomposer.GalleryComposerFragment"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.getDoubleExtra",
+    "sources": [
+     "com.android.voicemail.impl.transcribe.GetTranscriptReceiver"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.getExtras",
+    "sources": [
+     "com.android.contacts.common.dialog.CallSubjectDialog",
+     "com.android.dialer.configprovider.SharedPrefConfigProvider",
+     "com.android.dialer.location.CountryDetector",
+     "com.android.dialer.precall.externalreceiver.LaunchPreCallActivity",
+     "com.android.dialer.protos.ProtoParsers"
+    ],
+    "sourceCount": 19
+   },
+   {
+    "value": "android.content.Intent.getFlags",
+    "sources": [
+     "android.support.v4.content.LocalBroadcastManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.getIntExtra",
+    "sources": [
+     "com.android.dialer.app.calllog.MissedCallNotificationReceiver",
+     "com.android.dialer.app.voicemail.LegacyVoicemailNotificationReceiver",
+     "com.android.dialer.app.voicemail.WiredHeadsetManager",
+     "com.android.incallui.NotificationBroadcastReceiver",
+     "com.android.incallui.spam.SpamNotificationService"
+    ],
+    "sourceCount": 12
+   },
+   {
+    "value": "android.content.Intent.getLongExtra",
+    "sources": [
+     "com.android.dialer.interactions.ContactUpdateService",
+     "com.android.dialer.shortcuts.AutoValue_DialerShortcut",
+     "com.android.incallui.callpending.CallPendingActivity",
+     "com.android.incallui.spam.SpamNotificationService",
+     "com.android.voicemail.impl.transcribe.GetTranscriptReceiver"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "android.content.Intent.getParcelableExtra",
+    "sources": [
+     "com.android.dialer.app.calllog.CallLogNotificationsService",
+     "com.android.dialer.app.voicemail.LegacyVoicemailNotificationReceiver",
+     "com.android.dialer.precall.externalreceiver.LaunchPreCallActivity",
+     "com.android.dialer.precall.impl.PreCallActivity",
+     "com.android.dialer.util.DialerUtils"
+    ],
+    "sourceCount": 12
+   },
+   {
+    "value": "android.content.Intent.getScheme",
+    "sources": [
+     "android.support.v4.content.LocalBroadcastManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.getStringArrayExtra",
+    "sources": [
+     "com.android.dialer.commandline.CommandLineReceiver"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.getStringArrayListExtra",
+    "sources": [
+     "com.android.dialer.app.DialtactsActivity",
+     "com.android.dialer.main.impl.OldMainActivityPeer"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.Intent.getStringExtra",
+    "sources": [
+     "com.android.dialer.app.calllog.CallLogNotificationsService",
+     "com.android.dialer.app.calllog.MissedCallNotificationReceiver",
+     "com.android.dialer.app.voicemail.LegacyVoicemailNotificationReceiver",
+     "com.android.dialer.commandline.CommandLineReceiver",
+     "com.android.dialer.dialpadview.DialpadFragment"
+    ],
+    "sourceCount": 23
+   },
+   {
+    "value": "android.content.Intent.getType",
+    "sources": [
+     "com.android.dialer.app.DialtactsActivity",
+     "com.android.dialer.dialpadview.DialpadFragment",
+     "com.android.dialer.main.impl.OldMainActivityPeer"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.Intent.hasExtra",
+    "sources": [
+     "com.android.dialer.blockreportspam.ShowBlockReportSpamDialogReceiver",
+     "com.android.dialer.location.CountryDetector",
+     "com.android.dialer.main.impl.OldMainActivityPeer",
+     "com.android.dialer.util.DialerUtils",
+     "com.android.dialer.voicemail.settings.CurrentVoicemailGreetingActivity"
+    ],
+    "sourceCount": 11
+   },
+   {
+    "value": "android.content.Intent.makeMainActivity",
+    "sources": [
+     "android.support.v4.app.NavUtils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.putExtra",
+    "sources": [
+     "com.android.dialer.about.LicenseMenuActivity",
+     "com.android.dialer.app.calllog.VisualVoicemailNotifier",
+     "com.android.dialer.app.settings.DefaultRingtonePreference",
+     "com.android.dialer.app.voicemail.LegacyVoicemailNotificationReceiver",
+     "com.android.dialer.callcomposer.CallComposerActivity"
+    ],
+    "sourceCount": 89
+   },
+   {
+    "value": "android.content.Intent.putExtras",
+    "sources": [
+     "com.android.contacts.common.dialog.CallSubjectDialog",
+     "com.android.dialer.callintent.CallIntentBuilder"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.Intent.removeExtra",
+    "sources": [
+     "com.android.incallui.InCallActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.resolveActivity",
+    "sources": [
+     "android.support.v7.app.AppCompatActivity",
+     "com.android.dialer.simulator.impl.SimulatorUtils"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.Intent.resolveTypeIfNeeded",
+    "sources": [
+     "android.support.v4.content.LocalBroadcastManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.setAction",
+    "sources": [
+     "com.android.contacts.common.model.ContactLoader",
+     "com.android.dialer.app.calllog.CallLogNotificationsService",
+     "com.android.dialer.app.calllog.VisualVoicemailNotifier",
+     "com.android.dialer.app.voicemail.LegacyVoicemailNotificationReceiver",
+     "com.android.dialer.calllog.notifier.RefreshAnnotatedCallLogNotifier"
+    ],
+    "sourceCount": 20
+   },
+   {
+    "value": "android.content.Intent.setClass",
+    "sources": [
+     "com.android.incallui.InCallActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.setClassName",
+    "sources": [
+     "com.android.contacts.common.model.ContactLoader",
+     "com.android.dialer.shortcuts.ShortcutInfoFactory"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.Intent.setComponent",
+    "sources": [
+     "android.support.v4.app.NavUtils",
+     "android.support.v7.view.menu.MenuBuilder",
+     "com.android.dialer.app.calllog.MissedCallNotifier",
+     "com.android.dialer.app.calllog.VisualVoicemailNotifier",
+     "com.android.dialer.contacts.hiresphoto.HighResolutionPhotoRequesterImpl"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "android.content.Intent.setData",
+    "sources": [
+     "com.android.contacts.common.model.ContactLoader",
+     "com.android.dialer.app.calllog.MissedCallNotifier",
+     "com.android.dialer.app.calllog.VisualVoicemailNotifier",
+     "com.android.dialer.preferredsim.impl.PreferredAccountWorkerImpl",
+     "com.android.dialer.shortcuts.ShortcutInfoFactory"
+    ],
+    "sourceCount": 9
+   },
+   {
+    "value": "android.content.Intent.setDataAndType",
+    "sources": [
+     "com.android.contacts.common.model.ContactLoader",
+     "com.android.dialer.contacts.hiresphoto.HighResolutionPhotoRequesterImpl"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.Intent.setExtrasClassLoader",
+    "sources": [
+     "android.support.v4.app.JobIntentService"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.setFlags",
+    "sources": [
+     "com.android.dialer.app.calllog.CallLogNotificationsService",
+     "com.android.dialer.app.settings.DialerSettingsActivity",
+     "com.android.dialer.app.voicemail.VoicemailPlaybackPresenter",
+     "com.android.incallui.InCallPresenter",
+     "com.android.incallui.ReturnToCallActionReceiver"
+    ],
+    "sourceCount": 10
+   },
+   {
+    "value": "android.content.Intent.setPackage",
+    "sources": [
+     "com.android.contacts.common.model.ContactLoader",
+     "com.android.dialer.app.calllog.CallLogAsyncTaskUtil",
+     "com.android.dialer.app.voicemail.VoicemailPlaybackPresenter",
+     "com.android.dialer.blocking.FilteredNumberCompat",
+     "com.android.dialer.database.DialerDatabaseHelper"
+    ],
+    "sourceCount": 21
+   },
+   {
+    "value": "android.content.Intent.setType",
+    "sources": [
+     "com.android.dialer.app.calllog.IntentProvider",
+     "com.android.dialer.app.voicemail.VoicemailPlaybackPresenter",
+     "com.android.dialer.historyitemactions.HistoryItemActionModulesBuilder",
+     "com.android.dialer.searchfragment.list.SearchActionViewHolder",
+     "com.android.incallui.spam.SpamNotificationActivity"
+    ],
+    "sourceCount": 8
+   },
+   {
+    "value": "android.content.Intent.toString",
+    "sources": [
+     "me.leolin.shortcutbadger.impl.DefaultBadger",
+     "me.leolin.shortcutbadger.impl.OPPOHomeBader"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.IntentFilter.<init>",
+    "sources": [
+     "android.support.v7.app.AppCompatDelegateImpl",
+     "com.android.contacts.common.model.AccountTypeManagerImpl",
+     "com.android.dialer.contactsfragment.ContactsFragment",
+     "com.android.dialer.dialpadview.DialpadFragment",
+     "com.android.voicemail.impl.sms.StatusSmsFetcher"
+    ],
+    "sourceCount": 15
+   },
+   {
+    "value": "android.content.IntentFilter.addAction",
+    "sources": [
+     "android.support.v7.app.AppCompatDelegateImpl",
+     "com.android.contacts.common.model.AccountTypeManagerImpl",
+     "com.android.dialer.calllog.ui.NewCallLogFragment",
+     "com.android.dialer.voicemail.listui.NewVoicemailFragment",
+     "com.android.voicemail.impl.sms.StatusSmsFetcher"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "android.content.IntentFilter.addDataScheme",
+    "sources": [
+     "com.android.contacts.common.model.AccountTypeManagerImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.IntentFilter.countActions",
+    "sources": [
+     "android.support.v4.content.LocalBroadcastManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.IntentFilter.getAction",
+    "sources": [
+     "android.support.v4.content.LocalBroadcastManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.IntentFilter.match",
+    "sources": [
+     "android.support.v4.content.LocalBroadcastManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager$NameNotFoundException.<init>",
+    "sources": [
+     "android.support.v4.provider.FontsContractCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.getActivityInfo",
+    "sources": [
+     "android.support.v4.app.NavUtils",
+     "android.support.v7.app.AppCompatDelegateImpl"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.PackageManager.getApplicationEnabledSetting",
+    "sources": [
+     "com.android.dialer.oem.MotorolaUtils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.getApplicationInfo",
+    "sources": [
+     "com.android.incallui.CallCardPresenter",
+     "com.android.voicemail.impl.OmtpVvmCarrierConfigHelper",
+     "com.bumptech.glide.Glide"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.pm.PackageManager.getApplicationLabel",
+    "sources": [
+     "com.android.incallui.CallCardPresenter"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.getLaunchIntentForPackage",
+    "sources": [
+     "me.leolin.shortcutbadger.ShortcutBadger"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.getPackageInfo",
+    "sources": [
+     "android.support.v4.provider.FontsContractCompat",
+     "com.android.dialer.about.AboutPhoneFragment",
+     "com.android.dialer.oem.CequintPackageUtils",
+     "com.android.dialer.oem.MotorolaUtils",
+     "com.android.dialer.simulator.service.SimulatorService"
+    ],
+    "sourceCount": 8
+   },
+   {
+    "value": "android.content.pm.PackageManager.getPackagesForUid",
+    "sources": [
+     "android.support.v4.content.PermissionChecker"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.getResourcesForApplication",
+    "sources": [
+     "com.android.contacts.common.model.ContactLoader",
+     "com.android.contacts.common.model.account.ExternalAccountType"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.PackageManager.getText",
+    "sources": [
+     "com.android.contacts.common.model.account.AccountType"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.hasSystemFeature",
+    "sources": [
+     "com.android.dialer.oem.MotorolaHiddenMenuKeySequence",
+     "com.android.dialer.oem.MotorolaUtils",
+     "com.android.incallui.InCallPresenter"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.pm.PackageManager.queryBroadcastReceivers",
+    "sources": [
+     "me.leolin.shortcutbadger.util.BroadcastHelper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.queryIntentActivities",
+    "sources": [
+     "com.android.dialer.app.DialtactsActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.queryIntentActivityOptions",
+    "sources": [
+     "android.support.v7.view.menu.MenuBuilder"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.queryIntentServices",
+    "sources": [
+     "com.android.contacts.common.model.account.ExternalAccountType"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.resolveActivity",
+    "sources": [
+     "com.android.dialer.oem.MotorolaHiddenMenuKeySequence",
+     "com.android.dialer.preferredsim.impl.PreferredAccountWorkerImpl",
+     "me.leolin.shortcutbadger.ShortcutBadger",
+     "me.leolin.shortcutbadger.impl.XiaomiHomeBadger"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.content.pm.PackageManager.resolveContentProvider",
+    "sources": [
+     "android.support.v4.content.FileProvider",
+     "android.support.v4.provider.FontsContractCompat",
+     "com.android.dialer.oem.CequintPackageUtils"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.pm.ProviderInfo.loadXmlMetaData",
+    "sources": [
+     "android.support.v4.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ResolveInfo.getIconResource",
+    "sources": [
+     "me.leolin.shortcutbadger.impl.XiaomiHomeBadger"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ResolveInfo.loadIcon",
+    "sources": [
+     "android.support.v7.view.menu.MenuBuilder"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ResolveInfo.loadLabel",
+    "sources": [
+     "android.support.v7.view.menu.MenuBuilder"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ServiceInfo.loadXmlMetaData",
+    "sources": [
+     "com.android.contacts.common.model.account.ExternalAccountType"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo$Builder.<init>",
+    "sources": [
+     "com.android.dialer.shortcuts.RefreshShortcutsTask",
+     "com.android.dialer.shortcuts.ShortcutInfoFactory"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo$Builder.build",
+    "sources": [
+     "com.android.dialer.shortcuts.RefreshShortcutsTask",
+     "com.android.dialer.shortcuts.ShortcutInfoFactory"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo$Builder.setIcon",
+    "sources": [
+     "com.android.dialer.shortcuts.RefreshShortcutsTask",
+     "com.android.dialer.shortcuts.ShortcutInfoFactory"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo$Builder.setIntent",
+    "sources": [
+     "com.android.dialer.shortcuts.RefreshShortcutsTask",
+     "com.android.dialer.shortcuts.ShortcutInfoFactory"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo$Builder.setLongLabel",
+    "sources": [
+     "com.android.dialer.shortcuts.RefreshShortcutsTask",
+     "com.android.dialer.shortcuts.ShortcutInfoFactory"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo$Builder.setRank",
+    "sources": [
+     "com.android.dialer.shortcuts.RefreshShortcutsTask",
+     "com.android.dialer.shortcuts.ShortcutInfoFactory"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo$Builder.setShortLabel",
+    "sources": [
+     "com.android.dialer.shortcuts.RefreshShortcutsTask",
+     "com.android.dialer.shortcuts.ShortcutInfoFactory"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo.getId",
+    "sources": [
+     "com.android.dialer.shortcuts.AutoValue_DialerShortcut",
+     "com.android.dialer.shortcuts.RefreshShortcutsTask",
+     "com.android.dialer.shortcuts.ShortcutRefresher"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo.getIntent",
+    "sources": [
+     "com.android.dialer.shortcuts.AutoValue_DialerShortcut",
+     "com.android.dialer.shortcuts.RefreshShortcutsTask"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo.getLongLabel",
+    "sources": [
+     "com.android.dialer.shortcuts.AutoValue_DialerShortcut",
+     "com.android.dialer.shortcuts.RefreshShortcutsTask"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo.getRank",
+    "sources": [
+     "com.android.dialer.shortcuts.AutoValue_DialerShortcut",
+     "com.android.dialer.shortcuts.RefreshShortcutsTask"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo.getShortLabel",
+    "sources": [
+     "com.android.dialer.shortcuts.AutoValue_DialerShortcut",
+     "com.android.dialer.shortcuts.RefreshShortcutsTask"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo.isDeclaredInManifest",
+    "sources": [
+     "com.android.dialer.shortcuts.RefreshShortcutsTask"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo.isDynamic",
+    "sources": [
+     "com.android.dialer.shortcuts.RefreshShortcutsTask"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutManager.addDynamicShortcuts",
+    "sources": [
+     "com.android.dialer.shortcuts.ShortcutRefresher"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutManager.disableShortcuts",
+    "sources": [
+     "com.android.dialer.shortcuts.RefreshShortcutsTask"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutManager.getDynamicShortcuts",
+    "sources": [
+     "com.android.dialer.shortcuts.RefreshShortcutsTask",
+     "com.android.dialer.shortcuts.ShortcutRefresher"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.ShortcutManager.getManifestShortcuts",
+    "sources": [
+     "com.android.dialer.shortcuts.RefreshShortcutsTask",
+     "com.android.dialer.shortcuts.ShortcutRefresher"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.ShortcutManager.getMaxShortcutCountPerActivity",
+    "sources": [
+     "com.android.dialer.shortcuts.RefreshShortcutsTask",
+     "com.android.dialer.shortcuts.ShortcutRefresher"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.ShortcutManager.getPinnedShortcuts",
+    "sources": [
+     "com.android.dialer.shortcuts.RefreshShortcutsTask"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutManager.removeAllDynamicShortcuts",
+    "sources": [
+     "com.android.dialer.shortcuts.ShortcutRefresher"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutManager.removeDynamicShortcuts",
+    "sources": [
+     "com.android.dialer.shortcuts.ShortcutRefresher"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutManager.reportShortcutUsed",
+    "sources": [
+     "com.android.dialer.shortcuts.ShortcutUsageReporter"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutManager.setDynamicShortcuts",
+    "sources": [
+     "com.android.dialer.shortcuts.RefreshShortcutsTask"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutManager.updateShortcuts",
+    "sources": [
+     "com.android.dialer.shortcuts.RefreshShortcutsTask",
+     "com.android.dialer.shortcuts.ShortcutRefresher"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.Signature.toByteArray",
+    "sources": [
+     "android.support.v4.provider.FontsContractCompat",
+     "com.android.dialer.oem.CequintPackageUtils",
+     "com.android.dialer.simulator.service.SimulatorService",
+     "com.android.voicemail.impl.transcribe.grpc.TranscriptionClientFactory"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.hardware.Camera$Area.<init>",
+    "sources": [
+     "com.android.dialer.callcomposer.camera.CameraManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$CameraInfo.<init>",
+    "sources": [
+     "com.android.dialer.callcomposer.camera.CameraManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.get",
+    "sources": [
+     "com.android.dialer.callcomposer.camera.camerafocus.FocusOverlayManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.getFocusMode",
+    "sources": [
+     "com.android.dialer.callcomposer.camera.camerafocus.FocusOverlayManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.getMaxNumFocusAreas",
+    "sources": [
+     "com.android.dialer.callcomposer.camera.CameraManager",
+     "com.android.dialer.callcomposer.camera.camerafocus.FocusOverlayManager"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.getMaxNumMeteringAreas",
+    "sources": [
+     "com.android.dialer.callcomposer.camera.camerafocus.FocusOverlayManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.getPictureSize",
+    "sources": [
+     "com.android.dialer.callcomposer.camera.CameraManager"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.getSupportedFocusModes",
+    "sources": [
+     "com.android.dialer.callcomposer.camera.CameraManager",
+     "com.android.dialer.callcomposer.camera.camerafocus.FocusOverlayManager"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.getSupportedPreviewSizes",
+    "sources": [
+     "com.android.dialer.callcomposer.camera.CameraManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.setFocusAreas",
+    "sources": [
+     "com.android.dialer.callcomposer.camera.CameraManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.setFocusMode",
+    "sources": [
+     "com.android.dialer.callcomposer.camera.CameraManager"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.setMeteringAreas",
+    "sources": [
+     "com.android.dialer.callcomposer.camera.CameraManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.setPictureSize",
+    "sources": [
+     "com.android.dialer.callcomposer.camera.CameraManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.setPreviewSize",
+    "sources": [
+     "com.android.dialer.callcomposer.camera.CameraManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.setRotation",
+    "sources": [
+     "com.android.dialer.callcomposer.camera.CameraManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera.autoFocus",
+    "sources": [
+     "com.android.dialer.callcomposer.camera.CameraManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera.cancelAutoFocus",
+    "sources": [
+     "com.android.dialer.callcomposer.camera.camerafocus.FocusOverlayManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera.getCameraInfo",
+    "sources": [
+     "com.android.dialer.callcomposer.camera.CameraManager",
+     "com.android.dialer.callcomposer.cameraui.CameraMediaChooserView"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.hardware.Camera.getNumberOfCameras",
+    "sources": [
+     "com.android.dialer.callcomposer.camera.CameraManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera.getParameters",
+    "sources": [
+     "com.android.dialer.callcomposer.camera.CameraManager"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.hardware.Camera.open",
+    "sources": [
+     "com.android.dialer.callcomposer.camera.CameraManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera.release",
+    "sources": [
+     "com.android.dialer.callcomposer.camera.CameraManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera.setAutoFocusMoveCallback",
+    "sources": [
+     "com.android.dialer.callcomposer.camera.CameraManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera.setDisplayOrientation",
+    "sources": [
+     "com.android.dialer.callcomposer.camera.CameraManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera.setParameters",
+    "sources": [
+     "com.android.dialer.callcomposer.camera.CameraManager"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.hardware.Camera.setPreviewDisplay",
+    "sources": [
+     "com.android.dialer.callcomposer.camera.SoftwareCameraPreview"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera.setPreviewTexture",
+    "sources": [
+     "com.android.dialer.callcomposer.camera.HardwareCameraPreview"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera.startPreview",
+    "sources": [
+     "com.android.dialer.callcomposer.CameraComposerFragment",
+     "com.android.dialer.callcomposer.camera.CameraManager"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.hardware.Camera.stopPreview",
+    "sources": [
+     "com.android.dialer.callcomposer.camera.CameraManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera.takePicture",
+    "sources": [
+     "com.android.dialer.callcomposer.CameraComposerFragment"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.camera2.CameraCaptureSession$StateCallback.<init>",
+    "sources": [
+     "com.android.dialer.simulator.impl.SimulatorPreviewCamera",
+     "com.android.incallui.answer.impl.SelfManagedAnswerVideoCallScreen"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.hardware.camera2.CameraCaptureSession.setRepeatingRequest",
+    "sources": [
+     "com.android.dialer.simulator.impl.SimulatorPreviewCamera",
+     "com.android.incallui.answer.impl.SelfManagedAnswerVideoCallScreen"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.hardware.camera2.CameraCharacteristics.get",
+    "sources": [
+     "com.android.dialer.simulator.impl.SimulatorVideoProvider",
+     "com.android.incallui.InCallCameraManager",
+     "com.android.incallui.answer.impl.SelfManagedAnswerVideoCallScreen"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.hardware.camera2.CameraDevice$StateCallback.<init>",
+    "sources": [
+     "com.android.dialer.simulator.impl.SimulatorPreviewCamera",
+     "com.android.incallui.answer.impl.SelfManagedAnswerVideoCallScreen"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.hardware.camera2.CameraDevice.close",
+    "sources": [
+     "com.android.dialer.simulator.impl.SimulatorPreviewCamera",
+     "com.android.incallui.answer.impl.SelfManagedAnswerVideoCallScreen"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.hardware.camera2.CameraDevice.createCaptureRequest",
+    "sources": [
+     "com.android.dialer.simulator.impl.SimulatorPreviewCamera",
+     "com.android.incallui.answer.impl.SelfManagedAnswerVideoCallScreen"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.hardware.camera2.CameraDevice.createCaptureSession",
+    "sources": [
+     "com.android.dialer.simulator.impl.SimulatorPreviewCamera",
+     "com.android.incallui.answer.impl.SelfManagedAnswerVideoCallScreen"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.hardware.camera2.CameraManager.getCameraCharacteristics",
+    "sources": [
+     "com.android.dialer.simulator.impl.SimulatorVideoProvider",
+     "com.android.incallui.InCallCameraManager",
+     "com.android.incallui.answer.impl.SelfManagedAnswerVideoCallScreen"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.hardware.camera2.CameraManager.getCameraIdList",
+    "sources": [
+     "com.android.incallui.InCallCameraManager",
+     "com.android.incallui.answer.impl.SelfManagedAnswerVideoCallScreen"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.hardware.camera2.CameraManager.openCamera",
+    "sources": [
+     "com.android.dialer.simulator.impl.SimulatorVideoProvider",
+     "com.android.incallui.answer.impl.SelfManagedAnswerVideoCallScreen"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.hardware.camera2.CaptureRequest$Builder.addTarget",
+    "sources": [
+     "com.android.dialer.simulator.impl.SimulatorPreviewCamera",
+     "com.android.incallui.answer.impl.SelfManagedAnswerVideoCallScreen"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.hardware.camera2.CaptureRequest$Builder.build",
+    "sources": [
+     "com.android.dialer.simulator.impl.SimulatorPreviewCamera",
+     "com.android.incallui.answer.impl.SelfManagedAnswerVideoCallScreen"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.hardware.camera2.CaptureRequest$Builder.set",
+    "sources": [
+     "com.android.dialer.simulator.impl.SimulatorPreviewCamera",
+     "com.android.incallui.answer.impl.SelfManagedAnswerVideoCallScreen"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.hardware.camera2.params.StreamConfigurationMap.getOutputSizes",
+    "sources": [
+     "com.android.dialer.simulator.impl.SimulatorVideoProvider",
+     "com.android.incallui.answer.impl.SelfManagedAnswerVideoCallScreen"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.location.Address.getCountryCode",
+    "sources": [
+     "com.android.dialer.location.CountryDetector"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Geocoder.<init>",
+    "sources": [
+     "com.android.dialer.location.CountryDetector"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Geocoder.getFromLocation",
+    "sources": [
+     "com.android.dialer.location.CountryDetector"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Geocoder.isPresent",
+    "sources": [
+     "com.android.dialer.location.CountryDetector",
+     "com.android.dialer.location.GeoUtil"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.location.Location.getLatitude",
+    "sources": [
+     "android.support.v7.app.TwilightManager",
+     "com.android.dialer.location.CountryDetector"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.location.Location.getLongitude",
+    "sources": [
+     "android.support.v7.app.TwilightManager",
+     "com.android.dialer.location.CountryDetector"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.location.Location.getTime",
+    "sources": [
+     "android.support.v7.app.TwilightManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.LocationManager.getLastKnownLocation",
+    "sources": [
+     "android.support.v7.app.TwilightManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.LocationManager.isProviderEnabled",
+    "sources": [
+     "android.support.v7.app.TwilightManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.LocationManager.requestLocationUpdates",
+    "sources": [
+     "com.android.dialer.location.CountryDetector"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.BlockedNumberContract.canCurrentUserBlockNumbers",
+    "sources": [
+     "com.android.dialer.app.settings.DialerSettingsActivity",
+     "com.android.dialer.blocking.FilteredNumberCompat"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.provider.CallLog$Calls.getLastOutgoingCall",
+    "sources": [
+     "com.android.dialer.app.DialtactsActivity",
+     "com.android.dialer.main.impl.OldMainActivityPeer"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.provider.ContactsContract$CommonDataKinds$Email.getTypeLabelResource",
+    "sources": [
+     "com.android.contacts.common.model.account.BaseAccountType"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.ContactsContract$CommonDataKinds$Event.getTypeResource",
+    "sources": [
+     "com.android.contacts.common.model.account.BaseAccountType"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.provider.ContactsContract$CommonDataKinds$Im.getProtocolLabelResource",
+    "sources": [
+     "com.android.contacts.common.model.account.BaseAccountType"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.ContactsContract$CommonDataKinds$Phone.getTypeLabel",
+    "sources": [
+     "com.android.dialer.app.calllog.CallLogAdapter",
+     "com.android.dialer.app.filterednumber.NumbersAdapter",
+     "com.android.dialer.phonelookup.cp2.Cp2Projections",
+     "com.android.dialer.speeddial.loader.AutoValue_SpeedDialUiItem",
+     "com.android.incallui.CallerInfo"
+    ],
+    "sourceCount": 8
+   },
+   {
+    "value": "android.provider.ContactsContract$CommonDataKinds$Phone.getTypeLabelResource",
+    "sources": [
+     "com.android.contacts.common.model.account.BaseAccountType"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.provider.ContactsContract$CommonDataKinds$Relation.getTypeLabelResource",
+    "sources": [
+     "com.android.contacts.common.model.account.BaseAccountType"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.provider.ContactsContract$CommonDataKinds$StructuredPostal.getTypeLabelResource",
+    "sources": [
+     "com.android.contacts.common.model.account.BaseAccountType"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.ContactsContract$Contacts.getLookupUri",
+    "sources": [
+     "com.android.dialer.phonelookup.cp2.Cp2Projections",
+     "com.android.dialer.phonenumbercache.ContactInfoHelper",
+     "com.android.dialer.shortcuts.AutoValue_DialerShortcut",
+     "com.android.dialer.shortcuts.ShortcutInfoFactory",
+     "com.android.dialer.speeddial.loader.AutoValue_SpeedDialUiItem"
+    ],
+    "sourceCount": 11
+   },
+   {
+    "value": "android.provider.ContactsContract$Contacts.isEnterpriseContactId",
+    "sources": [
+     "com.android.contacts.common.ContactsUtils",
+     "com.android.incallui.CallerInfo"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.provider.ContactsContract$Contacts.lookupContact",
+    "sources": [
+     "com.bumptech.glide.load.data.StreamLocalUriFetcher"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.ContactsContract$Contacts.openContactPhotoInputStream",
+    "sources": [
+     "com.android.dialer.shortcuts.RefreshShortcutsTask",
+     "com.android.dialer.shortcuts.ShortcutInfoFactory",
+     "com.bumptech.glide.load.data.StreamLocalUriFetcher"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.provider.ContactsContract$Directory.isEnterpriseDirectoryId",
+    "sources": [
+     "com.android.contacts.common.ContactsUtils",
+     "com.android.dialer.phonelookup.cp2.Cp2ExtendedDirectoryPhoneLookup",
+     "com.android.dialer.searchfragment.directories.DirectoryContactsCursor",
+     "com.android.dialer.searchfragment.directories.DirectoryContactsCursorLoader",
+     "com.android.incallui.CallerInfo"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "android.provider.ContactsContract$Directory.isRemoteDirectoryId",
+    "sources": [
+     "com.android.dialer.phonelookup.cp2.Cp2ExtendedDirectoryPhoneLookup",
+     "com.android.dialer.searchfragment.directories.DirectoryContactsCursor",
+     "com.android.dialer.searchfragment.directories.DirectoryContactsCursorLoader",
+     "com.android.dialer.searchfragment.list.SearchAdapter",
+     "com.android.incallui.CallerInfo"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "android.provider.ContactsContract$PinnedPositions.undemote",
+    "sources": [
+     "com.android.dialer.interactions.UndemoteOutgoingCallReceiver"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.ContactsContract$QuickContact.showQuickContact",
+    "sources": [
+     "com.android.dialer.app.DialtactsActivity",
+     "com.android.dialer.app.list.PhoneFavoriteSquareTileView",
+     "com.android.dialer.main.impl.OldMainActivityPeer"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.provider.ContactsContract$RawContacts.getContactLookupUri",
+    "sources": [
+     "com.android.contacts.common.util.ContactLoaderUtils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.ContactsContract.isProfileId",
+    "sources": [
+     "com.android.dialer.contactphoto.ContactPhotoManagerImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.MediaStore$Files.getContentUri",
+    "sources": [
+     "com.android.dialer.callcomposer.GalleryCursorLoader"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.Settings$Global.getFloat",
+    "sources": [
+     "com.android.dialer.util.ViewUtil"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.Settings$Global.getInt",
+    "sources": [
+     "com.android.voicemail.impl.ActivationTask",
+     "com.android.voicemail.impl.DeviceProvisionedJobService"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.provider.Settings$Global.getUriFor",
+    "sources": [
+     "com.android.voicemail.impl.DeviceProvisionedJobService"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.Settings$System.canWrite",
+    "sources": [
+     "com.android.dialer.app.settings.DefaultRingtonePreference",
+     "com.android.dialer.app.settings.DialerSettingsActivity"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.provider.Settings$System.getInt",
+    "sources": [
+     "com.android.dialer.dialpadview.DialpadFragment",
+     "com.android.dialer.voicemail.listui.error.VoicemailStatus"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.provider.Settings$System.getLong",
+    "sources": [
+     "com.android.dialer.blocking.FilteredNumbersUtil"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.Settings.canDrawOverlays",
+    "sources": [
+     "com.android.incallui.ReturnToCallController",
+     "com.android.incallui.audioroute.AudioRouteSelectorDialogFragment"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.provider.VoicemailContract$Status.buildSourceUri",
+    "sources": [
+     "com.android.dialer.databasepopulator.VoicemailPopulator",
+     "com.android.voicemail.impl.VoicemailStatus"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.provider.VoicemailContract$Voicemails.buildSourceUri",
+    "sources": [
+     "com.android.dialer.databasepopulator.VoicemailPopulator",
+     "com.android.dialer.simulator.impl.SimulatorMainPortal",
+     "com.android.voicemail.impl.sms.OmtpMessageReceiver",
+     "com.android.voicemail.impl.sync.OmtpVvmSyncService",
+     "com.android.voicemail.impl.sync.VoicemailsQueryHelper"
+    ],
+    "sourceCount": 11
+   },
+   {
+    "value": "android.service.notification.StatusBarNotification.getId",
+    "sources": [
+     "com.android.dialer.app.calllog.VisualVoicemailUpdateTask",
+     "com.android.dialer.app.voicemail.LegacyVoicemailNotificationReceiver",
+     "com.android.dialer.notification.DialerNotificationManager",
+     "com.android.dialer.notification.NotificationManagerUtils"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.service.notification.StatusBarNotification.getNotification",
+    "sources": [
+     "com.android.dialer.notification.DialerNotificationManager",
+     "com.android.dialer.notification.NotificationManagerUtils"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.service.notification.StatusBarNotification.getPostTime",
+    "sources": [
+     "com.android.dialer.notification.NotificationThrottler"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.service.notification.StatusBarNotification.getTag",
+    "sources": [
+     "com.android.dialer.app.calllog.MissedCallNotifier",
+     "com.android.dialer.app.calllog.VisualVoicemailUpdateTask",
+     "com.android.dialer.app.voicemail.LegacyVoicemailNotificationReceiver",
+     "com.android.dialer.notification.DialerNotificationManager",
+     "com.android.dialer.notification.NotificationManagerUtils"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "android.telecom.Call$Callback.<init>",
+    "sources": [
+     "com.android.incallui.InCallPresenter",
+     "com.android.incallui.call.DialerCall",
+     "com.android.incallui.call.ExternalCallList"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.telecom.Call$Details.can",
+    "sources": [
+     "com.android.incallui.CallCardPresenter",
+     "com.android.incallui.ConferenceManagerPresenter",
+     "com.android.incallui.call.TelecomAdapter",
+     "com.android.incallui.videotech.ims.ImsVideoTech"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.telecom.Call$Details.capabilitiesToString",
+    "sources": [
+     "com.android.incallui.call.DialerCall"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.Call$Details.getAccountHandle",
+    "sources": [
+     "com.android.incallui.call.DialerCall"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.Call$Details.getCallCapabilities",
+    "sources": [
+     "com.android.incallui.ExternalCallNotifier",
+     "com.android.incallui.NotificationBroadcastReceiver",
+     "com.android.incallui.call.DialerCall"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.telecom.Call$Details.getCallProperties",
+    "sources": [
+     "com.android.incallui.call.DialerCall"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.Call$Details.getCallerDisplayName",
+    "sources": [
+     "com.android.dialer.phonelookup.cequint.CequintPhoneLookup",
+     "com.android.dialer.phonelookup.cnap.CnapPhoneLookup",
+     "com.android.incallui.CallerInfoUtils",
+     "com.android.incallui.ContactInfoCache"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.telecom.Call$Details.getCallerDisplayNamePresentation",
+    "sources": [
+     "com.android.incallui.CallerInfoUtils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.Call$Details.getConnectTimeMillis",
+    "sources": [
+     "com.android.incallui.CallCardPresenter",
+     "com.android.incallui.InCallPresenter",
+     "com.android.incallui.StatusBarNotifier",
+     "com.android.incallui.call.DialerCall"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.telecom.Call$Details.getCreationTimeMillis",
+    "sources": [
+     "com.android.incallui.RttCallPresenter"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.Call$Details.getDisconnectCause",
+    "sources": [
+     "com.android.incallui.call.DialerCall"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.Call$Details.getExtras",
+    "sources": [
+     "com.android.incallui.call.DialerCall"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.Call$Details.getGatewayInfo",
+    "sources": [
+     "com.android.dialer.telecom.TelecomCallUtil",
+     "com.android.incallui.call.DialerCall"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.telecom.Call$Details.getHandle",
+    "sources": [
+     "com.android.dialer.telecom.TelecomCallUtil",
+     "com.android.incallui.InCallPresenter",
+     "com.android.incallui.InCallServiceImpl",
+     "com.android.incallui.call.DialerCall"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.telecom.Call$Details.getHandlePresentation",
+    "sources": [
+     "com.android.incallui.call.DialerCall"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.Call$Details.getIntentExtras",
+    "sources": [
+     "com.android.incallui.call.DialerCall",
+     "com.android.incallui.latencyreport.LatencyReport"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.telecom.Call$Details.getStatusHints",
+    "sources": [
+     "com.android.incallui.CallCardPresenter"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.Call$Details.getVideoState",
+    "sources": [
+     "com.android.incallui.AnswerScreenPresenter",
+     "com.android.incallui.ExternalCallNotifier",
+     "com.android.incallui.call.DialerCall",
+     "com.android.incallui.videotech.ims.ImsVideoCallCallback",
+     "com.android.incallui.videotech.ims.ImsVideoTech"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "android.telecom.Call$Details.hasProperty",
+    "sources": [
+     "com.android.incallui.ExternalCallNotifier",
+     "com.android.incallui.InCallPresenter",
+     "com.android.incallui.InCallServiceImpl",
+     "com.android.incallui.call.DialerCall",
+     "com.android.incallui.call.ExternalCallList"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "android.telecom.Call$Details.propertiesToString",
+    "sources": [
+     "com.android.incallui.call.DialerCall"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.Call$RttCall.readImmediately",
+    "sources": [
+     "com.android.incallui.InCallServiceImpl",
+     "com.android.incallui.RttCallPresenter"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.telecom.Call$RttCall.write",
+    "sources": [
+     "com.android.incallui.RttCallPresenter"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.Call.answer",
+    "sources": [
+     "com.android.incallui.call.DialerCall"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.Call.conference",
+    "sources": [
+     "com.android.incallui.call.TelecomAdapter"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.Call.disconnect",
+    "sources": [
+     "com.android.incallui.call.DialerCall"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.Call.getCannedTextResponses",
+    "sources": [
+     "com.android.incallui.AnswerScreenPresenter",
+     "com.android.incallui.call.DialerCall"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.telecom.Call.getChildren",
+    "sources": [
+     "com.android.incallui.call.DialerCall"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.Call.getConferenceableCalls",
+    "sources": [
+     "com.android.incallui.call.DialerCall",
+     "com.android.incallui.call.TelecomAdapter"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.telecom.Call.getDetails",
+    "sources": [
+     "com.android.dialer.telecom.TelecomCallUtil",
+     "com.android.incallui.CallerInfoUtils",
+     "com.android.incallui.ContactInfoCache",
+     "com.android.incallui.InCallPresenter",
+     "com.android.incallui.InCallServiceImpl"
+    ],
+    "sourceCount": 23
+   },
+   {
+    "value": "android.telecom.Call.getParent",
+    "sources": [
+     "com.android.incallui.call.DialerCall"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.Call.getRttCall",
+    "sources": [
+     "com.android.incallui.InCallServiceImpl",
+     "com.android.incallui.RttCallPresenter"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.telecom.Call.getState",
+    "sources": [
+     "com.android.dialer.phonelookup.cequint.CequintPhoneLookup",
+     "com.android.incallui.InCallServiceImpl",
+     "com.android.incallui.call.CallList",
+     "com.android.incallui.call.DialerCall",
+     "com.android.incallui.latencyreport.LatencyReport"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "android.telecom.Call.getVideoCall",
+    "sources": [
+     "com.android.incallui.VideoCallPresenter",
+     "com.android.incallui.videotech.ims.ImsVideoTech"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.telecom.Call.hold",
+    "sources": [
+     "com.android.incallui.CallButtonPresenter"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.Call.isRttActive",
+    "sources": [
+     "com.android.incallui.CallButtonPresenter",
+     "com.android.incallui.InCallServiceImpl",
+     "com.android.incallui.ProximitySensor",
+     "com.android.incallui.RttCallPresenter",
+     "com.android.incallui.call.DialerCall"
+    ],
+    "sourceCount": 7
+   },
+   {
+    "value": "android.telecom.Call.mergeConference",
+    "sources": [
+     "com.android.incallui.call.TelecomAdapter"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.Call.phoneAccountSelected",
+    "sources": [
+     "com.android.incallui.InCallActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.Call.playDtmfTone",
+    "sources": [
+     "com.android.incallui.DialpadPresenter"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.Call.postDialContinue",
+    "sources": [
+     "com.android.incallui.call.TelecomAdapter"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.Call.pullExternalCall",
+    "sources": [
+     "com.android.incallui.NotificationBroadcastReceiver"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.Call.registerCallback",
+    "sources": [
+     "com.android.incallui.InCallPresenter",
+     "com.android.incallui.InCallServiceImpl",
+     "com.android.incallui.call.DialerCall",
+     "com.android.incallui.call.ExternalCallList"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.telecom.Call.reject",
+    "sources": [
+     "com.android.incallui.AnswerScreenPresenter",
+     "com.android.incallui.InCallPresenter",
+     "com.android.incallui.NotificationBroadcastReceiver"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.telecom.Call.respondToRttRequest",
+    "sources": [
+     "com.android.incallui.RttRequestDialogFragment"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.Call.sendRttRequest",
+    "sources": [
+     "com.android.incallui.CallButtonPresenter"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.Call.splitFromConference",
+    "sources": [
+     "com.android.incallui.ConferenceParticipantListAdapter"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.Call.stopDtmfTone",
+    "sources": [
+     "com.android.incallui.DialpadPresenter"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.Call.swapConference",
+    "sources": [
+     "com.android.incallui.call.TelecomAdapter"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.Call.unhold",
+    "sources": [
+     "com.android.incallui.call.DialerCall"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.Call.unregisterCallback",
+    "sources": [
+     "com.android.incallui.InCallPresenter",
+     "com.android.incallui.InCallServiceImpl",
+     "com.android.incallui.call.DialerCall",
+     "com.android.incallui.call.ExternalCallList"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.telecom.CallAudioState.<init>",
+    "sources": [
+     "com.android.dialer.app.voicemail.VoicemailAudioManager",
+     "com.android.dialer.app.voicemail.VoicemailPlaybackPresenter",
+     "com.android.dialer.app.voicemail.WiredHeadsetManager",
+     "com.android.incallui.InCallServiceImpl",
+     "com.android.incallui.audiomode.AudioModeProvider"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "android.telecom.CallAudioState.audioRouteToString",
+    "sources": [
+     "com.android.dialer.app.voicemail.VoicemailAudioManager",
+     "com.android.incallui.CallButtonPresenter",
+     "com.android.incallui.ProximitySensor"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.telecom.CallAudioState.getActiveBluetoothDevice",
+    "sources": [
+     "com.android.incallui.audioroute.AudioRouteSelectorDialogFragment"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.CallAudioState.getRoute",
+    "sources": [
+     "com.android.dialer.app.voicemail.VoicemailAudioManager",
+     "com.android.dialer.app.voicemail.WiredHeadsetManager",
+     "com.android.incallui.CallButtonPresenter",
+     "com.android.incallui.ReturnToCallActionReceiver",
+     "com.android.incallui.rtt.impl.AudioSelectMenu"
+    ],
+    "sourceCount": 13
+   },
+   {
+    "value": "android.telecom.CallAudioState.getSupportedBluetoothDevices",
+    "sources": [
+     "com.android.incallui.audioroute.AudioRouteSelectorDialogFragment"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.CallAudioState.getSupportedRouteMask",
+    "sources": [
+     "com.android.dialer.app.voicemail.VoicemailAudioManager",
+     "com.android.incallui.CallButtonPresenter",
+     "com.android.incallui.ReturnToCallActionReceiver",
+     "com.android.incallui.ReturnToCallController",
+     "com.android.incallui.rtt.impl.AudioSelectMenu"
+    ],
+    "sourceCount": 10
+   },
+   {
+    "value": "android.telecom.CallAudioState.isMuted",
+    "sources": [
+     "com.android.incallui.CallButtonPresenter",
+     "com.android.incallui.ReturnToCallActionReceiver",
+     "com.android.incallui.ReturnToCallController",
+     "com.android.incallui.incall.impl.InCallFragment",
+     "com.android.incallui.rtt.impl.RttChatFragment"
+    ],
+    "sourceCount": 7
+   },
+   {
+    "value": "android.telecom.Conference.<init>",
+    "sources": [
+     "com.android.dialer.simulator.impl.SimulatorConference"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.Conference.addConnection",
+    "sources": [
+     "com.android.dialer.simulator.impl.SimulatorConferenceCreator"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.Conference.destroy",
+    "sources": [
+     "com.android.dialer.simulator.impl.SimulatorConference"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.Conference.getConnectionCapabilities",
+    "sources": [
+     "com.android.dialer.simulator.impl.SimulatorConferenceCreator",
+     "com.android.dialer.simulator.impl.SimulatorConnectionsBankImpl"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.telecom.Conference.getConnections",
+    "sources": [
+     "com.android.dialer.simulator.impl.SimulatorConference",
+     "com.android.dialer.simulator.impl.SimulatorConferenceCreator",
+     "com.android.dialer.simulator.impl.SimulatorConnectionsBankImpl"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.telecom.Conference.removeConnection",
+    "sources": [
+     "com.android.dialer.simulator.impl.SimulatorConference",
+     "com.android.dialer.simulator.impl.SimulatorConferenceCreator",
+     "com.android.dialer.simulator.impl.SimulatorConnectionsBankImpl"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.telecom.Conference.setActive",
+    "sources": [
+     "com.android.dialer.simulator.impl.SimulatorConference"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.Conference.setConnectionCapabilities",
+    "sources": [
+     "com.android.dialer.simulator.impl.SimulatorConferenceCreator",
+     "com.android.dialer.simulator.impl.SimulatorConnectionsBankImpl"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.telecom.Conference.setDisconnected",
+    "sources": [
+     "com.android.dialer.simulator.impl.SimulatorConference",
+     "com.android.dialer.simulator.impl.SimulatorConferenceCreator",
+     "com.android.dialer.simulator.impl.SimulatorConnectionsBankImpl"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.telecom.Connection$RttTextStream.write",
+    "sources": [
+     "com.android.dialer.simulator.impl.RttChatBot"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.Connection$VideoProvider.<init>",
+    "sources": [
+     "com.android.dialer.simulator.impl.SimulatorVideoProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.Connection$VideoProvider.changeCameraCapabilities",
+    "sources": [
+     "com.android.dialer.simulator.impl.SimulatorVideoProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.Connection$VideoProvider.receiveSessionModifyResponse",
+    "sources": [
+     "com.android.dialer.simulator.impl.SimulatorConnection"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.Connection$VideoProvider.setCallDataUsage",
+    "sources": [
+     "com.android.dialer.simulator.impl.SimulatorVideoProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.Connection.<init>",
+    "sources": [
+     "com.android.dialer.simulator.impl.SimulatorConnection"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.Connection.getConference",
+    "sources": [
+     "com.android.dialer.simulator.impl.SimulatorConferenceCreator",
+     "com.android.dialer.simulator.impl.SimulatorConnectionsBankImpl"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.telecom.Connection.getConnectionCapabilities",
+    "sources": [
+     "com.android.dialer.simulator.impl.SimulatorConnection",
+     "com.android.dialer.simulator.impl.SimulatorVideoCall",
+     "com.android.dialer.simulator.impl.SimulatorVoiceCall"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.telecom.Connection.getConnectionProperties",
+    "sources": [
+     "com.android.dialer.simulator.impl.SimulatorRttCall"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.Connection.getDisconnectCause",
+    "sources": [
+     "com.android.dialer.simulator.impl.SimulatorConference"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.Connection.getExtras",
+    "sources": [
+     "com.android.dialer.simulator.impl.SimulatorConferenceCreator",
+     "com.android.dialer.simulator.impl.SimulatorConnectionService",
+     "com.android.dialer.simulator.impl.SimulatorConnectionsBankImpl",
+     "com.android.dialer.simulator.impl.SimulatorMissedCallCreator",
+     "com.android.dialer.simulator.impl.SimulatorSimCallManager"
+    ],
+    "sourceCount": 9
+   },
+   {
+    "value": "android.telecom.Connection.getVideoProvider",
+    "sources": [
+     "com.android.dialer.simulator.impl.SimulatorConnection"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.Connection.putExtras",
+    "sources": [
+     "com.android.dialer.simulator.impl.SimulatorConnection",
+     "com.android.dialer.simulator.impl.SimulatorConnectionService"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.telecom.Connection.sendRttInitiationSuccess",
+    "sources": [
+     "com.android.dialer.simulator.impl.NonSimulatorConnectionListener",
+     "com.android.dialer.simulator.impl.SimulatorVoiceCall"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.telecom.Connection.setActive",
+    "sources": [
+     "com.android.dialer.simulator.impl.NonSimulatorConnectionListener",
+     "com.android.dialer.simulator.impl.SimulatorConferenceCreator",
+     "com.android.dialer.simulator.impl.SimulatorConnectionService",
+     "com.android.dialer.simulator.impl.SimulatorRttCall",
+     "com.android.dialer.simulator.impl.SimulatorVideoCall"
+    ],
+    "sourceCount": 8
+   },
+   {
+    "value": "android.telecom.Connection.setAddress",
+    "sources": [
+     "com.android.dialer.simulator.impl.SimulatorConnectionService"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.Connection.setConferenceables",
+    "sources": [
+     "com.android.dialer.simulator.impl.SimulatorConnectionsBankImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.Connection.setConnectionCapabilities",
+    "sources": [
+     "com.android.dialer.simulator.impl.SimulatorConnection",
+     "com.android.dialer.simulator.impl.SimulatorVideoCall",
+     "com.android.dialer.simulator.impl.SimulatorVoiceCall"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.telecom.Connection.setConnectionProperties",
+    "sources": [
+     "com.android.dialer.simulator.impl.SimulatorRttCall"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.Connection.setDialing",
+    "sources": [
+     "com.android.dialer.simulator.impl.SimulatorConnectionService"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.Connection.setDisconnected",
+    "sources": [
+     "com.android.dialer.simulator.impl.NonSimulatorConnectionListener",
+     "com.android.dialer.simulator.impl.SimulatorConferenceCreator",
+     "com.android.dialer.simulator.impl.SimulatorConnectionsBankImpl",
+     "com.android.dialer.simulator.impl.SimulatorMissedCallCreator",
+     "com.android.dialer.simulator.impl.SimulatorRttCall"
+    ],
+    "sourceCount": 7
+   },
+   {
+    "value": "android.telecom.Connection.setOnHold",
+    "sources": [
+     "com.android.dialer.simulator.impl.NonSimulatorConnectionListener",
+     "com.android.dialer.simulator.impl.SimulatorConferenceCreator",
+     "com.android.dialer.simulator.impl.SimulatorRttCall",
+     "com.android.dialer.simulator.impl.SimulatorVideoCall",
+     "com.android.dialer.simulator.impl.SimulatorVoiceCall"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "android.telecom.Connection.setRinging",
+    "sources": [
+     "com.android.dialer.simulator.impl.SimulatorConnectionService"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.Connection.setVideoProvider",
+    "sources": [
+     "com.android.dialer.simulator.impl.SimulatorConnection"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.Connection.setVideoState",
+    "sources": [
+     "com.android.dialer.simulator.impl.SimulatorConnection",
+     "com.android.dialer.simulator.impl.SimulatorVideoCall"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.telecom.Connection.stateToString",
+    "sources": [
+     "com.android.dialer.simulator.impl.SimulatorConference",
+     "com.android.dialer.simulator.impl.SimulatorConnection",
+     "com.android.dialer.simulator.impl.SimulatorRttCall"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.telecom.ConnectionRequest.getAddress",
+    "sources": [
+     "com.android.dialer.simulator.impl.SimulatorConnectionService"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.ConnectionRequest.getExtras",
+    "sources": [
+     "com.android.dialer.simulator.impl.SimulatorConnection",
+     "com.android.dialer.simulator.impl.SimulatorConnectionService",
+     "com.android.dialer.simulator.impl.SimulatorSimCallManager"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.telecom.ConnectionRequest.getRttTextStream",
+    "sources": [
+     "com.android.dialer.simulator.impl.SimulatorConnection"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.ConnectionService.<init>",
+    "sources": [
+     "com.android.dialer.simulator.impl.SimulatorConnectionService"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.ConnectionService.addConference",
+    "sources": [
+     "com.android.dialer.simulator.impl.SimulatorConferenceCreator"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.ConnectionService.getAllConnections",
+    "sources": [
+     "com.android.dialer.simulator.impl.SimulatorConferenceCreator",
+     "com.android.dialer.simulator.impl.SimulatorSimCallManager"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.telecom.ConnectionService.onCreate",
+    "sources": [
+     "com.android.dialer.simulator.impl.SimulatorConnectionService"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.ConnectionService.onDestroy",
+    "sources": [
+     "com.android.dialer.simulator.impl.SimulatorConnectionService"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.DisconnectCause.<init>",
+    "sources": [
+     "com.android.dialer.simulator.impl.NonSimulatorConnectionListener",
+     "com.android.dialer.simulator.impl.SimulatorMissedCallCreator",
+     "com.android.incallui.InCallServiceImpl",
+     "com.android.incallui.call.DialerCall",
+     "com.android.incallui.incall.protocol.AutoValue_PrimaryCallState"
+    ],
+    "sourceCount": 11
+   },
+   {
+    "value": "android.telecom.DisconnectCause.getCode",
+    "sources": [
+     "com.android.incallui.call.CallList",
+     "com.android.incallui.disconnectdialog.DefaultErrorDialog",
+     "com.android.incallui.disconnectdialog.DisconnectMessage",
+     "com.android.incallui.disconnectdialog.VideoCallNotAvailablePrompt"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.telecom.DisconnectCause.getDescription",
+    "sources": [
+     "com.android.incallui.disconnectdialog.DefaultErrorDialog",
+     "com.android.incallui.disconnectdialog.DisconnectMessage",
+     "com.android.incallui.disconnectdialog.EnableWifiCallingPrompt"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.telecom.DisconnectCause.getLabel",
+    "sources": [
+     "com.android.incallui.contactgrid.BottomRow"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.DisconnectCause.getReason",
+    "sources": [
+     "com.android.incallui.disconnectdialog.DisconnectMessage",
+     "com.android.incallui.disconnectdialog.EnableWifiCallingPrompt",
+     "com.android.incallui.disconnectdialog.VideoCallNotAvailablePrompt"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.telecom.GatewayInfo.getGatewayAddress",
+    "sources": [
+     "com.android.incallui.CallCardPresenter"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.GatewayInfo.getGatewayProviderPackageName",
+    "sources": [
+     "com.android.incallui.CallCardPresenter"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.GatewayInfo.getOriginalAddress",
+    "sources": [
+     "com.android.dialer.telecom.TelecomCallUtil"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.GatewayInfo.isEmpty",
+    "sources": [
+     "com.android.incallui.CallCardPresenter"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.InCallService$VideoCall$Callback.<init>",
+    "sources": [
+     "com.android.incallui.videotech.ims.ImsVideoCallCallback"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.InCallService$VideoCall.registerCallback",
+    "sources": [
+     "com.android.incallui.videotech.ims.ImsVideoTech"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.InCallService$VideoCall.requestCameraCapabilities",
+    "sources": [
+     "com.android.incallui.videotech.ims.ImsVideoTech"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.InCallService$VideoCall.sendSessionModifyRequest",
+    "sources": [
+     "com.android.incallui.videotech.ims.ImsVideoTech"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.InCallService$VideoCall.sendSessionModifyResponse",
+    "sources": [
+     "com.android.incallui.videotech.ims.ImsVideoTech"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.InCallService$VideoCall.setCamera",
+    "sources": [
+     "com.android.incallui.videotech.ims.ImsVideoTech"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.InCallService$VideoCall.setDeviceOrientation",
+    "sources": [
+     "com.android.incallui.VideoCallPresenter",
+     "com.android.incallui.videotech.ims.ImsVideoTech"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.telecom.InCallService$VideoCall.setDisplaySurface",
+    "sources": [
+     "com.android.incallui.VideoCallPresenter"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.telecom.InCallService$VideoCall.setPreviewSurface",
+    "sources": [
+     "com.android.incallui.VideoCallPresenter",
+     "com.android.incallui.videotech.ims.ImsVideoCallCallback"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.telecom.InCallService.<init>",
+    "sources": [
+     "com.android.incallui.InCallServiceImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.InCallService.canAddCall",
+    "sources": [
+     "com.android.incallui.CallButtonPresenter"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.InCallService.getApplicationContext",
+    "sources": [
+     "com.android.incallui.InCallServiceImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.InCallService.onBind",
+    "sources": [
+     "com.android.incallui.InCallServiceImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.InCallService.onCreate",
+    "sources": [
+     "com.android.incallui.InCallServiceImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.InCallService.onUnbind",
+    "sources": [
+     "com.android.incallui.InCallServiceImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.InCallService.requestBluetoothAudio",
+    "sources": [
+     "com.android.incallui.audioroute.AudioRouteSelectorDialogFragment"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.InCallService.setAudioRoute",
+    "sources": [
+     "com.android.incallui.call.TelecomAdapter"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.InCallService.setMuted",
+    "sources": [
+     "com.android.incallui.call.TelecomAdapter"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.InCallService.startActivity",
+    "sources": [
+     "com.android.incallui.CallButtonPresenter"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.InCallService.startForeground",
+    "sources": [
+     "com.android.incallui.StatusBarNotifier"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.InCallService.stopForeground",
+    "sources": [
+     "com.android.incallui.call.TelecomAdapter"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.PhoneAccount$Builder.<init>",
+    "sources": [
+     "com.android.dialer.simulator.impl.SimulatorSimCallManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.PhoneAccount$Builder.build",
+    "sources": [
+     "com.android.dialer.simulator.impl.SimulatorSimCallManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.PhoneAccount$Builder.setCapabilities",
+    "sources": [
+     "com.android.dialer.simulator.impl.SimulatorSimCallManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.PhoneAccount$Builder.setShortDescription",
+    "sources": [
+     "com.android.dialer.simulator.impl.SimulatorSimCallManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.PhoneAccount$Builder.setSupportedUriSchemes",
+    "sources": [
+     "com.android.dialer.simulator.impl.SimulatorSimCallManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.PhoneAccount.getAddress",
+    "sources": [
+     "com.android.contacts.common.widget.SelectPhoneAccountDialogFragment"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.PhoneAccount.getCapabilities",
+    "sources": [
+     "com.android.dialer.app.settings.PhoneAccountSelectionFragment"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.PhoneAccount.getExtras",
+    "sources": [
+     "com.android.contacts.common.dialog.CallSubjectDialog"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.PhoneAccount.getHighlightColor",
+    "sources": [
+     "com.android.dialer.app.calllog.calllogcache.CallLogCache",
+     "com.android.dialer.calllog.ui.NewCallLogViewHolder",
+     "com.android.incallui.InCallPresenter",
+     "com.android.incallui.StatusBarNotifier"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.telecom.PhoneAccount.getIcon",
+    "sources": [
+     "com.android.contacts.common.widget.SelectPhoneAccountDialogFragment",
+     "com.android.dialer.app.settings.PhoneAccountSelectionFragment"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.telecom.PhoneAccount.getLabel",
+    "sources": [
+     "com.android.contacts.common.widget.SelectPhoneAccountDialogFragment",
+     "com.android.dialer.app.settings.PhoneAccountSelectionFragment",
+     "com.android.dialer.calllogutils.PhoneAccountUtils",
+     "com.android.dialer.notification.VoicemailChannelUtils",
+     "com.android.dialer.preferredsim.impl.PreferredAccountWorkerImpl"
+    ],
+    "sourceCount": 8
+   },
+   {
+    "value": "android.telecom.PhoneAccount.getShortDescription",
+    "sources": [
+     "com.android.dialer.app.settings.PhoneAccountSelectionFragment",
+     "com.android.dialer.app.voicemail.LegacyVoicemailNotificationReceiver"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.telecom.PhoneAccount.hasCapabilities",
+    "sources": [
+     "com.android.dialer.app.settings.DialerSettingsActivity",
+     "com.android.dialer.dialpadview.DialpadFragment",
+     "com.android.dialer.notification.VoicemailChannelUtils",
+     "com.android.dialer.simulator.impl.SimulatorSimCallManager",
+     "com.android.dialer.telecom.TelecomUtil"
+    ],
+    "sourceCount": 11
+   },
+   {
+    "value": "android.telecom.PhoneAccount.isEnabled",
+    "sources": [
+     "com.android.dialer.simulator.impl.SimulatorMainPortal"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.PhoneAccountHandle.<init>",
+    "sources": [
+     "com.android.dialer.databasepopulator.VoicemailPopulator",
+     "com.android.dialer.preferredsim.PreferredAccountUtil",
+     "com.android.dialer.simulator.impl.SimulatorSimCallManager",
+     "com.android.dialer.telecom.TelecomUtil",
+     "com.android.dialer.voicemail.listui.error.VoicemailStatus"
+    ],
+    "sourceCount": 12
+   },
+   {
+    "value": "android.telecom.PhoneAccountHandle.getComponentName",
+    "sources": [
+     "com.android.contacts.common.widget.SelectPhoneAccountDialogOptionsUtil",
+     "com.android.dialer.databasepopulator.VoicemailPopulator",
+     "com.android.dialer.voicemail.listui.error.VoicemailTosMessageCreator",
+     "com.android.voicemail.impl.VoicemailStatus",
+     "com.android.voicemail.impl.sms.OmtpMessageReceiver"
+    ],
+    "sourceCount": 8
+   },
+   {
+    "value": "android.telecom.PhoneAccountHandle.getId",
+    "sources": [
+     "com.android.contacts.common.widget.SelectPhoneAccountDialogOptionsUtil",
+     "com.android.dialer.app.calllog.LegacyVoicemailNotifier",
+     "com.android.dialer.app.voicemail.LegacyVoicemailNotificationReceiver",
+     "com.android.dialer.common.PerAccountSharedPreferences",
+     "com.android.dialer.databasepopulator.VoicemailPopulator"
+    ],
+    "sourceCount": 16
+   },
+   {
+    "value": "android.telecom.PhoneAccountHandle.getUserHandle",
+    "sources": [
+     "com.android.contacts.common.widget.SelectPhoneAccountDialogOptionsUtil"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.PhoneAccountHandle.writeToParcel",
+    "sources": [
+     "com.android.voicemail.impl.Voicemail"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.StatusHints.getIcon",
+    "sources": [
+     "com.android.incallui.CallCardPresenter"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.StatusHints.getLabel",
+    "sources": [
+     "com.android.incallui.CallCardPresenter"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.TelecomManager.addNewIncomingCall",
+    "sources": [
+     "com.android.dialer.simulator.impl.SimulatorSimCallManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.TelecomManager.cancelMissedCallsNotification",
+    "sources": [
+     "com.android.dialer.telecom.TelecomUtil"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.TelecomManager.createManageBlockedNumbersIntent",
+    "sources": [
+     "com.android.dialer.blocking.FilteredNumberCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.TelecomManager.getAdnUriForPhoneAccount",
+    "sources": [
+     "com.android.dialer.telecom.TelecomUtil"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.TelecomManager.getCallCapablePhoneAccounts",
+    "sources": [
+     "com.android.dialer.app.settings.DialerSettingsActivity",
+     "com.android.dialer.app.settings.PhoneAccountSelectionFragment",
+     "com.android.dialer.dialpadview.DialpadFragment",
+     "com.android.dialer.notification.VoicemailChannelUtils",
+     "com.android.dialer.simulator.impl.SimulatorSimCallManager"
+    ],
+    "sourceCount": 16
+   },
+   {
+    "value": "android.telecom.TelecomManager.getDefaultDialerPackage",
+    "sources": [
+     "com.android.dialer.telecom.TelecomUtil"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.TelecomManager.getDefaultOutgoingPhoneAccount",
+    "sources": [
+     "com.android.dialer.binary.aosp.AospDialerApplication",
+     "com.android.dialer.preferredsim.impl.PreferredAccountWorkerImpl",
+     "com.android.dialer.telecom.TelecomUtil",
+     "com.android.voicemail.impl.configui.ConfigOverrideFragment"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.telecom.TelecomManager.getLine1Number",
+    "sources": [
+     "com.android.incallui.CallCardPresenter"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.TelecomManager.getPhoneAccount",
+    "sources": [
+     "com.android.contacts.common.dialog.CallSubjectDialog",
+     "com.android.contacts.common.widget.SelectPhoneAccountDialogFragment",
+     "com.android.dialer.app.calllog.calllogcache.CallLogCache",
+     "com.android.dialer.app.settings.DialerSettingsActivity",
+     "com.android.dialer.app.settings.PhoneAccountSelectionFragment"
+    ],
+    "sourceCount": 22
+   },
+   {
+    "value": "android.telecom.TelecomManager.getVoiceMailNumber",
+    "sources": [
+     "com.android.dialer.dialpadview.DialpadFragment",
+     "com.android.dialer.main.impl.OldMainActivityPeer",
+     "com.android.voicemail.impl.fetch.VoicemailFetchedCallback"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.telecom.TelecomManager.handleMmi",
+    "sources": [
+     "com.android.dialer.telecom.TelecomUtil"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.telecom.TelecomManager.isInManagedCall",
+    "sources": [
+     "com.android.dialer.telecom.TelecomUtil"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.TelecomManager.isVoiceMailNumber",
+    "sources": [
+     "com.android.dialer.calllog.datasources.voicemail.VoicemailDataSource",
+     "com.android.dialer.telecom.TelecomUtil"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.telecom.TelecomManager.placeCall",
+    "sources": [
+     "com.android.dialer.commandline.impl.CallCommand",
+     "com.android.dialer.precall.impl.PreCallCoordinatorImpl",
+     "com.android.dialer.simulator.impl.SimulatorSimCallManager",
+     "com.android.dialer.util.DialerUtils",
+     "com.android.incallui.multisim.SwapSimWorker"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "android.telecom.TelecomManager.registerPhoneAccount",
+    "sources": [
+     "com.android.dialer.simulator.impl.SimulatorSimCallManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.TelecomManager.showInCallScreen",
+    "sources": [
+     "com.android.dialer.telecom.TelecomUtil"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.TelecomManager.silenceRinger",
+    "sources": [
+     "com.android.dialer.telecom.TelecomUtil"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.TelecomManager.unregisterPhoneAccount",
+    "sources": [
+     "com.android.dialer.simulator.impl.SimulatorSimCallManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.VideoProfile$CameraCapabilities.<init>",
+    "sources": [
+     "com.android.dialer.simulator.impl.SimulatorVideoProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.VideoProfile$CameraCapabilities.getHeight",
+    "sources": [
+     "com.android.incallui.videotech.ims.ImsVideoCallCallback"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.VideoProfile$CameraCapabilities.getWidth",
+    "sources": [
+     "com.android.incallui.videotech.ims.ImsVideoCallCallback"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.VideoProfile.<init>",
+    "sources": [
+     "com.android.dialer.simulator.impl.SimulatorConnection",
+     "com.android.incallui.videotech.ims.ImsVideoTech"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.telecom.VideoProfile.getVideoState",
+    "sources": [
+     "com.android.dialer.simulator.impl.SimulatorConnection",
+     "com.android.dialer.simulator.impl.SimulatorVideoProvider",
+     "com.android.incallui.videotech.ims.ImsVideoCallCallback"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.telecom.VideoProfile.isAudioOnly",
+    "sources": [
+     "com.android.incallui.VideoCallPresenter"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.VideoProfile.isBidirectional",
+    "sources": [
+     "com.android.incallui.VideoCallPresenter"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.telecom.VideoProfile.isPaused",
+    "sources": [
+     "com.android.incallui.VideoCallPresenter"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.VideoProfile.isReceptionEnabled",
+    "sources": [
+     "com.android.incallui.VideoCallPresenter"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telecom.VideoProfile.isTransmissionEnabled",
+    "sources": [
+     "com.android.incallui.VideoCallPresenter",
+     "com.android.incallui.videotech.ims.ImsVideoTech"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.telecom.VideoProfile.isVideo",
+    "sources": [
+     "com.android.incallui.ExternalCallNotifier",
+     "com.android.incallui.call.DialerCall",
+     "com.android.incallui.videotech.ims.ImsVideoCallCallback",
+     "com.android.incallui.videotech.ims.ImsVideoTech"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.telecom.VideoProfile.videoStateToString",
+    "sources": [
+     "com.android.incallui.VideoCallPresenter",
+     "com.android.incallui.call.DialerCall"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.telephony.PhoneNumberFormattingTextWatcher.<init>",
+    "sources": [
+     "com.android.dialer.dialpadview.DialpadFragment"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.PhoneNumberFormattingTextWatcher.afterTextChanged",
+    "sources": [
+     "com.android.dialer.dialpadview.DialpadFragment"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.PhoneNumberUtils.addTtsSpan",
+    "sources": [
+     "com.android.dialer.dialpadview.DialpadFragment"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.PhoneNumberUtils.compare",
+    "sources": [
+     "com.android.dialer.app.calllog.CallLogGroupBuilder"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.PhoneNumberUtils.convertKeypadLettersToDigits",
+    "sources": [
+     "com.android.contacts.common.MoreContactUtils",
+     "com.android.dialer.app.calllog.CallLogGroupBuilder",
+     "com.android.dialer.dialpadview.DialpadFragment",
+     "com.android.dialer.dialpadview.UnicodeDialerKeyListener",
+     "com.android.dialer.phonenumberutil.PhoneNumberHelper"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "android.telephony.PhoneNumberUtils.createTtsSpan",
+    "sources": [
+     "com.android.contacts.common.util.ContactDisplayUtils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.PhoneNumberUtils.createTtsSpannable",
+    "sources": [
+     "com.android.contacts.common.widget.SelectPhoneAccountDialogFragment",
+     "com.android.dialer.app.calllog.CallLogAdapter",
+     "com.android.dialer.calllogutils.CallLogEntryText",
+     "com.android.dialer.i18n.DialerBidiFormatter",
+     "com.android.incallui.ConferenceParticipantListAdapter"
+    ],
+    "sourceCount": 14
+   },
+   {
+    "value": "android.telephony.PhoneNumberUtils.extractNetworkPortion",
+    "sources": [
+     "com.android.dialer.dialpadview.DialpadFragment",
+     "com.android.dialer.phonenumberproto.DialerPhoneNumberUtil"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.telephony.PhoneNumberUtils.extractPostDialPortion",
+    "sources": [
+     "com.android.dialer.app.calllog.CallLogAdapter",
+     "com.android.dialer.dialpadview.DialpadFragment",
+     "com.android.dialer.phonenumberproto.DialerPhoneNumberUtil"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.telephony.PhoneNumberUtils.formatNumber",
+    "sources": [
+     "com.android.dialer.calllog.datasources.systemcalllog.SystemCallLogDataSource",
+     "com.android.dialer.phonenumberutil.PhoneNumberHelper"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.telephony.PhoneNumberUtils.formatNumberToE164",
+    "sources": [
+     "com.android.dialer.app.calllog.CallLogNotificationsQueryHelper",
+     "com.android.dialer.blocking.BlockNumberDialogFragment",
+     "com.android.dialer.blocking.Blocking",
+     "com.android.dialer.blocking.FilteredNumberAsyncQueryHandler",
+     "com.android.dialer.phonenumbercache.ContactInfoHelper"
+    ],
+    "sourceCount": 8
+   },
+   {
+    "value": "android.telephony.PhoneNumberUtils.is12Key",
+    "sources": [
+     "com.android.dialer.common.LogUtil",
+     "com.android.incallui.DialpadPresenter"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.telephony.PhoneNumberUtils.isDialable",
+    "sources": [
+     "com.android.dialer.app.calllog.CallLogListItemViewHolder"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.PhoneNumberUtils.isEmergencyNumber",
+    "sources": [
+     "com.android.dialer.app.calllog.CallLogAdapter",
+     "com.android.dialer.blocking.FilteredNumbersUtil",
+     "com.android.dialer.precall.impl.CallingAccountSelector",
+     "com.android.incallui.InCallServiceImpl",
+     "com.android.incallui.call.DialerCall"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "android.telephony.PhoneNumberUtils.isGlobalPhoneNumber",
+    "sources": [
+     "com.android.dialer.phonenumbercache.ContactInfoHelper",
+     "com.android.dialer.searchfragment.list.NewSearchFragment",
+     "com.android.dialer.searchfragment.list.SearchAdapter",
+     "com.android.incallui.CallerInfoAsyncQuery"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.telephony.PhoneNumberUtils.isLocalEmergencyNumber",
+    "sources": [
+     "com.android.dialer.phonenumberutil.PhoneNumberHelper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.PhoneNumberUtils.isNonSeparator",
+    "sources": [
+     "com.android.dialer.dialpadview.DialpadFragment"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.PhoneNumberUtils.normalizeNumber",
+    "sources": [
+     "com.android.dialer.app.calllog.CallLogAdapter",
+     "com.android.dialer.precall.impl.MalformedNumberRectifier",
+     "com.android.incallui.PhoneLookupHistoryRecorder"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.telephony.PhoneNumberUtils.replaceUnicodeDigits",
+    "sources": [
+     "com.android.dialer.dialpadview.DialpadFragment",
+     "com.android.dialer.dialpadview.UnicodeDialerKeyListener"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.telephony.PhoneNumberUtils.stripSeparators",
+    "sources": [
+     "com.android.dialer.app.calllog.CallLogGroupBuilder",
+     "com.android.dialer.dialpadview.DialpadFragment",
+     "com.android.dialer.oem.CequintCallerIdManager",
+     "com.android.dialer.phonenumberutil.PhoneNumberHelper",
+     "com.android.incallui.ContactInfoCache"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "android.telephony.PhoneStateListener.<init>",
+    "sources": [
+     "com.android.dialer.app.voicemail.VoicemailErrorManager",
+     "com.android.incallui.InCallPresenter"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.telephony.ServiceState.getState",
+    "sources": [
+     "com.android.dialer.dialpadview.DialpadFragment",
+     "com.android.dialer.voicemail.listui.error.VoicemailStatus",
+     "com.android.voicemail.impl.ActivationTask",
+     "com.android.voicemail.impl.StatusCheckTask"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.telephony.SmsManager.divideMessage",
+    "sources": [
+     "com.android.dialer.postcall.PostCallActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.SmsManager.getDefault",
+    "sources": [
+     "com.android.dialer.postcall.PostCallActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.SmsManager.sendMultipartTextMessage",
+    "sources": [
+     "com.android.dialer.postcall.PostCallActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.SubscriptionInfo.getCountryIso",
+    "sources": [
+     "com.android.contacts.common.widget.SelectPhoneAccountDialogFragment"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.SubscriptionInfo.getIccId",
+    "sources": [
+     "com.android.dialer.telecom.TelecomUtil"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.SubscriptionInfo.getSubscriptionId",
+    "sources": [
+     "com.android.dialer.phonenumberutil.PhoneNumberHelper",
+     "com.android.dialer.precall.impl.AssistedDialAction",
+     "com.android.dialer.voicemail.settings.VoicemailSettingsFragment"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.telephony.SubscriptionManager.getActiveSubscriptionInfoList",
+    "sources": [
+     "com.android.dialer.telecom.TelecomUtil"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.TelephonyManager.createForPhoneAccountHandle",
+    "sources": [
+     "com.android.dialer.app.voicemail.LegacyVoicemailNotificationReceiver",
+     "com.android.dialer.compat.telephony.TelephonyManagerCompat",
+     "com.android.dialer.preferredsim.PreferredAccountUtil",
+     "com.android.dialer.voicemail.listui.error.VoicemailStatus",
+     "com.android.voicemail.impl.OmtpService"
+    ],
+    "sourceCount": 15
+   },
+   {
+    "value": "android.telephony.TelephonyManager.createForSubscriptionId",
+    "sources": [
+     "com.android.dialer.precall.impl.AssistedDialAction"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.TelephonyManager.getCallState",
+    "sources": [
+     "com.android.dialer.util.DialerUtils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.TelephonyManager.getCarrierConfig",
+    "sources": [
+     "com.android.dialer.app.voicemail.LegacyVoicemailNotificationReceiver",
+     "com.android.dialer.dialpadview.DialpadFragment",
+     "com.android.incallui.call.DialerCall",
+     "com.android.voicemail.impl.OmtpVvmCarrierConfigHelper"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.telephony.TelephonyManager.getDeviceId",
+    "sources": [
+     "com.android.dialer.dialpadview.DialpadFragment"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.telephony.TelephonyManager.getGroupIdLevel1",
+    "sources": [
+     "com.android.voicemail.impl.OmtpVvmCarrierConfigHelper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.TelephonyManager.getLine1Number",
+    "sources": [
+     "com.android.voicemail.impl.protocol.Vvm3Subscriber"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.TelephonyManager.getNetworkCountryIso",
+    "sources": [
+     "com.android.dialer.location.GeoUtil",
+     "com.android.incallui.CallerInfoUtils"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.telephony.TelephonyManager.getNetworkSpecifier",
+    "sources": [
+     "com.android.voicemail.impl.sync.VvmNetworkRequestCallback"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.TelephonyManager.getPhoneCount",
+    "sources": [
+     "com.android.dialer.app.calllog.LegacyVoicemailNotifier",
+     "com.android.dialer.app.settings.DialerSettingsActivity",
+     "com.android.dialer.dialpadview.DialpadFragment",
+     "com.android.dialer.notification.VoicemailChannelUtils"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.telephony.TelephonyManager.getPhoneType",
+    "sources": [
+     "com.android.dialer.dialpadview.DialpadFragment",
+     "com.android.dialer.location.GeoUtil",
+     "com.android.incallui.InCallActivity",
+     "com.android.incallui.incall.impl.InCallFragment"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.telephony.TelephonyManager.getServiceState",
+    "sources": [
+     "com.android.dialer.dialpadview.DialpadFragment",
+     "com.android.dialer.voicemail.listui.error.VoicemailStatus",
+     "com.android.voicemail.impl.ActivationTask",
+     "com.android.voicemail.impl.StatusCheckTask"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.telephony.TelephonyManager.getSimCountryIso",
+    "sources": [
+     "com.android.dialer.location.GeoUtil",
+     "com.android.dialer.smartdial.util.SmartDialPrefix",
+     "com.android.incallui.CallCardPresenter"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.telephony.TelephonyManager.getSimOperator",
+    "sources": [
+     "com.android.dialer.phonenumberutil.PhoneNumberHelper",
+     "com.android.voicemail.impl.OmtpVvmCarrierConfigHelper"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.telephony.TelephonyManager.getSimOperatorName",
+    "sources": [
+     "com.android.dialer.oem.MotorolaUtils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.TelephonyManager.getSimSerialNumber",
+    "sources": [
+     "com.android.voicemail.impl.fetch.FetchVoicemailReceiver"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.TelephonyManager.getSimState",
+    "sources": [
+     "com.android.dialer.postcall.PostCall"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.TelephonyManager.getVisualVoicemailPackageName",
+    "sources": [
+     "com.android.voicemail.impl.VoicemailClientImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.TelephonyManager.getVoiceMailAlphaTag",
+    "sources": [
+     "com.android.dialer.calllog.datasources.voicemail.VoicemailDataSource",
+     "com.android.incallui.CallerInfo"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.telephony.TelephonyManager.getVoiceMailNumber",
+    "sources": [
+     "com.android.dialer.dialpadview.DialpadFragment",
+     "com.android.dialer.main.impl.OldMainActivityPeer",
+     "com.android.voicemail.impl.sms.LegacyModeSmsHandler"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.telephony.TelephonyManager.getVoiceNetworkType",
+    "sources": [
+     "com.android.dialer.util.DialerUtils",
+     "com.android.incallui.incall.impl.InCallFragment"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.telephony.TelephonyManager.getVoicemailRingtoneUri",
+    "sources": [
+     "com.android.dialer.app.calllog.VisualVoicemailUpdateTask",
+     "com.android.dialer.app.voicemail.LegacyVoicemailNotificationReceiver",
+     "com.android.dialer.notification.VoicemailChannelUtils"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.telephony.TelephonyManager.isHearingAidCompatibilitySupported",
+    "sources": [
+     "com.android.dialer.app.settings.DialerSettingsActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.TelephonyManager.isTtyModeSupported",
+    "sources": [
+     "com.android.dialer.app.settings.DialerSettingsActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.TelephonyManager.isVoicemailVibrationEnabled",
+    "sources": [
+     "com.android.dialer.app.calllog.VisualVoicemailUpdateTask",
+     "com.android.dialer.app.voicemail.LegacyVoicemailNotificationReceiver",
+     "com.android.dialer.notification.VoicemailChannelUtils"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.telephony.TelephonyManager.listen",
+    "sources": [
+     "com.android.dialer.app.calllog.VisualVoicemailCallLogFragment",
+     "com.android.dialer.app.voicemail.VoicemailErrorManager",
+     "com.android.incallui.InCallServiceImpl"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.telephony.TelephonyManager.sendDialerSpecialCode",
+    "sources": [
+     "com.android.dialer.dialpadview.DialpadFragment"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.TelephonyManager.sendVisualVoicemailSms",
+    "sources": [
+     "com.android.voicemail.impl.sms.OmtpMessageSender"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.TelephonyManager.setVisualVoicemailSmsFilterSettings",
+    "sources": [
+     "com.android.voicemail.impl.OmtpService",
+     "com.android.voicemail.impl.OmtpVvmCarrierConfigHelper",
+     "com.android.voicemail.impl.settings.VisualVoicemailSettingsUtil"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.telephony.VisualVoicemailService$VisualVoicemailTask.finish",
+    "sources": [
+     "com.android.voicemail.impl.OmtpService"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.VisualVoicemailService.<init>",
+    "sources": [
+     "com.android.voicemail.impl.OmtpService"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.VisualVoicemailService.getPackageName",
+    "sources": [
+     "com.android.voicemail.impl.OmtpService"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.VisualVoicemailService.getSystemService",
+    "sources": [
+     "com.android.voicemail.impl.OmtpService"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.VisualVoicemailService.sendBroadcast",
+    "sources": [
+     "com.android.voicemail.impl.OmtpService"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.VisualVoicemailSms.getFields",
+    "sources": [
+     "com.android.voicemail.impl.sms.LegacyModeSmsHandler",
+     "com.android.voicemail.impl.sms.OmtpMessageReceiver",
+     "com.android.voicemail.impl.sms.StatusSmsFetcher"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.telephony.VisualVoicemailSms.getPhoneAccountHandle",
+    "sources": [
+     "com.android.voicemail.impl.OmtpService",
+     "com.android.voicemail.impl.sms.LegacyModeSmsHandler",
+     "com.android.voicemail.impl.sms.OmtpMessageReceiver",
+     "com.android.voicemail.impl.sms.StatusSmsFetcher"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.telephony.VisualVoicemailSms.getPrefix",
+    "sources": [
+     "com.android.voicemail.impl.sms.LegacyModeSmsHandler",
+     "com.android.voicemail.impl.sms.OmtpMessageReceiver",
+     "com.android.voicemail.impl.sms.StatusSmsFetcher"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.telephony.VisualVoicemailSmsFilterSettings$Builder.<init>",
+    "sources": [
+     "com.android.voicemail.impl.OmtpVvmCarrierConfigHelper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.VisualVoicemailSmsFilterSettings$Builder.build",
+    "sources": [
+     "com.android.voicemail.impl.OmtpVvmCarrierConfigHelper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.VisualVoicemailSmsFilterSettings$Builder.setClientPrefix",
+    "sources": [
+     "com.android.voicemail.impl.OmtpVvmCarrierConfigHelper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.MotionEvent.obtain",
+    "sources": [
+     "android.support.design.widget.CoordinatorLayout",
+     "android.support.v4.widget.AutoScrollHelper",
+     "android.support.v4.widget.NestedScrollView",
+     "android.support.v7.widget.ForwardingListener",
+     "android.support.v7.widget.RecyclerView"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.getContentChangeTypes",
+    "sources": [
+     "android.support.v7.widget.RecyclerView"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.getEventType",
+    "sources": [
+     "android.support.v4.view.ViewPager",
+     "android.support.v7.widget.ActionBarContextView",
+     "com.android.dialer.app.list.ContentChangedFilter"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.getText",
+    "sources": [
+     "com.android.incallui.answer.impl.AnswerFragment",
+     "com.android.incallui.contactgrid.ContactGridManager"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.obtain",
+    "sources": [
+     "android.support.v7.widget.RecyclerView",
+     "com.android.incallui.CallCardPresenter"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setChecked",
+    "sources": [
+     "android.support.design.widget.CheckableImageButton"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setClassName",
+    "sources": [
+     "android.support.v4.view.ViewPager",
+     "android.support.v4.widget.NestedScrollView",
+     "android.support.v7.widget.ActionBarContextView",
+     "android.support.v7.widget.AppCompatButton",
+     "android.support.v7.widget.LinearLayoutCompat"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setContentChangeTypes",
+    "sources": [
+     "android.support.v7.widget.RecyclerView"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setContentDescription",
+    "sources": [
+     "android.support.v7.widget.ActionBarContextView"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setEventType",
+    "sources": [
+     "android.support.v7.widget.RecyclerView"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setFromIndex",
+    "sources": [
+     "android.support.v4.view.ViewPager",
+     "android.support.v7.widget.LinearLayoutManager",
+     "android.support.v7.widget.StaggeredGridLayoutManager"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setItemCount",
+    "sources": [
+     "android.support.v4.view.ViewPager",
+     "android.support.v7.widget.RecyclerView"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setPackageName",
+    "sources": [
+     "android.support.v7.widget.ActionBarContextView"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setScrollX",
+    "sources": [
+     "android.support.v4.widget.NestedScrollView"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setScrollY",
+    "sources": [
+     "android.support.v4.widget.NestedScrollView"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setScrollable",
+    "sources": [
+     "android.support.v4.view.ViewPager",
+     "android.support.v4.widget.NestedScrollView",
+     "android.support.v7.widget.RecyclerView"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setSource",
+    "sources": [
+     "android.support.v7.widget.ActionBarContextView"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setToIndex",
+    "sources": [
+     "android.support.v4.view.ViewPager",
+     "android.support.v7.widget.LinearLayoutManager",
+     "android.support.v7.widget.StaggeredGridLayoutManager"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityManager.addTouchExplorationStateChangeListener",
+    "sources": [
+     "android.support.design.widget.Snackbar"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityManager.getEnabledAccessibilityServiceList",
+    "sources": [
+     "android.support.design.widget.BaseTransientBottomBar"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityManager.isEnabled",
+    "sources": [
+     "android.support.v7.widget.RecyclerView",
+     "com.android.dialer.dialpadview.DialpadKeyButton",
+     "com.android.dialer.dialpadview.DialpadView",
+     "com.android.incallui.CallCardPresenter",
+     "com.android.incallui.answer.impl.AnswerFragment"
+    ],
+    "sourceCount": 7
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityManager.isTouchExplorationEnabled",
+    "sources": [
+     "android.support.design.widget.Snackbar",
+     "com.android.dialer.dialpadview.DialpadKeyButton",
+     "com.android.dialer.historyitemactions.HistoryItemActionBottomSheet",
+     "com.android.incallui.answer.impl.answermethod.FlingUpDownTouchHandler",
+     "com.android.incallui.util.AccessibilityUtil"
+    ],
+    "sourceCount": 7
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityManager.removeTouchExplorationStateChangeListener",
+    "sources": [
+     "android.support.design.widget.Snackbar"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$AccessibilityAction.<init>",
+    "sources": [
+     "com.android.dialer.calllog.ui.NewCallLogViewHolder",
+     "com.android.dialer.dialpadview.DialpadKeyButton",
+     "com.android.incallui.answer.impl.AnswerFragment",
+     "com.android.incallui.answer.impl.answermethod.FlingUpDownMethod"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionInfo.obtain",
+    "sources": [
+     "android.support.v7.widget.RecyclerViewAccessibilityDelegate"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo.obtain",
+    "sources": [
+     "android.support.v7.widget.GridLayoutManager",
+     "android.support.v7.widget.RecyclerView",
+     "android.support.v7.widget.StaggeredGridLayoutManager"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.addAction",
+    "sources": [
+     "android.support.v4.view.accessibility.AccessibilityNodeInfoCompat",
+     "com.android.dialer.calllog.ui.NewCallLogViewHolder",
+     "com.android.dialer.dialpadview.DialpadKeyButton",
+     "com.android.incallui.answer.impl.AnswerFragment",
+     "com.android.incallui.answer.impl.answermethod.FlingUpDownMethod"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.equals",
+    "sources": [
+     "android.support.v4.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getActions",
+    "sources": [
+     "android.support.v4.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getBoundsInParent",
+    "sources": [
+     "android.support.v4.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getBoundsInScreen",
+    "sources": [
+     "android.support.v4.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getClassName",
+    "sources": [
+     "android.support.v4.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getContentDescription",
+    "sources": [
+     "android.support.v4.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getPackageName",
+    "sources": [
+     "android.support.v4.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getText",
+    "sources": [
+     "android.support.v4.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getViewIdResourceName",
+    "sources": [
+     "android.support.v4.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.hashCode",
+    "sources": [
+     "android.support.v4.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isCheckable",
+    "sources": [
+     "android.support.v4.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isChecked",
+    "sources": [
+     "android.support.v4.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isClickable",
+    "sources": [
+     "android.support.v4.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isEnabled",
+    "sources": [
+     "android.support.v4.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isFocusable",
+    "sources": [
+     "android.support.v4.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isFocused",
+    "sources": [
+     "android.support.v4.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isLongClickable",
+    "sources": [
+     "android.support.v4.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isPassword",
+    "sources": [
+     "android.support.v4.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isScrollable",
+    "sources": [
+     "android.support.v4.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isSelected",
+    "sources": [
+     "android.support.v4.view.accessibility.AccessibilityNodeInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setCheckable",
+    "sources": [
+     "android.support.design.internal.NavigationMenuItemView",
+     "android.support.design.widget.CheckableImageButton"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setChecked",
+    "sources": [
+     "android.support.design.widget.CheckableImageButton"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setClassName",
+    "sources": [
+     "android.support.v4.view.ViewPager",
+     "android.support.v4.widget.NestedScrollView",
+     "android.support.v7.widget.AppCompatButton",
+     "android.support.v7.widget.LinearLayoutCompat",
+     "android.support.v7.widget.RecyclerViewAccessibilityDelegate"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setCollectionInfo",
+    "sources": [
+     "android.support.v7.widget.RecyclerViewAccessibilityDelegate"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setCollectionItemInfo",
+    "sources": [
+     "android.support.v7.widget.GridLayoutManager",
+     "android.support.v7.widget.RecyclerView",
+     "android.support.v7.widget.StaggeredGridLayoutManager"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setDismissable",
+    "sources": [
+     "android.support.design.widget.BaseTransientBottomBar",
+     "android.support.design.widget.BottomSheetDialog"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setScrollable",
+    "sources": [
+     "android.support.v4.view.ViewPager",
+     "android.support.v4.widget.NestedScrollView",
+     "android.support.v7.widget.RecyclerViewAccessibilityDelegate"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityRecord.setMaxScrollX",
+    "sources": [
+     "android.support.v4.widget.NestedScrollView"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityRecord.setMaxScrollY",
+    "sources": [
+     "android.support.v4.widget.NestedScrollView"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.MimeTypeMap.getExtensionFromMimeType",
+    "sources": [
+     "com.android.dialer.app.voicemail.VoicemailPlaybackPresenter"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.MimeTypeMap.getMimeTypeFromExtension",
+    "sources": [
+     "android.support.v4.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.MimeTypeMap.getSingleton",
+    "sources": [
+     "android.support.v4.content.FileProvider",
+     "com.android.dialer.app.voicemail.VoicemailPlaybackPresenter"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.io.File.<init>",
+    "sources": [
+     "android.support.v4.content.FileProvider",
+     "android.support.v4.graphics.TypefaceCompatApi28Impl",
+     "com.android.dialer.callcomposer.GalleryGridAdapter",
+     "com.android.dialer.persistentlog.PersistentLogFileHandler",
+     "com.android.dialer.persistentlog.PersistentLogger"
+    ],
+    "sourceCount": 18
+   },
+   {
+    "value": "java.io.File.createNewFile",
+    "sources": [
+     "android.support.v4.graphics.TypefaceCompatApi28Impl",
+     "com.android.dialer.persistentlog.PersistentLogFileHandler"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.io.File.createTempFile",
+    "sources": [
+     "com.android.voicemail.impl.mail.store.ImapFolder",
+     "com.android.voicemail.impl.mail.store.ImapStore",
+     "com.android.voicemail.impl.mail.store.imap.ImapTempFileLiteral"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.io.File.delete",
+    "sources": [
+     "android.support.v4.content.FileProvider",
+     "android.support.v4.graphics.TypefaceCompatApi28Impl",
+     "com.android.dialer.persistentlog.PersistentLogFileHandler",
+     "com.android.dialer.persistentlog.PersistentLogger",
+     "com.android.voicemail.impl.mail.internet.BinaryTempFileBody"
+    ],
+    "sourceCount": 10
+   },
+   {
+    "value": "java.io.File.deleteOnExit",
+    "sources": [
+     "com.android.voicemail.impl.mail.store.ImapFolder",
+     "com.android.voicemail.impl.mail.store.ImapStore"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.io.File.exists",
+    "sources": [
+     "com.android.dialer.app.voicemail.VoicemailPlaybackPresenter",
+     "com.android.dialer.util.DialerUtils",
+     "com.android.volley.toolbox.DiskBasedCache",
+     "com.bumptech.glide.disklrucache.DiskLruCache",
+     "com.bumptech.glide.load.engine.Engine"
+    ],
+    "sourceCount": 8
+   },
+   {
+    "value": "java.io.File.getAbsolutePath",
+    "sources": [
+     "com.android.dialer.callcomposer.GalleryComposerFragment",
+     "com.android.volley.toolbox.DiskBasedCache"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.io.File.getCanonicalFile",
+    "sources": [
+     "android.support.v4.content.FileProvider"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.io.File.getCanonicalPath",
+    "sources": [
+     "android.support.v4.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.getName",
+    "sources": [
+     "android.support.v4.content.FileProvider",
+     "com.android.dialer.persistentlog.PersistentLogFileHandler"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.io.File.getPath",
+    "sources": [
+     "android.support.v4.content.FileProvider",
+     "android.support.v4.graphics.TypefaceCompatApi28Impl"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.io.File.isDirectory",
+    "sources": [
+     "com.bumptech.glide.disklrucache.Util",
+     "com.bumptech.glide.load.engine.Engine"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.io.File.length",
+    "sources": [
+     "android.support.v4.content.FileProvider",
+     "com.android.dialer.persistentlog.PersistentLogFileHandler",
+     "com.android.dialer.persistentlog.PersistentLogger",
+     "com.android.volley.toolbox.DiskBasedCache",
+     "com.bumptech.glide.disklrucache.DiskLruCache"
+    ],
+    "sourceCount": 7
+   },
+   {
+    "value": "java.io.File.list",
+    "sources": [
+     "com.bumptech.glide.load.resource.bitmap.Downsampler"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.listFiles",
+    "sources": [
+     "com.android.dialer.persistentlog.PersistentLogFileHandler",
+     "com.android.volley.toolbox.DiskBasedCache",
+     "com.bumptech.glide.disklrucache.Util"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.io.File.mkdirs",
+    "sources": [
+     "com.android.dialer.persistentlog.PersistentLogFileHandler",
+     "com.android.dialer.util.DialerUtils",
+     "com.android.volley.toolbox.DiskBasedCache",
+     "com.bumptech.glide.disklrucache.DiskLruCache",
+     "com.bumptech.glide.load.engine.Engine"
+    ],
+    "sourceCount": 7
+   },
+   {
+    "value": "java.io.File.renameTo",
+    "sources": [
+     "com.bumptech.glide.disklrucache.DiskLruCache"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.Runtime.availableProcessors",
+    "sources": [
+     "com.bumptech.glide.Glide",
+     "com.bumptech.glide.load.engine.executor.GlideExecutor"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.lang.Runtime.exec",
+    "sources": [
+     "me.leolin.shortcutbadger.impl.OPPOHomeBader"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.Runtime.getRuntime",
+    "sources": [
+     "com.bumptech.glide.Glide",
+     "com.bumptech.glide.load.engine.executor.GlideExecutor",
+     "me.leolin.shortcutbadger.impl.OPPOHomeBader"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.lang.RuntimeException.<init>",
+    "sources": [
+     "android.support.design.widget.CoordinatorLayout",
+     "android.support.transition.TransitionUtils",
+     "android.support.transition.ViewUtils",
+     "android.support.transition.ViewUtilsApi22",
+     "android.support.v4.content.ModernAsyncTask"
+    ],
+    "sourceCount": 81
+   },
+   {
+    "value": "java.lang.RuntimeException.getCause",
+    "sources": [
+     "io.grpc.protobuf.lite.ProtoLiteUtils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.RuntimeException.getMessage",
+    "sources": [
+     "android.support.v4.app.FragmentManagerImpl",
+     "com.android.voicemail.impl.mail.store.ImapFolder",
+     "com.android.voicemail.impl.mail.store.imap.ImapTempFileLiteral",
+     "io.grpc.protobuf.lite.ProtoLiteUtils",
+     "org.apache.james.mime4j.codec.DecoderUtil"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "java.lang.System.arraycopy",
+    "sources": [
+     "android.support.v4.content.FileProvider",
+     "android.support.v4.util.ArraySet",
+     "android.support.v4.util.LongSparseArray",
+     "android.support.v4.util.SimpleArrayMap",
+     "android.support.v4.util.SparseArrayCompat"
+    ],
+    "sourceCount": 45
+   },
+   {
+    "value": "java.lang.System.currentTimeMillis",
+    "sources": [
+     "android.support.v7.app.TwilightManager",
+     "android.support.v7.widget.helper.ItemTouchHelper",
+     "com.android.contacts.common.util.StopWatch",
+     "com.android.dialer.app.calllog.CallLogFragment",
+     "com.android.dialer.app.calllog.VisualVoicemailNotifier"
+    ],
+    "sourceCount": 42
+   },
+   {
+    "value": "java.lang.System.getProperty",
+    "sources": [
+     "com.bumptech.glide.load.model.LazyHeaders",
+     "com.google.common.util.concurrent.AbstractFuture",
+     "io.grpc.internal.GrpcUtil",
+     "org.apache.james.mime4j.field.datetime.parser.DateTimeParser",
+     "org.apache.james.mime4j.field.datetime.parser.ParseException"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "java.lang.System.getenv",
+    "sources": [
+     "io.grpc.okhttp.OkHttpChannelBuilder"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.System.identityHashCode",
+    "sources": [
+     "android.support.design.animation.MotionSpec",
+     "android.support.design.animation.MotionTiming",
+     "android.support.v4.app.LoaderManagerImpl",
+     "android.support.v4.util.DebugUtils",
+     "android.support.v4.widget.NestedScrollView"
+    ],
+    "sourceCount": 13
+   },
+   {
+    "value": "java.lang.System.nanoTime",
+    "sources": [
+     "android.support.v7.widget.GapWorker",
+     "android.support.v7.widget.RecyclerView",
+     "com.google.common.base.Stopwatch",
+     "io.grpc.internal.Http2Ping",
+     "io.grpc.internal.KeepAliveManager"
+    ],
+    "sourceCount": 11
+   },
+   {
+    "value": "java.lang.reflect.Method.getModifiers",
+    "sources": [
+     "com.google.protobuf.MessageLiteToString",
+     "io.grpc.okhttp.internal.OptionalMethod"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.lang.reflect.Method.getName",
+    "sources": [
+     "com.google.protobuf.MessageLiteToString",
+     "io.grpc.okhttp.internal.Platform"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.lang.reflect.Method.getParameterTypes",
+    "sources": [
+     "com.google.protobuf.MessageLiteToString"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.reflect.Method.getReturnType",
+    "sources": [
+     "android.support.v7.view.SupportMenuInflater",
+     "com.google.protobuf.MessageLiteToString",
+     "io.grpc.okhttp.internal.OptionalMethod",
+     "io.grpc.okhttp.internal.Platform"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "java.lang.reflect.Method.invoke",
+    "sources": [
+     "android.support.transition.TransitionUtils",
+     "android.support.transition.ViewGroupUtils",
+     "android.support.transition.ViewUtils",
+     "android.support.transition.ViewUtilsApi22",
+     "android.support.v4.graphics.TypefaceCompatApi28Impl"
+    ],
+    "sourceCount": 31
+   },
+   {
+    "value": "java.lang.reflect.Method.isAccessible",
+    "sources": [
+     "android.support.v7.app.AppCompatDelegateImpl",
+     "android.support.v7.widget.ViewUtils"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.lang.reflect.Method.isAnnotationPresent",
+    "sources": [
+     "com.google.protobuf.MessageLiteToString"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.reflect.Method.setAccessible",
+    "sources": [
+     "android.support.transition.TransitionUtils",
+     "android.support.transition.ViewGroupUtils",
+     "android.support.transition.ViewUtils",
+     "android.support.transition.ViewUtilsApi22",
+     "android.support.v4.graphics.TypefaceCompatApi28Impl"
+    ],
+    "sourceCount": 9
+   },
+   {
+    "value": "java.net.CookieHandler.setDefault",
+    "sources": [
+     "com.android.voicemail.impl.protocol.Vvm3Subscriber"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.CookieManager.<init>",
+    "sources": [
+     "com.android.voicemail.impl.protocol.Vvm3Subscriber"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.addRequestProperty",
+    "sources": [
+     "com.bumptech.glide.load.data.HttpUrlFetcher"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.connect",
+    "sources": [
+     "com.bumptech.glide.load.data.HttpUrlFetcher"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.disconnect",
+    "sources": [
+     "com.android.dialer.contactphoto.ContactPhotoManagerImpl",
+     "com.android.volley.toolbox.HurlStack",
+     "com.bumptech.glide.load.data.HttpUrlFetcher"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "java.net.HttpURLConnection.getContentEncoding",
+    "sources": [
+     "com.bumptech.glide.load.data.HttpUrlFetcher"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.getContentLength",
+    "sources": [
+     "com.android.volley.toolbox.HurlStack",
+     "com.bumptech.glide.load.data.HttpUrlFetcher"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.HttpURLConnection.getErrorStream",
+    "sources": [
+     "com.android.volley.toolbox.HurlStack"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.getHeaderField",
+    "sources": [
+     "com.bumptech.glide.load.data.HttpUrlFetcher"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.getHeaderFields",
+    "sources": [
+     "com.android.volley.toolbox.HurlStack"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.getInputStream",
+    "sources": [
+     "com.android.dialer.contactphoto.ContactPhotoManagerImpl",
+     "com.android.volley.toolbox.HurlStack",
+     "com.bumptech.glide.load.data.HttpUrlFetcher"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.net.HttpURLConnection.getOutputStream",
+    "sources": [
+     "com.android.volley.toolbox.HurlStack"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.getRequestProperties",
+    "sources": [
+     "com.android.volley.toolbox.HurlStack"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.getResponseCode",
+    "sources": [
+     "com.android.volley.toolbox.HurlStack",
+     "com.bumptech.glide.load.data.HttpUrlFetcher"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.HttpURLConnection.getResponseMessage",
+    "sources": [
+     "com.bumptech.glide.load.data.HttpUrlFetcher"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.setConnectTimeout",
+    "sources": [
+     "com.android.volley.toolbox.HurlStack",
+     "com.bumptech.glide.load.data.HttpUrlFetcher"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.HttpURLConnection.setDoInput",
+    "sources": [
+     "com.android.volley.toolbox.HurlStack",
+     "com.bumptech.glide.load.data.HttpUrlFetcher"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.HttpURLConnection.setDoOutput",
+    "sources": [
+     "com.android.volley.toolbox.HurlStack"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.setInstanceFollowRedirects",
+    "sources": [
+     "com.bumptech.glide.load.data.HttpUrlFetcher"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.setReadTimeout",
+    "sources": [
+     "com.android.volley.toolbox.HurlStack",
+     "com.bumptech.glide.load.data.HttpUrlFetcher"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.HttpURLConnection.setRequestMethod",
+    "sources": [
+     "com.android.volley.toolbox.HurlStack"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.setRequestProperty",
+    "sources": [
+     "com.android.dialer.contactphoto.ContactPhotoManagerImpl",
+     "com.android.volley.toolbox.HurlStack"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.HttpURLConnection.setUseCaches",
+    "sources": [
+     "com.android.volley.toolbox.HurlStack",
+     "com.bumptech.glide.load.data.HttpUrlFetcher"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.IDN.toASCII",
+    "sources": [
+     "io.grpc.okhttp.OkHttpClientTransport"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.InetAddress.getAddress",
+    "sources": [
+     "io.grpc.okhttp.OkHttpClientTransport"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.InetAddress.getAllByName",
+    "sources": [
+     "io.grpc.internal.DnsNameResolver"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.InetAddress.getByAddress",
+    "sources": [
+     "io.grpc.okhttp.OkHttpClientTransport"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.InetSocketAddress.<init>",
+    "sources": [
+     "com.android.voicemail.impl.mail.MailTransport",
+     "io.grpc.internal.DnsNameResolver",
+     "io.grpc.okhttp.OkHttpChannelBuilder"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "java.net.InetSocketAddress.getAddress",
+    "sources": [
+     "io.grpc.okhttp.OkHttpClientTransport"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.InetSocketAddress.getHostName",
+    "sources": [
+     "com.android.voicemail.impl.mail.MailTransport",
+     "io.grpc.okhttp.OkHttpClientTransport"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.InetSocketAddress.getPort",
+    "sources": [
+     "com.android.voicemail.impl.mail.MailTransport",
+     "io.grpc.okhttp.OkHttpClientTransport"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.net.ProtocolException.<init>",
+    "sources": [
+     "com.squareup.okhttp.internal.http.StatusLine"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.Socket.<init>",
+    "sources": [
+     "com.android.voicemail.impl.mail.MailTransport",
+     "io.grpc.okhttp.OkHttpClientTransport"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.net.Socket.close",
+    "sources": [
+     "com.android.voicemail.impl.mail.MailTransport",
+     "com.android.voicemail.impl.mail.store.ImapConnection",
+     "io.grpc.okhttp.AsyncFrameWriter",
+     "io.grpc.okhttp.OkHttpClientTransport"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "java.net.Socket.connect",
+    "sources": [
+     "com.android.voicemail.impl.mail.MailTransport"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.Socket.getInputStream",
+    "sources": [
+     "com.android.voicemail.impl.mail.MailTransport",
+     "okio.Okio"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.Socket.getOutputStream",
+    "sources": [
+     "com.android.voicemail.impl.mail.MailTransport",
+     "okio.Okio"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.Socket.isClosed",
+    "sources": [
+     "com.android.voicemail.impl.mail.store.ImapConnection"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.Socket.isConnected",
+    "sources": [
+     "com.android.voicemail.impl.mail.store.ImapConnection"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.Socket.setSoTimeout",
+    "sources": [
+     "com.android.voicemail.impl.mail.MailTransport"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.Socket.setTcpNoDelay",
+    "sources": [
+     "io.grpc.okhttp.OkHttpClientTransport"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.Socket.shutdownOutput",
+    "sources": [
+     "io.grpc.okhttp.OkHttpClientTransport"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URI.<init>",
+    "sources": [
+     "io.grpc.internal.GrpcUtil",
+     "io.grpc.internal.ManagedChannelImpl"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.net.URI.create",
+    "sources": [
+     "io.grpc.internal.DnsNameResolver"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URI.equals",
+    "sources": [
+     "com.bumptech.glide.load.data.HttpUrlFetcher"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URI.getAuthority",
+    "sources": [
+     "io.grpc.internal.DnsNameResolver",
+     "io.grpc.internal.DnsNameResolverProvider"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.URI.getHost",
+    "sources": [
+     "io.grpc.internal.DnsNameResolver",
+     "io.grpc.okhttp.OkHttpClientTransport"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.URI.getPath",
+    "sources": [
+     "io.grpc.internal.DnsNameResolverProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URI.getPort",
+    "sources": [
+     "io.grpc.internal.DnsNameResolver",
+     "io.grpc.okhttp.OkHttpClientTransport"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.URI.getScheme",
+    "sources": [
+     "io.grpc.internal.DnsNameResolverProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URISyntaxException.getMessage",
+    "sources": [
+     "io.grpc.internal.ManagedChannelImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URL.<init>",
+    "sources": [
+     "com.android.contacts.common.model.ContactLoader",
+     "com.android.dialer.contactphoto.ContactPhotoManagerImpl",
+     "com.android.volley.toolbox.HurlStack",
+     "com.bumptech.glide.load.data.HttpUrlFetcher",
+     "com.bumptech.glide.load.model.GlideUrl"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "java.net.URL.getProtocol",
+    "sources": [
+     "com.android.volley.toolbox.HurlStack"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URL.openConnection",
+    "sources": [
+     "com.android.dialer.contactphoto.ContactPhotoManagerImpl",
+     "com.bumptech.glide.load.data.HttpUrlFetcher"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.URL.openStream",
+    "sources": [
+     "com.android.contacts.common.model.ContactLoader"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URL.toString",
+    "sources": [
+     "com.bumptech.glide.load.model.GlideUrl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URL.toURI",
+    "sources": [
+     "com.bumptech.glide.load.data.HttpUrlFetcher"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URLEncoder.encode",
+    "sources": [
+     "com.android.volley.Request"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.HostnameVerifier.verify",
+    "sources": [
+     "com.android.voicemail.impl.mail.MailTransport"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.HttpsURLConnection.getDefaultHostnameVerifier",
+    "sources": [
+     "com.android.voicemail.impl.mail.MailTransport"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.HttpsURLConnection.getDefaultSSLSocketFactory",
+    "sources": [
+     "com.android.voicemail.impl.mail.MailTransport"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.HttpsURLConnection.setSSLSocketFactory",
+    "sources": [
+     "com.android.volley.toolbox.HurlStack"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLContext.getDefault",
+    "sources": [
+     "io.grpc.okhttp.internal.Platform"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLContext.getInstance",
+    "sources": [
+     "com.android.voicemail.impl.transcribe.grpc.TranscriptionClientFactory"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLContext.getProvider",
+    "sources": [
+     "io.grpc.okhttp.internal.Platform"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLContext.getSocketFactory",
+    "sources": [
+     "com.android.voicemail.impl.transcribe.grpc.TranscriptionClientFactory"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLContext.init",
+    "sources": [
+     "com.android.voicemail.impl.transcribe.grpc.TranscriptionClientFactory"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLException.<init>",
+    "sources": [
+     "com.android.voicemail.impl.mail.MailTransport"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLException.getMessage",
+    "sources": [
+     "com.android.voicemail.impl.mail.MailTransport",
+     "com.android.voicemail.impl.mail.store.ImapConnection"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.SSLPeerUnverifiedException.<init>",
+    "sources": [
+     "com.android.voicemail.impl.mail.MailTransport",
+     "io.grpc.okhttp.OkHttpTlsUpgrader"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.SSLSession.getPeerCertificates",
+    "sources": [
+     "io.grpc.okhttp.internal.OkHostnameVerifier"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLSession.getPeerPrincipal",
+    "sources": [
+     "com.android.voicemail.impl.mail.MailTransport"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLSocket.getEnabledCipherSuites",
+    "sources": [
+     "io.grpc.okhttp.OkHttpTlsUpgrader"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLSocket.getEnabledProtocols",
+    "sources": [
+     "io.grpc.okhttp.OkHttpTlsUpgrader"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLSocket.getSession",
+    "sources": [
+     "com.android.voicemail.impl.mail.MailTransport",
+     "io.grpc.okhttp.OkHttpTlsUpgrader"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.SSLSocket.setEnabledCipherSuites",
+    "sources": [
+     "io.grpc.okhttp.OkHttpTlsUpgrader"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLSocket.setEnabledProtocols",
+    "sources": [
+     "io.grpc.okhttp.OkHttpTlsUpgrader"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLSocket.startHandshake",
+    "sources": [
+     "com.android.voicemail.impl.mail.MailTransport",
+     "io.grpc.okhttp.OkHttpProtocolNegotiator"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.SSLSocketFactory.createSocket",
+    "sources": [
+     "com.android.voicemail.impl.mail.MailTransport",
+     "io.grpc.okhttp.OkHttpTlsUpgrader"
+    ],
+    "sourceCount": 2
+   }
+  ],
+  "appMethods": [
+   "com.android.contacts.common.dialog.ClearFrequentsDialog$1$1.onPostExecute",
+   "com.android.dialer.app.calllog.CallLogAdapter$7.onPostExecute",
+   "com.android.dialer.app.calllog.CallLogAdapter.injectContactInfoForTest",
+   "com.android.dialer.app.calllog.CallLogAsyncTaskUtil$2.onPostExecute",
+   "com.android.dialer.app.calllog.CallLogListItemViewHolder$DeleteCallTask.onPostExecute",
+   "com.android.dialer.app.contactinfo.ContactInfoCache.injectContactInfoForTest",
+   "com.android.dialer.app.voicemail.VoicemailPlaybackPresenter$1.onPostExecute",
+   "com.android.dialer.app.voicemail.VoicemailPlaybackPresenter$2.onPostExecute",
+   "com.android.dialer.binary.aosp.AospDialerApplication.buildRootComponent",
+   "com.android.dialer.binary.aosp.DaggerAospDialerRootComponent$ContactsComponentImpl.backgroundExecutor",
+   "com.android.dialer.binary.aosp.DaggerAospDialerRootComponent$ContactsComponentImpl.dialerExecutorFactory",
+   "com.android.dialer.binary.aosp.DaggerAospDialerRootComponent$ContactsComponentImpl.uiExecutor",
+   "com.android.dialer.blocking.BlockedNumbersMigrator$MigratorTask.onPostExecute",
+   "com.android.dialer.blocking.FilteredNumbersUtil$2.onPostExecute",
+   "com.android.dialer.callcomposer.camera.CameraManager$3.onPostExecute",
+   "com.android.dialer.calllog.database.AnnotatedCallLogDatabaseHelper.onUpgrade",
+   "com.android.dialer.common.concurrent.AsyncTaskExecutors.createAsyncTaskExecutor",
+   "com.android.dialer.common.concurrent.AsyncTaskExecutors.createThreadPoolExecutor",
+   "com.android.dialer.common.concurrent.DefaultDialerExecutorFactory$NonUiDialerExecutor.executeParallel",
+   "com.android.dialer.common.concurrent.DefaultDialerExecutorFactory$NonUiDialerExecutor.executeSerial",
+   "com.android.dialer.common.concurrent.DefaultDialerExecutorFactory$UiDialerExecutor.executeParallel",
+   "com.android.dialer.common.concurrent.DefaultDialerExecutorFactory$UiDialerExecutor.executeSerial",
+   "com.android.dialer.common.concurrent.DialerExecutor.executeParallel",
+   "com.android.dialer.common.concurrent.DialerExecutor.executeSerial",
+   "com.android.dialer.common.concurrent.DialerFutureSerializer$$ExternalSyntheticLambda1.execute",
+   "com.android.dialer.common.concurrent.UiThreadExecutor.execute",
+   "com.android.dialer.contactphoto.ContactPhotoManager.injectContactPhotoManagerForTesting",
+   "com.android.dialer.database.DialerDatabaseHelper.onUpgrade",
+   "com.android.dialer.feedback.stub.CallFeedbackListenerStub.onUpgradeToVideo",
+   "com.android.dialer.oem.CequintPackageUtils.isCallerIdInstalled",
+   "com.android.dialer.phonelookup.database.PhoneLookupHistoryDatabaseHelper.onUpgrade",
+   "com.android.dialer.preferredsim.impl.PreferredSimDatabaseHelper.onUpgrade",
+   "com.android.dialer.rtt.RttTranscriptDatabaseHelper.onUpgrade",
+   "com.android.dialer.shortcuts.RefreshShortcutsTask.onPostExecute",
+   "com.android.dialer.simulator.impl.SimulatorConnection.handleRttUpgradeResponse",
+   "com.android.dialer.speeddial.database.SpeedDialEntryDatabaseHelper.onUpgrade",
+   "com.android.incallui.ActiveCallsCallListListener.onUpgradeToVideo",
+   "com.android.incallui.AnswerScreenPresenter$AnswerOnDisconnected.onDialerCallUpgradeToVideo",
+   "com.android.incallui.AudioRouteSelectorActivity.onUpgradeToVideo",
+   "com.android.incallui.CallButtonPresenter.onDialerCallUpgradeToVideo",
+   "com.android.incallui.CallCardPresenter.onDialerCallUpgradeToVideo",
+   "com.android.incallui.InCallPresenter.onUpgradeToRtt",
+   "com.android.incallui.InCallPresenter.onUpgradeToVideo",
+   "com.android.incallui.PostCharDialogActivity.onUpgradeToRtt",
+   "com.android.incallui.PostCharDialogActivity.onUpgradeToVideo",
+   "com.android.incallui.ReturnToCallController.onUpgradeToVideo",
+   "com.android.incallui.StatusBarNotifier$StatusBarCallListener.onDialerCallUpgradeToVideo",
+   "com.android.incallui.VideoCallPresenter.isVideoUpgrade",
+   "com.android.incallui.VideoCallPresenter.onUpgradeToVideo",
+   "com.android.incallui.answer.impl.AnswerFragment.isVideoUpgradeRequest",
+   "com.android.incallui.answerproximitysensor.AnswerProximitySensor.onDialerCallUpgradeToVideo",
+   "com.android.incallui.call.CallList$DialerCallListenerImpl.onDialerCallUpgradeToRtt",
+   "com.android.incallui.call.CallList$DialerCallListenerImpl.onDialerCallUpgradeToVideo",
+   "com.android.incallui.call.CallList$Listener.onUpgradeToRtt",
+   "com.android.incallui.call.CallList$Listener.onUpgradeToVideo",
+   "com.android.incallui.call.CallList.getVideoUpgradeRequestCall",
+   "com.android.incallui.call.DialerCall.hasReceivedVideoUpgradeRequest",
+   "com.android.incallui.call.DialerCallListener.onDialerCallUpgradeToRtt",
+   "com.android.incallui.call.DialerCallListener.onDialerCallUpgradeToVideo",
+   "com.android.incallui.legacyblocking.DeleteBlockedCallTask.onPostExecute",
+   "com.android.incallui.multisim.SwapSimWorker.onDialerCallUpgradeToVideo",
+   "com.android.incallui.multisim.SwapSimWorker.onUpgradeToVideo",
+   "com.android.incallui.spam.SpamCallListListener.onUpgradeToVideo",
+   "com.android.incallui.telecomeventui.InternationalCallOnWifiDialogActivity.onUpgradeToRtt",
+   "com.android.incallui.telecomeventui.InternationalCallOnWifiDialogActivity.onUpgradeToVideo",
+   "com.android.incallui.videotech.VideoTech.upgradeToVideo",
+   "com.android.incallui.videotech.duo.DuoVideoTech.upgradeToVideo",
+   "com.android.incallui.videotech.empty.EmptyVideoTech.upgradeToVideo",
+   "com.android.incallui.videotech.ims.ImsVideoTech.upgradeToVideo",
+   "com.android.incallui.videotech.utils.VideoUtils.hasSentVideoUpgradeRequest",
+   "com.android.voicemail.impl.ActivationTask.onExecuteInBackgroundThread",
+   "com.android.voicemail.impl.OmtpVvmCarrierConfigHelper.isCarrierAppInstalled",
+   "com.android.voicemail.impl.StatusCheckTask.onExecuteInBackgroundThread",
+   "com.android.voicemail.impl.imap.ImapHelper$MessageStructureWrapper.getVoicemailPayloadFromMessage",
+   "com.android.voicemail.impl.imap.ImapHelper.fetchVoicemailPayload",
+   "com.android.voicemail.impl.mail.store.ImapConnection.executeSimpleCommand",
+   "com.android.voicemail.impl.scheduling.BaseTask.onExecuteInBackgroundThread",
+   "com.android.voicemail.impl.scheduling.BlockerTask.onExecuteInBackgroundThread",
+   "com.android.voicemail.impl.sync.OmtpVvmSyncService.downloadOneVoicemail",
+   "com.android.voicemail.impl.sync.SyncOneTask.onExecuteInBackgroundThread",
+   "com.android.voicemail.impl.sync.SyncTask.onExecuteInBackgroundThread",
+   "com.android.voicemail.impl.sync.UploadTask.onExecuteInBackgroundThread",
+   "com.android.volley.ExecutorDelivery$1.execute",
+   "com.android.volley.toolbox.HurlStack.executeRequest",
+   "com.bumptech.glide.load.engine.GlideException.addRootCauses",
+   "com.bumptech.glide.load.engine.executor.GlideExecutor.execute",
+   "com.bumptech.glide.load.engine.executor.GlideExecutor.newAnimationExecutor",
+   "com.bumptech.glide.manager.RequestManagerFragment.registerFragmentWithRoot",
+   "com.bumptech.glide.manager.SupportRequestManagerFragment.registerFragmentWithRoot",
+   "com.google.common.util.concurrent.AbstractFuture.executeListener",
+   "com.google.common.util.concurrent.CombinedFuture$CombinedFutureInterruptibleTask.execute",
+   "com.google.common.util.concurrent.MoreExecutors$5.execute",
+   "com.google.common.util.concurrent.MoreExecutors$DirectExecutor.execute",
+   "com.google.common.util.concurrent.MoreExecutors$ListeningDecorator.execute",
+   "com.google.common.util.concurrent.MoreExecutors.directExecutor",
+   "com.google.common.util.concurrent.MoreExecutors.rejectionPropagatingExecutor",
+   "io.grpc.internal.CompositeReadableBuffer.execute",
+   "io.grpc.internal.DelayedClientTransport$PendingStream.delayOrExecute",
+   "io.grpc.internal.DelayedStream$DelayedStreamListener.delayOrExecute",
+   "io.grpc.internal.Http2Ping.doExecute",
+   "io.grpc.internal.SerializeReentrantCallsDirectExecutor.execute",
+   "io.grpc.internal.SerializingExecutor.execute",
+   "io.grpc.okhttp.OkHttpTlsUpgrader.upgrade",
+   "io.grpc.stub.ClientCalls$ThreadlessExecutor.execute",
+   "me.leolin.shortcutbadger.Badger.executeBadge",
+   "me.leolin.shortcutbadger.impl.DefaultBadger.executeBadge",
+   "me.leolin.shortcutbadger.impl.OPPOHomeBader.executeBadge",
+   "me.leolin.shortcutbadger.impl.VivoHomeBadger.executeBadge",
+   "me.leolin.shortcutbadger.impl.XiaomiHomeBadger.executeBadge",
+   "me.leolin.shortcutbadger.impl.ZukHomeBadger.executeBadge"
+  ],
+  "urls": [
+   {
+    "value": "8.8.8.8",
+    "sources": [
+     "com.android.voicemail.impl.sync.VvmNetworkRequestCallback"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "http://support.google.com/pixelphone/?p=dialer_duo",
+    "sources": [
+     "com.android.dialer.promotion.impl.DuoPromotion"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "http://support.google.com/pixelphone/?p=dialer_rtt",
+    "sources": [
+     "com.android.dialer.promotion.impl.RttPromotion"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "http://www.google.com/policies/privacy",
+    "sources": [
+     "resources.arsc"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "http://www.google.com/policies/terms",
+    "sources": [
+     "resources.arsc"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "http://www.verizon.com/about/privacy/policy/",
+    "sources": [
+     "resources.arsc"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://support.google.com/phoneapp/answer/2811844#voicemail_transcript",
+    "sources": [
+     "resources.arsc"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://support.google.com/phoneapp/answer/2811844?hl=en%26ref_topic=7539039",
+    "sources": [
+     "resources.arsc"
+    ],
+    "sourceCount": 1
+   }
+  ],
+  "shortNamedClasses": 17
+ }
+}

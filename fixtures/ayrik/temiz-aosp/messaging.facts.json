@@ -1,0 +1,4971 @@
+{
+ "schemaVersion": 3,
+ "source": {
+  "fileName": "messaging.apk",
+  "sizeBytes": 11131863,
+  "sha256": "1528c2e54dd9024b7447226129cbaa5bec0763c0b3b70b7751892172f31b90c3"
+ },
+ "manifest": {
+  "packageName": "com.android.messaging",
+  "versionCode": 10001040,
+  "versionName": "1.0.001",
+  "minSdk": 35,
+  "targetSdk": 24,
+  "label": "Messaging",
+  "usesPermissions": [
+   {
+    "name": "android.permission.WAKE_LOCK"
+   },
+   {
+    "name": "android.permission.READ_SMS"
+   },
+   {
+    "name": "android.permission.WRITE_SMS"
+   },
+   {
+    "name": "android.permission.RECEIVE_SMS"
+   },
+   {
+    "name": "android.permission.RECEIVE_MMS"
+   },
+   {
+    "name": "android.permission.SEND_SMS"
+   },
+   {
+    "name": "android.permission.INTERNET"
+   },
+   {
+    "name": "android.permission.ACCESS_NETWORK_STATE"
+   },
+   {
+    "name": "android.permission.CHANGE_NETWORK_STATE"
+   },
+   {
+    "name": "android.permission.READ_CONTACTS"
+   },
+   {
+    "name": "android.permission.WRITE_CONTACTS"
+   },
+   {
+    "name": "android.permission.READ_PROFILE"
+   },
+   {
+    "name": "android.permission.VIBRATE"
+   },
+   {
+    "name": "android.permission.READ_PHONE_STATE"
+   },
+   {
+    "name": "android.permission.CAMERA"
+   },
+   {
+    "name": "android.permission.WRITE_EXTERNAL_STORAGE"
+   },
+   {
+    "name": "android.permission.READ_EXTERNAL_STORAGE"
+   },
+   {
+    "name": "android.permission.RECORD_AUDIO"
+   },
+   {
+    "name": "android.permission.CALL_PHONE"
+   },
+   {
+    "name": "android.permission.DOWNLOAD_WITHOUT_NOTIFICATION"
+   },
+   {
+    "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+   },
+   {
+    "name": "android.permission.POST_NOTIFICATIONS"
+   },
+   {
+    "name": "com.android.messaging.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+   }
+  ],
+  "declaredPermissions": [
+   {
+    "name": "com.android.messaging.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+    "protectionLevel": 2
+   }
+  ],
+  "application": {
+   "allowBackup": false,
+   "applicationClass": "com.android.messaging.BugleApplication"
+  },
+  "components": [
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.messaging.ui.conversationlist.ConversationListActivity",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.MAIN"
+      ],
+      "categories": [
+       "android.intent.category.LAUNCHER",
+       "android.intent.category.DEFAULT",
+       "android.intent.category.APP_MESSAGING"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.messaging.ui.PermissionCheckActivity",
+    "exported": false
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.messaging.ui.conversation.LaunchConversationActivity",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.VIEW",
+       "android.intent.action.SENDTO"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT",
+       "android.intent.category.BROWSABLE"
+      ],
+      "schemes": [
+       "sms",
+       "smsto",
+       "mms",
+       "mmsto"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.messaging.ui.conversationlist.ArchivedConversationListActivity",
+    "exported": false,
+    "metaData": {
+     "android.support.PARENT_ACTIVITY": "com.android.messaging.ui.conversationlist.ConversationListActivity"
+    }
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.messaging.ui.conversation.ConversationActivity",
+    "exported": false,
+    "metaData": {
+     "android.support.PARENT_ACTIVITY": "com.android.messaging.ui.conversationlist.ConversationListActivity"
+    }
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.messaging.ui.BlockedParticipantsActivity",
+    "exported": false,
+    "metaData": {
+     "android.support.PARENT_ACTIVITY": "com.android.messaging.ui.conversationlist.ConversationListActivity"
+    }
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.messaging.ui.photoviewer.BuglePhotoViewActivity",
+    "exported": false
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.messaging.ui.appsettings.SettingsActivity",
+    "exported": false,
+    "metaData": {
+     "android.support.PARENT_ACTIVITY": "com.android.messaging.ui.conversationlist.ConversationListActivity"
+    }
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.messaging.ui.appsettings.PerSubscriptionSettingsActivity",
+    "exported": false,
+    "metaData": {
+     "android.support.PARENT_ACTIVITY": "com.android.messaging.ui.appsettings.SettingsActivity"
+    }
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.messaging.ui.appsettings.ApplicationSettingsActivity",
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.MAIN"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT",
+       "android.intent.category.NOTIFICATION_PREFERENCES"
+      ]
+     }
+    ],
+    "metaData": {
+     "android.support.PARENT_ACTIVITY": "com.android.messaging.ui.appsettings.SettingsActivity"
+    }
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.messaging.ui.conversationlist.ShareIntentActivity",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.SEND",
+       "android.intent.action.SEND_MULTIPLE"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT"
+      ],
+      "mimeTypes": [
+       "text/plain",
+       "text/x-vCard",
+       "text/x-vcard",
+       "image/*",
+       "audio/*",
+       "video/*",
+       "application/ogg"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.messaging.ui.conversationsettings.PeopleAndOptionsActivity",
+    "exported": false,
+    "metaData": {
+     "android.support.PARENT_ACTIVITY": "com.android.messaging.ui.conversation.ConversationActivity"
+    }
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.messaging.ui.LicenseActivity",
+    "exportedAttr": true,
+    "exported": true
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.messaging.ui.conversationlist.ForwardMessageActivity",
+    "exported": false
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.messaging.ui.RemoteInputEntrypointActivity",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.messaging.ui.VCardDetailActivity",
+    "exported": false,
+    "metaData": {
+     "android.support.PARENT_ACTIVITY": ".ui.conversation.ConversationActivity"
+    }
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.messaging.ui.attachmentchooser.AttachmentChooserActivity",
+    "exported": false,
+    "metaData": {
+     "android.support.PARENT_ACTIVITY": "com.android.messaging.ui.conversation.ConversationActivity"
+    }
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.messaging.ui.TestActivity",
+    "exported": false
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.messaging.ui.debug.DebugMmsConfigActivity",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "PROVIDER",
+    "name": "com.android.messaging.datamodel.MessagingContentProvider",
+    "exportedAttr": false,
+    "exported": false,
+    "authorities": "com.android.messaging.datamodel.MessagingContentProvider"
+   },
+   {
+    "kind": "PROVIDER",
+    "name": "com.android.messaging.datamodel.MmsFileProvider",
+    "exportedAttr": false,
+    "exported": false,
+    "authorities": "com.android.messaging.datamodel.MmsFileProvider"
+   },
+   {
+    "kind": "PROVIDER",
+    "name": "com.android.messaging.datamodel.MediaScratchFileProvider",
+    "exportedAttr": false,
+    "exported": false,
+    "authorities": "com.android.messaging.datamodel.MediaScratchFileProvider"
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.android.messaging.datamodel.action.ActionServiceImpl",
+    "exportedAttr": true,
+    "exported": true,
+    "permission": "android.permission.BIND_JOB_SERVICE"
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.android.messaging.datamodel.action.BackgroundWorkerService",
+    "exportedAttr": true,
+    "exported": true,
+    "permission": "android.permission.BIND_JOB_SERVICE"
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.android.messaging.receiver.MmsWapPushReceiver",
+    "exportedAttr": true,
+    "exported": true,
+    "permission": "android.permission.BROADCAST_WAP_PUSH",
+    "enabled": false,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.provider.Telephony.WAP_PUSH_RECEIVED"
+      ],
+      "mimeTypes": [
+       "application/vnd.wap.mms-message"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.android.messaging.receiver.SmsReceiver",
+    "exportedAttr": true,
+    "exported": true,
+    "permission": "android.permission.BROADCAST_SMS",
+    "enabled": false,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.provider.Telephony.SMS_RECEIVED"
+      ]
+     },
+     {
+      "actions": [
+       "android.provider.Telephony.MMS_DOWNLOADED"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.android.messaging.receiver.AbortMmsWapPushReceiver",
+    "exportedAttr": true,
+    "exported": true,
+    "permission": "android.permission.BROADCAST_WAP_PUSH",
+    "enabled": false,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.provider.Telephony.WAP_PUSH_RECEIVED"
+      ],
+      "mimeTypes": [
+       "application/vnd.wap.mms-message"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.android.messaging.receiver.AbortSmsReceiver",
+    "exportedAttr": true,
+    "exported": true,
+    "permission": "android.permission.BROADCAST_SMS",
+    "enabled": false,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.provider.Telephony.SMS_RECEIVED"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.android.messaging.receiver.MmsWapPushDeliverReceiver",
+    "exportedAttr": true,
+    "exported": true,
+    "permission": "android.permission.BROADCAST_WAP_PUSH",
+    "intentFilters": [
+     {
+      "actions": [
+       "android.provider.Telephony.WAP_PUSH_DELIVER"
+      ],
+      "mimeTypes": [
+       "application/vnd.wap.mms-message"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.android.messaging.receiver.SmsDeliverReceiver",
+    "exportedAttr": true,
+    "exported": true,
+    "permission": "android.permission.BROADCAST_SMS",
+    "intentFilters": [
+     {
+      "actions": [
+       "android.provider.Telephony.SMS_DELIVER"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.android.messaging.receiver.SendStatusReceiver",
+    "exportedAttr": false,
+    "exported": false,
+    "intentFilters": [
+     {
+      "actions": [
+       "com.android.messaging.receiver.SendStatusReceiver.MESSAGE_SENT"
+      ],
+      "schemes": [
+       "content"
+      ]
+     },
+     {
+      "actions": [
+       "com.android.messaging.receiver.SendStatusReceiver.MESSAGE_DELIVERED"
+      ]
+     },
+     {
+      "actions": [
+       "com.android.messaging.receiver.SendStatusReceiver.MMS_SENT"
+      ],
+      "schemes": [
+       "content"
+      ]
+     },
+     {
+      "actions": [
+       "com.android.messaging.receiver.SendStatusReceiver.MMS_DOWNLOADED"
+      ],
+      "schemes": [
+       "content"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.android.messaging.datamodel.NoConfirmationSmsSendService",
+    "exportedAttr": true,
+    "exported": true,
+    "permission": "android.permission.SEND_RESPOND_VIA_MESSAGE",
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.RESPOND_VIA_MESSAGE"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT"
+      ],
+      "schemes": [
+       "sms",
+       "smsto",
+       "mms",
+       "mmsto"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.messaging.ui.ClassZeroActivity",
+    "exported": false
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.messaging.ui.SmsStorageLowWarningActivity",
+    "exported": false
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.messaging.ui.appsettings.ApnSettingsActivity",
+    "exported": false
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.messaging.ui.appsettings.ApnEditorActivity",
+    "exported": false
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.android.messaging.receiver.StorageStatusReceiver",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.DEVICE_STORAGE_LOW"
+      ]
+     },
+     {
+      "actions": [
+       "android.intent.action.DEVICE_STORAGE_OK"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.android.messaging.receiver.BootAndPackageReplacedReceiver",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.BOOT_COMPLETED",
+       "android.intent.action.MY_PACKAGE_REPLACED"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.android.messaging.receiver.NotificationReceiver",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.android.messaging.datamodel.action.ActionServiceImpl$PendingActionReceiver",
+    "exportedAttr": false,
+    "exported": false,
+    "intentFilters": [
+     {
+      "actions": [
+       "com.android.messaging.datamodel.PENDING_ACTION"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.android.messaging.receiver.DefaultSmsSubscriptionChangeReceiver",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.telephony.action.DEFAULT_SMS_SUBSCRIPTION_CHANGED"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.android.messaging.widget.BugleWidgetProvider",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.appwidget.action.APPWIDGET_UPDATE"
+      ]
+     }
+    ],
+    "metaData": {
+     "android.appwidget.provider": "res/xml/widget_conversation_list.xml"
+    }
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.android.messaging.widget.WidgetConversationProvider",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.appwidget.action.APPWIDGET_UPDATE"
+      ]
+     }
+    ],
+    "metaData": {
+     "android.appwidget.provider": "res/xml/widget_conversation.xml"
+    }
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.android.messaging.widget.WidgetConversationListService",
+    "exportedAttr": false,
+    "exported": false,
+    "permission": "android.permission.BIND_REMOTEVIEWS"
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.android.messaging.widget.WidgetConversationService",
+    "exportedAttr": false,
+    "exported": false,
+    "permission": "android.permission.BIND_REMOTEVIEWS"
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.messaging.ui.WidgetPickConversationActivity",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.appwidget.action.APPWIDGET_CONFIGURE"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "SERVICE",
+    "name": "androidx.appcompat.mms.MmsService",
+    "exported": false
+   },
+   {
+    "kind": "PROVIDER",
+    "name": "androidx.startup.InitializationProvider",
+    "exportedAttr": false,
+    "exported": false,
+    "authorities": "com.android.messaging.androidx-startup",
+    "metaData": {
+     "androidx.lifecycle.ProcessLifecycleInitializer": "androidx.startup"
+    }
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "androidx.profileinstaller.ProfileInstallReceiver",
+    "exportedAttr": true,
+    "exported": true,
+    "permission": "android.permission.DUMP",
+    "enabled": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "androidx.profileinstaller.action.INSTALL_PROFILE"
+      ]
+     },
+     {
+      "actions": [
+       "androidx.profileinstaller.action.SKIP_FILE"
+      ]
+     },
+     {
+      "actions": [
+       "androidx.profileinstaller.action.SAVE_PROFILE"
+      ]
+     },
+     {
+      "actions": [
+       "androidx.profileinstaller.action.BENCHMARK_OPERATION"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "signing": {
+  "verified": true,
+  "schemes": [
+   3
+  ],
+  "certificates": [
+   {
+    "subject": "1.2.840.113549.1.9.1=#1613616e64726f696440616e64726f69642e636f6d,CN=Android,OU=Android,O=Android,L=Mountain View,ST=California,C=US",
+    "issuer": "1.2.840.113549.1.9.1=#1613616e64726f696440616e64726f69642e636f6d,CN=Android,OU=Android,O=Android,L=Mountain View,ST=California,C=US",
+    "sha256": "c8a2e9bccf597c2fb6dc66bee293fc13f2fc47ec77bc6b2b0d52c11f51192ab8",
+    "notBefore": "2008-04-15",
+    "notAfter": "2035-09-01",
+    "signatureAlgorithm": "MD5withRSA",
+    "publicKeyAlgorithm": "RSA",
+    "publicKeyBits": 2048
+   }
+  ]
+ },
+ "archive": {
+  "entryCount": 2646,
+  "dexFiles": [
+   "classes.dex"
+  ]
+ },
+ "code": {
+  "dexFiles": 1,
+  "classCount": 3895,
+  "packages": {
+   "A": 3,
+   "B": 2,
+   "C": 1,
+   "D": 6,
+   "E": 3,
+   "F": 7,
+   "G": 9,
+   "H": 4,
+   "I": 12,
+   "J": 1,
+   "K": 15,
+   "L": 4,
+   "M": 10,
+   "N": 3,
+   "O": 1,
+   "P": 15,
+   "Q": 5,
+   "R": 6,
+   "S": 4,
+   "T": 1,
+   "U": 5,
+   "V": 6,
+   "W": 10,
+   "X": 4,
+   "Y": 1,
+   "Z": 2,
+   "a": 5,
+   "a0": 8,
+   "android.support.rastermill": 4,
+   "android.support.v4.app": 4,
+   "android.support.v4.graphics.drawable": 1,
+   "android.support.v4.media": 21,
+   "android.support.v4.media.session": 17,
+   "androidx.activity": 36,
+   "androidx.activity.result": 2,
+   "androidx.annotation": 1,
+   "androidx.appcompat": 22,
+   "androidx.appcompat.app": 98,
+   "androidx.appcompat.mms": 38,
+   "androidx.appcompat.mms.pdu": 2,
+   "androidx.appcompat.resources": 24,
+   "androidx.appcompat.text": 1,
+   "androidx.appcompat.view": 17,
+   "androidx.appcompat.view.menu": 41,
+   "androidx.appcompat.widget": 262,
+   "androidx.collection": 145,
+   "androidx.core": 22,
+   "androidx.core.accessibilityservice": 1,
+   "androidx.core.animation": 13,
+   "androidx.core.app": 214,
+   "androidx.core.app.unusedapprestrictions": 6,
+   "androidx.core.content": 53,
+   "androidx.core.database": 4,
+   "androidx.core.graphics": 55,
+   "androidx.core.graphics.drawable": 2,
+   "androidx.core.internal": 1,
+   "androidx.core.location": 45,
+   "androidx.core.math": 1,
+   "androidx.core.net": 11,
+   "androidx.core.os": 53,
+   "androidx.core.provider": 38,
+   "androidx.core.telephony": 6,
+   "androidx.core.text": 30,
+   "androidx.core.transition": 12,
+   "androidx.core.util": 56,
+   "androidx.core.view": 199,
+   "androidx.core.widget": 51,
+   "androidx.cursoradapter.widget": 6,
+   "androidx.emoji2.text": 1,
+   "androidx.fragment.app": 105,
+   "androidx.fragment.app.strictmode": 14,
+   "androidx.legacy.content": 1,
+   "androidx.lifecycle": 68,
+   "androidx.loader.content": 1,
+   "androidx.media": 10,
+   "androidx.media.session": 1,
+   "androidx.profileinstaller": 2,
+   "androidx.recyclerview.widget": 205,
+   "androidx.startup": 2,
+   "androidx.versionedparcelable": 2,
+   "androidx.viewpager.widget": 24,
+   "b": 2,
+   "b0": 5,
+   "c": 12,
+   "c0": 2,
+   "com.android.colorpicker": 1,
+   "com.android.common.content": 1,
+   "com.android.ex.chips": 62,
+   "com.android.ex.photo": 25,
+   "com.android.ex.photo.adapters": 4,
+   "com.android.ex.photo.fragments": 2,
+   "com.android.ex.photo.util": 1,
+   "com.android.ex.photo.views": 1,
+   "com.android.messaging": 33,
+   "com.android.messaging.annotation": 1,
+   "com.android.messaging.datamodel": 63,
+   "com.android.messaging.datamodel.action": 88,
+   "com.android.messaging.datamodel.binding": 6,
+   "com.android.messaging.datamodel.data": 62,
+   "com.android.messaging.datamodel.media": 51,
+   "com.android.messaging.mmslib": 6,
+   "com.android.messaging.mmslib.pdu": 25,
+   "com.android.messaging.mmslib.util": 6,
+   "com.android.messaging.receiver": 12,
+   "com.android.messaging.sms": 40,
+   "com.android.messaging.ui": 128,
+   "com.android.messaging.ui.animation": 10,
+   "com.android.messaging.ui.appsettings": 26,
+   "com.android.messaging.ui.attachmentchooser": 13,
+   "com.android.messaging.ui.contact": 31,
+   "com.android.messaging.ui.conversation": 92,
+   "com.android.messaging.ui.conversationlist": 37,
+   "com.android.messaging.ui.conversationsettings": 11,
+   "com.android.messaging.ui.debug": 10,
+   "com.android.messaging.ui.mediapicker": 88,
+   "com.android.messaging.ui.mediapicker.camerafocus": 1,
+   "com.android.messaging.ui.photoviewer": 5,
+   "com.android.messaging.util": 107,
+   "com.android.messaging.util.exif": 51,
+   "com.android.messaging.widget": 10,
+   "com.android.vcard": 52,
+   "com.android.vcard.exception": 7,
+   "com.google.common.base": 29,
+   "com.google.common.collect": 126,
+   "com.google.common.eventbus": 2,
+   "com.google.common.io": 9,
+   "com.google.common.primitives": 6,
+   "com.google.common.util.concurrent": 16,
+   "com.google.i18n.phonenumbers": 12,
+   "com.google.i18n.phonenumbers.internal": 4,
+   "d": 3,
+   "d0": 1,
+   "e": 1,
+   "e0": 1,
+   "f": 11,
+   "f0": 1,
+   "g": 19,
+   "g0": 1,
+   "h": 4,
+   "h0": 23,
+   "i": 6,
+   "i0": 3,
+   "j0": 4,
+   "k": 3,
+   "k0": 1,
+   "kotlin": 5,
+   "kotlin.collections": 27,
+   "kotlin.coroutines": 1,
+   "kotlin.coroutines.intrinsics": 2,
+   "kotlin.coroutines.jvm.internal": 3,
+   "kotlin.enums": 3,
+   "kotlin.jvm": 1,
+   "kotlin.jvm.internal": 17,
+   "kotlin.random": 2,
+   "kotlin.reflect": 1,
+   "kotlin.sequences": 11,
+   "l": 9,
+   "l0": 5,
+   "m": 1,
+   "m0": 6,
+   "n": 18,
+   "n0": 9,
+   "o": 4,
+   "o0": 2,
+   "p": 1,
+   "p0": 1,
+   "q": 13,
+   "q0": 1,
+   "r": 1,
+   "r0": 1,
+   "s": 1,
+   "t": 3,
+   "u": 3,
+   "v": 1,
+   "w": 40,
+   "x": 4,
+   "y": 15,
+   "z": 3
+  },
+  "apiCalls": [
+   {
+    "value": "android.accessibilityservice.AccessibilityServiceInfo.getCapabilities",
+    "sources": [
+     "androidx.core.accessibilityservice.AccessibilityServiceInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.accessibilityservice.AccessibilityServiceInfo.loadDescription",
+    "sources": [
+     "androidx.core.accessibilityservice.AccessibilityServiceInfoCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.app.ActivityManager.getMemoryClass",
+    "sources": [
+     "com.android.ex.photo.m",
+     "com.android.messaging.util.ImageUtils"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.app.ActivityManager.isLowRamDevice",
+    "sources": [
+     "androidx.core.app.ActivityManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.app.DownloadManager.addCompletedDownload",
+    "sources": [
+     "com.android.messaging.ui.conversation.ConversationFragment"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.ClipboardManager.getPrimaryClip",
+    "sources": [
+     "com.android.ex.chips.g0",
+     "com.android.messaging.ui.PlainTextEditText"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.ClipboardManager.setPrimaryClip",
+    "sources": [
+     "com.android.ex.chips.j",
+     "com.android.messaging.ui.conversation.ConversationFragment",
+     "com.android.messaging.ui.conversationsettings.CopyContactDetailDialog"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.Intent.<init>",
+    "sources": [
+     "androidx.activity.m",
+     "androidx.appcompat.mms.MmsRequest",
+     "androidx.appcompat.mms.MmsService",
+     "androidx.appcompat.view.menu.q",
+     "androidx.appcompat.widget.ActivityChooserModel"
+    ],
+    "sourceCount": 55
+   },
+   {
+    "value": "android.content.Intent.addCategory",
+    "sources": [
+     "androidx.core.content.IntentSanitizer",
+     "com.android.messaging.ui.UIIntentsImpl"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.Intent.addFlags",
+    "sources": [
+     "androidx.appcompat.widget.ActivityChooserView",
+     "androidx.appcompat.widget.SearchView",
+     "androidx.appcompat.widget.ShareActionProvider",
+     "androidx.core.app.ShareCompat",
+     "androidx.core.app.TaskStackBuilder"
+    ],
+    "sourceCount": 8
+   },
+   {
+    "value": "android.content.Intent.createChooser",
+    "sources": [
+     "androidx.core.app.ShareCompat",
+     "com.android.messaging.ui.conversation.ConversationFragment",
+     "com.android.messaging.ui.debug.DebugSmsMmsFromDumpFileDialogFragment"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.Intent.getAction",
+    "sources": [
+     "androidx.appcompat.mms.MmsNetworkManager",
+     "androidx.appcompat.widget.ShareActionProvider",
+     "androidx.core.app.AppLaunchChecker",
+     "androidx.core.app.NotificationCompatSideChannelService",
+     "androidx.core.app.ShareCompat"
+    ],
+    "sourceCount": 28
+   },
+   {
+    "value": "android.content.Intent.getBooleanExtra",
+    "sources": [
+     "androidx.fragment.app.j0",
+     "com.android.ex.photo.fragments.PhotoViewFragment",
+     "com.android.ex.photo.m",
+     "com.android.messaging.datamodel.NoConfirmationSmsSendService",
+     "com.android.messaging.ui.appsettings.ApplicationSettingsActivity"
+    ],
+    "sourceCount": 7
+   },
+   {
+    "value": "android.content.Intent.getBundleExtra",
+    "sources": [
+     "androidx.activity.n",
+     "androidx.fragment.app.j0",
+     "com.android.messaging.datamodel.action.ActionServiceImpl"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.Intent.getByteArrayExtra",
+    "sources": [
+     "com.android.messaging.receiver.MmsWapPushDeliverReceiver",
+     "com.android.messaging.receiver.MmsWapPushReceiver",
+     "com.android.messaging.sms.MmsUtils"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.Intent.getCategories",
+    "sources": [
+     "androidx.core.content.IntentSanitizer",
+     "com.android.messaging.ui.UIIntentsImpl"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.Intent.getCharSequenceExtra",
+    "sources": [
+     "androidx.core.app.ShareCompat"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.Intent.getClipData",
+    "sources": [
+     "androidx.core.app.RemoteInput",
+     "androidx.core.content.IntentSanitizer",
+     "com.android.messaging.ui.RemoteInputEntrypointActivity"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.Intent.getComponent",
+    "sources": [
+     "androidx.core.app.TaskStackBuilder",
+     "androidx.core.content.IntentSanitizer"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.Intent.getData",
+    "sources": [
+     "androidx.core.content.IntentSanitizer",
+     "com.android.messaging.datamodel.NoConfirmationSmsSendService",
+     "com.android.messaging.receiver.SendStatusReceiver",
+     "com.android.messaging.ui.UIIntentsImpl",
+     "com.android.messaging.ui.conversation.LaunchConversationActivity"
+    ],
+    "sourceCount": 7
+   },
+   {
+    "value": "android.content.Intent.getDataString",
+    "sources": [
+     "com.android.messaging.ui.mediapicker.DocumentImagePicker"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.getExtras",
+    "sources": [
+     "androidx.core.content.IntentSanitizer",
+     "androidx.profileinstaller.ProfileInstallReceiver",
+     "com.android.messaging.datamodel.NoConfirmationSmsSendService",
+     "com.android.messaging.receiver.SendStatusReceiver",
+     "com.android.messaging.ui.mediapicker.DocumentImagePicker"
+    ],
+    "sourceCount": 11
+   },
+   {
+    "value": "android.content.Intent.getFlags",
+    "sources": [
+     "androidx.core.app.ShareCompat",
+     "androidx.core.content.IntentSanitizer",
+     "com.android.messaging.ui.UIIntentsImpl"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.Intent.getFloatExtra",
+    "sources": [
+     "com.android.ex.photo.fragments.PhotoViewFragment",
+     "com.android.ex.photo.m"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.Intent.getIdentifier",
+    "sources": [
+     "androidx.core.content.IntentSanitizer"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.getIntArrayExtra",
+    "sources": [
+     "d.c"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.getIntExtra",
+    "sources": [
+     "androidx.appcompat.mms.MmsNetworkManager",
+     "androidx.appcompat.mms.MmsService",
+     "com.android.messaging.receiver.NotificationReceiver",
+     "com.android.messaging.receiver.SendStatusReceiver",
+     "com.android.messaging.receiver.SmsReceiver"
+    ],
+    "sourceCount": 15
+   },
+   {
+    "value": "android.content.Intent.getPackage",
+    "sources": [
+     "androidx.core.content.IntentSanitizer"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.getParcelableArrayExtra",
+    "sources": [
+     "androidx.core.content.IntentCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.getParcelableArrayListExtra",
+    "sources": [
+     "androidx.core.app.ShareCompat",
+     "androidx.core.content.IntentCompat",
+     "com.android.messaging.ui.conversationlist.ShareIntentActivity"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.Intent.getParcelableExtra",
+    "sources": [
+     "android.support.v4.media.b",
+     "androidx.appcompat.mms.MmsService",
+     "androidx.core.app.ShareCompat",
+     "androidx.core.content.IntentCompat",
+     "androidx.core.net.ConnectivityManagerCompat"
+    ],
+    "sourceCount": 14
+   },
+   {
+    "value": "android.content.Intent.getScheme",
+    "sources": [
+     "com.android.messaging.ui.UIIntentsImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.getSelector",
+    "sources": [
+     "androidx.core.content.IntentSanitizer"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.getSerializableExtra",
+    "sources": [
+     "androidx.core.content.IntentCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.getSourceBounds",
+    "sources": [
+     "androidx.core.content.IntentSanitizer"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.getStringArrayExtra",
+    "sources": [
+     "androidx.activity.n",
+     "androidx.core.app.ShareCompat",
+     "com.android.ex.photo.m",
+     "d.c"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "android.content.Intent.getStringExtra",
+    "sources": [
+     "androidx.core.app.ShareCompat",
+     "com.android.messaging.datamodel.NoConfirmationSmsSendService",
+     "com.android.messaging.receiver.NotificationReceiver",
+     "com.android.messaging.receiver.SendStatusReceiver",
+     "com.android.messaging.receiver.SmsReceiver"
+    ],
+    "sourceCount": 19
+   },
+   {
+    "value": "android.content.Intent.getType",
+    "sources": [
+     "androidx.core.app.ShareCompat",
+     "androidx.core.content.IntentSanitizer",
+     "com.android.messaging.receiver.AbortMmsWapPushReceiver",
+     "com.android.messaging.receiver.MmsWapPushDeliverReceiver",
+     "com.android.messaging.receiver.MmsWapPushReceiver"
+    ],
+    "sourceCount": 8
+   },
+   {
+    "value": "android.content.Intent.hasCategory",
+    "sources": [
+     "androidx.core.app.AppLaunchChecker"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.hasExtra",
+    "sources": [
+     "androidx.activity.n",
+     "androidx.core.app.ShareCompat",
+     "androidx.media.session.MediaButtonReceiver",
+     "com.android.ex.photo.m"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "android.content.Intent.makeMainActivity",
+    "sources": [
+     "androidx.core.app.NavUtils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.makeMainSelectorActivity",
+    "sources": [
+     "androidx.core.content.IntentCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.putExtra",
+    "sources": [
+     "androidx.activity.m",
+     "androidx.appcompat.mms.MmsRequest",
+     "androidx.appcompat.mms.MmsService",
+     "androidx.core.app.ShareCompat",
+     "androidx.core.content.IntentSanitizer"
+    ],
+    "sourceCount": 61
+   },
+   {
+    "value": "android.content.Intent.putExtras",
+    "sources": [
+     "com.android.ex.photo.fragments.PhotoViewFragment",
+     "com.android.messaging.sms.MmsSender",
+     "com.android.messaging.ui.RemoteInputEntrypointActivity",
+     "com.android.messaging.ui.conversationlist.ShareIntentActivity"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.content.Intent.putParcelableArrayListExtra",
+    "sources": [
+     "androidx.core.app.ShareCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.removeExtra",
+    "sources": [
+     "androidx.activity.n",
+     "androidx.core.app.ShareCompat",
+     "androidx.fragment.app.j0",
+     "com.android.messaging.ui.conversation.ConversationActivity"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.content.Intent.resolveActivity",
+    "sources": [
+     "androidx.core.app.TaskStackBuilder"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.resolveTypeIfNeeded",
+    "sources": [
+     "com.android.messaging.ui.UIIntentsImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.setAction",
+    "sources": [
+     "androidx.activity.m",
+     "androidx.core.app.NotificationManagerCompat",
+     "androidx.core.app.ShareCompat",
+     "androidx.core.content.IntentSanitizer",
+     "androidx.core.widget.TextViewCompat"
+    ],
+    "sourceCount": 12
+   },
+   {
+    "value": "android.content.Intent.setClass",
+    "sources": [
+     "com.android.messaging.datamodel.action.ActionServiceImpl",
+     "com.android.messaging.datamodel.action.BackgroundWorkerService"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.Intent.setClassName",
+    "sources": [
+     "androidx.core.widget.TextViewCompat",
+     "com.android.messaging.ui.UIIntentsImpl"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.Intent.setClipData",
+    "sources": [
+     "androidx.core.app.ShareCompat",
+     "androidx.core.content.IntentSanitizer",
+     "com.android.messaging.ui.RemoteInputEntrypointActivity",
+     "com.android.messaging.ui.UIIntentsImpl"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "android.content.Intent.setComponent",
+    "sources": [
+     "androidx.appcompat.view.menu.q",
+     "androidx.appcompat.widget.ActivityChooserModel",
+     "androidx.core.app.NavUtils",
+     "androidx.core.app.NotificationManagerCompat",
+     "androidx.core.content.IntentSanitizer"
+    ],
+    "sourceCount": 9
+   },
+   {
+    "value": "android.content.Intent.setData",
+    "sources": [
+     "androidx.core.content.IntentCompat",
+     "androidx.core.content.IntentSanitizer",
+     "androidx.core.content.PackageManagerCompat",
+     "com.android.ex.photo.d",
+     "com.android.messaging.datamodel.media.VCardResourceEntry"
+    ],
+    "sourceCount": 10
+   },
+   {
+    "value": "android.content.Intent.setDataAndType",
+    "sources": [
+     "androidx.core.content.IntentSanitizer",
+     "com.android.messaging.ui.UIIntentsImpl",
+     "com.android.messaging.ui.conversationlist.ShareIntentActivity"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.Intent.setExtrasClassLoader",
+    "sources": [
+     "androidx.activity.n",
+     "androidx.core.app.JobIntentService"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.Intent.setFlags",
+    "sources": [
+     "androidx.core.app.ShareCompat",
+     "androidx.core.content.IntentSanitizer",
+     "com.android.ex.photo.d",
+     "com.android.messaging.ui.UIIntentsImpl",
+     "com.android.messaging.ui.conversation.ConversationActivity"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "android.content.Intent.setIdentifier",
+    "sources": [
+     "androidx.core.content.IntentSanitizer"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.setPackage",
+    "sources": [
+     "androidx.core.content.IntentSanitizer",
+     "androidx.core.content.UnusedAppRestrictionsBackportServiceConnection",
+     "androidx.media.session.MediaButtonReceiver",
+     "com.android.messaging.util.DebugUtils"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.content.Intent.setSelector",
+    "sources": [
+     "androidx.core.content.IntentSanitizer"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.setSourceBounds",
+    "sources": [
+     "androidx.core.content.IntentSanitizer"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.setType",
+    "sources": [
+     "androidx.core.app.ShareCompat",
+     "androidx.core.widget.TextViewCompat",
+     "com.android.messaging.ui.conversation.ConversationFragment",
+     "com.android.messaging.ui.debug.DebugSmsMmsFromDumpFileDialogFragment",
+     "com.android.messaging.util.DebugUtils"
+    ],
+    "sourceCount": 7
+   },
+   {
+    "value": "android.content.Intent.toUri",
+    "sources": [
+     "com.android.messaging.ui.UIIntentsImpl",
+     "com.android.messaging.widget.BugleWidgetProvider",
+     "com.android.messaging.widget.WidgetConversationProvider"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.Intent.writeToParcel",
+    "sources": [
+     "c.b"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.IntentFilter.<init>",
+    "sources": [
+     "androidx.appcompat.app.AppCompatDelegateImpl",
+     "androidx.appcompat.mms.MmsNetworkManager",
+     "com.android.messaging.BugleApplication",
+     "com.android.messaging.ui.conversation.ConversationFragment",
+     "com.android.messaging.widget.BaseWidgetProvider"
+    ],
+    "sourceCount": 7
+   },
+   {
+    "value": "android.content.IntentFilter.addAction",
+    "sources": [
+     "androidx.appcompat.app.AppCompatDelegateImpl",
+     "androidx.appcompat.mms.MmsNetworkManager"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.IntentFilter.countActions",
+    "sources": [
+     "androidx.appcompat.app.AppCompatDelegateImpl",
+     "com.android.messaging.ui.conversation.ConversationFragment"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.IntentFilter.getAction",
+    "sources": [
+     "com.android.messaging.ui.conversation.ConversationFragment"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.IntentFilter.match",
+    "sources": [
+     "com.android.messaging.ui.UIIntentsImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ActivityInfo.getIconResource",
+    "sources": [
+     "androidx.appcompat.widget.SuggestionsAdapter"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager$NameNotFoundException.<init>",
+    "sources": [
+     "androidx.core.provider.FontProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager$NameNotFoundException.toString",
+    "sources": [
+     "androidx.appcompat.widget.SuggestionsAdapter"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager$PackageInfoFlags.of",
+    "sources": [
+     "K.o"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.checkPermission",
+    "sources": [
+     "androidx.core.app.ActivityCompat",
+     "androidx.core.content.PackageManagerCompat"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.PackageManager.getActivityIcon",
+    "sources": [
+     "androidx.core.app.ShareCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.getActivityInfo",
+    "sources": [
+     "androidx.appcompat.app.AppCompatDelegateImpl",
+     "androidx.appcompat.widget.SuggestionsAdapter",
+     "androidx.core.app.NavUtils"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.pm.PackageManager.getApplicationEnabledSetting",
+    "sources": [
+     "com.android.messaging.ui.appsettings.PerSubscriptionSettingsActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.getApplicationIcon",
+    "sources": [
+     "androidx.core.app.ShareCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.getApplicationInfo",
+    "sources": [
+     "androidx.core.app.NotificationCompat",
+     "androidx.core.app.ShareCompat",
+     "com.android.messaging.util.PhoneUtils"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.content.pm.PackageManager.getApplicationLabel",
+    "sources": [
+     "androidx.core.app.ShareCompat",
+     "com.android.messaging.util.PhoneUtils"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.PackageManager.getComponentEnabledSetting",
+    "sources": [
+     "androidx.appcompat.app.AppCompatDelegate"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.getDefaultActivityIcon",
+    "sources": [
+     "androidx.appcompat.widget.SuggestionsAdapter"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.getDrawable",
+    "sources": [
+     "androidx.appcompat.widget.SuggestionsAdapter"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.getPackageInfo",
+    "sources": [
+     "K.h",
+     "K.o",
+     "androidx.core.provider.FontProvider",
+     "androidx.profileinstaller.ProfileInstallReceiver",
+     "com.android.messaging.datamodel.BugleNotifications"
+    ],
+    "sourceCount": 7
+   },
+   {
+    "value": "android.content.pm.PackageManager.getPackagesForUid",
+    "sources": [
+     "I.l",
+     "androidx.core.app.NotificationCompatSideChannelService",
+     "androidx.core.content.PermissionChecker"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.pm.PackageManager.getProviderInfo",
+    "sources": [
+     "androidx.startup.InitializationProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.getResourcesForApplication",
+    "sources": [
+     "androidx.appcompat.widget.SuggestionsAdapter",
+     "androidx.core.app.NotificationCompat",
+     "com.android.ex.chips.g"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.pm.PackageManager.getServiceInfo",
+    "sources": [
+     "androidx.appcompat.app.AppLocalesMetadataHolderService"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.hasSystemFeature",
+    "sources": [
+     "androidx.core.view.DisplayCompat",
+     "androidx.recyclerview.widget.RecyclerView",
+     "com.android.messaging.datamodel.SyncManager"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.pm.PackageManager.isAutoRevokeWhitelisted",
+    "sources": [
+     "androidx.core.content.PackageManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.queryIntentActivities",
+    "sources": [
+     "androidx.appcompat.widget.ActivityChooserModel",
+     "androidx.core.content.PackageManagerCompat",
+     "androidx.core.widget.TextViewCompat"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.pm.PackageManager.queryIntentActivityOptions",
+    "sources": [
+     "androidx.appcompat.view.menu.q"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.queryIntentContentProviders",
+    "sources": [
+     "w.c"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.queryIntentServices",
+    "sources": [
+     "androidx.core.app.NotificationManagerCompat",
+     "androidx.media.session.MediaButtonReceiver"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.PackageManager.resolveActivity",
+    "sources": [
+     "androidx.appcompat.widget.SearchView"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.resolveContentProvider",
+    "sources": [
+     "androidx.core.content.FileProvider",
+     "androidx.core.provider.FontProvider"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.PackageManager.setComponentEnabledSetting",
+    "sources": [
+     "androidx.appcompat.app.AppCompatDelegate",
+     "com.android.messaging.receiver.SmsReceiver"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.ProviderInfo.loadXmlMetaData",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ResolveInfo.loadIcon",
+    "sources": [
+     "androidx.appcompat.view.menu.q",
+     "androidx.appcompat.widget.ActivityChooserView",
+     "androidx.appcompat.widget.ShareActionProvider"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.content.pm.ResolveInfo.loadLabel",
+    "sources": [
+     "androidx.appcompat.view.menu.q",
+     "androidx.appcompat.widget.ActivityChooserView",
+     "androidx.appcompat.widget.ShareActionProvider",
+     "androidx.core.widget.TextViewCompat"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "android.content.pm.ResolveInfo.toString",
+    "sources": [
+     "androidx.appcompat.widget.ActivityChooserModel"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.Signature.toByteArray",
+    "sources": [
+     "androidx.core.provider.FontProvider",
+     "w.c"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.hardware.Camera$Area.<init>",
+    "sources": [
+     "com.android.messaging.ui.mediapicker.CameraManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$CameraInfo.<init>",
+    "sources": [
+     "com.android.messaging.ui.mediapicker.CameraManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.get",
+    "sources": [
+     "W.c"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.getFocusMode",
+    "sources": [
+     "W.c"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.getMaxNumFocusAreas",
+    "sources": [
+     "W.c",
+     "com.android.messaging.ui.mediapicker.CameraManager"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.getMaxNumMeteringAreas",
+    "sources": [
+     "W.c"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.getPictureSize",
+    "sources": [
+     "com.android.messaging.ui.mediapicker.CameraManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.getSupportedFocusModes",
+    "sources": [
+     "W.c",
+     "com.android.messaging.ui.mediapicker.CameraManager"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.getSupportedPictureSizes",
+    "sources": [
+     "com.android.messaging.ui.mediapicker.CameraManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.getSupportedPreviewSizes",
+    "sources": [
+     "com.android.messaging.ui.mediapicker.CameraManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.setFocusAreas",
+    "sources": [
+     "com.android.messaging.ui.mediapicker.CameraManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.setFocusMode",
+    "sources": [
+     "com.android.messaging.ui.mediapicker.CameraManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.setMeteringAreas",
+    "sources": [
+     "com.android.messaging.ui.mediapicker.CameraManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.setPictureSize",
+    "sources": [
+     "com.android.messaging.ui.mediapicker.CameraManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.setPreviewSize",
+    "sources": [
+     "com.android.messaging.ui.mediapicker.CameraManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera$Parameters.setRotation",
+    "sources": [
+     "com.android.messaging.ui.mediapicker.CameraManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera.autoFocus",
+    "sources": [
+     "com.android.messaging.ui.mediapicker.CameraManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera.cancelAutoFocus",
+    "sources": [
+     "com.android.messaging.ui.mediapicker.CameraManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera.getCameraInfo",
+    "sources": [
+     "com.android.messaging.ui.mediapicker.CameraManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera.getNumberOfCameras",
+    "sources": [
+     "com.android.messaging.ui.mediapicker.CameraManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera.getParameters",
+    "sources": [
+     "com.android.messaging.ui.mediapicker.CameraManager"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.hardware.Camera.open",
+    "sources": [
+     "com.android.messaging.ui.mediapicker.CameraManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera.reconnect",
+    "sources": [
+     "com.android.messaging.ui.mediapicker.CameraManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera.release",
+    "sources": [
+     "com.android.messaging.ui.mediapicker.CameraManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera.setAutoFocusMoveCallback",
+    "sources": [
+     "com.android.messaging.ui.mediapicker.CameraManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera.setDisplayOrientation",
+    "sources": [
+     "com.android.messaging.ui.mediapicker.CameraManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera.setParameters",
+    "sources": [
+     "com.android.messaging.ui.mediapicker.CameraManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera.setPreviewDisplay",
+    "sources": [
+     "com.android.messaging.ui.mediapicker.SoftwareCameraPreview"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera.setPreviewTexture",
+    "sources": [
+     "com.android.messaging.ui.mediapicker.HardwareCameraPreview"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera.startPreview",
+    "sources": [
+     "com.android.messaging.ui.mediapicker.CameraManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera.stopPreview",
+    "sources": [
+     "com.android.messaging.ui.mediapicker.CameraManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera.takePicture",
+    "sources": [
+     "com.android.messaging.ui.mediapicker.CameraManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.hardware.Camera.unlock",
+    "sources": [
+     "com.android.messaging.ui.mediapicker.CameraManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.GnssMeasurementsEvent$Callback.<init>",
+    "sources": [
+     "androidx.core.location.LocationManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.GnssMeasurementsEvent$Callback.onGnssMeasurementsReceived",
+    "sources": [
+     "androidx.core.location.LocationManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.GnssMeasurementsEvent$Callback.onStatusChanged",
+    "sources": [
+     "androidx.core.location.LocationManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.GnssStatus$Callback.<init>",
+    "sources": [
+     "androidx.core.location.LocationManagerCompat"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.location.GnssStatus.equals",
+    "sources": [
+     "androidx.core.location.GnssStatusWrapper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.GnssStatus.getAzimuthDegrees",
+    "sources": [
+     "androidx.core.location.GnssStatusWrapper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.GnssStatus.getBasebandCn0DbHz",
+    "sources": [
+     "androidx.core.location.GnssStatusWrapper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.GnssStatus.getCarrierFrequencyHz",
+    "sources": [
+     "androidx.core.location.GnssStatusWrapper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.GnssStatus.getCn0DbHz",
+    "sources": [
+     "androidx.core.location.GnssStatusWrapper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.GnssStatus.getConstellationType",
+    "sources": [
+     "androidx.core.location.GnssStatusWrapper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.GnssStatus.getElevationDegrees",
+    "sources": [
+     "androidx.core.location.GnssStatusWrapper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.GnssStatus.getSatelliteCount",
+    "sources": [
+     "androidx.core.location.GnssStatusWrapper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.GnssStatus.getSvid",
+    "sources": [
+     "androidx.core.location.GnssStatusWrapper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.GnssStatus.hasAlmanacData",
+    "sources": [
+     "androidx.core.location.GnssStatusWrapper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.GnssStatus.hasBasebandCn0DbHz",
+    "sources": [
+     "androidx.core.location.GnssStatusWrapper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.GnssStatus.hasCarrierFrequencyHz",
+    "sources": [
+     "androidx.core.location.GnssStatusWrapper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.GnssStatus.hasEphemerisData",
+    "sources": [
+     "androidx.core.location.GnssStatusWrapper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.GnssStatus.hashCode",
+    "sources": [
+     "androidx.core.location.GnssStatusWrapper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.GnssStatus.usedInFix",
+    "sources": [
+     "androidx.core.location.GnssStatusWrapper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.GpsSatellite.getAzimuth",
+    "sources": [
+     "androidx.core.location.GpsStatusWrapper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.GpsSatellite.getElevation",
+    "sources": [
+     "androidx.core.location.GpsStatusWrapper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.GpsSatellite.getPrn",
+    "sources": [
+     "androidx.core.location.GpsStatusWrapper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.GpsSatellite.getSnr",
+    "sources": [
+     "androidx.core.location.GpsStatusWrapper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.GpsSatellite.hasAlmanac",
+    "sources": [
+     "androidx.core.location.GpsStatusWrapper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.GpsSatellite.hasEphemeris",
+    "sources": [
+     "androidx.core.location.GpsStatusWrapper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.GpsSatellite.usedInFix",
+    "sources": [
+     "androidx.core.location.GpsStatusWrapper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.GpsStatus.getSatellites",
+    "sources": [
+     "androidx.core.location.GpsStatusWrapper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.GpsStatus.getTimeToFirstFix",
+    "sources": [
+     "androidx.core.location.LocationManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.getAccuracy",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.getAltitude",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.getBearing",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.getBearingAccuracyDegrees",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.location.Location.getElapsedRealtimeNanos",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.location.Location.getElapsedRealtimeUncertaintyNanos",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.getExtras",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.location.Location.getLatitude",
+    "sources": [
+     "androidx.appcompat.app.TwilightManager",
+     "androidx.core.location.LocationCompat",
+     "androidx.core.location.LocationKt"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.location.Location.getLongitude",
+    "sources": [
+     "androidx.appcompat.app.TwilightManager",
+     "androidx.core.location.LocationCompat",
+     "androidx.core.location.LocationKt"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.location.Location.getMslAltitudeAccuracyMeters",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.getMslAltitudeMeters",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.getProvider",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.getSpeed",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.getSpeedAccuracyMetersPerSecond",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.location.Location.getTime",
+    "sources": [
+     "androidx.appcompat.app.TwilightManager",
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.location.Location.getVerticalAccuracyMeters",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.location.Location.hasAccuracy",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.hasAltitude",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.hasBearing",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.hasBearingAccuracy",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.location.Location.hasMslAltitude",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.hasMslAltitudeAccuracy",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.hasSpeed",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.hasSpeedAccuracy",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.location.Location.hasVerticalAccuracy",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.location.Location.isFromMockProvider",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.removeBearingAccuracy",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.removeMslAltitude",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.removeMslAltitudeAccuracy",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.removeSpeedAccuracy",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.removeVerticalAccuracy",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.reset",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.setAccuracy",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.setAltitude",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.setBearing",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.setBearingAccuracyDegrees",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.location.Location.setElapsedRealtimeNanos",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.setElapsedRealtimeUncertaintyNanos",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.setExtras",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.location.Location.setLatitude",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.setLongitude",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.setMslAltitudeAccuracyMeters",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.setMslAltitudeMeters",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.setProvider",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.setSpeed",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.setSpeedAccuracyMetersPerSecond",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.location.Location.setTime",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.setVerticalAccuracyMeters",
+    "sources": [
+     "androidx.core.location.LocationCompat"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.location.LocationListener.onLocationChanged",
+    "sources": [
+     "androidx.core.location.LocationListenerCompat",
+     "androidx.core.location.LocationManagerCompat"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.location.LocationManager.addGpsStatusListener",
+    "sources": [
+     "androidx.core.location.LocationManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.LocationManager.getCurrentLocation",
+    "sources": [
+     "androidx.core.location.LocationManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.LocationManager.getGnssHardwareModelName",
+    "sources": [
+     "androidx.core.location.LocationManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.LocationManager.getGnssYearOfHardware",
+    "sources": [
+     "androidx.core.location.LocationManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.LocationManager.getGpsStatus",
+    "sources": [
+     "androidx.core.location.LocationManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.LocationManager.getLastKnownLocation",
+    "sources": [
+     "androidx.appcompat.app.TwilightManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.LocationManager.hasProvider",
+    "sources": [
+     "androidx.core.location.LocationManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.LocationManager.isLocationEnabled",
+    "sources": [
+     "androidx.core.location.LocationManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.LocationManager.isProviderEnabled",
+    "sources": [
+     "androidx.appcompat.app.TwilightManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.LocationManager.registerGnssMeasurementsCallback",
+    "sources": [
+     "androidx.core.location.LocationManagerCompat"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.location.LocationManager.registerGnssStatusCallback",
+    "sources": [
+     "androidx.core.location.LocationManagerCompat"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.location.LocationManager.removeUpdates",
+    "sources": [
+     "androidx.core.location.LocationManagerCompat"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.location.LocationManager.requestLocationUpdates",
+    "sources": [
+     "androidx.core.location.LocationManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.LocationManager.unregisterGnssMeasurementsCallback",
+    "sources": [
+     "androidx.core.location.LocationManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.LocationManager.unregisterGnssStatusCallback",
+    "sources": [
+     "androidx.core.location.LocationManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.LocationRequest$Builder.<init>",
+    "sources": [
+     "androidx.core.location.LocationRequestCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.LocationRequest$Builder.build",
+    "sources": [
+     "androidx.core.location.LocationRequestCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.LocationRequest$Builder.setDurationMillis",
+    "sources": [
+     "androidx.core.location.LocationRequestCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.LocationRequest$Builder.setMaxUpdateDelayMillis",
+    "sources": [
+     "androidx.core.location.LocationRequestCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.LocationRequest$Builder.setMaxUpdates",
+    "sources": [
+     "androidx.core.location.LocationRequestCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.LocationRequest$Builder.setMinUpdateDistanceMeters",
+    "sources": [
+     "androidx.core.location.LocationRequestCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.LocationRequest$Builder.setMinUpdateIntervalMillis",
+    "sources": [
+     "androidx.core.location.LocationRequestCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.LocationRequest$Builder.setQuality",
+    "sources": [
+     "androidx.core.location.LocationRequestCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.media.MediaRecorder.<init>",
+    "sources": [
+     "com.android.messaging.ui.mediapicker.LevelTrackingMediaRecorder",
+     "com.android.messaging.ui.mediapicker.MmsVideoRecorder"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.media.MediaRecorder.getMaxAmplitude",
+    "sources": [
+     "com.android.messaging.ui.mediapicker.LevelTrackingMediaRecorder"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.media.MediaRecorder.prepare",
+    "sources": [
+     "com.android.messaging.ui.mediapicker.CameraManager",
+     "com.android.messaging.ui.mediapicker.LevelTrackingMediaRecorder"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.media.MediaRecorder.release",
+    "sources": [
+     "com.android.messaging.ui.mediapicker.CameraManager",
+     "com.android.messaging.ui.mediapicker.LevelTrackingMediaRecorder"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.media.MediaRecorder.setAudioChannels",
+    "sources": [
+     "com.android.messaging.ui.mediapicker.MmsVideoRecorder"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.media.MediaRecorder.setAudioEncoder",
+    "sources": [
+     "com.android.messaging.ui.mediapicker.LevelTrackingMediaRecorder",
+     "com.android.messaging.ui.mediapicker.MmsVideoRecorder"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.media.MediaRecorder.setAudioEncodingBitRate",
+    "sources": [
+     "com.android.messaging.ui.mediapicker.MmsVideoRecorder"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.media.MediaRecorder.setAudioSamplingRate",
+    "sources": [
+     "com.android.messaging.ui.mediapicker.MmsVideoRecorder"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.media.MediaRecorder.setAudioSource",
+    "sources": [
+     "com.android.messaging.ui.mediapicker.LevelTrackingMediaRecorder",
+     "com.android.messaging.ui.mediapicker.MmsVideoRecorder"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.media.MediaRecorder.setCamera",
+    "sources": [
+     "com.android.messaging.ui.mediapicker.MmsVideoRecorder"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.media.MediaRecorder.setMaxFileSize",
+    "sources": [
+     "com.android.messaging.ui.mediapicker.LevelTrackingMediaRecorder",
+     "com.android.messaging.ui.mediapicker.MmsVideoRecorder"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.media.MediaRecorder.setOnErrorListener",
+    "sources": [
+     "com.android.messaging.ui.mediapicker.CameraManager",
+     "com.android.messaging.ui.mediapicker.LevelTrackingMediaRecorder"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.media.MediaRecorder.setOnInfoListener",
+    "sources": [
+     "com.android.messaging.ui.mediapicker.CameraManager",
+     "com.android.messaging.ui.mediapicker.LevelTrackingMediaRecorder"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.media.MediaRecorder.setOrientationHint",
+    "sources": [
+     "com.android.messaging.ui.mediapicker.MmsVideoRecorder"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.media.MediaRecorder.setOutputFile",
+    "sources": [
+     "com.android.messaging.ui.mediapicker.LevelTrackingMediaRecorder",
+     "com.android.messaging.ui.mediapicker.MmsVideoRecorder"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.media.MediaRecorder.setOutputFormat",
+    "sources": [
+     "com.android.messaging.ui.mediapicker.LevelTrackingMediaRecorder",
+     "com.android.messaging.ui.mediapicker.MmsVideoRecorder"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.media.MediaRecorder.setVideoEncoder",
+    "sources": [
+     "com.android.messaging.ui.mediapicker.MmsVideoRecorder"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.media.MediaRecorder.setVideoEncodingBitRate",
+    "sources": [
+     "com.android.messaging.ui.mediapicker.MmsVideoRecorder"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.media.MediaRecorder.setVideoFrameRate",
+    "sources": [
+     "com.android.messaging.ui.mediapicker.MmsVideoRecorder"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.media.MediaRecorder.setVideoSize",
+    "sources": [
+     "com.android.messaging.ui.mediapicker.MmsVideoRecorder"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.media.MediaRecorder.setVideoSource",
+    "sources": [
+     "com.android.messaging.ui.mediapicker.MmsVideoRecorder"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.media.MediaRecorder.start",
+    "sources": [
+     "com.android.messaging.ui.mediapicker.CameraManager",
+     "com.android.messaging.ui.mediapicker.LevelTrackingMediaRecorder"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.media.MediaRecorder.stop",
+    "sources": [
+     "com.android.messaging.ui.mediapicker.CameraManager",
+     "com.android.messaging.ui.mediapicker.LevelTrackingMediaRecorder"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.os.Debug.isDebuggerConnected",
+    "sources": [
+     "com.android.messaging.util.SafeAsyncTask",
+     "com.android.messaging.util.WakeLockHelper"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.os.Debug.startMethodTracing",
+    "sources": [
+     "com.android.messaging.BugleApplication"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.os.Debug.stopMethodTracing",
+    "sources": [
+     "com.android.messaging.BugleApplication"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.ContactsContract$CommonDataKinds$Email.getTypeLabel",
+    "sources": [
+     "com.android.ex.chips.v"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.ContactsContract$CommonDataKinds$Im.getProtocolLabelResource",
+    "sources": [
+     "com.android.messaging.datamodel.media.VCardResourceEntry"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.ContactsContract$CommonDataKinds$Organization.getTypeLabelResource",
+    "sources": [
+     "com.android.messaging.datamodel.media.VCardResourceEntry"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.ContactsContract$CommonDataKinds$Phone.getTypeLabel",
+    "sources": [
+     "com.android.ex.chips.v",
+     "com.android.messaging.datamodel.media.VCardResourceEntry",
+     "com.android.messaging.ui.contact.ContactListItemView"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.provider.ContactsContract$Contacts.getLookupUri",
+    "sources": [
+     "com.android.ex.chips.I",
+     "com.android.messaging.datamodel.data.ConversationMessageData",
+     "com.android.messaging.util.ContactUtil"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.provider.ContactsContract$Contacts.isEnterpriseContactId",
+    "sources": [
+     "com.android.messaging.util.ContactUtil"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.ContactsContract$QuickContact.showQuickContact",
+    "sources": [
+     "com.android.messaging.util.ContactUtil"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.ContactsContract$RawContacts.newEntityIterator",
+    "sources": [
+     "com.android.vcard.VCardComposer"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.DocumentsContract.buildChildDocumentsUri",
+    "sources": [
+     "androidx.core.provider.DocumentsContractCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.DocumentsContract.buildChildDocumentsUriUsingTree",
+    "sources": [
+     "androidx.core.provider.DocumentsContractCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.DocumentsContract.buildDocumentUri",
+    "sources": [
+     "androidx.core.provider.DocumentsContractCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.DocumentsContract.buildDocumentUriUsingTree",
+    "sources": [
+     "androidx.core.provider.DocumentsContractCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.DocumentsContract.buildTreeDocumentUri",
+    "sources": [
+     "androidx.core.provider.DocumentsContractCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.DocumentsContract.createDocument",
+    "sources": [
+     "androidx.core.provider.DocumentsContractCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.DocumentsContract.getDocumentId",
+    "sources": [
+     "androidx.core.provider.DocumentsContractCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.DocumentsContract.getTreeDocumentId",
+    "sources": [
+     "androidx.core.provider.DocumentsContractCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.DocumentsContract.isDocumentUri",
+    "sources": [
+     "androidx.core.provider.DocumentsContractCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.DocumentsContract.isTreeUri",
+    "sources": [
+     "androidx.core.provider.DocumentsContractCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.DocumentsContract.removeDocument",
+    "sources": [
+     "androidx.core.provider.DocumentsContractCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.DocumentsContract.renameDocument",
+    "sources": [
+     "androidx.core.provider.DocumentsContractCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.MediaStore$Files.getContentUri",
+    "sources": [
+     "com.android.messaging.datamodel.GalleryBoundCursorLoader",
+     "com.android.messaging.util.UriUtil"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.provider.Settings$Global.getInt",
+    "sources": [
+     "com.android.messaging.util.PhoneUtils"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.provider.Settings$Secure.getString",
+    "sources": [
+     "androidx.core.app.NotificationManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.Settings$System.getInt",
+    "sources": [
+     "com.android.messaging.util.PhoneUtils"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.provider.Telephony$Sms$Intents.getMessagesFromIntent",
+    "sources": [
+     "com.android.messaging.receiver.SmsReceiver"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.Telephony$Sms.getDefaultSmsPackage",
+    "sources": [
+     "com.android.messaging.util.PhoneUtils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.PhoneNumberUtils.compare",
+    "sources": [
+     "com.android.messaging.mmslib.pdu.PduPersister"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.PhoneNumberUtils.formatNumber",
+    "sources": [
+     "com.android.vcard.VCardUtils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.PhoneNumberUtils.is12Key",
+    "sources": [
+     "com.android.vcard.VCardEntry"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.PhoneNumberUtils.isEmergencyNumber",
+    "sources": [
+     "com.android.messaging.datamodel.action.ProcessSentMessageAction",
+     "com.android.messaging.ui.conversation.ConversationFragment"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.telephony.PhoneNumberUtils.isWellFormedSmsAddress",
+    "sources": [
+     "com.android.messaging.util.PhoneUtils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.PhoneNumberUtils.stripSeparators",
+    "sources": [
+     "com.android.messaging.sms.SmsSender"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.PhoneStateListener.<init>",
+    "sources": [
+     "com.android.messaging.util.ConnectivityUtil"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.ServiceState.getState",
+    "sources": [
+     "com.android.messaging.util.ConnectivityUtil"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.SmsManager.divideMessage",
+    "sources": [
+     "com.android.messaging.sms.SmsSender"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.SmsManager.downloadMultimediaMessage",
+    "sources": [
+     "androidx.appcompat.mms.MmsManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.SmsManager.getCarrierConfigValues",
+    "sources": [
+     "androidx.appcompat.mms.DefaultCarrierConfigValuesLoader",
+     "androidx.appcompat.mms.MmsManager",
+     "com.android.messaging.sms.BugleCarrierConfigValuesLoader"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.telephony.SmsManager.getDefault",
+    "sources": [
+     "androidx.appcompat.mms.Utils",
+     "com.android.messaging.util.PhoneUtils"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.telephony.SmsManager.getDefaultSmsSubscriptionId",
+    "sources": [
+     "androidx.appcompat.mms.MmsHttpClient",
+     "androidx.appcompat.mms.Utils",
+     "com.android.messaging.FactoryImpl",
+     "com.android.messaging.util.PhoneUtils"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.telephony.SmsManager.getSmsManagerForSubscriptionId",
+    "sources": [
+     "androidx.appcompat.mms.Utils",
+     "com.android.messaging.util.PhoneUtils"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.telephony.SmsManager.sendMultimediaMessage",
+    "sources": [
+     "androidx.appcompat.mms.MmsManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.SmsManager.sendMultipartTextMessage",
+    "sources": [
+     "com.android.messaging.sms.SmsSender"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.SmsManager.sendTextMessage",
+    "sources": [
+     "com.android.messaging.sms.SmsSender"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.SmsMessage.calculateLength",
+    "sources": [
+     "com.android.messaging.datamodel.MessageTextStats"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.SmsMessage.createFromPdu",
+    "sources": [
+     "com.android.messaging.sms.MmsUtils",
+     "com.android.messaging.util.DebugUtils"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.telephony.SmsMessage.getDisplayMessageBody",
+    "sources": [
+     "com.android.messaging.receiver.SmsReceiver",
+     "com.android.messaging.sms.MmsUtils"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.telephony.SmsMessage.getDisplayOriginatingAddress",
+    "sources": [
+     "com.android.messaging.sms.MmsUtils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.SmsMessage.getMessageClass",
+    "sources": [
+     "com.android.messaging.receiver.SmsReceiver"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.SmsMessage.getPdu",
+    "sources": [
+     "com.android.messaging.util.DebugUtils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.SmsMessage.getProtocolIdentifier",
+    "sources": [
+     "com.android.messaging.sms.MmsUtils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.SmsMessage.getPseudoSubject",
+    "sources": [
+     "com.android.messaging.sms.MmsUtils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.SmsMessage.getServiceCenterAddress",
+    "sources": [
+     "com.android.messaging.sms.MmsUtils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.SmsMessage.getStatus",
+    "sources": [
+     "com.android.messaging.receiver.SendStatusReceiver"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.SmsMessage.getTimestampMillis",
+    "sources": [
+     "com.android.messaging.receiver.SmsReceiver",
+     "com.android.messaging.sms.MmsUtils"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.telephony.SmsMessage.isReplyPathPresent",
+    "sources": [
+     "com.android.messaging.sms.MmsUtils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.SubscriptionInfo.getCarrierName",
+    "sources": [
+     "com.android.messaging.util.PhoneUtils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.SubscriptionInfo.getCountryIso",
+    "sources": [
+     "androidx.appcompat.mms.MmsHttpClient",
+     "com.android.messaging.util.PhoneUtils"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.telephony.SubscriptionInfo.getDataRoaming",
+    "sources": [
+     "com.android.messaging.util.PhoneUtils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.SubscriptionInfo.getDisplayName",
+    "sources": [
+     "com.android.messaging.datamodel.ParticipantRefresh",
+     "com.android.messaging.datamodel.data.ParticipantData",
+     "com.android.messaging.util.PhoneUtils"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.telephony.SubscriptionInfo.getIconTint",
+    "sources": [
+     "com.android.messaging.datamodel.ParticipantRefresh",
+     "com.android.messaging.datamodel.data.ParticipantData"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.telephony.SubscriptionInfo.getMcc",
+    "sources": [
+     "androidx.appcompat.mms.Utils",
+     "com.android.messaging.util.PhoneUtils"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.telephony.SubscriptionInfo.getMnc",
+    "sources": [
+     "androidx.appcompat.mms.Utils",
+     "com.android.messaging.util.PhoneUtils"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.telephony.SubscriptionInfo.getNumber",
+    "sources": [
+     "androidx.appcompat.mms.MmsHttpClient",
+     "com.android.messaging.util.PhoneUtils"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.telephony.SubscriptionInfo.getSimSlotIndex",
+    "sources": [
+     "com.android.messaging.datamodel.ParticipantRefresh",
+     "com.android.messaging.datamodel.data.ParticipantData"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.telephony.SubscriptionInfo.getSubscriptionId",
+    "sources": [
+     "com.android.messaging.datamodel.ParticipantRefresh",
+     "com.android.messaging.sms.MmsConfig",
+     "com.android.messaging.ui.debug.DebugMmsConfigFragment",
+     "com.android.messaging.util.PhoneUtils"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "android.telephony.SubscriptionManager$OnSubscriptionsChangedListener.<init>",
+    "sources": [
+     "com.android.messaging.datamodel.DataModelImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.SubscriptionManager.addOnSubscriptionsChangedListener",
+    "sources": [
+     "com.android.messaging.util.PhoneUtils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.SubscriptionManager.from",
+    "sources": [
+     "androidx.appcompat.mms.MmsHttpClient",
+     "androidx.appcompat.mms.Utils",
+     "com.android.messaging.util.PhoneUtils"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.telephony.SubscriptionManager.getActiveSubscriptionInfo",
+    "sources": [
+     "androidx.appcompat.mms.MmsHttpClient",
+     "androidx.appcompat.mms.Utils",
+     "com.android.messaging.util.PhoneUtils"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.telephony.SubscriptionManager.getActiveSubscriptionInfoCount",
+    "sources": [
+     "com.android.messaging.util.PhoneUtils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.SubscriptionManager.getActiveSubscriptionInfoCountMax",
+    "sources": [
+     "com.android.messaging.util.PhoneUtils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.SubscriptionManager.getActiveSubscriptionInfoList",
+    "sources": [
+     "com.android.messaging.util.PhoneUtils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.SubscriptionManager.getSlotIndex",
+    "sources": [
+     "androidx.core.telephony.SubscriptionManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.SubscriptionManager.isNetworkRoaming",
+    "sources": [
+     "com.android.messaging.util.PhoneUtils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.TelephonyManager.createForSubscriptionId",
+    "sources": [
+     "com.android.messaging.util.ConnectivityUtil"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.TelephonyManager.getDeviceId",
+    "sources": [
+     "androidx.core.telephony.TelephonyManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.TelephonyManager.getImei",
+    "sources": [
+     "androidx.core.telephony.TelephonyManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.TelephonyManager.getLine1Number",
+    "sources": [
+     "androidx.appcompat.mms.MmsHttpClient",
+     "com.android.messaging.util.PhoneUtils"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.telephony.TelephonyManager.getMmsUAProfUrl",
+    "sources": [
+     "androidx.appcompat.mms.DefaultUserAgentInfoLoader",
+     "com.android.messaging.sms.BugleUserAgentInfoLoader"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.telephony.TelephonyManager.getMmsUserAgent",
+    "sources": [
+     "androidx.appcompat.mms.DefaultUserAgentInfoLoader",
+     "com.android.messaging.sms.BugleUserAgentInfoLoader"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.telephony.TelephonyManager.getNetworkOperatorName",
+    "sources": [
+     "com.android.messaging.util.PhoneUtils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.TelephonyManager.getSimCountryIso",
+    "sources": [
+     "androidx.appcompat.mms.MmsHttpClient",
+     "com.android.messaging.util.PhoneUtils"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.telephony.TelephonyManager.getSimOperator",
+    "sources": [
+     "androidx.appcompat.mms.Utils",
+     "com.android.messaging.util.PhoneUtils"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.telephony.TelephonyManager.getSimState",
+    "sources": [
+     "com.android.messaging.util.PhoneUtils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.TelephonyManager.getSubscriptionId",
+    "sources": [
+     "androidx.core.telephony.TelephonyManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.TelephonyManager.isDataRoamingEnabled",
+    "sources": [
+     "com.android.messaging.util.PhoneUtils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.TelephonyManager.isNetworkRoaming",
+    "sources": [
+     "com.android.messaging.util.PhoneUtils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.TelephonyManager.isSmsCapable",
+    "sources": [
+     "com.android.messaging.util.PhoneUtils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.TelephonyManager.isVoiceCapable",
+    "sources": [
+     "com.android.messaging.util.PhoneUtils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.TelephonyManager.listen",
+    "sources": [
+     "com.android.messaging.util.ConnectivityUtil"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.MotionEvent.obtain",
+    "sources": [
+     "androidx.appcompat.widget.ForwardingListener",
+     "androidx.appcompat.widget.SwitchCompat",
+     "androidx.core.widget.AutoScrollHelper",
+     "androidx.viewpager.widget.ViewPager",
+     "com.android.messaging.ui.mediapicker.MediaPickerPanel"
+    ],
+    "sourceCount": 8
+   },
+   {
+    "value": "android.view.View.dispatchTouchEvent",
+    "sources": [
+     "androidx.appcompat.widget.SearchView"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.getContentChangeTypes",
+    "sources": [
+     "androidx.recyclerview.widget.RecyclerView"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.getEventType",
+    "sources": [
+     "androidx.viewpager.widget.ViewPager",
+     "com.android.messaging.ui.conversation.ComposeMessageView"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.getText",
+    "sources": [
+     "androidx.appcompat.widget.SwitchCompat",
+     "androidx.core.view.ViewCompat",
+     "com.android.ex.chips.g0",
+     "com.android.messaging.ui.conversation.ComposeMessageView",
+     "com.android.messaging.util.AccessibilityUtil"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.obtain",
+    "sources": [
+     "androidx.core.view.ViewCompat",
+     "androidx.recyclerview.widget.RecyclerView",
+     "com.android.ex.chips.g0",
+     "com.android.messaging.util.AccessibilityUtil"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setClassName",
+    "sources": [
+     "androidx.appcompat.widget.AppCompatButton",
+     "androidx.appcompat.widget.LinearLayoutCompat",
+     "androidx.appcompat.widget.ScrollingTabContainerView",
+     "androidx.appcompat.widget.SwitchCompat",
+     "com.android.messaging.util.AccessibilityUtil"
+    ],
+    "sourceCount": 7
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setContentChangeTypes",
+    "sources": [
+     "androidx.core.view.ViewCompat",
+     "androidx.recyclerview.widget.RecyclerView"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setContentDescription",
+    "sources": [
+     "com.android.ex.chips.g0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setEnabled",
+    "sources": [
+     "com.android.messaging.util.AccessibilityUtil"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setEventType",
+    "sources": [
+     "androidx.core.view.ViewCompat",
+     "androidx.recyclerview.widget.RecyclerView",
+     "com.android.messaging.ui.conversation.ComposeMessageView"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setFromIndex",
+    "sources": [
+     "androidx.recyclerview.widget.LinearLayoutManager",
+     "androidx.recyclerview.widget.StaggeredGridLayoutManager",
+     "androidx.viewpager.widget.ViewPager"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setItemCount",
+    "sources": [
+     "androidx.recyclerview.widget.RecyclerView",
+     "androidx.viewpager.widget.ViewPager"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setPackageName",
+    "sources": [
+     "com.android.messaging.util.AccessibilityUtil"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setScrollX",
+    "sources": [
+     "androidx.core.widget.NestedScrollView"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setScrollY",
+    "sources": [
+     "androidx.core.widget.NestedScrollView"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setScrollable",
+    "sources": [
+     "androidx.core.widget.NestedScrollView",
+     "androidx.recyclerview.widget.RecyclerView",
+     "androidx.viewpager.widget.ViewPager"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setSource",
+    "sources": [
+     "androidx.core.view.ViewCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setToIndex",
+    "sources": [
+     "androidx.recyclerview.widget.LinearLayoutManager",
+     "androidx.recyclerview.widget.StaggeredGridLayoutManager",
+     "androidx.viewpager.widget.ViewPager"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityManager.isEnabled",
+    "sources": [
+     "androidx.appcompat.widget.TooltipCompatHandler",
+     "androidx.core.view.ViewCompat",
+     "com.android.ex.chips.g0",
+     "com.android.ex.photo.m",
+     "com.android.messaging.util.AccessibilityUtil"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityManager.isTouchExplorationEnabled",
+    "sources": [
+     "androidx.appcompat.widget.TooltipCompatHandler",
+     "com.android.ex.chips.g0",
+     "com.android.ex.photo.m",
+     "com.android.messaging.ui.conversationlist.ConversationListFragment",
+     "com.android.messaging.util.AccessibilityUtil"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityManager.sendAccessibilityEvent",
+    "sources": [
+     "androidx.core.view.ViewCompat",
+     "com.android.messaging.util.AccessibilityUtil"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$AccessibilityAction.<init>",
+    "sources": [
+     "q.b"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$AccessibilityAction.getId",
+    "sources": [
+     "q.b"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$AccessibilityAction.getLabel",
+    "sources": [
+     "androidx.core.view.ViewCompat",
+     "q.b",
+     "q.c"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionInfo.obtain",
+    "sources": [
+     "androidx.recyclerview.widget.RecyclerView"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo.obtain",
+    "sources": [
+     "androidx.recyclerview.widget.GridLayoutManager",
+     "androidx.recyclerview.widget.RecyclerView",
+     "androidx.recyclerview.widget.StaggeredGridLayoutManager"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.addAction",
+    "sources": [
+     "androidx.recyclerview.widget.RecyclerView",
+     "androidx.viewpager.widget.ViewPager",
+     "q.c"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.equals",
+    "sources": [
+     "q.c"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getActionList",
+    "sources": [
+     "q.c"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getBoundsInParent",
+    "sources": [
+     "q.c"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getBoundsInScreen",
+    "sources": [
+     "q.c"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getBoundsInWindow",
+    "sources": [
+     "q.c"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getClassName",
+    "sources": [
+     "q.c"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getContainerTitle",
+    "sources": [
+     "q.c"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getContentDescription",
+    "sources": [
+     "q.c"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getError",
+    "sources": [
+     "q.c"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getExtras",
+    "sources": [
+     "androidx.recyclerview.widget.RecyclerView",
+     "q.c"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getMaxTextLength",
+    "sources": [
+     "q.c"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getPackageName",
+    "sources": [
+     "q.c"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getStateDescription",
+    "sources": [
+     "q.c"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getText",
+    "sources": [
+     "androidx.core.view.AccessibilityDelegateCompat",
+     "q.c"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getTooltipText",
+    "sources": [
+     "q.c"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getUniqueId",
+    "sources": [
+     "q.c"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getViewIdResourceName",
+    "sources": [
+     "q.c"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.hashCode",
+    "sources": [
+     "q.c"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isAccessibilityDataSensitive",
+    "sources": [
+     "q.c"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isCheckable",
+    "sources": [
+     "q.c"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isChecked",
+    "sources": [
+     "q.c"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isClickable",
+    "sources": [
+     "q.c"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isContextClickable",
+    "sources": [
+     "q.c"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isEnabled",
+    "sources": [
+     "q.c"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isFocusable",
+    "sources": [
+     "q.c"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isFocused",
+    "sources": [
+     "q.c"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isImportantForAccessibility",
+    "sources": [
+     "q.c"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isLongClickable",
+    "sources": [
+     "q.c"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isPassword",
+    "sources": [
+     "q.c"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isScrollable",
+    "sources": [
+     "q.c"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isSelected",
+    "sources": [
+     "q.c"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isTextSelectable",
+    "sources": [
+     "q.c"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isVisibleToUser",
+    "sources": [
+     "q.c"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.performAction",
+    "sources": [
+     "q.a"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setCanOpenPopup",
+    "sources": [
+     "androidx.appcompat.widget.ActivityChooserView"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setClassName",
+    "sources": [
+     "androidx.appcompat.widget.AppCompatButton",
+     "androidx.appcompat.widget.LinearLayoutCompat",
+     "androidx.appcompat.widget.ScrollingTabContainerView",
+     "androidx.appcompat.widget.SwitchCompat",
+     "com.android.messaging.ui.mediapicker.SoundLevels"
+    ],
+    "sourceCount": 9
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setCollectionInfo",
+    "sources": [
+     "androidx.recyclerview.widget.RecyclerView"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setCollectionItemInfo",
+    "sources": [
+     "androidx.recyclerview.widget.GridLayoutManager",
+     "androidx.recyclerview.widget.RecyclerView",
+     "androidx.recyclerview.widget.StaggeredGridLayoutManager"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setHeading",
+    "sources": [
+     "androidx.core.view.AccessibilityDelegateCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setPaneTitle",
+    "sources": [
+     "androidx.core.view.AccessibilityDelegateCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setScreenReaderFocusable",
+    "sources": [
+     "androidx.core.view.AccessibilityDelegateCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setScrollable",
+    "sources": [
+     "androidx.core.widget.NestedScrollView",
+     "androidx.recyclerview.widget.RecyclerView",
+     "androidx.viewpager.widget.ViewPager"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setStateDescription",
+    "sources": [
+     "androidx.core.view.AccessibilityDelegateCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityRecord.setMaxScrollX",
+    "sources": [
+     "androidx.core.widget.NestedScrollView"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityRecord.setMaxScrollY",
+    "sources": [
+     "androidx.core.widget.NestedScrollView"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityRecord.setSource",
+    "sources": [
+     "com.android.messaging.util.AccessibilityUtil"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.MimeTypeMap.getExtensionFromMimeType",
+    "sources": [
+     "com.android.messaging.util.ContentType"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.MimeTypeMap.getFileExtensionFromUrl",
+    "sources": [
+     "com.android.messaging.sms.DatabaseMessages",
+     "com.android.messaging.util.ContentType"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.webkit.MimeTypeMap.getMimeTypeFromExtension",
+    "sources": [
+     "androidx.core.content.FileProvider",
+     "com.android.messaging.sms.DatabaseMessages",
+     "com.android.messaging.util.ContentType"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.webkit.MimeTypeMap.getSingleton",
+    "sources": [
+     "androidx.core.content.FileProvider",
+     "com.android.messaging.sms.DatabaseMessages",
+     "com.android.messaging.util.ContentType"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.webkit.WebView.loadUrl",
+    "sources": [
+     "com.android.messaging.ui.LicenseActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.FileProvider$Api21Impl.getExternalMediaDirs",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.FileProvider$PathStrategy.getFileForUri",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.FileProvider$PathStrategy.getUriForFile",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.FileProvider$SimplePathStrategy.<init>",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.FileProvider$SimplePathStrategy.addRoot",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.FileProvider$SimplePathStrategy.belongsToRoot",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.FileProvider.<init>",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.FileProvider.access$000",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.FileProvider.buildPath",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.FileProvider.copyOf",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "androidx.core.content.FileProvider.getFileProviderPathsMetaData",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.FileProvider.getLocalPathStrategy",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.FileProvider.getPathStrategy",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.FileProvider.getUriForFile",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.FileProvider.modeToMode",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.FileProvider.parsePathStrategy",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.FileProvider.removeTrailingSlash",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.<init>",
+    "sources": [
+     "K.h",
+     "K.o",
+     "androidx.core.content.FileProvider",
+     "androidx.core.graphics.TypefaceCompatUtil",
+     "androidx.core.net.UriKt"
+    ],
+    "sourceCount": 26
+   },
+   {
+    "value": "java.io.File.canRead",
+    "sources": [
+     "androidx.core.graphics.TypefaceCompatApi21Impl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.createNewFile",
+    "sources": [
+     "androidx.core.graphics.TypefaceCompatUtil",
+     "com.android.messaging.datamodel.FileProvider",
+     "com.android.messaging.util.FileUtil"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.io.File.delete",
+    "sources": [
+     "K.a",
+     "K.m",
+     "androidx.core.content.FileProvider",
+     "androidx.core.graphics.TypefaceCompatBaseImpl",
+     "androidx.core.graphics.TypefaceCompatUtil"
+    ],
+    "sourceCount": 15
+   },
+   {
+    "value": "java.io.File.equals",
+    "sources": [
+     "com.google.common.io.e"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.exists",
+    "sources": [
+     "K.h",
+     "K.o",
+     "androidx.core.content.ContextCompat",
+     "androidx.core.util.AtomicFile",
+     "com.android.messaging.datamodel.FileProvider"
+    ],
+    "sourceCount": 14
+   },
+   {
+    "value": "java.io.File.getAbsolutePath",
+    "sources": [
+     "com.android.messaging.BugleApplication",
+     "com.android.messaging.datamodel.MediaScratchFileProvider",
+     "com.android.messaging.sms.MmsSender",
+     "com.android.messaging.util.ImageUtils",
+     "com.android.messaging.util.UriUtil"
+    ],
+    "sourceCount": 9
+   },
+   {
+    "value": "java.io.File.getCanonicalFile",
+    "sources": [
+     "androidx.core.content.FileProvider",
+     "com.android.messaging.util.FileUtil"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.io.File.getCanonicalPath",
+    "sources": [
+     "androidx.core.content.FileProvider",
+     "com.android.messaging.datamodel.MediaScratchFileProvider",
+     "com.android.messaging.datamodel.MmsFileProvider"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.io.File.getName",
+    "sources": [
+     "K.h",
+     "androidx.core.content.FileProvider",
+     "com.android.messaging.mmslib.pdu.PduPersister",
+     "com.android.messaging.ui.conversation.ConversationFragment",
+     "com.android.messaging.util.FileUtil"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "java.io.File.getParentFile",
+    "sources": [
+     "androidx.core.util.AtomicFile",
+     "com.android.messaging.datamodel.FileProvider",
+     "com.android.messaging.sms.MmsSender",
+     "com.android.messaging.util.FileUtil"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "java.io.File.getPath",
+    "sources": [
+     "androidx.core.content.ContextCompat",
+     "androidx.core.content.FileProvider",
+     "androidx.core.graphics.TypefaceCompatApi21Impl",
+     "androidx.core.graphics.TypefaceCompatBaseImpl",
+     "androidx.core.util.AtomicFile"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "java.io.File.isDirectory",
+    "sources": [
+     "K.a",
+     "androidx.core.util.AtomicFile",
+     "com.android.messaging.util.FileUtil"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.io.File.isFile",
+    "sources": [
+     "com.android.messaging.datamodel.action.DumpDatabaseAction",
+     "com.android.messaging.util.FileUtil"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.io.File.length",
+    "sources": [
+     "K.o",
+     "androidx.core.content.FileProvider",
+     "com.android.messaging.datamodel.action.DumpDatabaseAction",
+     "com.android.messaging.mmslib.pdu.PduPersister",
+     "com.android.messaging.util.GifTranscoder"
+    ],
+    "sourceCount": 7
+   },
+   {
+    "value": "java.io.File.list",
+    "sources": [
+     "com.android.messaging.util.DebugUtils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.listFiles",
+    "sources": [
+     "K.a",
+     "com.android.messaging.util.FileUtil"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.io.File.mkdirs",
+    "sources": [
+     "androidx.core.content.ContextCompat",
+     "androidx.core.util.AtomicFile",
+     "com.android.messaging.datamodel.FileProvider",
+     "com.android.messaging.sms.MmsSender",
+     "com.android.messaging.util.FileUtil"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "java.io.File.renameTo",
+    "sources": [
+     "androidx.core.util.AtomicFile",
+     "com.google.common.io.e"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.io.File.setReadable",
+    "sources": [
+     "com.android.messaging.util.DebugUtils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.Runtime.addShutdownHook",
+    "sources": [
+     "com.google.common.util.concurrent.MoreExecutors"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.Runtime.getRuntime",
+    "sources": [
+     "com.google.common.util.concurrent.MoreExecutors"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.RuntimeException.<init>",
+    "sources": [
+     "E.b",
+     "G.h",
+     "N.a",
+     "Q.c",
+     "androidx.appcompat.view.SupportMenuInflater"
+    ],
+    "sourceCount": 64
+   },
+   {
+    "value": "java.lang.RuntimeException.getMessage",
+    "sources": [
+     "androidx.core.app.ActivityRecreator",
+     "androidx.fragment.app.p0"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.lang.RuntimeException.toString",
+    "sources": [
+     "androidx.appcompat.widget.SuggestionsAdapter"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.System.arraycopy",
+    "sources": [
+     "androidx.appcompat.mms.SendRequest",
+     "androidx.core.app.ShareCompat",
+     "androidx.core.content.FileProvider",
+     "androidx.core.database.DatabaseUtilsCompat",
+     "androidx.core.graphics.PathParser"
+    ],
+    "sourceCount": 32
+   },
+   {
+    "value": "java.lang.System.currentTimeMillis",
+    "sources": [
+     "V.b",
+     "V.c",
+     "V.d",
+     "V.e",
+     "androidx.appcompat.app.TwilightManager"
+    ],
+    "sourceCount": 44
+   },
+   {
+    "value": "java.lang.System.exit",
+    "sources": [
+     "com.android.messaging.util.BugleActivityUtil"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.System.getProperty",
+    "sources": [
+     "com.android.messaging.datamodel.MessageNotificationState",
+     "com.android.messaging.datamodel.data.MessageData",
+     "com.google.common.primitives.UnsignedBytes",
+     "l.h"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "java.lang.System.identityHashCode",
+    "sources": [
+     "G.f",
+     "androidx.core.util.DebugUtils",
+     "androidx.core.widget.NestedScrollView",
+     "androidx.fragment.app.Q0",
+     "androidx.fragment.app.p0"
+    ],
+    "sourceCount": 19
+   },
+   {
+    "value": "java.lang.System.loadLibrary",
+    "sources": [
+     "android.support.rastermill.FrameSequence",
+     "com.android.messaging.util.GifTranscoder"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.lang.System.nanoTime",
+    "sources": [
+     "androidx.recyclerview.widget.RecyclerView",
+     "com.android.messaging.util.GifTranscoder",
+     "l.h"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.lang.reflect.Method.getAnnotation",
+    "sources": [
+     "androidx.lifecycle.d",
+     "androidx.lifecycle.y"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.lang.reflect.Method.getName",
+    "sources": [
+     "androidx.lifecycle.c",
+     "androidx.lifecycle.d"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.lang.reflect.Method.getParameterTypes",
+    "sources": [
+     "androidx.lifecycle.d"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.reflect.Method.getReturnType",
+    "sources": [
+     "androidx.appcompat.view.SupportMenuInflater"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.reflect.Method.invoke",
+    "sources": [
+     "Q.c",
+     "androidx.appcompat.app.AppCompatViewInflater",
+     "androidx.appcompat.mms.MmsHttpClient",
+     "androidx.appcompat.mms.MmsNetworkManager",
+     "androidx.appcompat.mms.MmsRequest"
+    ],
+    "sourceCount": 38
+   },
+   {
+    "value": "java.lang.reflect.Method.isAccessible",
+    "sources": [
+     "androidx.appcompat.widget.ViewUtils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.reflect.Method.setAccessible",
+    "sources": [
+     "androidx.appcompat.mms.MmsNetworkManager",
+     "androidx.appcompat.widget.AppCompatTextViewAutoSizeHelper",
+     "androidx.appcompat.widget.DropDownListView",
+     "androidx.appcompat.widget.SearchView",
+     "androidx.appcompat.widget.ViewUtils"
+    ],
+    "sourceCount": 19
+   },
+   {
+    "value": "java.net.DatagramSocket.getLocalPort",
+    "sources": [
+     "androidx.core.net.DatagramSocketWrapper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.connect",
+    "sources": [
+     "com.android.messaging.datamodel.media.NetworkUriImageRequest"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.disconnect",
+    "sources": [
+     "androidx.appcompat.mms.MmsHttpClient",
+     "com.android.messaging.datamodel.media.NetworkUriImageRequest"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.HttpURLConnection.getContentType",
+    "sources": [
+     "com.android.messaging.datamodel.media.NetworkUriImageRequest"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.getHeaderFields",
+    "sources": [
+     "androidx.appcompat.mms.MmsHttpClient"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.getInputStream",
+    "sources": [
+     "androidx.appcompat.mms.MmsHttpClient",
+     "com.android.messaging.datamodel.media.NetworkUriImageRequest"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.HttpURLConnection.getOutputStream",
+    "sources": [
+     "androidx.appcompat.mms.MmsHttpClient"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.getRequestProperties",
+    "sources": [
+     "androidx.appcompat.mms.MmsHttpClient"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.getResponseCode",
+    "sources": [
+     "androidx.appcompat.mms.MmsHttpClient",
+     "com.android.messaging.datamodel.media.NetworkUriImageRequest"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.HttpURLConnection.getResponseMessage",
+    "sources": [
+     "androidx.appcompat.mms.MmsHttpClient"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.setConnectTimeout",
+    "sources": [
+     "androidx.appcompat.mms.MmsHttpClient"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.setDoInput",
+    "sources": [
+     "androidx.appcompat.mms.MmsHttpClient",
+     "com.android.messaging.datamodel.media.NetworkUriImageRequest"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.HttpURLConnection.setDoOutput",
+    "sources": [
+     "androidx.appcompat.mms.MmsHttpClient"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.setFixedLengthStreamingMode",
+    "sources": [
+     "androidx.appcompat.mms.MmsHttpClient"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.setRequestMethod",
+    "sources": [
+     "androidx.appcompat.mms.MmsHttpClient"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.setRequestProperty",
+    "sources": [
+     "androidx.appcompat.mms.MmsHttpClient"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.InetAddress.getAddress",
+    "sources": [
+     "androidx.appcompat.mms.MmsRequest"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.InetAddress.getAllByName",
+    "sources": [
+     "androidx.appcompat.mms.MmsRequest"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.InetSocketAddress.<init>",
+    "sources": [
+     "androidx.appcompat.mms.MmsHttpClient"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.Proxy.<init>",
+    "sources": [
+     "androidx.appcompat.mms.MmsHttpClient"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.Socket.<init>",
+    "sources": [
+     "androidx.core.net.DatagramSocketWrapper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.SocketImpl.<init>",
+    "sources": [
+     "androidx.core.net.DatagramSocketWrapper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URI.<init>",
+    "sources": [
+     "androidx.appcompat.mms.DefaultApnSettingsLoader",
+     "com.android.messaging.sms.BugleApnSettingsLoader"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.URL.<init>",
+    "sources": [
+     "androidx.appcompat.mms.MmsHttpClient",
+     "androidx.appcompat.mms.Utils",
+     "com.android.messaging.datamodel.media.NetworkUriImageRequest",
+     "com.android.messaging.util.UriUtil"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "java.net.URL.getHost",
+    "sources": [
+     "androidx.appcompat.mms.Utils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URL.getProtocol",
+    "sources": [
+     "androidx.appcompat.mms.Utils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URL.openConnection",
+    "sources": [
+     "androidx.appcompat.mms.MmsHttpClient",
+     "com.android.messaging.datamodel.media.NetworkUriImageRequest",
+     "com.android.messaging.util.UriUtil"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.net.URLConnection.getInputStream",
+    "sources": [
+     "com.android.messaging.util.UriUtil"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URLDecoder.decode",
+    "sources": [
+     "com.android.messaging.ui.conversation.LaunchConversationActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URLEncoder.encode",
+    "sources": [
+     "com.android.messaging.datamodel.media.VCardResourceEntry"
+    ],
+    "sourceCount": 1
+   }
+  ],
+  "appMethods": [
+   "G.b.executePendingTask",
+   "G.b.getExecutor",
+   "I.e.onGetRoot",
+   "K.d.execute",
+   "P.l.getRootAlpha",
+   "P.l.setRootAlpha",
+   "com.android.ex.chips.J.onPostExecute",
+   "com.android.ex.chips.e0.onPreExecute",
+   "com.android.ex.chips.k.onPostExecute",
+   "com.android.ex.photo.m.getRootView",
+   "com.android.ex.photo.m.getRootViewId",
+   "com.android.messaging.BugleApplication.maybeHandleSharedPrefsUpgrade",
+   "com.android.messaging.datamodel.BugleNotifications.addDownloadMmsAction",
+   "com.android.messaging.datamodel.BugleNotifications.isWearCompanionAppInstalled",
+   "com.android.messaging.datamodel.DatabaseHelper.onUpgrade",
+   "com.android.messaging.datamodel.DatabaseUpgradeHelper.doOnUpgrade",
+   "com.android.messaging.datamodel.DatabaseUpgradeHelper.doUpgradeWithExceptions",
+   "com.android.messaging.datamodel.DatabaseUpgradeHelper.upgradeToVersion2",
+   "com.android.messaging.datamodel.DatabaseWrapper.execSQL",
+   "com.android.messaging.datamodel.DatabaseWrapper.execSQLUpdateDelete",
+   "com.android.messaging.datamodel.FrequentContactsCursorQueryData$FrequentContactsCursorLoader$StrequentContactsQueryStrategy.execute",
+   "com.android.messaging.datamodel.MessageNotificationState$ConversationLineInfo.getDoesLatestMessageNeedDownload",
+   "com.android.messaging.datamodel.action.Action.executeAction",
+   "com.android.messaging.datamodel.action.Action.markBeginExecute",
+   "com.android.messaging.datamodel.action.Action.markEndExecute",
+   "com.android.messaging.datamodel.action.ActionMonitor$ActionExecutedListener.onActionExecuted",
+   "com.android.messaging.datamodel.action.ActionMonitor.executed",
+   "com.android.messaging.datamodel.action.ActionMonitor.setExecutedListener",
+   "com.android.messaging.datamodel.action.ActionMonitor.setExecutedState",
+   "com.android.messaging.datamodel.action.ActionServiceImpl.executeAction",
+   "com.android.messaging.datamodel.action.BugleActionToasts.onSendMessageOrManualDownloadActionCompleted",
+   "com.android.messaging.datamodel.action.DeleteConversationAction.executeAction",
+   "com.android.messaging.datamodel.action.DeleteMessageAction.executeAction",
+   "com.android.messaging.datamodel.action.DownloadMmsAction$DownloadMmsActionListener.onDownloadMessageFailed",
+   "com.android.messaging.datamodel.action.DownloadMmsAction$DownloadMmsActionListener.onDownloadMessageStarting",
+   "com.android.messaging.datamodel.action.DownloadMmsAction$DownloadMmsActionListener.onDownloadMessageSucceeded",
+   "com.android.messaging.datamodel.action.DownloadMmsAction.executeAction",
+   "com.android.messaging.datamodel.action.DownloadMmsAction.getDownloadingStatus",
+   "com.android.messaging.datamodel.action.DownloadMmsAction.isAutoDownload",
+   "com.android.messaging.datamodel.action.DownloadMmsAction.queueMmsForDownloadInBackground",
+   "com.android.messaging.datamodel.action.DumpDatabaseAction.executeAction",
+   "com.android.messaging.datamodel.action.FixupMessageStatusOnStartupAction.executeAction",
+   "com.android.messaging.datamodel.action.GetOrCreateConversationAction.executeAction",
+   "com.android.messaging.datamodel.action.HandleLowStorageAction.executeAction",
+   "com.android.messaging.datamodel.action.InsertNewMessageAction.executeAction",
+   "com.android.messaging.datamodel.action.LogTelephonyDatabaseAction.executeAction",
+   "com.android.messaging.datamodel.action.MarkAsReadAction.executeAction",
+   "com.android.messaging.datamodel.action.MarkAsSeenAction.executeAction",
+   "com.android.messaging.datamodel.action.ProcessDeliveryReportAction.executeAction",
+   "com.android.messaging.datamodel.action.ProcessDownloadedMmsAction.executeAction",
+   "com.android.messaging.datamodel.action.ProcessDownloadedMmsAction.processDownloadActionFailure",
+   "com.android.messaging.datamodel.action.ProcessDownloadedMmsAction.processMessageDownloadFastFailed",
+   "com.android.messaging.datamodel.action.ProcessDownloadedMmsAction.processMessageDownloaded",
+   "com.android.messaging.datamodel.action.ProcessPendingMessagesAction.executeAction",
+   "com.android.messaging.datamodel.action.ProcessPendingMessagesAction.findNextMessageToDownload",
+   "com.android.messaging.datamodel.action.ProcessSentMessageAction.executeAction",
+   "com.android.messaging.datamodel.action.ReadDraftDataAction.executeAction",
+   "com.android.messaging.datamodel.action.ReceiveMmsMessageAction.executeAction",
+   "com.android.messaging.datamodel.action.ReceiveSmsMessageAction.executeAction",
+   "com.android.messaging.datamodel.action.RedownloadMmsAction.executeAction",
+   "com.android.messaging.datamodel.action.RedownloadMmsAction.getPendingIntentForRedownloadMms",
+   "com.android.messaging.datamodel.action.RedownloadMmsAction.redownloadMessage",
+   "com.android.messaging.datamodel.action.ResendMessageAction.executeAction",
+   "com.android.messaging.datamodel.action.SendMessageAction.executeAction",
+   "com.android.messaging.datamodel.action.SyncMessagesAction.executeAction",
+   "com.android.messaging.datamodel.action.UpdateConversationArchiveStatusAction.executeAction",
+   "com.android.messaging.datamodel.action.UpdateConversationOptionsAction.executeAction",
+   "com.android.messaging.datamodel.action.UpdateDestinationBlockedAction.executeAction",
+   "com.android.messaging.datamodel.action.UpdateMessageNotificationAction.executeAction",
+   "com.android.messaging.datamodel.action.UpdateMessagePartSizeAction.executeAction",
+   "com.android.messaging.datamodel.action.WriteDraftMessageAction.executeAction",
+   "com.android.messaging.datamodel.data.ConversationData.downloadMessage",
+   "com.android.messaging.datamodel.data.ConversationMessageData.getShowDownloadMessage",
+   "com.android.messaging.datamodel.data.DraftMessageData$CheckDraftForSendTask.onPostExecute",
+   "com.android.messaging.datamodel.data.DraftMessageData$CheckDraftForSendTask.onPreExecute",
+   "com.android.messaging.datamodel.data.MessageData.canDownloadMessage",
+   "com.android.messaging.datamodel.data.MessageData.canRedownloadMessage",
+   "com.android.messaging.datamodel.data.MessageData.getInDownloadWindow",
+   "com.android.messaging.datamodel.data.MessageData.getShowDownloadMessage",
+   "com.android.messaging.datamodel.data.PendingAttachmentData$1.onPostExecute",
+   "com.android.messaging.datamodel.media.MediaResourceManager$2.onPostExecute",
+   "com.android.messaging.mmslib.Downloads.removeAllDownloadsByPackage",
+   "com.android.messaging.sms.ApnDatabase.onUpgrade",
+   "com.android.messaging.sms.MmsSender.downloadMms",
+   "com.android.messaging.sms.MmsSender.sendAcknowledgeForMmsDownload",
+   "com.android.messaging.sms.MmsSender.sendNotifyResponseForMmsDownload",
+   "com.android.messaging.sms.MmsUtils.downloadMmsMessage",
+   "com.android.messaging.sms.MmsUtils.insertDownloadedMessageAndSendResponse",
+   "com.android.messaging.sms.MmsUtils.sendAcknowledgeForMmsDownload",
+   "com.android.messaging.sms.MmsUtils.sendNotifyResponseForMmsDownload",
+   "com.android.messaging.ui.SnackBar.getRootView",
+   "com.android.messaging.ui.VCardDetailFragment$3.onPostExecute",
+   "com.android.messaging.ui.appsettings.ApnEditorActivity$ApnEditorFragment$1.onPostExecute",
+   "com.android.messaging.ui.appsettings.ApnSettingsActivity$ApnSettingsFragment$1.onPostExecute",
+   "com.android.messaging.ui.contact.ContactRecipientAutoCompleteView$AsyncContactChipSanitizeTask.onPostExecute",
+   "com.android.messaging.ui.conversation.ComposeMessageView$AsyncUpdateMessageBodySizeTask.onPostExecute",
+   "com.android.messaging.ui.conversation.ConversationFragment$SaveAttachmentTask.onPostExecute",
+   "com.android.messaging.ui.conversation.ConversationFragment.retryDownload",
+   "com.android.messaging.ui.conversation.MessageDetailsDialog$1.onPostExecute",
+   "com.android.messaging.ui.mediapicker.CameraManager$3.onPostExecute",
+   "com.android.messaging.ui.mediapicker.DocumentImagePicker$1.onPostExecute",
+   "com.android.messaging.ui.mediapicker.ImagePersistTask.onPostExecute",
+   "com.android.messaging.util.BugleApplicationPrefs.onUpgrade",
+   "com.android.messaging.util.BuglePrefs.onUpgrade",
+   "com.android.messaging.util.BugleSubscriptionPrefs.onUpgrade",
+   "com.android.messaging.util.BugleWidgetPrefs.onUpgrade",
+   "com.android.messaging.util.DebugUtils$DebugSmsMmsDumpTask.onPostExecute",
+   "com.android.messaging.util.FallbackStrategies$Strategy.execute",
+   "com.android.messaging.util.FallbackStrategies.execute",
+   "com.android.messaging.util.SafeAsyncTask.executeOnThreadPool",
+   "com.android.messaging.util.SafeAsyncTask.onPostExecute",
+   "com.google.common.util.concurrent.MoreExecutors$Application.addShutdownHook",
+   "w.a.execute"
+  ],
+  "urls": [
+   {
+    "value": "http://www.gstatic.com/android/sms/mms_ua_profile.xml",
+    "sources": [
+     "androidx.appcompat.mms.DefaultUserAgentInfoLoader",
+     "com.android.messaging.sms.BugleUserAgentInfoLoader"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "https://img.youtube.com/vi/",
+    "sources": [
+     "com.android.messaging.util.YouTubeUtil"
+    ],
+    "sourceCount": 1
+   }
+  ],
+  "shortNamedClasses": 1037
+ }
+}

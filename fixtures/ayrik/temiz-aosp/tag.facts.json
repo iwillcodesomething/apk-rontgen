@@ -1,0 +1,684 @@
+{
+ "schemaVersion": 3,
+ "source": {
+  "fileName": "Tag.apk",
+  "sizeBytes": 535711,
+  "sha256": "242486a119213db140047ac1823c4389974eb552bf084d6cded4a965d352f1b7"
+ },
+ "manifest": {
+  "packageName": "com.android.apps.tag",
+  "versionCode": 101,
+  "versionName": "1.1",
+  "minSdk": 35,
+  "targetSdk": 35,
+  "label": "Tags",
+  "usesPermissions": [
+   {
+    "name": "android.permission.CALL_PHONE"
+   },
+   {
+    "name": "android.permission.NFC"
+   },
+   {
+    "name": "android.permission.READ_CONTACTS"
+   },
+   {
+    "name": "android.permission.WAKE_LOCK"
+   },
+   {
+    "name": "android.permission.READ_EXTERNAL_STORAGE"
+   },
+   {
+    "name": "android.permission.QUERY_ALL_PACKAGES"
+   },
+   {
+    "name": "android.permission.READ_MEDIA_AUDIO"
+   },
+   {
+    "name": "android.permission.READ_MEDIA_IMAGES"
+   },
+   {
+    "name": "android.permission.READ_MEDIA_VIDEO"
+   },
+   {
+    "name": "com.android.apps.tag.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+   }
+  ],
+  "declaredPermissions": [
+   {
+    "name": "com.android.apps.tag.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+    "protectionLevel": 2
+   }
+  ],
+  "components": [
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.apps.tag.TagViewer",
+    "exportedAttr": true,
+    "exported": true,
+    "permission": "android.permission.NFC",
+    "intentFilters": [
+     {
+      "actions": [
+       "android.nfc.action.TECH_DISCOVERED"
+      ]
+     },
+     {
+      "actions": [
+       "android.intent.action.VIEW"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT"
+      ],
+      "mimeTypes": [
+       "vnd.android.cursor.item/ndef_msg"
+      ]
+     }
+    ],
+    "metaData": {
+     "android.nfc.action.TECH_DISCOVERED": "res/xml/filter_nfc.xml"
+    }
+   },
+   {
+    "kind": "PROVIDER",
+    "name": "androidx.core.content.FileProvider",
+    "exportedAttr": false,
+    "exported": false,
+    "authorities": "com.android.apps.tag.provider",
+    "metaData": {
+     "android.support.FILE_PROVIDER_PATHS": "res/xml/provider_paths.xml"
+    }
+   },
+   {
+    "kind": "PROVIDER",
+    "name": "androidx.startup.InitializationProvider",
+    "exportedAttr": false,
+    "exported": false,
+    "authorities": "com.android.apps.tag.androidx-startup"
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "androidx.profileinstaller.ProfileInstallReceiver",
+    "exportedAttr": true,
+    "exported": true,
+    "permission": "android.permission.DUMP",
+    "enabled": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "androidx.profileinstaller.action.INSTALL_PROFILE"
+      ]
+     },
+     {
+      "actions": [
+       "androidx.profileinstaller.action.SKIP_FILE"
+      ]
+     },
+     {
+      "actions": [
+       "androidx.profileinstaller.action.SAVE_PROFILE"
+      ]
+     },
+     {
+      "actions": [
+       "androidx.profileinstaller.action.BENCHMARK_OPERATION"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "signing": {
+  "verified": true,
+  "schemes": [
+   3
+  ],
+  "certificates": [
+   {
+    "subject": "1.2.840.113549.1.9.1=#1613616e64726f696440616e64726f69642e636f6d,CN=Android,OU=Android,O=Android,L=Mountain View,ST=California,C=US",
+    "issuer": "1.2.840.113549.1.9.1=#1613616e64726f696440616e64726f69642e636f6d,CN=Android,OU=Android,O=Android,L=Mountain View,ST=California,C=US",
+    "sha256": "a40da80a59d170caa950cf15c18c454d47a39b26989d8b640ecd745ba71bf5dc",
+    "notBefore": "2008-02-29",
+    "notAfter": "2035-07-17",
+    "signatureAlgorithm": "SHA1withRSA",
+    "publicKeyAlgorithm": "RSA",
+    "publicKeyBits": 2048
+   }
+  ]
+ },
+ "archive": {
+  "entryCount": 163,
+  "dexFiles": [
+   "classes.dex"
+  ]
+ },
+ "code": {
+  "dexFiles": 1,
+  "classCount": 258,
+  "packages": {
+   "android.support.v4.app": 1,
+   "android.support.v4.graphics.drawable": 1,
+   "android.support.v4.media": 18,
+   "android.support.v4.media.session": 16,
+   "android.support.v4.os": 8,
+   "androidx.annotation": 1,
+   "androidx.collection": 9,
+   "androidx.collection.internal": 1,
+   "androidx.concurrent.futures": 10,
+   "androidx.core.app": 5,
+   "androidx.core.content": 5,
+   "androidx.core.graphics.drawable": 4,
+   "androidx.core.util": 1,
+   "androidx.media": 9,
+   "androidx.profileinstaller": 30,
+   "androidx.startup": 5,
+   "androidx.tracing": 2,
+   "androidx.versionedparcelable": 6,
+   "com.android.apps.tag": 1,
+   "com.android.apps.tag.message": 2,
+   "com.android.apps.tag.record": 12,
+   "com.android.vcard": 37,
+   "com.android.vcard.exception": 6,
+   "com.google.common.base": 12,
+   "com.google.common.collect": 48,
+   "com.google.common.primitives": 1,
+   "kotlin.collections": 5,
+   "kotlin.jvm.internal": 2
+  },
+  "apiCalls": [
+   {
+    "value": "android.content.Intent.<init>",
+    "sources": [
+     "com.android.apps.tag.record.RecordUtils",
+     "com.android.apps.tag.record.UriRecord",
+     "com.android.apps.tag.record.VCardRecord"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.Intent.addFlags",
+    "sources": [
+     "com.android.apps.tag.record.UriRecord"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.getAction",
+    "sources": [
+     "androidx.profileinstaller.ProfileInstallReceiver",
+     "com.android.apps.tag.TagViewer",
+     "com.android.apps.tag.record.UriRecord"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.Intent.getData",
+    "sources": [
+     "com.android.apps.tag.record.VCardRecord"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.getExtras",
+    "sources": [
+     "androidx.profileinstaller.ProfileInstallReceiver"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.getParcelableArrayExtra",
+    "sources": [
+     "com.android.apps.tag.TagViewer"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.setAction",
+    "sources": [
+     "com.android.apps.tag.record.RecordUtils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.setComponent",
+    "sources": [
+     "com.android.apps.tag.record.RecordUtils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.IntentFilter.getAction",
+    "sources": [
+     "com.android.apps.tag.record.RecordUtils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager$PackageInfoFlags.of",
+    "sources": [
+     "androidx.profileinstaller.ProfileVerifier"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.getPackageInfo",
+    "sources": [
+     "androidx.profileinstaller.ProfileInstaller",
+     "androidx.profileinstaller.ProfileVerifier"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.PackageManager.getProviderInfo",
+    "sources": [
+     "androidx.startup.AppInitializer"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.queryIntentActivities",
+    "sources": [
+     "com.android.apps.tag.record.RecordUtils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.resolveContentProvider",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ProviderInfo.loadXmlMetaData",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ResolveInfo.loadIcon",
+    "sources": [
+     "com.android.apps.tag.record.RecordUtils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ResolveInfo.loadLabel",
+    "sources": [
+     "com.android.apps.tag.record.RecordUtils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.nfc.NdefMessage.<init>",
+    "sources": [
+     "com.android.apps.tag.record.SmartPoster"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.nfc.NdefMessage.getRecords",
+    "sources": [
+     "com.android.apps.tag.message.NdefMessageParser",
+     "com.android.apps.tag.record.SmartPoster"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.nfc.NdefRecord.<init>",
+    "sources": [
+     "com.android.apps.tag.record.TextRecord"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.nfc.NdefRecord.getPayload",
+    "sources": [
+     "com.android.apps.tag.record.ImageRecord",
+     "com.android.apps.tag.record.MimeRecord",
+     "com.android.apps.tag.record.SmartPoster",
+     "com.android.apps.tag.record.TextRecord"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.nfc.NdefRecord.getTnf",
+    "sources": [
+     "com.android.apps.tag.record.SmartPoster",
+     "com.android.apps.tag.record.TextRecord"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.nfc.NdefRecord.getType",
+    "sources": [
+     "com.android.apps.tag.record.SmartPoster",
+     "com.android.apps.tag.record.TextRecord"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.nfc.NdefRecord.toMimeType",
+    "sources": [
+     "com.android.apps.tag.record.ImageRecord",
+     "com.android.apps.tag.record.MimeRecord"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.nfc.NdefRecord.toUri",
+    "sources": [
+     "com.android.apps.tag.record.UriRecord"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.PhoneNumberUtils.formatNumber",
+    "sources": [
+     "com.android.apps.tag.record.UriRecord",
+     "com.android.vcard.VCardUtils"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.telephony.PhoneNumberUtils.is12Key",
+    "sources": [
+     "com.android.vcard.VCardEntry"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.MimeTypeMap.getMimeTypeFromExtension",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.MimeTypeMap.getSingleton",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.FileProvider$Api21Impl.getExternalMediaDirs",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.FileProvider$PathStrategy.getFileForUri",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.FileProvider$PathStrategy.getUriForFile",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.FileProvider$SimplePathStrategy.<init>",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.FileProvider$SimplePathStrategy.addRoot",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.FileProvider$SimplePathStrategy.belongsToRoot",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.FileProvider.<init>",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.FileProvider.access$000",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.FileProvider.buildPath",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.FileProvider.copyOf",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "androidx.core.content.FileProvider.getFileProviderPathsMetaData",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.FileProvider.getLocalPathStrategy",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.FileProvider.getPathStrategy",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.FileProvider.getUriForFile",
+    "sources": [
+     "com.android.apps.tag.record.UriRecord"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.FileProvider.modeToMode",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.FileProvider.parsePathStrategy",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.FileProvider.removeTrailingSlash",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.<init>",
+    "sources": [
+     "androidx.core.content.FileProvider",
+     "androidx.profileinstaller.ProfileInstaller",
+     "androidx.profileinstaller.ProfileVerifier",
+     "com.android.apps.tag.record.UriRecord"
+    ],
+    "sourceCount": 9
+   },
+   {
+    "value": "java.io.File.canWrite",
+    "sources": [
+     "androidx.profileinstaller.DeviceProfileWriter"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.createNewFile",
+    "sources": [
+     "androidx.profileinstaller.DeviceProfileWriter"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.delete",
+    "sources": [
+     "androidx.core.content.FileProvider",
+     "androidx.profileinstaller.BenchmarkOperation",
+     "androidx.profileinstaller.ProfileInstaller",
+     "androidx.profileinstaller.ProfileVerifier"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "java.io.File.exists",
+    "sources": [
+     "androidx.profileinstaller.DeviceProfileWriter",
+     "androidx.profileinstaller.ProfileInstaller",
+     "androidx.profileinstaller.ProfileVerifier"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.io.File.getCanonicalFile",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.getCanonicalPath",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.getName",
+    "sources": [
+     "androidx.core.content.FileProvider",
+     "androidx.profileinstaller.ProfileInstaller"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.io.File.getPath",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.isDirectory",
+    "sources": [
+     "androidx.profileinstaller.BenchmarkOperation"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.length",
+    "sources": [
+     "androidx.core.content.FileProvider",
+     "androidx.profileinstaller.ProfileVerifier"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.io.File.listFiles",
+    "sources": [
+     "androidx.profileinstaller.BenchmarkOperation"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.RuntimeException.<init>",
+    "sources": [
+     "androidx.startup.StartupException",
+     "androidx.versionedparcelable.VersionedParcel"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "java.lang.System.arraycopy",
+    "sources": [
+     "androidx.core.content.FileProvider",
+     "com.google.common.collect.RegularImmutableList",
+     "com.google.common.collect.RegularImmutableSet",
+     "com.google.common.primitives.Bytes",
+     "kotlin.collections.ArraysKt___ArraysJvmKt"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "java.lang.System.currentTimeMillis",
+    "sources": [
+     "com.android.vcard.VCardParserImpl_V21"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.lang.System.getProperty",
+    "sources": [
+     "androidx.concurrent.futures.AbstractResolvableFuture"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.System.identityHashCode",
+    "sources": [
+     "com.google.common.base.Strings"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.System.nanoTime",
+    "sources": [
+     "androidx.concurrent.futures.AbstractResolvableFuture"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.reflect.Method.invoke",
+    "sources": [
+     "androidx.versionedparcelable.VersionedParcel"
+    ],
+    "sourceCount": 1
+   }
+  ],
+  "notableStrings": [
+   {
+    "value": ".apk",
+    "sources": [
+     "androidx.profileinstaller.ProfileTranscoder"
+    ],
+    "sourceCount": 1
+   }
+  ],
+  "shortNamedClasses": 1
+ }
+}

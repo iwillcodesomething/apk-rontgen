@@ -1,0 +1,880 @@
+{
+ "schemaVersion": 3,
+ "source": {
+  "fileName": "Calendar.apk",
+  "sizeBytes": 2556062,
+  "sha256": "38a3a7e3c48e84d3a2f272a0b5090c370cfa450186f273748999ed756acc3611"
+ },
+ "manifest": {
+  "packageName": "com.android.calendar",
+  "versionCode": 35,
+  "versionName": "15",
+  "minSdk": 35,
+  "targetSdk": 30,
+  "label": "Calendar",
+  "usesPermissions": [
+   {
+    "name": "android.permission.GET_ACCOUNTS"
+   },
+   {
+    "name": "android.permission.MANAGE_ACCOUNTS"
+   },
+   {
+    "name": "android.permission.INTERNET"
+   },
+   {
+    "name": "android.permission.VIBRATE"
+   },
+   {
+    "name": "android.permission.READ_CONTACTS"
+   },
+   {
+    "name": "android.permission.READ_CALENDAR"
+   },
+   {
+    "name": "android.permission.WRITE_CALENDAR"
+   },
+   {
+    "name": "android.permission.WAKE_LOCK"
+   },
+   {
+    "name": "android.permission.USE_CREDENTIALS"
+   },
+   {
+    "name": "android.permission.READ_SYNC_SETTINGS"
+   },
+   {
+    "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+   },
+   {
+    "name": "com.google.android.googleapps.permission.GOOGLE_AUTH.mail",
+    "maxSdk": 34
+   },
+   {
+    "name": "android.permission.POST_NOTIFICATIONS"
+   },
+   {
+    "name": "com.android.calendar.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+   }
+  ],
+  "declaredPermissions": [
+   {
+    "name": "com.android.calendar.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+    "protectionLevel": 2
+   }
+  ],
+  "application": {
+   "usesCleartextTraffic": false,
+   "applicationClass": "com.android.calendar.CalendarApplication"
+  },
+  "components": [
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.calendar.AllInOneActivity",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.MAIN"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT",
+       "android.intent.category.LAUNCHER",
+       "android.intent.category.APP_CALENDAR"
+      ]
+     },
+     {
+      "actions": [
+       "android.intent.action.VIEW"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT"
+      ],
+      "schemes": [
+       "content"
+      ],
+      "hosts": [
+       "com.android.calendar"
+      ],
+      "mimeTypes": [
+       "time/epoch"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "ACTIVITY_ALIAS",
+    "name": "com.android.calendar.LaunchActivity",
+    "exportedAttr": true,
+    "exported": true
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.calendar.EventInfoActivity",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.VIEW"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT"
+      ]
+     },
+     {
+      "actions": [
+       "android.intent.action.VIEW"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT"
+      ],
+      "mimeTypes": [
+       "vnd.android.cursor.item/event"
+      ]
+     }
+    ],
+    "metaData": {
+     "android.support.PARENT_ACTIVITY": "com.android.calendar.AllInOneActivity"
+    }
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.calendar.event.EditEventActivity",
+    "exported": false
+   },
+   {
+    "kind": "ACTIVITY_ALIAS",
+    "name": "com.android.calendar.EditEventActivity",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.EDIT",
+       "android.intent.action.INSERT"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT"
+      ],
+      "mimeTypes": [
+       "vnd.android.cursor.item/event"
+      ]
+     },
+     {
+      "actions": [
+       "android.intent.action.EDIT",
+       "android.intent.action.INSERT"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT"
+      ],
+      "mimeTypes": [
+       "vnd.android.cursor.dir/event"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.calendar.GoogleCalendarUriIntentFilter",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.VIEW"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT",
+       "android.intent.category.BROWSABLE"
+      ],
+      "schemes": [
+       "http",
+       "https",
+       "http",
+       "https"
+      ],
+      "hosts": [
+       "www.google.com",
+       "www.google.com",
+       "www.google.com",
+       "www.google.com"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.calendar.alerts.QuickResponseActivity",
+    "exported": false
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.android.calendar.alerts.AlertReceiver",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.EVENT_REMINDER",
+       "android.intent.action.TIME_SET"
+      ],
+      "schemes": [
+       "content"
+      ]
+     },
+     {
+      "actions": [
+       "android.intent.action.BOOT_COMPLETED"
+      ]
+     },
+     {
+      "actions": [
+       "android.intent.action.LOCALE_CHANGED"
+      ]
+     },
+     {
+      "actions": [
+       "android.intent.action.PROVIDER_CHANGED"
+      ],
+      "schemes": [
+       "content"
+      ],
+      "hosts": [
+       "com.android.calendar"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.android.calendar.alerts.GlobalDismissManager",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.android.calendar.UpgradeReceiver",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.BOOT_COMPLETED"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT"
+      ]
+     },
+     {
+      "actions": [
+       "android.intent.action.MY_PACKAGE_REPLACED"
+      ],
+      "schemes": [
+       "package"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.android.calendar.alerts.AlertService",
+    "exported": false
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.android.calendar.alerts.DismissAlarmsService",
+    "exported": false
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.android.calendar.alerts.SnoozeAlarmsService",
+    "exported": false
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.android.calendar.alerts.InitAlarmsService",
+    "exported": false
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.android.calendar.widget.CalendarAppWidgetProvider",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.appwidget.action.APPWIDGET_UPDATE",
+       "com.android.calendar.APPWIDGET_UPDATE"
+      ]
+     }
+    ],
+    "metaData": {
+     "android.appwidget.provider": "res/xml/appwidget_info.xml"
+    }
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.android.calendar.widget.CalendarAppWidgetService$CalendarFactory",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.TIMEZONE_CHANGED",
+       "android.intent.action.DATE_CHANGED",
+       "android.intent.action.TIME_SET",
+       "android.intent.action.LOCALE_CHANGED"
+      ]
+     },
+     {
+      "actions": [
+       "android.intent.action.PROVIDER_CHANGED"
+      ],
+      "schemes": [
+       "content"
+      ],
+      "hosts": [
+       "com.android.calendar"
+      ]
+     },
+     {
+      "actions": [
+       "com.android.calendar.APPWIDGET_SCHEDULED_UPDATE"
+      ],
+      "schemes": [
+       "content"
+      ],
+      "hosts": [
+       "com.android.calendar"
+      ],
+      "mimeTypes": [
+       "vnd.android.data/update"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.android.calendar.widget.CalendarAppWidgetService",
+    "exportedAttr": false,
+    "exported": false,
+    "permission": "android.permission.BIND_REMOTEVIEWS"
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.android.calendar.AsyncQueryServiceHelper",
+    "exported": false
+   },
+   {
+    "kind": "PROVIDER",
+    "name": "androidx.startup.InitializationProvider",
+    "exportedAttr": false,
+    "exported": false,
+    "authorities": "com.android.calendar.androidx-startup"
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "androidx.profileinstaller.ProfileInstallReceiver",
+    "exportedAttr": true,
+    "exported": true,
+    "permission": "android.permission.DUMP",
+    "enabled": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "androidx.profileinstaller.action.INSTALL_PROFILE"
+      ]
+     },
+     {
+      "actions": [
+       "androidx.profileinstaller.action.SKIP_FILE"
+      ]
+     },
+     {
+      "actions": [
+       "androidx.profileinstaller.action.SAVE_PROFILE"
+      ]
+     },
+     {
+      "actions": [
+       "androidx.profileinstaller.action.BENCHMARK_OPERATION"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "signing": {
+  "verified": true,
+  "schemes": [
+   3
+  ],
+  "certificates": [
+   {
+    "subject": "1.2.840.113549.1.9.1=#1613616e64726f696440616e64726f69642e636f6d,CN=Android,OU=Android,O=Android,L=Mountain View,ST=California,C=US",
+    "issuer": "1.2.840.113549.1.9.1=#1613616e64726f696440616e64726f69642e636f6d,CN=Android,OU=Android,O=Android,L=Mountain View,ST=California,C=US",
+    "sha256": "a40da80a59d170caa950cf15c18c454d47a39b26989d8b640ecd745ba71bf5dc",
+    "notBefore": "2008-02-29",
+    "notAfter": "2035-07-17",
+    "signatureAlgorithm": "SHA1withRSA",
+    "publicKeyAlgorithm": "RSA",
+    "publicKeyBits": 2048
+   }
+  ]
+ },
+ "archive": {
+  "entryCount": 652,
+  "dexFiles": [
+   "classes.dex"
+  ]
+ },
+ "code": {
+  "dexFiles": 1,
+  "classCount": 439,
+  "packages": {
+   "android.support.v4.app": 1,
+   "android.support.v4.graphics.drawable": 1,
+   "android.support.v4.media": 18,
+   "android.support.v4.media.session": 16,
+   "android.support.v4.os": 8,
+   "androidx.annotation": 1,
+   "androidx.collection": 9,
+   "androidx.collection.internal": 1,
+   "androidx.concurrent.futures": 10,
+   "androidx.core.app": 5,
+   "androidx.core.content": 1,
+   "androidx.core.graphics.drawable": 4,
+   "androidx.core.view": 1,
+   "androidx.lifecycle": 5,
+   "androidx.media": 9,
+   "androidx.profileinstaller": 30,
+   "androidx.startup": 5,
+   "androidx.tracing": 2,
+   "androidx.versionedparcelable": 6,
+   "com.android.calendar": 78,
+   "com.android.calendar.alerts": 16,
+   "com.android.calendar.month": 27,
+   "com.android.calendar.widget": 16,
+   "com.android.calendarcommon2": 2,
+   "com.android.colorpicker": 10,
+   "com.android.ex.chips": 49,
+   "com.android.ex.chips.recipientchip": 5,
+   "com.android.timezonepicker": 21,
+   "kotlin": 3,
+   "kotlin.collections": 27,
+   "kotlin.jvm": 1,
+   "kotlin.jvm.functions": 23,
+   "kotlin.jvm.internal": 9,
+   "kotlin.ranges": 3,
+   "kotlin.reflect": 1,
+   "kotlin.text": 15
+  },
+  "apiCalls": [
+   {
+    "value": "android.content.ClipboardManager.getPrimaryClip",
+    "sources": [
+     "com.android.ex.chips.RecipientEditTextView"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.ClipboardManager.setPrimaryClip",
+    "sources": [
+     "com.android.ex.chips.CopyDialog"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.<init>",
+    "sources": [
+     "androidx.core.app.NavUtils",
+     "androidx.core.app.TaskStackBuilder",
+     "com.android.calendar.CalendarController",
+     "com.android.calendar.OtherPreferences",
+     "com.android.calendar.Utils"
+    ],
+    "sourceCount": 13
+   },
+   {
+    "value": "android.content.Intent.addFlags",
+    "sources": [
+     "androidx.core.app.TaskStackBuilder"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.getAction",
+    "sources": [
+     "androidx.profileinstaller.ProfileInstallReceiver",
+     "com.android.calendar.EventInfoActivity",
+     "com.android.calendar.Utils",
+     "com.android.calendar.alerts.AlertReceiver",
+     "com.android.calendar.alerts.DismissAlarmsService"
+    ],
+    "sourceCount": 7
+   },
+   {
+    "value": "android.content.Intent.getBooleanExtra",
+    "sources": [
+     "com.android.calendar.AllInOneActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.getComponent",
+    "sources": [
+     "androidx.core.app.TaskStackBuilder"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.getData",
+    "sources": [
+     "com.android.calendar.AllInOneActivity",
+     "com.android.calendar.EventInfoActivity",
+     "com.android.calendar.Utils"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.Intent.getExtras",
+    "sources": [
+     "androidx.profileinstaller.ProfileInstallReceiver",
+     "com.android.calendar.Utils"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.Intent.getIntExtra",
+    "sources": [
+     "com.android.calendar.AllInOneActivity",
+     "com.android.calendar.EventInfoActivity",
+     "com.android.calendar.alerts.DismissAlarmsService",
+     "com.android.calendar.widget.CalendarAppWidgetService"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.content.Intent.getLongArrayExtra",
+    "sources": [
+     "com.android.calendar.alerts.DismissAlarmsService"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.getLongExtra",
+    "sources": [
+     "com.android.calendar.AllInOneActivity",
+     "com.android.calendar.EventInfoActivity",
+     "com.android.calendar.Utils",
+     "com.android.calendar.alerts.DismissAlarmsService",
+     "com.android.calendar.alerts.QuickResponseActivity"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "android.content.Intent.makeMainActivity",
+    "sources": [
+     "androidx.core.app.NavUtils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.putExtra",
+    "sources": [
+     "com.android.calendar.CalendarController",
+     "com.android.calendar.Utils",
+     "com.android.calendar.alerts.AlertUtils",
+     "com.android.calendar.widget.CalendarAppWidgetProvider"
+    ],
+    "sourceCount": 8
+   },
+   {
+    "value": "android.content.Intent.setAction",
+    "sources": [
+     "com.android.calendar.GeneralPreferences",
+     "com.android.calendar.Utils",
+     "com.android.calendar.widget.CalendarAppWidgetProvider"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.Intent.setClass",
+    "sources": [
+     "com.android.calendar.CalendarController",
+     "com.android.calendar.GeneralPreferences",
+     "com.android.calendar.alerts.AlertUtils",
+     "com.android.calendar.widget.CalendarAppWidgetProvider"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "android.content.Intent.setComponent",
+    "sources": [
+     "androidx.core.app.NavUtils",
+     "com.android.calendar.OtherPreferences"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.Intent.setData",
+    "sources": [
+     "com.android.calendar.CalendarController",
+     "com.android.calendar.alerts.AlertUtils",
+     "com.android.calendar.widget.CalendarAppWidgetProvider"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.content.Intent.setDataAndType",
+    "sources": [
+     "com.android.calendar.GeneralPreferences",
+     "com.android.calendar.widget.CalendarAppWidgetProvider"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.Intent.setFlags",
+    "sources": [
+     "com.android.calendar.CalendarController",
+     "com.android.calendar.Utils",
+     "com.android.calendar.widget.CalendarAppWidgetProvider"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.Intent.toUri",
+    "sources": [
+     "com.android.calendar.widget.CalendarAppWidgetProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager$PackageInfoFlags.of",
+    "sources": [
+     "androidx.profileinstaller.ProfileVerifier"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.getActivityInfo",
+    "sources": [
+     "androidx.core.app.NavUtils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.getComponentEnabledSetting",
+    "sources": [
+     "com.android.calendar.Utils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.getPackageInfo",
+    "sources": [
+     "androidx.profileinstaller.ProfileInstaller",
+     "androidx.profileinstaller.ProfileVerifier"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.PackageManager.getProviderInfo",
+    "sources": [
+     "androidx.startup.AppInitializer"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.setComponentEnabledSetting",
+    "sources": [
+     "com.android.calendar.Utils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.getText",
+    "sources": [
+     "com.android.calendar.DayView",
+     "com.android.calendar.month.MonthWeekEventsView",
+     "com.android.calendar.month.SimpleWeekView"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.obtain",
+    "sources": [
+     "com.android.calendar.DayView",
+     "com.android.calendar.month.MonthWeekEventsView",
+     "com.android.calendar.month.SimpleWeekView"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setAddedCount",
+    "sources": [
+     "com.android.calendar.DayView"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityManager.interrupt",
+    "sources": [
+     "com.android.calendar.DayView"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityManager.isEnabled",
+    "sources": [
+     "com.android.calendar.DayView",
+     "com.android.calendar.month.MonthWeekEventsView",
+     "com.android.calendar.month.SimpleWeekView"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityManager.isTouchExplorationEnabled",
+    "sources": [
+     "com.android.calendar.DayView",
+     "com.android.calendar.month.MonthWeekEventsView",
+     "com.android.calendar.month.SimpleWeekView",
+     "com.android.ex.chips.RecipientEditTextView"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "java.io.File.<init>",
+    "sources": [
+     "androidx.profileinstaller.ProfileInstaller",
+     "androidx.profileinstaller.ProfileVerifier"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "java.io.File.canWrite",
+    "sources": [
+     "androidx.profileinstaller.DeviceProfileWriter"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.createNewFile",
+    "sources": [
+     "androidx.profileinstaller.DeviceProfileWriter"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.delete",
+    "sources": [
+     "androidx.profileinstaller.BenchmarkOperation",
+     "androidx.profileinstaller.ProfileInstaller",
+     "androidx.profileinstaller.ProfileVerifier"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.io.File.exists",
+    "sources": [
+     "androidx.profileinstaller.DeviceProfileWriter",
+     "androidx.profileinstaller.ProfileInstaller",
+     "androidx.profileinstaller.ProfileVerifier"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.io.File.getName",
+    "sources": [
+     "androidx.profileinstaller.ProfileInstaller"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.isDirectory",
+    "sources": [
+     "androidx.profileinstaller.BenchmarkOperation"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.length",
+    "sources": [
+     "androidx.profileinstaller.ProfileVerifier"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.listFiles",
+    "sources": [
+     "androidx.profileinstaller.BenchmarkOperation"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.RuntimeException.<init>",
+    "sources": [
+     "androidx.startup.StartupException",
+     "androidx.versionedparcelable.VersionedParcel"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "java.lang.System.arraycopy",
+    "sources": [
+     "kotlin.collections.ArraysKt___ArraysJvmKt"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.System.currentTimeMillis",
+    "sources": [
+     "com.android.calendar.CalendarViewAdapter",
+     "com.android.calendar.DayView",
+     "com.android.calendar.EventInfoFragment",
+     "com.android.calendar.Utils",
+     "com.android.calendar.widget.CalendarAppWidgetModel"
+    ],
+    "sourceCount": 14
+   },
+   {
+    "value": "java.lang.System.getProperty",
+    "sources": [
+     "androidx.concurrent.futures.AbstractResolvableFuture"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.System.nanoTime",
+    "sources": [
+     "androidx.concurrent.futures.AbstractResolvableFuture"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.reflect.Method.invoke",
+    "sources": [
+     "androidx.versionedparcelable.VersionedParcel"
+    ],
+    "sourceCount": 1
+   }
+  ],
+  "appMethods": [
+   "com.android.calendar.Utils.trySyncAndDisableUpgradeReceiver",
+   "com.android.ex.chips.RecipientEditTextView$RecipientReplacementTask.onPreExecute"
+  ],
+  "notableStrings": [
+   {
+    "value": ".apk",
+    "sources": [
+     "androidx.profileinstaller.ProfileTranscoder"
+    ],
+    "sourceCount": 1
+   }
+  ],
+  "shortNamedClasses": 19
+ }
+}
