@@ -107,8 +107,50 @@ PrebuiltDeskClockGoogle, PrebuiltGmail, LatinIMEGooglePrebuilt, NexusLauncherRel
 YouTubeMusicPrebuilt, talkback, GoogleTTS, MarkupGoogle_v2, WellbeingPrebuilt, PrebuiltGmsCore.
 Eşik aynı: Yüksek+ en çok %5 (20 örnekte en çok 1).
 
+
+### İkinci küme sonucu (tek ölçüm, kurallar değiştirilmeden, 2026-12-26)
+**Yüksek+ (yanlış alarm): 15/20 = %75. Eşik (%5) açık farkla aşıldı.** Bu, kuralların daha önce hiç görmediği, gerçek
+imzalı ve yaygın kullanılan uygulamalardaki ilk sonuçtur; olduğu gibi yazıldı, hiçbir kural değiştirilmedi.
+
+| Uygulama | Puan | Seviye | En çok katkı |
+|---|---|---|---|
+| prebuiltgmscore | 99 | VERY_HIGH | COMP_DEVICE_ADMIN (35), PERM_SMS (35), CODE_DYNAMIC_LOADING (20) |
+| prebuiltgmail | 97 | VERY_HIGH | COMP_DEVICE_ADMIN (35), CODE_REMOTE_INSTALL (25), CODE_SCREEN_CAPTURE (15) |
+| velvet | 93 | VERY_HIGH | PERM_SMS (35), CODE_CLIPBOARD_HIJACK (15), PERM_BACKGROUND_LOCATION (10) |
+| phonesky | 87 | VERY_HIGH | PERM_SMS (35), CODE_DYNAMIC_LOADING (20), PERM_CONTACTS (10) |
+| prebuiltbugle | 83 | VERY_HIGH | PERM_CALL_LOG (25), CODE_DYNAMIC_LOADING (20), PERM_CONTACTS (10) |
+| drive | 82 | VERY_HIGH | CODE_REMOTE_INSTALL (25), PERM_CONTACTS (10), PERM_INSTALL_PACKAGES (9) |
+| googledialer | 78 | VERY_HIGH | PERM_SMS (35), PERM_CONTACTS (10), CODE_DYNAMIC_LOADING (10) |
+| talkback | 71 | HIGH | COMP_ACCESSIBILITY (24), CODE_SCREEN_CAPTURE (15), PERM_MICROPHONE (10) |
+| latinimegoogleprebuilt | 70 | HIGH | CODE_CLIPBOARD_HIJACK (30), PERM_CONTACTS (10), CODE_DYNAMIC_LOADING (10) |
+| youtube | 60 | HIGH | CODE_SCREEN_CAPTURE (15), PERM_CONTACTS (10), CODE_DYNAMIC_LOADING (10) |
+| maps | 56 | HIGH | CODE_DYNAMIC_LOADING (20), PERM_BACKGROUND_LOCATION (10) |
+| photos | 56 | HIGH | CODE_DYNAMIC_LOADING (20), PERM_CONTACTS (10) |
+| youtubemusicprebuilt | 55 | HIGH | PERM_CONTACTS (10), CODE_DYNAMIC_LOADING (10) |
+| googlecontacts | 52 | HIGH | COMP_NOTIFICATION_LISTENER (30), PERM_CONTACTS (10) |
+| nexuslauncherrelease | 52 | HIGH | COMP_NOTIFICATION_LISTENER (30), CODE_TOUCH_INJECTION (10) |
+| calendargoogleprebuilt | 17 | LOW | PERM_CONTACTS (10) |
+| googletts | 17 | LOW | PERM_MICROPHONE (10) |
+| prebuiltdeskclockgoogle | 17 | LOW | CODE_ROOT_SEARCH (10) |
+| wellbeingprebuilt | 17 | LOW | PERM_BACKGROUND_LOCATION (10) |
+| markupgoogle-v2 | 10 | LOW | MAN_ALLOW_BACKUP (4), CODE_HIDE_ICON (2), BLIND_NATIVE (1) |
+
+Gözlenen nedenler (düzeltme yapılmadı; düzeltilirse bu küme de görülmüş sayılır):
+- Kümede en çok puan getiren kurallar: PERM_SMS (140), CODE_DYNAMIC_LOADING (140), PERM_CONTACTS (110),
+  COMP_NOTIFICATION_LISTENER (75), COMP_DEVICE_ADMIN (70), CODE_REMOTE_INSTALL (50), CODE_SCREEN_CAPTURE (45),
+  CODE_CLIPBOARD_HIJACK (45), PERM_BACKGROUND_LOCATION (40).
+- Büyük, çok özellikli uygulamalar (Play Hizmetleri, Gmail, Google uygulaması, Play Store) zararlıların kullandığı
+  yetkilerin çoğunu meşru olarak taşıyor: kurumsal e-posta için cihaz yöneticisi, uygulama güncelleme, dinamik modül yükleme.
+- V25'te eklenen pano korsanı kuralının kripto adres deseni hatalı: 32 haneli onaltılık dizgiler ve
+  "ThirdPartyDeviceManagementRequired" gibi sözcükler adres sanılıyor; Gboard ve Google uygulaması bu yüzden puan aldı.
+- Kurallar tek tek uygulamanın ne yaptığına değil, hangi yetkiyi taşıdığına bakıyor; bu tür uygulamalarda ayırt edici değil.
+
+Sonuç: mevcut kural kümesi, kalıp örnekleri ve AOSP kümesinde iyi görünse de, gerçek büyük uygulamalarda temizi
+zararlıdan ayırmıyor. Zararlı tarafın gerçek ölçümü de yok. Bu iki eksik kapanmadan "zararlıyı ayırıyor" denemez.
+
 ## Yeniden çalıştırma
 - Ölçüt testi: `./gradlew :rules:test --tests '*AyrikDegerlendirmeTest*'` (imza nötr yanlış alarm ≤ %5).
+- İkinci küme: `./gradlew :rules:measure --args="fixtures/ayrik/temiz-google --labels fixtures/ayrik/temiz-google/etiketler.json"`.
 - Tablo: `./gradlew :rules:measure --args="fixtures/ayrik/temiz-aosp --labels fixtures/ayrik/temiz-aosp/etiketler.json"` (ham).
 - Kümenin yeniden üretimi: SDK yöneticisiyle `system-images;android-35;default;x86_64`, `system.img` içindeki `super`
   bölümünden system/system_ext/product ext4 kalıpları, `debugfs rdump`, ardından `:rules:fixture`. APK'lar repoya girmez.

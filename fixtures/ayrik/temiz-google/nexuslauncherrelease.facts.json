@@ -1,0 +1,5414 @@
+{
+ "schemaVersion": 3,
+ "source": {
+  "fileName": "NexusLauncherRelease.apk",
+  "sizeBytes": 15161085,
+  "sha256": "acb879bd26853c8a4a61cdb620a05f44c584a679b037b604987ff30ce3b98d0f"
+ },
+ "manifest": {
+  "packageName": "com.google.android.apps.nexuslauncher",
+  "versionCode": 907,
+  "versionName": "15",
+  "minSdk": 35,
+  "targetSdk": 35,
+  "label": "Pixel Launcher",
+  "usesPermissions": [
+   {
+    "name": "android.permission.CHANGE_WIFI_STATE"
+   },
+   {
+    "name": "android.permission.VIEW_INSTANT_APPS"
+   },
+   {
+    "name": "com.google.android.apps.nexuslauncher.permission.QSB"
+   },
+   {
+    "name": "com.google.android.launcher.permission.READ_SETTINGS"
+   },
+   {
+    "name": "com.google.android.apps.miphone.aiai.matchmaker.overview.service.BIND_SERVICE"
+   },
+   {
+    "name": "com.google.android.as.allapps.SUGGESTION_CONSUMER"
+   },
+   {
+    "name": "android.permission.GET_TOP_ACTIVITY_INFO"
+   },
+   {
+    "name": "com.google.android.apps.nexuslauncher.permission.HOTSEAT_EDU"
+   },
+   {
+    "name": "android.permission.REGISTER_STATS_PULL_ATOM"
+   },
+   {
+    "name": "android.permission.SET_UNRESTRICTED_KEEP_CLEAR_AREAS"
+   },
+   {
+    "name": "android.permission.BIND_QUICK_SETTINGS_TILE"
+   },
+   {
+    "name": "android.permission.EXPAND_STATUS_BAR"
+   },
+   {
+    "name": "android.permission.READ_SEARCH_INDEXABLES"
+   },
+   {
+    "name": "android.permission.ACCESS_CONTEXTUAL_SEARCH"
+   },
+   {
+    "name": "android.permission.ACCESS_NETWORK_STATE"
+   },
+   {
+    "name": "android.permission.BROADCAST_CLOSE_SYSTEM_DIALOGS"
+   },
+   {
+    "name": "android.permission.CONTROL_REMOTE_APP_TRANSITION_ANIMATIONS"
+   },
+   {
+    "name": "android.permission.VIBRATE"
+   },
+   {
+    "name": "android.permission.QUERY_ALL_PACKAGES"
+   },
+   {
+    "name": "android.permission.START_TASKS_FROM_RECENTS"
+   },
+   {
+    "name": "android.permission.REMOVE_TASKS"
+   },
+   {
+    "name": "android.permission.WRITE_SECURE_SETTINGS"
+   },
+   {
+    "name": "android.permission.MANAGE_ACTIVITY_TASKS"
+   },
+   {
+    "name": "android.permission.INTERNAL_SYSTEM_WINDOW"
+   },
+   {
+    "name": "android.permission.STATUS_BAR"
+   },
+   {
+    "name": "android.permission.STATUS_BAR_SERVICE"
+   },
+   {
+    "name": "android.permission.STOP_APP_SWITCHES"
+   },
+   {
+    "name": "android.permission.SET_ORIENTATION"
+   },
+   {
+    "name": "android.permission.READ_FRAME_BUFFER"
+   },
+   {
+    "name": "android.permission.MANAGE_ACCESSIBILITY"
+   },
+   {
+    "name": "android.permission.MONITOR_INPUT"
+   },
+   {
+    "name": "android.permission.ALLOW_SLIPPERY_TOUCHES"
+   },
+   {
+    "name": "android.permission.ACCESS_SHORTCUTS"
+   },
+   {
+    "name": "android.permission.SYSTEM_APPLICATION_OVERLAY"
+   },
+   {
+    "name": "android.permission.ACCESS_HIDDEN_PROFILES_FULL"
+   },
+   {
+    "name": "android.permission.CALL_PHONE"
+   },
+   {
+    "name": "android.permission.SET_WALLPAPER"
+   },
+   {
+    "name": "android.permission.SET_WALLPAPER_HINTS"
+   },
+   {
+    "name": "android.permission.BIND_APPWIDGET"
+   },
+   {
+    "name": "android.permission.READ_EXTERNAL_STORAGE"
+   },
+   {
+    "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+   },
+   {
+    "name": "android.permission.REQUEST_DELETE_PACKAGES"
+   },
+   {
+    "name": "android.permission.READ_DEVICE_CONFIG"
+   },
+   {
+    "name": "android.permission.ROTATE_SURFACE_FLINGER"
+   },
+   {
+    "name": "android.permission.WAKEUP_SURFACE_FLINGER"
+   },
+   {
+    "name": "android.permission.POST_NOTIFICATIONS"
+   },
+   {
+    "name": "com.google.android.apps.nexuslauncher.permission.READ_SETTINGS"
+   },
+   {
+    "name": "com.google.android.apps.nexuslauncher.permission.WRITE_SETTINGS"
+   },
+   {
+    "name": "com.google.android.apps.nexuslauncher.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+   }
+  ],
+  "declaredPermissions": [
+   {
+    "name": "com.google.android.apps.nexuslauncher.permission.QSB",
+    "protectionLevel": 3
+   },
+   {
+    "name": "com.google.android.apps.nexuslauncher.permission.HOTSEAT_EDU",
+    "protectionLevel": 3
+   },
+   {
+    "name": "com.google.android.apps.nexuslauncher.permission.START_WIDGET_PICKER_ACTIVITY",
+    "protectionLevel": 18
+   },
+   {
+    "name": "com.google.android.apps.nexuslauncher.permission.READ_SETTINGS",
+    "protectionLevel": 3
+   },
+   {
+    "name": "com.google.android.apps.nexuslauncher.permission.WRITE_SETTINGS",
+    "protectionLevel": 3
+   },
+   {
+    "name": "com.google.android.apps.nexuslauncher.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+    "protectionLevel": 2
+   }
+  ],
+  "application": {
+   "applicationClass": "com.android.launcher3.LauncherApplication"
+  },
+  "components": [
+   {
+    "kind": "ACTIVITY",
+    "name": "com.google.android.apps.nexuslauncher.NexusLauncherActivity",
+    "exportedAttr": true,
+    "exported": true,
+    "enabled": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.MAIN",
+       "android.intent.action.SHOW_WORK_APPS"
+      ],
+      "categories": [
+       "android.intent.category.HOME",
+       "android.intent.category.DEFAULT",
+       "android.intent.category.MONKEY",
+       "android.intent.category.LAUNCHER_APP"
+      ]
+     }
+    ],
+    "metaData": {
+     "com.android.launcher3.grid.control": "com.google.android.apps.nexuslauncher.grid_control",
+     "com.android.launcher3.themedicon.option": "com.google.android.apps.nexuslauncher.grid_control"
+    }
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.google.android.apps.nexuslauncher.EduStarterActivity",
+    "exportedAttr": true,
+    "exported": true,
+    "permission": "com.google.android.apps.nexuslauncher.permission.HOTSEAT_EDU",
+    "intentFilters": [
+     {
+      "actions": [
+       "com.android.launcher3.action.SHOW_HYBRID_HOTSEAT_EDU"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.google.android.apps.nexuslauncher.qsb.OPAStatusReceiver",
+    "exportedAttr": true,
+    "exported": true,
+    "permission": "android.permission.CAPTURE_AUDIO_HOTWORD",
+    "intentFilters": [
+     {
+      "actions": [
+       "com.google.android.systemui.OPA_ENABLED"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.google.android.apps.nexuslauncher.LauncherLayoutPreloadReceiver",
+    "exportedAttr": true,
+    "exported": true,
+    "permission": "android.permission.REBOOT",
+    "intentFilters": [
+     {
+      "actions": [
+       "com.android.setupwizard.action.LOAD_LAUNCHER_LAYOUT"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.google.android.gms.metadata.ModuleDependencies",
+    "exportedAttr": false,
+    "exported": false,
+    "enabled": false,
+    "intentFilters": [
+     {
+      "actions": [
+       "com.google.android.gms.metadata.MODULE_DEPENDENCIES"
+      ]
+     }
+    ],
+    "metaData": {
+     "play_cloud_search:0:preferred": ""
+    }
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.android.quickstep.TouchInteractionService",
+    "exportedAttr": true,
+    "exported": true,
+    "permission": "android.permission.STATUS_BAR_SERVICE",
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.QUICKSTEP_SERVICE"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.quickstep.RecentsActivity",
+    "exported": false
+   },
+   {
+    "kind": "PROVIDER",
+    "name": "com.android.quickstep.LauncherSearchIndexablesProvider",
+    "exportedAttr": true,
+    "exported": true,
+    "permission": "android.permission.READ_SEARCH_INDEXABLES",
+    "authorities": "com.google.android.apps.nexuslauncher",
+    "intentFilters": [
+     {
+      "actions": [
+       "android.content.action.SEARCH_INDEXABLES_PROVIDER"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "PROVIDER",
+    "name": "androidx.core.content.FileProvider",
+    "exportedAttr": false,
+    "exported": false,
+    "authorities": "com.google.android.apps.nexuslauncher.overview.fileprovider",
+    "metaData": {
+     "android.support.FILE_PROVIDER_PATHS": "res/xml/overview_file_provider_paths.xml"
+    }
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.launcher3.proxy.ProxyActivityStarter",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.quickstep.interaction.GestureSandboxActivity",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "com.android.quickstep.action.GESTURE_SANDBOX"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.quickstep.interaction.AllSetActivity",
+    "exportedAttr": true,
+    "exported": true,
+    "permission": "android.permission.REBOOT",
+    "intentFilters": [
+     {
+      "actions": [
+       "com.android.quickstep.action.GESTURE_ONBOARDING_ALL_SET"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.launcher3.WidgetPickerActivity",
+    "exportedAttr": true,
+    "exported": true,
+    "permission": "android.permission.START_WIDGET_PICKER_ACTIVITY",
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.PICK"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.android.launcher3.SessionCommitReceiver",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.content.pm.action.SESSION_COMMITTED"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.android.launcher3.AppWidgetsRestoredReceiver",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.appwidget.action.APPWIDGET_HOST_RESTORED"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.android.launcher3.notification.NotificationListener",
+    "exportedAttr": true,
+    "exported": true,
+    "permission": "android.permission.BIND_NOTIFICATION_LISTENER_SERVICE",
+    "intentFilters": [
+     {
+      "actions": [
+       "android.service.notification.NotificationListenerService"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.launcher3.dragndrop.AddItemActivity",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.content.pm.action.CONFIRM_PIN_SHORTCUT",
+       "android.content.pm.action.CONFIRM_PIN_APPWIDGET"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "PROVIDER",
+    "name": "com.android.launcher3.LauncherProvider",
+    "exportedAttr": true,
+    "exported": true,
+    "authorities": "com.google.android.apps.nexuslauncher.settings"
+   },
+   {
+    "kind": "PROVIDER",
+    "name": "com.android.launcher3.graphics.GridCustomizationsProvider",
+    "exportedAttr": true,
+    "exported": true,
+    "authorities": "com.google.android.apps.nexuslauncher.grid_control"
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.launcher3.settings.SettingsActivity",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.APPLICATION_PREFERENCES"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "PROVIDER",
+    "name": "com.android.launcher3.testing.TestInformationProvider",
+    "exportedAttr": true,
+    "exported": true,
+    "enabled": false,
+    "authorities": "com.google.android.apps.nexuslauncher.TestInfo"
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.launcher3.secondarydisplay.SecondaryDisplayLauncher",
+    "exportedAttr": true,
+    "exported": true,
+    "enabled": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.MAIN"
+      ],
+      "categories": [
+       "android.intent.category.SECONDARY_HOME",
+       "android.intent.category.DEFAULT"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "androidx.slice.compat.SlicePermissionActivity",
+    "exported": false
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "androidx.profileinstaller.ProfileInstallReceiver",
+    "exportedAttr": true,
+    "exported": true,
+    "permission": "android.permission.DUMP",
+    "enabled": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "androidx.profileinstaller.action.INSTALL_PROFILE"
+      ]
+     },
+     {
+      "actions": [
+       "androidx.profileinstaller.action.SKIP_FILE"
+      ]
+     },
+     {
+      "actions": [
+       "androidx.profileinstaller.action.SAVE_PROFILE"
+      ]
+     },
+     {
+      "actions": [
+       "androidx.profileinstaller.action.BENCHMARK_OPERATION"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "signing": {
+  "verified": true,
+  "schemes": [
+   3
+  ],
+  "certificates": [
+   {
+    "subject": "CN=nexuslauncher,OU=Android,O=Google Inc.,L=Mountain View,ST=California,C=US",
+    "issuer": "CN=nexuslauncher,OU=Android,O=Google Inc.,L=Mountain View,ST=California,C=US",
+    "sha256": "a86bdb059f28f265162d64ce6c8d9772901d227e741581d1f04a5ed132a574d0",
+    "notBefore": "2016-05-02",
+    "notAfter": "2043-09-18",
+    "signatureAlgorithm": "SHA1withRSA",
+    "publicKeyAlgorithm": "RSA",
+    "publicKeyBits": 2048
+   }
+  ]
+ },
+ "archive": {
+  "entryCount": 2310,
+  "dexFiles": [
+   "classes.dex"
+  ]
+ },
+ "code": {
+  "dexFiles": 1,
+  "classCount": 7716,
+  "packages": {
+   "A": 12,
+   "A0": 18,
+   "A1": 5,
+   "A2": 20,
+   "A3": 2,
+   "B": 1,
+   "B0": 11,
+   "B1": 6,
+   "B2": 10,
+   "B3": 1,
+   "C": 10,
+   "C0": 4,
+   "C1": 1,
+   "C2": 1,
+   "C3": 4,
+   "D": 10,
+   "D0": 38,
+   "D1": 1,
+   "D2": 8,
+   "D3": 1,
+   "E": 5,
+   "E0": 1,
+   "E1": 1,
+   "E2": 1,
+   "E3": 3,
+   "F": 18,
+   "F0": 9,
+   "F1": 1,
+   "F2": 25,
+   "F3": 12,
+   "G": 9,
+   "G0": 5,
+   "G1": 1,
+   "G2": 12,
+   "G3": 7,
+   "H": 4,
+   "H0": 5,
+   "H1": 1,
+   "H2": 6,
+   "H3": 4,
+   "I": 1,
+   "I0": 9,
+   "I1": 1,
+   "I2": 43,
+   "I3": 1,
+   "J": 1,
+   "J0": 1,
+   "J1": 1,
+   "J2": 1,
+   "J3": 13,
+   "K": 5,
+   "K0": 35,
+   "K1": 1,
+   "K2": 1,
+   "K3": 1,
+   "L": 17,
+   "L0": 8,
+   "L1": 2,
+   "L2": 3,
+   "L3": 15,
+   "M": 5,
+   "M0": 6,
+   "M1": 7,
+   "M2": 45,
+   "M3": 3,
+   "N": 6,
+   "N0": 30,
+   "N1": 3,
+   "N2": 7,
+   "N3": 7,
+   "O": 16,
+   "O0": 2,
+   "O1": 33,
+   "O2": 7,
+   "O3": 1,
+   "P": 9,
+   "P0": 1,
+   "P1": 1,
+   "P2": 1,
+   "Q": 2,
+   "Q0": 2,
+   "Q1": 75,
+   "Q2": 17,
+   "R": 3,
+   "R0": 4,
+   "R1": 3,
+   "R2": 4,
+   "S": 9,
+   "S0": 17,
+   "S1": 13,
+   "S2": 2,
+   "T": 5,
+   "T0": 12,
+   "T1": 1,
+   "T2": 11,
+   "U": 14,
+   "U0": 7,
+   "U1": 31,
+   "U2": 1,
+   "V": 1,
+   "V0": 1,
+   "V1": 6,
+   "V2": 17,
+   "W": 3,
+   "W0": 4,
+   "W1": 4,
+   "W2": 4,
+   "X": 4,
+   "X0": 10,
+   "X1": 11,
+   "X2": 1,
+   "Y": 5,
+   "Y0": 7,
+   "Y1": 1,
+   "Y2": 4,
+   "Z": 3,
+   "Z0": 2,
+   "Z1": 23,
+   "Z2": 1,
+   "a": 1,
+   "a0": 4,
+   "a1": 11,
+   "a2": 21,
+   "a3": 8,
+   "android.support.v4.app": 1,
+   "android.support.v4.graphics.drawable": 1,
+   "androidx.activity": 39,
+   "androidx.activity.result": 2,
+   "androidx.annotation": 1,
+   "androidx.appcompat.app": 2,
+   "androidx.appcompat.view.menu": 3,
+   "androidx.appcompat.widget": 16,
+   "androidx.cardview.widget": 1,
+   "androidx.constraintlayout.core": 1,
+   "androidx.constraintlayout.core.widgets": 2,
+   "androidx.constraintlayout.core.widgets.analyzer": 8,
+   "androidx.constraintlayout.helper.widget": 1,
+   "androidx.constraintlayout.widget": 27,
+   "androidx.coordinatorlayout.widget": 1,
+   "androidx.core.app": 3,
+   "androidx.core.content": 1,
+   "androidx.core.graphics": 1,
+   "androidx.core.graphics.drawable": 2,
+   "androidx.core.view": 62,
+   "androidx.core.widget": 1,
+   "androidx.dynamicanimation.animation": 16,
+   "androidx.emoji2.text": 1,
+   "androidx.fragment.app": 106,
+   "androidx.fragment.app.strictmode": 14,
+   "androidx.lifecycle": 55,
+   "androidx.preference": 29,
+   "androidx.preference.internal": 1,
+   "androidx.profileinstaller": 2,
+   "androidx.recyclerview.widget": 101,
+   "androidx.slice": 8,
+   "androidx.slice.compat": 1,
+   "androidx.slice.core": 2,
+   "androidx.slice.widget": 5,
+   "androidx.slidingpanelayout.widget": 14,
+   "androidx.versionedparcelable": 2,
+   "androidx.window": 5,
+   "androidx.window.area.reflectionguard": 3,
+   "androidx.window.core": 16,
+   "androidx.window.layout": 22,
+   "androidx.window.layout.adapter.extensions": 3,
+   "androidx.window.layout.adapter.sidecar": 7,
+   "b": 2,
+   "b0": 56,
+   "b1": 5,
+   "b2": 31,
+   "b3": 3,
+   "c": 12,
+   "c0": 8,
+   "c1": 4,
+   "c2": 20,
+   "c3": 2,
+   "com.airbnb.lottie": 6,
+   "com.airbnb.lottie.model": 1,
+   "com.airbnb.lottie.model.content": 8,
+   "com.airbnb.lottie.model.layer": 2,
+   "com.airbnb.lottie.network": 1,
+   "com.airbnb.lottie.parser.moshi": 5,
+   "com.android.app.search": 5,
+   "com.android.app.viewcapture": 1,
+   "com.android.app.viewcapture.data": 1,
+   "com.android.launcher3": 300,
+   "com.android.launcher3.accessibility": 15,
+   "com.android.launcher3.allapps": 68,
+   "com.android.launcher3.allapps.search": 6,
+   "com.android.launcher3.anim": 41,
+   "com.android.launcher3.apppairs": 5,
+   "com.android.launcher3.appprediction": 3,
+   "com.android.launcher3.backuprestore": 2,
+   "com.android.launcher3.celllayout": 14,
+   "com.android.launcher3.compat": 2,
+   "com.android.launcher3.config": 2,
+   "com.android.launcher3.desktop": 1,
+   "com.android.launcher3.dot": 2,
+   "com.android.launcher3.dragndrop": 33,
+   "com.android.launcher3.folder": 63,
+   "com.android.launcher3.graphics": 35,
+   "com.android.launcher3.hybridhotseat": 6,
+   "com.android.launcher3.icons": 69,
+   "com.android.launcher3.icons.cache": 7,
+   "com.android.launcher3.keyboard": 10,
+   "com.android.launcher3.logger": 64,
+   "com.android.launcher3.logging": 23,
+   "com.android.launcher3.model": 199,
+   "com.android.launcher3.model.data": 18,
+   "com.android.launcher3.notification": 3,
+   "com.android.launcher3.pageindicators": 11,
+   "com.android.launcher3.pm": 7,
+   "com.android.launcher3.popup": 39,
+   "com.android.launcher3.provider": 3,
+   "com.android.launcher3.proxy": 1,
+   "com.android.launcher3.qsb": 5,
+   "com.android.launcher3.recyclerview": 5,
+   "com.android.launcher3.responsive": 29,
+   "com.android.launcher3.search": 6,
+   "com.android.launcher3.secondarydisplay": 11,
+   "com.android.launcher3.settings": 9,
+   "com.android.launcher3.shortcuts": 6,
+   "com.android.launcher3.splitscreen": 1,
+   "com.android.launcher3.statehandlers": 4,
+   "com.android.launcher3.statemanager": 15,
+   "com.android.launcher3.states": 5,
+   "com.android.launcher3.taskbar": 238,
+   "com.android.launcher3.taskbar.allapps": 10,
+   "com.android.launcher3.taskbar.bubbles": 43,
+   "com.android.launcher3.taskbar.bubbles.animation": 8,
+   "com.android.launcher3.taskbar.navbutton": 9,
+   "com.android.launcher3.taskbar.overlay": 6,
+   "com.android.launcher3.taskbar.unfold": 1,
+   "com.android.launcher3.testing": 17,
+   "com.android.launcher3.testing.shared": 6,
+   "com.android.launcher3.touch": 34,
+   "com.android.launcher3.uioverrides": 30,
+   "com.android.launcher3.uioverrides.flags": 24,
+   "com.android.launcher3.uioverrides.plugins": 2,
+   "com.android.launcher3.uioverrides.states": 9,
+   "com.android.launcher3.uioverrides.touchcontrollers": 21,
+   "com.android.launcher3.util": 140,
+   "com.android.launcher3.util.rects": 1,
+   "com.android.launcher3.util.window": 4,
+   "com.android.launcher3.views": 75,
+   "com.android.launcher3.widget": 40,
+   "com.android.launcher3.widget.custom": 3,
+   "com.android.launcher3.widget.model": 4,
+   "com.android.launcher3.widget.picker": 47,
+   "com.android.launcher3.widget.picker.search": 3,
+   "com.android.launcher3.widget.picker.util": 3,
+   "com.android.launcher3.widget.util": 2,
+   "com.android.launcher3.workprofile": 3,
+   "com.android.quickstep": 342,
+   "com.android.quickstep.fallback": 14,
+   "com.android.quickstep.inputconsumers": 32,
+   "com.android.quickstep.interaction": 101,
+   "com.android.quickstep.logging": 22,
+   "com.android.quickstep.orientation": 6,
+   "com.android.quickstep.recents.data": 24,
+   "com.android.quickstep.recents.viewmodel": 1,
+   "com.android.quickstep.task.thumbnail": 22,
+   "com.android.quickstep.task.thumbnail.data": 1,
+   "com.android.quickstep.task.viewmodel": 1,
+   "com.android.quickstep.util": 252,
+   "com.android.quickstep.util.unfold": 22,
+   "com.android.quickstep.views": 175,
+   "com.android.systemui.animation": 51,
+   "com.android.systemui.animation.view": 4,
+   "com.android.systemui.log": 2,
+   "com.android.systemui.log.core": 9,
+   "com.android.systemui.monet": 2,
+   "com.android.systemui.plugins": 68,
+   "com.android.systemui.plugins.annotations": 5,
+   "com.android.systemui.plugins.clocks": 28,
+   "com.android.systemui.plugins.log": 2,
+   "com.android.systemui.plugins.qs": 14,
+   "com.android.systemui.plugins.shared": 4,
+   "com.android.systemui.plugins.statusbar": 8,
+   "com.android.systemui.shared": 27,
+   "com.android.systemui.shared.animation": 17,
+   "com.android.systemui.shared.biometrics": 22,
+   "com.android.systemui.shared.condition": 34,
+   "com.android.systemui.shared.hardware": 6,
+   "com.android.systemui.shared.keyguard": 1,
+   "com.android.systemui.shared.navigationbar": 15,
+   "com.android.systemui.shared.pip": 1,
+   "com.android.systemui.shared.plugins": 25,
+   "com.android.systemui.shared.recents": 8,
+   "com.android.systemui.shared.recents.model": 5,
+   "com.android.systemui.shared.recents.utilities": 4,
+   "com.android.systemui.shared.recents.view": 8,
+   "com.android.systemui.shared.regionsampling": 7,
+   "com.android.systemui.shared.rotation": 21,
+   "com.android.systemui.shared.shadow": 8,
+   "com.android.systemui.shared.system": 34,
+   "com.android.systemui.shared.system.smartspace": 11,
+   "com.android.systemui.unfold.config": 5,
+   "com.android.systemui.unfold.progress": 12,
+   "com.android.systemui.unfold.util": 9,
+   "com.android.wm.shell.back": 1,
+   "com.android.wm.shell.bubbles": 3,
+   "com.android.wm.shell.common.bubbles": 20,
+   "com.android.wm.shell.common.desktopmode": 1,
+   "com.android.wm.shell.common.magnetictarget": 6,
+   "com.android.wm.shell.common.pip": 5,
+   "com.android.wm.shell.desktopmode": 2,
+   "com.android.wm.shell.draganddrop": 1,
+   "com.android.wm.shell.onehanded": 1,
+   "com.android.wm.shell.recents": 5,
+   "com.android.wm.shell.shared": 9,
+   "com.android.wm.shell.shared.animation": 18,
+   "com.android.wm.shell.splitscreen": 8,
+   "com.android.wm.shell.startingsurface": 3,
+   "com.android.wm.shell.util": 1,
+   "com.google.android.apps.miphone.aiai.matchmaker.overview.api.generatedv2": 13,
+   "com.google.android.apps.miphone.aiai.matchmaker.overview.ui": 4,
+   "com.google.android.apps.nexuslauncher": 31,
+   "com.google.android.apps.nexuslauncher.allapps": 216,
+   "com.google.android.apps.nexuslauncher.allapps.ranking": 3,
+   "com.google.android.apps.nexuslauncher.customize": 2,
+   "com.google.android.apps.nexuslauncher.folder": 1,
+   "com.google.android.apps.nexuslauncher.logging": 8,
+   "com.google.android.apps.nexuslauncher.model": 3,
+   "com.google.android.apps.nexuslauncher.overlay": 50,
+   "com.google.android.apps.nexuslauncher.overview": 2,
+   "com.google.android.apps.nexuslauncher.qsb": 8,
+   "com.google.android.apps.nexuslauncher.quickstep": 1,
+   "com.google.android.apps.nexuslauncher.search": 2,
+   "com.google.android.apps.nexuslauncher.searchwidget.thirdparty": 1,
+   "com.google.android.apps.nexuslauncher.settings": 4,
+   "com.google.android.apps.nexuslauncher.taskbar": 2,
+   "com.google.android.apps.nexuslauncher.testing": 1,
+   "com.google.android.apps.nexuslauncher.unlock": 1,
+   "com.google.android.apps.nexuslauncher.util": 1,
+   "com.google.android.apps.nexuslauncher.widget": 1,
+   "com.google.android.apps.nexuslauncher.widgetpicker": 1,
+   "com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch": 8,
+   "com.google.android.gms.play.cloud.search.grpc": 2,
+   "com.google.android.material.appbar": 6,
+   "com.google.android.material.behavior": 2,
+   "com.google.android.material.bottomappbar": 1,
+   "com.google.android.material.bottomsheet": 21,
+   "com.google.android.material.button": 2,
+   "com.google.android.material.carousel": 10,
+   "com.google.android.material.chip": 1,
+   "com.google.android.material.datepicker": 38,
+   "com.google.android.material.floatingactionbutton": 3,
+   "com.google.android.material.internal": 8,
+   "com.google.android.material.ripple": 1,
+   "com.google.android.material.search": 2,
+   "com.google.android.material.sidesheet": 1,
+   "com.google.android.material.snackbar": 3,
+   "com.google.android.material.textfield": 2,
+   "com.google.android.material.theme": 1,
+   "com.google.android.material.timepicker": 33,
+   "com.google.android.material.transformation": 5,
+   "com.google.android.systemui.qs.launcher": 1,
+   "com.google.android.systemui.smartspace": 19,
+   "com.google.android.systemui.smartspace.uitemplate": 7,
+   "com.google.common.base": 1,
+   "com.google.common.collect": 23,
+   "com.google.common.util.concurrent": 7,
+   "com.google.gws.shared.protos.searchbox": 2,
+   "com.google.protobuf": 106,
+   "com.google.protobuf.nano": 1,
+   "d": 3,
+   "d0": 1,
+   "d1": 1,
+   "d2": 12,
+   "d3": 1,
+   "e": 1,
+   "e0": 9,
+   "e1": 2,
+   "e2": 11,
+   "e3": 3,
+   "f": 43,
+   "f0": 12,
+   "f1": 14,
+   "f2": 11,
+   "f3": 81,
+   "g": 1,
+   "g0": 3,
+   "g1": 4,
+   "g2": 1,
+   "g3": 9,
+   "h0": 4,
+   "h1": 1,
+   "h2": 9,
+   "h3": 19,
+   "i": 1,
+   "i0": 1,
+   "i1": 4,
+   "i2": 4,
+   "i3": 178,
+   "io.grpc": 10,
+   "io.grpc.binder": 1,
+   "io.grpc.binder.internal": 10,
+   "io.grpc.internal": 11,
+   "io.grpc.stub": 3,
+   "j": 12,
+   "j0": 42,
+   "j1": 21,
+   "j2": 1,
+   "j3": 3,
+   "k": 37,
+   "k0": 38,
+   "k1": 5,
+   "k2": 8,
+   "k3": 7,
+   "kotlin": 9,
+   "kotlin.collections": 33,
+   "kotlin.collections.builders": 5,
+   "kotlin.coroutines": 14,
+   "kotlin.coroutines.intrinsics": 6,
+   "kotlin.coroutines.jvm.internal": 5,
+   "kotlin.enums": 3,
+   "kotlin.jvm": 1,
+   "kotlin.jvm.internal": 26,
+   "kotlin.random": 2,
+   "kotlin.reflect": 1,
+   "kotlin.sequences": 18,
+   "kotlin.text": 16,
+   "kotlinx.coroutines": 81,
+   "kotlinx.coroutines.channels": 29,
+   "kotlinx.coroutines.flow": 26,
+   "kotlinx.coroutines.flow.internal": 32,
+   "kotlinx.coroutines.internal": 37,
+   "kotlinx.coroutines.scheduling": 1,
+   "l": 104,
+   "l0": 17,
+   "l1": 3,
+   "l2": 95,
+   "l3": 27,
+   "m": 4,
+   "m0": 5,
+   "m1": 23,
+   "m2": 34,
+   "m3": 5,
+   "n": 6,
+   "n0": 12,
+   "n1": 2,
+   "n2": 1,
+   "n3": 1,
+   "o0": 2,
+   "o1": 41,
+   "o2": 4,
+   "o3": 6,
+   "okio": 2,
+   "p": 1,
+   "p0": 1,
+   "p1": 19,
+   "p2": 19,
+   "p3": 8,
+   "q": 3,
+   "q0": 5,
+   "q1": 2,
+   "q2": 5,
+   "q3": 1,
+   "quality.ui.doodles.tools.crushinator": 1,
+   "r": 16,
+   "r0": 10,
+   "r1": 3,
+   "r2": 1,
+   "r3": 2,
+   "s": 3,
+   "s0": 1,
+   "s1": 4,
+   "s2": 8,
+   "s3": 1,
+   "searchbox.protos.templates": 1,
+   "t": 10,
+   "t0": 41,
+   "t1": 3,
+   "t2": 4,
+   "t3": 1,
+   "u": 12,
+   "u0": 1,
+   "u1": 1,
+   "u2": 6,
+   "u3": 1,
+   "v": 1,
+   "v0": 21,
+   "v1": 1,
+   "v2": 1,
+   "v3": 1,
+   "w": 12,
+   "w0": 24,
+   "w1": 14,
+   "w2": 1,
+   "w3": 1,
+   "x": 13,
+   "x0": 2,
+   "x1": 1,
+   "x2": 1,
+   "x3": 1,
+   "y": 1,
+   "y0": 9,
+   "y1": 4,
+   "y2": 1,
+   "y3": 1,
+   "z": 1,
+   "z0": 14,
+   "z1": 2,
+   "z2": 2,
+   "z3": 23
+  },
+  "apiCalls": [
+   {
+    "value": "android.app.ActivityManager$RecentTaskInfo$PersistedTaskSnapshotData.<init>",
+    "sources": [
+     "com.android.systemui.shared.recents.model.Task"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.app.ActivityManager$RecentTaskInfo$PersistedTaskSnapshotData.set",
+    "sources": [
+     "com.android.systemui.shared.recents.model.Task"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.app.ActivityManager$RecentTaskInfo.getWindowingMode",
+    "sources": [
+     "N1.b"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.app.ActivityManager$RunningTaskInfo.getActivityType",
+    "sources": [
+     "com.android.quickstep.TopTaskTracker",
+     "com.android.quickstep.util.SlideInRemoteTransition",
+     "com.android.systemui.animation.s"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.app.ActivityManager$RunningTaskInfo.getWindowingMode",
+    "sources": [
+     "com.android.launcher3.taskbar.TaskbarRecentAppsController",
+     "com.android.quickstep.util.SplitAnimationController"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.app.ActivityManager$RunningTaskInfo.hasParentTask",
+    "sources": [
+     "com.android.wm.shell.shared.e"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.app.ActivityManager$TaskDescription.<init>",
+    "sources": [
+     "com.android.systemui.shared.recents.model.Task"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.app.ActivityManager$TaskDescription.getBackgroundColor",
+    "sources": [
+     "com.android.quickstep.views.FloatingWidgetView",
+     "com.android.systemui.shared.recents.model.Task"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.app.ActivityManager$TaskDescription.getIconFilename",
+    "sources": [
+     "com.android.quickstep.TaskIconCache"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.app.ActivityManager$TaskDescription.getInMemoryIcon",
+    "sources": [
+     "com.android.quickstep.TaskIconCache"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.app.ActivityManager$TaskDescription.getLabel",
+    "sources": [
+     "com.android.quickstep.TaskIconCache"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.app.ActivityManager$TaskDescription.getPrimaryColor",
+    "sources": [
+     "com.android.quickstep.TaskIconCache",
+     "com.android.systemui.shared.recents.model.Task"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.app.ActivityManager$TaskDescription.loadTaskDescriptionIcon",
+    "sources": [
+     "com.android.quickstep.TaskIconCache"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.app.ActivityManager.getRunningTasks",
+    "sources": [
+     "com.android.systemui.shared.system.ActivityManagerKt",
+     "com.google.android.apps.nexuslauncher.overlay.J"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.app.ActivityManager.getService",
+    "sources": [
+     "com.android.quickstep.inputconsumers.SysUiOverlayInputConsumer",
+     "com.android.systemui.shared.system.ActivityManagerWrapper"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.app.ActivityManager.isHighEndGfx",
+    "sources": [
+     "com.android.systemui.shared.system.BlurUtils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.app.ActivityManager.isRunningInTestHarness",
+    "sources": [
+     "com.android.launcher3.Utilities"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.app.ActivityManager.isStartResultSuccessful",
+    "sources": [
+     "com.android.systemui.shared.system.ActivityManagerWrapper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.app.admin.DevicePolicyManager.getManagedSubscriptionsPolicy",
+    "sources": [
+     "com.android.launcher3.model.U0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.app.admin.DevicePolicyManager.getResources",
+    "sources": [
+     "com.android.launcher3.folder.FolderNameProvider",
+     "com.android.launcher3.model.StringCache"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.app.admin.DevicePolicyManager.isLockTaskPermitted",
+    "sources": [
+     "com.android.systemui.shared.system.DevicePolicyManagerWrapper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.app.admin.DevicePolicyResourcesManager.getString",
+    "sources": [
+     "com.android.launcher3.folder.FolderNameProvider",
+     "com.android.launcher3.model.StringCache"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.app.admin.ManagedSubscriptionsPolicy.getPolicyType",
+    "sources": [
+     "com.android.launcher3.model.U0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.ClipboardManager.setPrimaryClip",
+    "sources": [
+     "Q1.o",
+     "Q1.w0",
+     "b0.w",
+     "c2.f"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.content.Intent$ShortcutIconResource.fromContext",
+    "sources": [
+     "com.android.launcher3.allapps.PrivateProfileManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.<init>",
+    "sources": [
+     "D.f",
+     "M2.a",
+     "M2.e",
+     "Q1.o",
+     "Q1.w0"
+    ],
+    "sourceCount": 127
+   },
+   {
+    "value": "android.content.Intent.addCategory",
+    "sources": [
+     "com.android.launcher3.AutoInstallsLayout",
+     "com.android.launcher3.model.AllAppsList",
+     "com.android.launcher3.model.LoaderCursor",
+     "com.android.quickstep.OverviewComponentObserver",
+     "com.google.android.apps.nexuslauncher.EduStarterActivity"
+    ],
+    "sourceCount": 11
+   },
+   {
+    "value": "android.content.Intent.addFlags",
+    "sources": [
+     "M2.e",
+     "Q1.o",
+     "Q1.w0",
+     "a2.e",
+     "androidx.slice.widget.RemoteInputView"
+    ],
+    "sourceCount": 30
+   },
+   {
+    "value": "android.content.Intent.cloneFilter",
+    "sources": [
+     "com.google.android.apps.nexuslauncher.allapps.P",
+     "io.grpc.binder.AndroidComponentAddress"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.Intent.createChooser",
+    "sources": [
+     "Q1.w0",
+     "a2.e",
+     "com.android.quickstep.util.ImageActionUtils"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.Intent.filterEquals",
+    "sources": [
+     "com.android.launcher3.model.ModelWriter",
+     "io.grpc.binder.AndroidComponentAddress"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.Intent.filterHashCode",
+    "sources": [
+     "io.grpc.binder.AndroidComponentAddress"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.fixUris",
+    "sources": [
+     "com.android.quickstep.util.ImageActionUtils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.getAction",
+    "sources": [
+     "androidx.profileinstaller.ProfileInstallReceiver",
+     "com.android.launcher3.AppWidgetsRestoredReceiver",
+     "com.android.launcher3.LauncherModel",
+     "com.android.launcher3.Z0",
+     "com.android.launcher3.model.WorkspaceItemProcessor"
+    ],
+    "sourceCount": 20
+   },
+   {
+    "value": "android.content.Intent.getBooleanExtra",
+    "sources": [
+     "Q1.o",
+     "androidx.fragment.app.k0",
+     "com.google.android.apps.nexuslauncher.qsb.OPAStatusReceiver",
+     "com.google.android.apps.nexuslauncher.settings.MySettingsFragment"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.content.Intent.getBundleExtra",
+    "sources": [
+     "androidx.activity.o",
+     "androidx.fragment.app.k0",
+     "com.android.launcher3.Launcher",
+     "com.android.launcher3.settings.SettingsActivity"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.content.Intent.getCategories",
+    "sources": [
+     "com.android.launcher3.model.WorkspaceItemProcessor",
+     "com.android.launcher3.util.PackageManagerHelper"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.Intent.getComponent",
+    "sources": [
+     "N1.b",
+     "Q1.o",
+     "X0.e",
+     "b2.E",
+     "com.android.launcher3.AutoInstallsLayout"
+    ],
+    "sourceCount": 31
+   },
+   {
+    "value": "android.content.Intent.getData",
+    "sources": [
+     "c2.f",
+     "com.android.launcher3.model.WellbeingModel",
+     "com.android.launcher3.uioverrides.flags.DevOptionsUiHelper",
+     "com.android.systemui.shared.plugins.PluginManagerImpl"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.content.Intent.getDataString",
+    "sources": [
+     "com.android.launcher3.util.PackageManagerHelper",
+     "com.google.android.apps.nexuslauncher.allapps.U0"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.Intent.getExtras",
+    "sources": [
+     "androidx.activity.o",
+     "androidx.activity.q",
+     "androidx.profileinstaller.ProfileInstallReceiver",
+     "com.android.launcher3.util.PackageManagerHelper",
+     "com.android.launcher3.widget.WidgetInflater"
+    ],
+    "sourceCount": 7
+   },
+   {
+    "value": "android.content.Intent.getFlags",
+    "sources": [
+     "com.android.launcher3.Launcher",
+     "com.android.quickstep.RecentTasksList",
+     "com.android.quickstep.TaskShortcutFactory",
+     "com.android.quickstep.TopTaskTracker"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.content.Intent.getIntArrayExtra",
+    "sources": [
+     "com.android.launcher3.AppWidgetsRestoredReceiver",
+     "d.c"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.Intent.getIntExtra",
+    "sources": [
+     "com.android.launcher3.AppWidgetsRestoredReceiver",
+     "com.android.launcher3.model.ItemInstallQueue",
+     "com.android.launcher3.qsb.QsbContainerView",
+     "com.android.quickstep.interaction.AllSetActivity",
+     "com.android.systemui.shared.rotation.RotationButtonController"
+    ],
+    "sourceCount": 9
+   },
+   {
+    "value": "android.content.Intent.getPackage",
+    "sources": [
+     "com.android.launcher3.LauncherModel",
+     "com.android.launcher3.model.GridSizeMigrationUtil",
+     "com.android.launcher3.model.T",
+     "com.android.launcher3.model.WorkspaceItemProcessor",
+     "com.android.launcher3.model.data.ItemInfo"
+    ],
+    "sourceCount": 22
+   },
+   {
+    "value": "android.content.Intent.getParcelableArrayListExtra",
+    "sources": [
+     "com.android.launcher3.WidgetPickerActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.getParcelableExtra",
+    "sources": [
+     "androidx.activity.o",
+     "com.android.launcher3.Z0",
+     "com.android.launcher3.dragndrop.AddItemActivity",
+     "com.android.launcher3.pm.UserCache",
+     "com.android.launcher3.proxy.ProxyActivityStarter"
+    ],
+    "sourceCount": 7
+   },
+   {
+    "value": "android.content.Intent.getSourceBounds",
+    "sources": [
+     "com.android.launcher3.model.AddWorkspaceItemsTask",
+     "com.android.launcher3.taskbar.TaskbarActivityContext",
+     "com.android.launcher3.views.ActivityContext"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.Intent.getStringArrayExtra",
+    "sources": [
+     "androidx.activity.o",
+     "d.c"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.Intent.getStringExtra",
+    "sources": [
+     "Q1.o",
+     "X0.e",
+     "c2.f",
+     "com.android.quickstep.interaction.AllSetActivity",
+     "com.android.quickstep.util.SplitSelectDataHolder"
+    ],
+    "sourceCount": 10
+   },
+   {
+    "value": "android.content.Intent.hasCategory",
+    "sources": [
+     "com.android.launcher3.util.PackageManagerHelper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.hasExtra",
+    "sources": [
+     "androidx.activity.o",
+     "c2.f",
+     "com.android.launcher3.settings.SettingsActivity"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.Intent.hashCode",
+    "sources": [
+     "com.android.quickstep.util.SplitSelectDataHolder",
+     "com.google.android.apps.nexuslauncher.p"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.Intent.makeMainActivity",
+    "sources": [
+     "D.f"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.parseIntent",
+    "sources": [
+     "b0.N"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.parseUri",
+    "sources": [
+     "com.android.launcher3.model.GridSizeMigrationUtil",
+     "com.android.launcher3.model.LoaderCursor",
+     "com.android.launcher3.provider.RestoreDbTask",
+     "com.android.launcher3.util.PersistedItemArray",
+     "com.android.quickstep.interaction.AllSetActivity"
+    ],
+    "sourceCount": 11
+   },
+   {
+    "value": "android.content.Intent.prepareToLeaveUser",
+    "sources": [
+     "com.android.quickstep.util.ImageActionUtils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.putExtra",
+    "sources": [
+     "Q1.o",
+     "Q1.w0",
+     "a2.e",
+     "androidx.activity.m",
+     "b2.D"
+    ],
+    "sourceCount": 79
+   },
+   {
+    "value": "android.content.Intent.putExtras",
+    "sources": [
+     "com.android.launcher3.AutoInstallsLayout",
+     "com.android.launcher3.DefaultLayoutParser"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.Intent.putStringArrayListExtra",
+    "sources": [
+     "com.android.launcher3.model.FirstScreenBroadcast",
+     "com.android.launcher3.model.LoaderTask"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.Intent.removeExtra",
+    "sources": [
+     "androidx.activity.o",
+     "androidx.fragment.app.k0",
+     "com.android.launcher3.Launcher",
+     "com.android.launcher3.dragndrop.PinItemDragListener"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.content.Intent.resolveActivity",
+    "sources": [
+     "androidx.slice.compat.SlicePermissionActivity",
+     "com.google.android.apps.nexuslauncher.allapps.e1"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.Intent.resolveTypeIfNeeded",
+    "sources": [
+     "com.android.systemui.shared.system.PackageManagerWrapper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.setAction",
+    "sources": [
+     "Q1.o",
+     "Q1.w0",
+     "a2.e",
+     "androidx.activity.m",
+     "com.android.quickstep.TouchInteractionService"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "android.content.Intent.setClassName",
+    "sources": [
+     "Q1.o",
+     "f2.k"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.Intent.setClipData",
+    "sources": [
+     "com.android.quickstep.util.ImageActionUtils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.setComponent",
+    "sources": [
+     "D.f",
+     "a2.e",
+     "com.android.launcher3.model.AllAppsList",
+     "com.android.launcher3.model.LoaderCursor",
+     "com.android.quickstep.OverviewComponentObserver"
+    ],
+    "sourceCount": 22
+   },
+   {
+    "value": "android.content.Intent.setData",
+    "sources": [
+     "M2.e",
+     "Q1.o",
+     "b2.n",
+     "com.android.quickstep.ImageActionsApi",
+     "com.android.systemui.shared.plugins.PluginActionManager"
+    ],
+    "sourceCount": 10
+   },
+   {
+    "value": "android.content.Intent.setDataAndType",
+    "sources": [
+     "c2.f"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.setExtrasClassLoader",
+    "sources": [
+     "androidx.activity.o"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.setFlags",
+    "sources": [
+     "Q1.o",
+     "com.android.launcher3.model.AllAppsList",
+     "com.android.launcher3.taskbar.TaskbarEduTooltipController",
+     "com.android.quickstep.OverviewComponentObserver",
+     "com.google.android.apps.nexuslauncher.EduStarterActivity"
+    ],
+    "sourceCount": 22
+   },
+   {
+    "value": "android.content.Intent.setPackage",
+    "sources": [
+     "Q1.o",
+     "b2.D",
+     "b2.a",
+     "b2.l",
+     "com.android.launcher3.model.FirstScreenBroadcast"
+    ],
+    "sourceCount": 37
+   },
+   {
+    "value": "android.content.Intent.setSourceBounds",
+    "sources": [
+     "com.android.launcher3.model.AddWorkspaceItemsTask",
+     "com.android.launcher3.model.GridSizeMigrationUtil",
+     "com.android.launcher3.views.ActivityContext"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.Intent.setType",
+    "sources": [
+     "Q1.o",
+     "Q1.w0",
+     "a2.e",
+     "com.android.launcher3.uioverrides.flags.DevOptionsUiHelper",
+     "com.android.quickstep.util.ImageActionUtils"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "android.content.Intent.toString",
+    "sources": [
+     "com.android.launcher3.DefaultLayoutParser"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.toURI",
+    "sources": [
+     "com.android.launcher3.model.GridSizeMigrationUtil"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.toUri",
+    "sources": [
+     "com.android.launcher3.AutoInstallsLayout",
+     "com.android.launcher3.model.WorkspaceItemProcessor",
+     "com.android.launcher3.provider.RestoreDbTask",
+     "com.android.launcher3.util.ContentWriter",
+     "com.android.launcher3.util.PersistedItemArray"
+    ],
+    "sourceCount": 10
+   },
+   {
+    "value": "android.content.Intent.writeToParcel",
+    "sources": [
+     "c.b",
+     "com.android.launcher3.util.ActivityResultInfo"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.IntentFilter.<init>",
+    "sources": [
+     "c2.q",
+     "com.android.launcher3.model.LoaderTask",
+     "com.android.launcher3.taskbar.TaskbarManager",
+     "com.android.launcher3.util.SimpleBroadcastReceiver",
+     "com.android.systemui.shared.rotation.RotationButtonController"
+    ],
+    "sourceCount": 11
+   },
+   {
+    "value": "android.content.IntentFilter.addAction",
+    "sources": [
+     "com.android.launcher3.icons.IconProvider",
+     "com.android.launcher3.model.WellbeingModel",
+     "com.android.launcher3.util.SimpleBroadcastReceiver",
+     "com.android.systemui.shared.plugins.PluginManagerImpl",
+     "f.z"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "android.content.IntentFilter.addDataScheme",
+    "sources": [
+     "com.android.launcher3.icons.IconProvider",
+     "com.android.launcher3.model.WellbeingModel",
+     "com.android.launcher3.util.SimpleBroadcastReceiver",
+     "com.android.systemui.shared.plugins.PluginManagerImpl"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.content.IntentFilter.addDataSchemeSpecificPart",
+    "sources": [
+     "com.android.launcher3.icons.IconProvider",
+     "com.android.launcher3.util.SimpleBroadcastReceiver"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.IntentFilter.countActions",
+    "sources": [
+     "com.android.launcher3.uioverrides.flags.DevOptionsUiHelper",
+     "f.z"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.IntentFilter.getAction",
+    "sources": [
+     "com.android.launcher3.uioverrides.flags.DevOptionsUiHelper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ActivityInfo.getComponentName",
+    "sources": [
+     "com.android.quickstep.util.SwipePipToHomeAnimator",
+     "com.google.android.apps.nexuslauncher.overlay.J"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.ActivityInfo.getIconResource",
+    "sources": [
+     "com.android.launcher3.icons.q"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ActivityInfo.getThemeResource",
+    "sources": [
+     "com.google.android.apps.nexuslauncher.overlay.k"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ActivityInfo.loadIcon",
+    "sources": [
+     "com.android.launcher3.icons.q"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ActivityInfo.loadLabel",
+    "sources": [
+     "com.android.launcher3.AutoInstallsLayout",
+     "com.android.launcher3.DefaultLayoutParser",
+     "com.android.quickstep.TaskIconCache"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.pm.ApplicationInfo.isInstantApp",
+    "sources": [
+     "com.android.quickstep.InstantAppResolverImpl",
+     "com.android.quickstep.TaskIconCache"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.ApplicationInfo.isOnBackInvokedCallbackEnabled",
+    "sources": [
+     "com.android.launcher3.uioverrides.QuickstepLauncher"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ApplicationInfo.loadIcon",
+    "sources": [
+     "com.android.launcher3.icons.cache.BaseIconCache",
+     "i2.d"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.ApplicationInfo.loadLabel",
+    "sources": [
+     "com.android.launcher3.dragndrop.AddItemActivity",
+     "com.android.launcher3.icons.cache.BaseIconCache",
+     "com.android.quickstep.TaskIconCache",
+     "com.android.quickstep.TaskUtils",
+     "i2.d"
+    ],
+    "sourceCount": 7
+   },
+   {
+    "value": "android.content.pm.ApplicationInfo.loadUnbadgedIcon",
+    "sources": [
+     "com.android.launcher3.taskbar.bubbles.BubbleBarController"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ApplicationInfo.setEnableOnBackInvokedCallback",
+    "sources": [
+     "com.android.launcher3.uioverrides.QuickstepLauncher"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.IPackageManager.getActivityInfo",
+    "sources": [
+     "com.android.systemui.shared.system.PackageManagerWrapper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.IPackageManager.getHomeActivities",
+    "sources": [
+     "com.android.systemui.shared.system.PackageManagerWrapper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.IPackageManager.resolveIntent",
+    "sources": [
+     "com.android.systemui.shared.system.PackageManagerWrapper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.InstallSourceInfo.getInstallingPackageName",
+    "sources": [
+     "com.android.launcher3.util.PackageManagerHelper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.LauncherActivityInfo.getActivityInfo",
+    "sources": [
+     "com.android.launcher3.icons.IconCache",
+     "com.android.launcher3.model.ItemInstallQueue",
+     "com.android.launcher3.model.PackageUpdatedTask",
+     "com.android.launcher3.model.data.AppInfo",
+     "com.android.launcher3.uioverrides.SystemApiWrapper"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "android.content.pm.LauncherActivityInfo.getApplicationInfo",
+    "sources": [
+     "com.android.launcher3.icons.IconProvider",
+     "com.android.launcher3.model.LoaderTask",
+     "com.android.launcher3.model.WorkspaceItemProcessor",
+     "com.android.launcher3.model.b1",
+     "com.android.launcher3.pm.ShortcutConfigActivityInfo"
+    ],
+    "sourceCount": 7
+   },
+   {
+    "value": "android.content.pm.LauncherActivityInfo.getComponentName",
+    "sources": [
+     "com.android.launcher3.AutoInstallsLayout",
+     "com.android.launcher3.icons.LauncherActivityCachingLogic",
+     "com.android.launcher3.model.AllAppsList",
+     "com.android.launcher3.model.ItemInstallQueue",
+     "com.android.launcher3.provider.RestoreDbTask"
+    ],
+    "sourceCount": 9
+   },
+   {
+    "value": "android.content.pm.LauncherActivityInfo.getIcon",
+    "sources": [
+     "com.android.launcher3.icons.r"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.LauncherActivityInfo.getLabel",
+    "sources": [
+     "com.android.launcher3.icons.LauncherActivityCachingLogic",
+     "com.android.launcher3.pm.ShortcutConfigActivityInfo"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.LauncherActivityInfo.getLoadingProgress",
+    "sources": [
+     "com.android.launcher3.model.PackageUpdatedTask",
+     "com.android.launcher3.model.data.AppInfo"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.LauncherActivityInfo.getUser",
+    "sources": [
+     "com.android.launcher3.AutoInstallsLayout",
+     "com.android.launcher3.icons.LauncherActivityCachingLogic",
+     "com.android.launcher3.pm.ShortcutConfigActivityInfo",
+     "com.android.launcher3.provider.RestoreDbTask"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.content.pm.LauncherApps$AppUsageLimit.getTotalUsageLimit",
+    "sources": [
+     "com.android.quickstep.views.DigitalWellBeingToast"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.LauncherApps$AppUsageLimit.getUsageRemaining",
+    "sources": [
+     "com.android.quickstep.views.DigitalWellBeingToast"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.LauncherApps$ArchiveCompatibilityParams.<init>",
+    "sources": [
+     "com.android.launcher3.LauncherAppState"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.LauncherApps$ArchiveCompatibilityParams.setEnableUnarchivalConfirmation",
+    "sources": [
+     "com.android.launcher3.LauncherAppState"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.LauncherApps$Callback.<init>",
+    "sources": [
+     "com.android.launcher3.model.ModelLauncherCallbacks"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.LauncherApps$PinItemRequest.accept",
+    "sources": [
+     "a1.c",
+     "com.android.launcher3.dragndrop.AddItemActivity",
+     "com.android.launcher3.dragndrop.PinWidgetFlowHandler",
+     "com.android.launcher3.model.DatabaseHelper",
+     "com.android.launcher3.pm.PinRequestHelper"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "android.content.pm.LauncherApps$PinItemRequest.getAppWidgetProviderInfo",
+    "sources": [
+     "com.android.launcher3.dragndrop.AddItemActivity",
+     "com.android.launcher3.dragndrop.PinItemDragListener"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.LauncherApps$PinItemRequest.getExtras",
+    "sources": [
+     "com.android.launcher3.dragndrop.AddItemActivity",
+     "com.android.launcher3.dragndrop.PinItemDragListener"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.LauncherApps$PinItemRequest.getRequestType",
+    "sources": [
+     "com.android.launcher3.dragndrop.AddItemActivity",
+     "com.android.launcher3.dragndrop.PinItemDragListener",
+     "com.android.launcher3.pm.PinRequestHelper"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.pm.LauncherApps$PinItemRequest.getShortcutInfo",
+    "sources": [
+     "com.android.launcher3.dragndrop.AddItemActivity",
+     "com.android.launcher3.dragndrop.PinShortcutRequestActivityInfo",
+     "com.android.launcher3.pm.PinRequestHelper"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.pm.LauncherApps$PinItemRequest.isValid",
+    "sources": [
+     "a1.c",
+     "com.android.launcher3.dragndrop.PinItemDragListener",
+     "com.android.launcher3.pm.PinRequestHelper"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.pm.LauncherApps$PinItemRequest.writeToParcel",
+    "sources": [
+     "com.android.launcher3.dragndrop.PinWidgetFlowHandler"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.LauncherApps$ShortcutQuery.<init>",
+    "sources": [
+     "com.android.launcher3.shortcuts.ShortcutRequest"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.LauncherApps$ShortcutQuery.setActivity",
+    "sources": [
+     "com.android.launcher3.shortcuts.ShortcutRequest"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.LauncherApps$ShortcutQuery.setPackage",
+    "sources": [
+     "com.android.launcher3.shortcuts.ShortcutRequest"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.LauncherApps$ShortcutQuery.setQueryFlags",
+    "sources": [
+     "com.android.launcher3.shortcuts.ShortcutRequest"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.LauncherApps$ShortcutQuery.setShortcutIds",
+    "sources": [
+     "com.android.launcher3.shortcuts.ShortcutRequest"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.LauncherApps.getActivityList",
+    "sources": [
+     "com.android.launcher3.icons.IconCache",
+     "com.android.launcher3.model.AddWorkspaceItemsTask",
+     "com.android.launcher3.model.AllAppsList",
+     "com.android.launcher3.model.ItemInstallQueue",
+     "com.android.launcher3.model.LoaderTask"
+    ],
+    "sourceCount": 8
+   },
+   {
+    "value": "android.content.pm.LauncherApps.getActivityOverrides",
+    "sources": [
+     "com.android.launcher3.uioverrides.SystemApiWrapper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.LauncherApps.getAllPackageInstallerSessions",
+    "sources": [
+     "com.android.launcher3.pm.InstallSessionHelper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.LauncherApps.getAppMarketActivityIntent",
+    "sources": [
+     "com.android.launcher3.uioverrides.SystemApiWrapper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.LauncherApps.getAppUsageLimit",
+    "sources": [
+     "com.android.quickstep.views.DigitalWellBeingToast"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.LauncherApps.getApplicationInfo",
+    "sources": [
+     "com.android.launcher3.taskbar.bubbles.BubbleBarController",
+     "com.android.launcher3.util.PackageManagerHelper"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.LauncherApps.getLauncherUserInfo",
+    "sources": [
+     "com.android.launcher3.uioverrides.SystemApiWrapper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.LauncherApps.getMainActivityLaunchIntent",
+    "sources": [
+     "com.android.launcher3.taskbar.TaskbarDragController",
+     "com.android.launcher3.taskbar.TaskbarPopupController",
+     "com.android.launcher3.taskbar.TaskbarShortcutMenuAccessibilityDelegate",
+     "com.android.quickstep.util.AppPairsController"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.content.pm.LauncherApps.getPinItemRequest",
+    "sources": [
+     "com.android.launcher3.model.DatabaseHelper",
+     "com.google.android.apps.nexuslauncher.allapps.Q0"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.LauncherApps.getPreInstalledSystemPackages",
+    "sources": [
+     "com.android.launcher3.uioverrides.SystemApiWrapper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.LauncherApps.getPrivateSpaceSettingsIntent",
+    "sources": [
+     "com.android.launcher3.uioverrides.SystemApiWrapper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.LauncherApps.getShortcutConfigActivityIntent",
+    "sources": [
+     "com.android.launcher3.pm.ShortcutConfigActivityInfo"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.LauncherApps.getShortcutConfigActivityList",
+    "sources": [
+     "com.android.launcher3.pm.ShortcutConfigActivityInfo"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.LauncherApps.getShortcutIconDrawable",
+    "sources": [
+     "com.android.launcher3.dragndrop.PinShortcutRequestActivityInfo",
+     "com.android.launcher3.icons.ShortcutCachingLogic",
+     "com.android.launcher3.taskbar.bubbles.BubbleBarController"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.pm.LauncherApps.getShortcutIntent",
+    "sources": [
+     "com.android.launcher3.taskbar.TaskbarDragController"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.LauncherApps.getShortcuts",
+    "sources": [
+     "com.android.launcher3.shortcuts.ShortcutRequest"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.LauncherApps.hasShortcutHostPermission",
+    "sources": [
+     "com.android.launcher3.util.PackageManagerHelper",
+     "com.android.quickstep.LauncherSearchIndexablesProvider"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.LauncherApps.isActivityEnabled",
+    "sources": [
+     "com.android.launcher3.model.PackageUpdatedTask",
+     "com.android.launcher3.model.WorkspaceItemProcessor"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.LauncherApps.isPackageEnabled",
+    "sources": [
+     "com.android.launcher3.model.PackageUpdatedTask",
+     "com.android.launcher3.model.SdCardAvailableReceiver",
+     "com.android.launcher3.model.WorkspaceItemProcessor"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.pm.LauncherApps.pinShortcuts",
+    "sources": [
+     "com.android.launcher3.AutoInstallsLayout",
+     "com.android.launcher3.model.A",
+     "com.android.launcher3.model.BgDataModel"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.pm.LauncherApps.registerCallback",
+    "sources": [
+     "com.android.launcher3.LauncherAppState"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.LauncherApps.registerDumpCallback",
+    "sources": [
+     "K0.k"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.LauncherApps.registerPackageInstallerSessionCallback",
+    "sources": [
+     "com.android.launcher3.pm.InstallSessionTracker"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.LauncherApps.resolveActivity",
+    "sources": [
+     "com.android.launcher3.Utilities",
+     "com.android.launcher3.icons.IconCache",
+     "com.android.launcher3.model.D0",
+     "com.android.launcher3.model.LoaderCursor",
+     "com.android.launcher3.model.QuickstepModelDelegate"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "android.content.pm.LauncherApps.setArchiveCompatibility",
+    "sources": [
+     "com.android.launcher3.LauncherAppState"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.LauncherApps.startAppDetailsActivity",
+    "sources": [
+     "b2.l",
+     "com.android.launcher3.popup.SystemShortcut"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.LauncherApps.startMainActivity",
+    "sources": [
+     "com.android.launcher3.taskbar.TaskbarActivityContext",
+     "com.android.launcher3.views.ActivityContext"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.LauncherApps.startPackageInstallerSessionDetailsActivity",
+    "sources": [
+     "com.android.launcher3.touch.i",
+     "com.google.android.apps.nexuslauncher.qsb.SearchDelegateView"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.LauncherApps.startShortcut",
+    "sources": [
+     "com.android.launcher3.taskbar.TaskbarActivityContext",
+     "com.android.launcher3.views.ActivityContext"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.LauncherApps.unRegisterDumpCallback",
+    "sources": [
+     "K0.k"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.LauncherApps.unregisterCallback",
+    "sources": [
+     "com.android.launcher3.LauncherAppState"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.LauncherApps.unregisterPackageInstallerSessionCallback",
+    "sources": [
+     "com.android.launcher3.pm.InstallSessionTracker"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.LauncherUserInfo.getUserSerialNumber",
+    "sources": [
+     "com.android.launcher3.uioverrides.SystemApiWrapper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.LauncherUserInfo.getUserType",
+    "sources": [
+     "com.android.launcher3.uioverrides.SystemApiWrapper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageInstaller$SessionCallback.<init>",
+    "sources": [
+     "com.android.launcher3.pm.InstallSessionTracker"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageInstaller$SessionInfo.getAppIcon",
+    "sources": [
+     "com.android.launcher3.LauncherModel",
+     "com.android.launcher3.Z0",
+     "com.android.launcher3.model.X",
+     "com.android.launcher3.pm.InstallSessionHelper"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.content.pm.PackageInstaller$SessionInfo.getAppLabel",
+    "sources": [
+     "com.android.launcher3.LauncherModel",
+     "com.android.launcher3.Z0",
+     "com.android.launcher3.model.X",
+     "com.android.launcher3.pm.InstallSessionHelper"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.content.pm.PackageInstaller$SessionInfo.getAppPackageName",
+    "sources": [
+     "com.android.launcher3.Z0",
+     "com.android.launcher3.model.E",
+     "com.android.launcher3.pm.InstallSessionHelper",
+     "com.android.launcher3.pm.InstallSessionTracker",
+     "com.android.launcher3.pm.PackageInstallInfo"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "android.content.pm.PackageInstaller$SessionInfo.getInstallReason",
+    "sources": [
+     "com.android.launcher3.Z0",
+     "com.android.launcher3.pm.InstallSessionHelper"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.PackageInstaller$SessionInfo.getInstallerPackageName",
+    "sources": [
+     "com.android.launcher3.model.E",
+     "com.android.launcher3.pm.InstallSessionHelper"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.PackageInstaller$SessionInfo.getProgress",
+    "sources": [
+     "com.android.launcher3.model.AddWorkspaceItemsTask",
+     "com.android.launcher3.model.LoaderTask",
+     "com.android.launcher3.model.WorkspaceItemProcessor",
+     "com.android.launcher3.pm.PackageInstallInfo"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.content.pm.PackageInstaller$SessionInfo.getSessionId",
+    "sources": [
+     "com.android.launcher3.Z0",
+     "com.android.launcher3.pm.InstallSessionHelper",
+     "com.android.launcher3.pm.InstallSessionTracker"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.pm.PackageInstaller$SessionInfo.getUser",
+    "sources": [
+     "com.android.launcher3.model.D",
+     "com.android.launcher3.model.FirstScreenBroadcastHelper",
+     "com.android.launcher3.pm.InstallSessionHelper",
+     "com.android.launcher3.pm.InstallSessionTracker",
+     "com.android.launcher3.pm.PackageInstallInfo"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "android.content.pm.PackageInstaller$SessionInfo.isUnarchival",
+    "sources": [
+     "com.android.launcher3.pm.InstallSessionHelper",
+     "com.android.launcher3.pm.InstallSessionTracker"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.PackageInstaller.getSessionInfo",
+    "sources": [
+     "com.android.launcher3.pm.InstallSessionHelper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager$ComponentInfoFlags.of",
+    "sources": [
+     "com.android.quickstep.util.SplitSelectStateController"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager$NameNotFoundException.<init>",
+    "sources": [
+     "L.e",
+     "com.android.launcher3.icons.cache.BaseIconCache"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.PackageManager$PackageInfoFlags.of",
+    "sources": [
+     "c0.h",
+     "com.android.launcher3.icons.cache.BaseIconCache",
+     "com.android.launcher3.util.PackageManagerHelper"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.pm.PackageManager$Property.getBoolean",
+    "sources": [
+     "b2.a",
+     "com.android.launcher3.util.PackageManagerHelper"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.PackageManager$ResolveInfoFlags.of",
+    "sources": [
+     "com.google.android.apps.nexuslauncher.allapps.P"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.checkPermission",
+    "sources": [
+     "com.android.systemui.shared.plugins.PluginActionManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.currentToCanonicalPackageNames",
+    "sources": [
+     "com.android.launcher3.AutoInstallsLayout",
+     "com.android.launcher3.DefaultLayoutParser"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.PackageManager.getActivityInfo",
+    "sources": [
+     "D.f",
+     "com.android.launcher3.icons.IconProvider",
+     "com.android.quickstep.OverviewComponentObserver",
+     "com.android.quickstep.util.SplitSelectStateController",
+     "com.google.android.apps.nexuslauncher.allapps.m1"
+    ],
+    "sourceCount": 7
+   },
+   {
+    "value": "android.content.pm.PackageManager.getApplicationIcon",
+    "sources": [
+     "j0.j"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.getApplicationInfo",
+    "sources": [
+     "b2.q",
+     "com.android.systemui.shared.plugins.PluginActionManager",
+     "d2.c",
+     "f0.l",
+     "i2.d"
+    ],
+    "sourceCount": 14
+   },
+   {
+    "value": "android.content.pm.PackageManager.getApplicationLabel",
+    "sources": [
+     "b2.q",
+     "com.android.quickstep.interaction.TutorialController",
+     "com.google.android.apps.nexuslauncher.allapps.i",
+     "d2.c",
+     "j0.j"
+    ],
+    "sourceCount": 7
+   },
+   {
+    "value": "android.content.pm.PackageManager.getComponentEnabledSetting",
+    "sources": [
+     "f.o"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.getInstallSourceInfo",
+    "sources": [
+     "com.android.launcher3.util.PackageManagerHelper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.getInstalledPackages",
+    "sources": [
+     "com.android.launcher3.icons.cache.IconCacheUpdateHandler",
+     "com.android.launcher3.model.GridSizeMigrationUtil"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.PackageManager.getLaunchIntentForPackage",
+    "sources": [
+     "c2.f",
+     "com.android.launcher3.DefaultLayoutParser",
+     "j0.j"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.pm.PackageManager.getPackageInfo",
+    "sources": [
+     "L.e",
+     "androidx.profileinstaller.ProfileInstallReceiver",
+     "c0.h",
+     "com.android.launcher3.icons.IconCache",
+     "com.android.launcher3.icons.cache.BaseIconCache"
+    ],
+    "sourceCount": 7
+   },
+   {
+    "value": "android.content.pm.PackageManager.getPackageInstaller",
+    "sources": [
+     "com.android.launcher3.pm.InstallSessionHelper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.getPackagesForUid",
+    "sources": [
+     "E.e"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.getPackagesHoldingPermissions",
+    "sources": [
+     "com.android.launcher3.uioverrides.flags.DevOptionsUiHelper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.getProperty",
+    "sources": [
+     "b2.a",
+     "com.android.launcher3.util.PackageManagerHelper"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.pm.PackageManager.getReceiverInfo",
+    "sources": [
+     "com.android.launcher3.DefaultLayoutParser"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.getResourcesForApplication",
+    "sources": [
+     "com.android.launcher3.icons.BaseIconFactory",
+     "com.android.launcher3.icons.IconProvider",
+     "com.android.launcher3.icons.cache.BaseIconCache",
+     "com.android.launcher3.icons.q",
+     "com.android.launcher3.model.ModelDbController"
+    ],
+    "sourceCount": 9
+   },
+   {
+    "value": "android.content.pm.PackageManager.getServiceInfo",
+    "sources": [
+     "com.android.systemui.shared.plugins.PluginActionManager",
+     "f.s"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.PackageManager.getUserBadgedIcon",
+    "sources": [
+     "com.android.launcher3.icons.BaseIconFactory",
+     "com.android.launcher3.taskbar.bubbles.BubbleBarController",
+     "com.android.launcher3.util.ApiWrapper"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.pm.PackageManager.getUserBadgedLabel",
+    "sources": [
+     "com.android.launcher3.icons.cache.BaseIconCache",
+     "com.android.launcher3.model.data.WorkspaceItemInfo",
+     "com.android.quickstep.TaskIconCache",
+     "com.android.quickstep.TaskUtils"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.content.pm.PackageManager.hasSystemFeature",
+    "sources": [
+     "androidx.preference.PreferenceFragment",
+     "androidx.preference.PreferenceFragmentCompat",
+     "androidx.recyclerview.widget.RecyclerView",
+     "com.android.systemui.shared.rotation.RotationButtonController",
+     "com.android.systemui.shared.system.ActivityManagerWrapper"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "android.content.pm.PackageManager.isDefaultApplicationIcon",
+    "sources": [
+     "com.android.launcher3.icons.cache.BaseIconCache"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.isInstantApp",
+    "sources": [
+     "com.android.quickstep.InstantAppResolverImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.isSafeMode",
+    "sources": [
+     "com.android.launcher3.k0",
+     "com.android.launcher3.taskbar.S",
+     "com.android.launcher3.touch.ItemClickHandler",
+     "com.android.launcher3.views.OptionsPopupView"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.content.pm.PackageManager.queryBroadcastReceivers",
+    "sources": [
+     "com.android.launcher3.util.Partner"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.queryIntentActivities",
+    "sources": [
+     "b2.a",
+     "com.android.launcher3.DefaultLayoutParser"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.PackageManager.queryIntentActivityOptions",
+    "sources": [
+     "k.o"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.queryIntentServices",
+    "sources": [
+     "com.android.launcher3.uioverrides.flags.DevOptionsUiHelper",
+     "com.android.launcher3.uioverrides.plugins.PluginManagerWrapperImpl",
+     "com.android.systemui.shared.plugins.PluginActionManager"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.pm.PackageManager.resolveActivity",
+    "sources": [
+     "com.android.launcher3.model.DatabaseHelper",
+     "com.android.quickstep.LauncherSearchIndexablesProvider",
+     "com.android.quickstep.OverviewComponentObserver",
+     "com.google.android.apps.nexuslauncher.u",
+     "f2.d"
+    ],
+    "sourceCount": 11
+   },
+   {
+    "value": "android.content.pm.PackageManager.resolveContentProvider",
+    "sources": [
+     "L.e",
+     "androidx.core.content.FileProvider",
+     "com.android.launcher3.model.ModelDbController",
+     "f0.l",
+     "j0.j"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "android.content.pm.PackageManager.resolveService",
+    "sources": [
+     "com.google.android.apps.nexuslauncher.allapps.P"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.setApplicationEnabledSetting",
+    "sources": [
+     "com.android.quickstep.QuickstepProcessInitializer"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.setComponentEnabledSetting",
+    "sources": [
+     "f.o"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ProviderInfo.loadXmlMetaData",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ResolveInfo.loadIcon",
+    "sources": [
+     "k.o"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ResolveInfo.loadLabel",
+    "sources": [
+     "com.android.launcher3.uioverrides.flags.DevOptionsUiHelper",
+     "k.o"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.ServiceInfo.getComponentName",
+    "sources": [
+     "com.android.launcher3.uioverrides.flags.DevOptionsUiHelper"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.ServiceInfo.loadLabel",
+    "sources": [
+     "com.android.systemui.shared.plugins.PluginActionManager"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo$Builder.<init>",
+    "sources": [
+     "com.android.launcher3.model.DatabaseHelper",
+     "com.android.quickstep.util.SplitSelectDataHolder",
+     "com.google.android.apps.nexuslauncher.allapps.U0"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo$Builder.build",
+    "sources": [
+     "com.android.launcher3.model.DatabaseHelper",
+     "com.android.quickstep.util.SplitSelectDataHolder",
+     "com.google.android.apps.nexuslauncher.allapps.U0"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo$Builder.setExtras",
+    "sources": [
+     "com.android.launcher3.model.DatabaseHelper",
+     "com.google.android.apps.nexuslauncher.allapps.U0"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo$Builder.setIcon",
+    "sources": [
+     "com.android.launcher3.model.DatabaseHelper",
+     "com.google.android.apps.nexuslauncher.allapps.U0"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo$Builder.setIntent",
+    "sources": [
+     "com.android.launcher3.model.DatabaseHelper",
+     "com.google.android.apps.nexuslauncher.allapps.U0"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo$Builder.setShortLabel",
+    "sources": [
+     "com.android.launcher3.model.DatabaseHelper",
+     "com.google.android.apps.nexuslauncher.allapps.U0"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo.getActivity",
+    "sources": [
+     "com.android.launcher3.icons.IconCache",
+     "com.android.launcher3.model.BgDataModel",
+     "com.android.launcher3.model.ItemInstallQueue",
+     "com.android.launcher3.model.data.WorkspaceItemInfo"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo.getDisabledReason",
+    "sources": [
+     "com.android.launcher3.model.data.WorkspaceItemInfo"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo.getExtras",
+    "sources": [
+     "com.android.launcher3.icons.IconCache"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo.getId",
+    "sources": [
+     "a2.e",
+     "com.android.launcher3.model.DatabaseHelper",
+     "com.android.launcher3.model.N0",
+     "com.android.launcher3.model.x",
+     "com.android.quickstep.util.ImageActionUtils"
+    ],
+    "sourceCount": 9
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo.getLastChangedTimestamp",
+    "sources": [
+     "com.android.launcher3.icons.ShortcutCachingLogic"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo.getLongLabel",
+    "sources": [
+     "com.android.launcher3.dragndrop.AddItemActivity",
+     "com.android.launcher3.icons.ShortcutCachingLogic",
+     "com.android.launcher3.model.data.WorkspaceItemInfo",
+     "com.android.launcher3.shortcuts.DeepShortcutView",
+     "com.google.android.apps.nexuslauncher.allapps.SearchResultSmallIconRow"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo.getPackage",
+    "sources": [
+     "com.android.launcher3.icons.IconCache",
+     "com.android.launcher3.model.ItemInstallQueue",
+     "com.android.launcher3.model.WorkspaceItemProcessor",
+     "com.android.launcher3.model.x",
+     "com.android.launcher3.shortcuts.ShortcutKey"
+    ],
+    "sourceCount": 9
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo.getPersons",
+    "sources": [
+     "com.android.launcher3.uioverrides.SystemApiWrapper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo.getRank",
+    "sources": [
+     "com.android.launcher3.popup.l"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo.getShortLabel",
+    "sources": [
+     "com.android.launcher3.dragndrop.AddItemActivity",
+     "com.android.launcher3.dragndrop.PinShortcutRequestActivityInfo",
+     "com.android.launcher3.icons.ShortcutCachingLogic",
+     "com.android.launcher3.model.data.WorkspaceItemInfo",
+     "com.google.android.apps.nexuslauncher.overview.ShareTargetsView"
+    ],
+    "sourceCount": 7
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo.getUserHandle",
+    "sources": [
+     "com.android.launcher3.icons.IconCache",
+     "com.android.launcher3.icons.ShortcutCachingLogic",
+     "com.android.launcher3.model.BgDataModel",
+     "com.android.launcher3.model.ItemInstallQueue",
+     "com.android.launcher3.model.PredictionUpdateTask"
+    ],
+    "sourceCount": 10
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo.hashCode",
+    "sources": [
+     "com.android.quickstep.util.SplitSelectDataHolder"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo.isDeclaredInManifest",
+    "sources": [
+     "com.android.launcher3.model.BgDataModel",
+     "com.android.launcher3.popup.l",
+     "com.google.android.apps.nexuslauncher.allapps.j2"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo.isDynamic",
+    "sources": [
+     "com.android.launcher3.model.BgDataModel",
+     "com.android.launcher3.popup.PopupPopulator",
+     "com.google.android.apps.nexuslauncher.allapps.j2"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo.isEnabled",
+    "sources": [
+     "com.android.launcher3.model.BgDataModel",
+     "com.android.launcher3.model.data.WorkspaceItemInfo"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo.isPinned",
+    "sources": [
+     "com.android.launcher3.model.ShortcutsChangedTask"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo.toString",
+    "sources": [
+     "com.google.android.apps.nexuslauncher.allapps.j2"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutManager.createShortcutResultIntent",
+    "sources": [
+     "com.android.launcher3.model.DatabaseHelper",
+     "com.google.android.apps.nexuslauncher.allapps.Q0"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.Signature.toByteArray",
+    "sources": [
+     "L.e"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.getLatitude",
+    "sources": [
+     "f.z"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.getLongitude",
+    "sources": [
+     "f.z"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.getTime",
+    "sources": [
+     "f.z"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.LocationManager.getLastKnownLocation",
+    "sources": [
+     "f.L"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.LocationManager.isProviderEnabled",
+    "sources": [
+     "f.L"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.net.wifi.WifiConfiguration.<init>",
+    "sources": [
+     "Q1.o"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.net.wifi.WifiConfiguration.setSecurityParams",
+    "sources": [
+     "Q1.o"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.net.wifi.WifiManager.addNetwork",
+    "sources": [
+     "Q1.o"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.net.wifi.WifiManager.enableNetwork",
+    "sources": [
+     "Q1.o"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.net.wifi.WifiManager.setWifiEnabled",
+    "sources": [
+     "Q1.o"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.os.Build.isDebuggable",
+    "sources": [
+     "com.google.android.apps.nexuslauncher.allapps.I",
+     "com.google.android.apps.nexuslauncher.allapps.O0",
+     "com.google.android.apps.nexuslauncher.allapps.j2",
+     "com.google.android.apps.nexuslauncher.allapps.m0",
+     "com.google.android.apps.nexuslauncher.allapps.n"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "android.os.Debug.getCallers",
+    "sources": [
+     "M2.t",
+     "N2.a",
+     "com.google.android.systemui.smartspace.BcSmartspaceView"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.provider.DeviceConfig$Properties.getBoolean",
+    "sources": [
+     "M2.P",
+     "com.android.quickstep.util.DeviceConfigHelper"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.provider.DeviceConfig$Properties.getInt",
+    "sources": [
+     "com.android.quickstep.util.DeviceConfigHelper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.DeviceConfig$Properties.getKeyset",
+    "sources": [
+     "M2.P",
+     "com.android.quickstep.util.DeviceConfigHelper"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.provider.DeviceConfig$Properties.getNamespace",
+    "sources": [
+     "com.android.quickstep.util.DeviceConfigHelper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.DeviceConfig.addOnPropertiesChangedListener",
+    "sources": [
+     "M2.Q",
+     "com.android.quickstep.util.DeviceConfigHelper"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.provider.DeviceConfig.getBoolean",
+    "sources": [
+     "M2.Q",
+     "com.android.launcher3.uioverrides.flags.DevOptionsUiHelper",
+     "com.android.quickstep.util.DeviceConfigHelper",
+     "com.google.android.apps.nexuslauncher.settings.MySettingsFragment"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "android.provider.DeviceConfig.getInt",
+    "sources": [
+     "com.android.launcher3.uioverrides.flags.DevOptionsUiHelper",
+     "com.android.quickstep.util.DeviceConfigHelper"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.provider.DeviceConfig.getProperties",
+    "sources": [
+     "com.android.quickstep.util.DeviceConfigHelper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.DeviceConfig.removeOnPropertiesChangedListener",
+    "sources": [
+     "com.android.quickstep.util.DeviceConfigHelper"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.MediaStore$Images$Media.getContentUri",
+    "sources": [
+     "c2.f"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.SearchIndexablesProvider.<init>",
+    "sources": [
+     "com.android.quickstep.LauncherSearchIndexablesProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.SearchIndexablesProvider.getContext",
+    "sources": [
+     "com.android.quickstep.LauncherSearchIndexablesProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.Settings$Global.getFloat",
+    "sources": [
+     "com.airbnb.lottie.LottieAnimationView",
+     "com.android.launcher3.QuickstepTransitionManager"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.provider.Settings$Global.getInt",
+    "sources": [
+     "K0.k",
+     "com.android.launcher3.util.SettingsCache",
+     "com.android.quickstep.TaskShortcutFactory",
+     "com.android.systemui.shared.system.ActivityManagerWrapper"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.provider.Settings$Global.getUriFor",
+    "sources": [
+     "K0.l",
+     "com.android.launcher3.QuickstepTransitionManager"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.provider.Settings$Secure.getInt",
+    "sources": [
+     "com.android.launcher3.model.LoaderTask",
+     "com.android.launcher3.util.SettingsCache",
+     "com.android.systemui.shared.rotation.RotationButtonController",
+     "com.google.android.apps.nexuslauncher.settings.AtAGlancePreference",
+     "f2.b"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "android.provider.Settings$Secure.getIntForUser",
+    "sources": [
+     "M2.F",
+     "M2.J",
+     "M2.T",
+     "M2.w",
+     "com.google.android.systemui.smartspace.BcSmartspaceView"
+    ],
+    "sourceCount": 8
+   },
+   {
+    "value": "android.provider.Settings$Secure.getString",
+    "sources": [
+     "com.android.launcher3.model.ModelDbController",
+     "com.android.launcher3.qsb.QsbContainerView",
+     "com.android.launcher3.settings.NotificationDotsPreference",
+     "com.google.android.apps.nexuslauncher.allapps.Z0",
+     "com.google.android.apps.nexuslauncher.u"
+    ],
+    "sourceCount": 8
+   },
+   {
+    "value": "android.provider.Settings$Secure.getStringForUser",
+    "sources": [
+     "j2.a"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.Settings$Secure.getUriFor",
+    "sources": [
+     "com.android.launcher3.model.data.ItemInfo",
+     "com.android.launcher3.settings.NotificationDotsPreference",
+     "com.android.launcher3.taskbar.TaskbarManager",
+     "com.android.launcher3.util.SettingsCache",
+     "com.google.android.apps.nexuslauncher.j"
+    ],
+    "sourceCount": 14
+   },
+   {
+    "value": "android.provider.Settings$Secure.putInt",
+    "sources": [
+     "com.android.launcher3.QuickstepTransitionManager",
+     "com.android.launcher3.taskbar.TaskbarEduTooltip",
+     "com.android.systemui.shared.rotation.RotationButtonController",
+     "f2.c"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.provider.Settings$Secure.putString",
+    "sources": [
+     "com.android.launcher3.uioverrides.flags.DevOptionsUiHelper",
+     "f2.i"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.provider.Settings$System.getInt",
+    "sources": [
+     "com.android.launcher3.util.SettingsCache",
+     "com.android.systemui.shared.system.ActivityManagerWrapper"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.provider.Settings$System.getUriFor",
+    "sources": [
+     "com.android.launcher3.util.SettingsCache",
+     "com.android.launcher3.util.VibratorWrapper",
+     "com.android.quickstep.util.AsyncClockEventDelegate"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.service.notification.NotificationListenerService$Ranking.<init>",
+    "sources": [
+     "com.android.launcher3.notification.NotificationListener"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.service.notification.NotificationListenerService$Ranking.canShowBadge",
+    "sources": [
+     "com.android.launcher3.notification.NotificationListener"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.service.notification.NotificationListenerService$Ranking.getChannel",
+    "sources": [
+     "com.android.launcher3.notification.NotificationListener"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.service.notification.NotificationListenerService$RankingMap.getOrderedKeys",
+    "sources": [
+     "com.android.launcher3.notification.NotificationListener"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.service.notification.NotificationListenerService$RankingMap.getRanking",
+    "sources": [
+     "com.android.launcher3.notification.NotificationListener"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.service.notification.NotificationListenerService.<init>",
+    "sources": [
+     "com.android.launcher3.notification.NotificationListener"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.service.notification.NotificationListenerService.getActiveNotifications",
+    "sources": [
+     "com.android.launcher3.notification.NotificationListener"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.service.notification.NotificationListenerService.getCurrentRanking",
+    "sources": [
+     "com.android.launcher3.notification.NotificationListener"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.service.notification.NotificationListenerService.onListenerConnected",
+    "sources": [
+     "com.android.launcher3.notification.NotificationListener"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.service.notification.NotificationListenerService.onListenerDisconnected",
+    "sources": [
+     "com.android.launcher3.notification.NotificationListener"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.service.notification.NotificationListenerService.requestRebind",
+    "sources": [
+     "com.android.launcher3.LauncherAppState"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.service.notification.NotificationListenerService.requestUnbind",
+    "sources": [
+     "com.android.launcher3.notification.NotificationListener"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.service.notification.StatusBarNotification.getGroupKey",
+    "sources": [
+     "com.android.launcher3.notification.NotificationListener"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.service.notification.StatusBarNotification.getKey",
+    "sources": [
+     "com.android.launcher3.notification.NotificationKeyData",
+     "com.android.launcher3.notification.NotificationListener"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.service.notification.StatusBarNotification.getNotification",
+    "sources": [
+     "com.android.launcher3.notification.NotificationKeyData",
+     "com.android.launcher3.notification.NotificationListener"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.service.notification.StatusBarNotification.getPackageName",
+    "sources": [
+     "com.android.launcher3.notification.NotificationListener",
+     "com.android.launcher3.popup.PopupDataProvider"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.service.notification.StatusBarNotification.getUser",
+    "sources": [
+     "com.android.launcher3.notification.NotificationListener",
+     "com.android.launcher3.popup.PopupDataProvider"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.service.notification.StatusBarNotification.isGroup",
+    "sources": [
+     "com.android.launcher3.notification.NotificationListener"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.MotionEvent.obtain",
+    "sources": [
+     "P.b",
+     "androidx.appcompat.widget.SwitchCompat",
+     "com.android.launcher3.CheckLongPressHelper",
+     "com.android.quickstep.TouchInteractionService",
+     "com.android.quickstep.interaction.EdgeBackGestureHandler"
+    ],
+    "sourceCount": 21
+   },
+   {
+    "value": "android.view.View.dispatchTouchEvent",
+    "sources": [
+     "com.android.launcher3.CheckLongPressHelper",
+     "com.android.launcher3.taskbar.navbutton.NearestTouchFrame",
+     "com.android.launcher3.util.TransformingTouchDelegate"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.view.ViewGroup.dispatchTouchEvent",
+    "sources": [
+     "com.android.launcher3.widget.picker.WidgetsFullSheet"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.getContentChangeTypes",
+    "sources": [
+     "androidx.recyclerview.widget.RecyclerView"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.getContentDescription",
+    "sources": [
+     "S.c"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.getEventType",
+    "sources": [
+     "I2.r",
+     "com.android.launcher3.taskbar.TaskbarEduTooltipController",
+     "com.android.quickstep.views.RecentsView",
+     "n0.h",
+     "n0.l"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.getText",
+    "sources": [
+     "S.c",
+     "androidx.appcompat.widget.SwitchCompat",
+     "androidx.core.view.J",
+     "com.android.launcher3.compat.AccessibilityManagerCompat",
+     "com.android.launcher3.taskbar.TaskbarEduTooltipController"
+    ],
+    "sourceCount": 7
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.obtain",
+    "sources": [
+     "S.c",
+     "androidx.core.view.J",
+     "androidx.recyclerview.widget.RecyclerView",
+     "com.android.launcher3.PagedView",
+     "com.android.launcher3.compat.AccessibilityManagerCompat"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setChecked",
+    "sources": [
+     "A2.a",
+     "S.c",
+     "com.google.android.material.button.MaterialButton"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setClassName",
+    "sources": [
+     "P.e",
+     "androidx.appcompat.widget.SwitchCompat",
+     "com.android.launcher3.compat.AccessibilityManagerCompat",
+     "l.u",
+     "l.u0"
+    ],
+    "sourceCount": 9
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setContentChangeTypes",
+    "sources": [
+     "androidx.core.view.J",
+     "androidx.recyclerview.widget.RecyclerView"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setContentDescription",
+    "sources": [
+     "S.c",
+     "com.android.launcher3.accessibility.DragAndDropAccessibilityDelegate",
+     "com.android.launcher3.dragndrop.AddItemActivity"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setEnabled",
+    "sources": [
+     "S.c"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setEventType",
+    "sources": [
+     "androidx.core.view.J",
+     "androidx.recyclerview.widget.RecyclerView"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setFromIndex",
+    "sources": [
+     "androidx.recyclerview.widget.LinearLayoutManager",
+     "androidx.recyclerview.widget.StaggeredGridLayoutManager",
+     "com.android.quickstep.views.RecentsView",
+     "com.google.android.material.carousel.CarouselLayoutManager",
+     "n0.h"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setItemCount",
+    "sources": [
+     "androidx.recyclerview.widget.i0",
+     "com.android.quickstep.views.RecentsView",
+     "n0.h"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setMaxScrollX",
+    "sources": [
+     "com.android.launcher3.touch.DefaultPagedViewHandler"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setMaxScrollY",
+    "sources": [
+     "com.android.quickstep.orientation.LandscapePagedViewHandler"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setPackageName",
+    "sources": [
+     "S.c",
+     "com.android.launcher3.compat.AccessibilityManagerCompat"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setParcelableData",
+    "sources": [
+     "com.android.launcher3.compat.AccessibilityManagerCompat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setPassword",
+    "sources": [
+     "S.c"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setScrollX",
+    "sources": [
+     "P.e",
+     "com.android.launcher3.PagedView"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setScrollY",
+    "sources": [
+     "P.e",
+     "com.android.launcher3.PagedView"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setScrollable",
+    "sources": [
+     "P.e",
+     "S.c",
+     "androidx.recyclerview.widget.i0",
+     "com.android.launcher3.PagedView",
+     "com.android.quickstep.views.RecentsView"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setSource",
+    "sources": [
+     "androidx.core.view.J"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setToIndex",
+    "sources": [
+     "androidx.recyclerview.widget.LinearLayoutManager",
+     "androidx.recyclerview.widget.StaggeredGridLayoutManager",
+     "com.android.quickstep.views.RecentsView",
+     "com.google.android.material.carousel.CarouselLayoutManager",
+     "n0.h"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityManager.addTouchExplorationStateChangeListener",
+    "sources": [
+     "I2.x"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityManager.getInstance",
+    "sources": [
+     "com.android.launcher3.appprediction.AppsDividerView",
+     "com.android.quickstep.interaction.TutorialController",
+     "com.android.systemui.shared.rotation.RotationButtonController"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityManager.getRecommendedTimeoutMillis",
+    "sources": [
+     "com.android.launcher3.compat.AccessibilityManagerCompat",
+     "com.android.launcher3.taskbar.TaskbarStashController",
+     "com.android.quickstep.interaction.TutorialController",
+     "com.android.systemui.shared.rotation.RotationButtonController"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityManager.isEnabled",
+    "sources": [
+     "I2.r",
+     "S.c",
+     "androidx.core.view.J",
+     "androidx.recyclerview.widget.RecyclerView",
+     "com.android.launcher3.compat.AccessibilityManagerCompat"
+    ],
+    "sourceCount": 10
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityManager.isTouchExplorationEnabled",
+    "sources": [
+     "I2.F",
+     "I2.r",
+     "S.c",
+     "androidx.slice.widget.SliceView",
+     "com.google.android.material.timepicker.ClockHandView"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityManager.registerSystemAction",
+    "sources": [
+     "com.android.launcher3.taskbar.TaskbarStashController",
+     "com.android.quickstep.AllAppsActionManager",
+     "com.google.android.apps.nexuslauncher.qsb.AssistStateManagerGoogle"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityManager.removeTouchExplorationStateChangeListener",
+    "sources": [
+     "I2.v",
+     "I2.x"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityManager.sendAccessibilityEvent",
+    "sources": [
+     "androidx.core.view.J",
+     "com.android.launcher3.compat.AccessibilityManagerCompat",
+     "com.android.launcher3.dragndrop.AddItemActivity"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityManager.unregisterSystemAction",
+    "sources": [
+     "com.android.launcher3.taskbar.TaskbarStashController",
+     "com.android.quickstep.AllAppsActionManager",
+     "com.google.android.apps.nexuslauncher.qsb.AssistStateManagerGoogle"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$AccessibilityAction.<init>",
+    "sources": [
+     "O.c",
+     "b2.q",
+     "com.android.launcher3.accessibility.BaseAccessibilityDelegate",
+     "com.android.launcher3.taskbar.TaskbarEduTooltipController",
+     "com.android.quickstep.views.DigitalWellBeingToast"
+    ],
+    "sourceCount": 10
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$AccessibilityAction.getId",
+    "sources": [
+     "O.c",
+     "com.android.launcher3.accessibility.BaseAccessibilityDelegate",
+     "com.android.quickstep.interaction.AllSetActivity"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$AccessibilityAction.getLabel",
+    "sources": [
+     "O.c",
+     "O.e",
+     "com.google.android.material.bottomsheet.BottomSheetBehavior",
+     "o1.r"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionInfo.obtain",
+    "sources": [
+     "androidx.recyclerview.widget.i0",
+     "com.android.quickstep.views.RecentsView",
+     "com.google.android.material.button.MaterialButtonToggleGroup",
+     "com.google.android.material.timepicker.ClockFaceView"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo.getColumnIndex",
+    "sources": [
+     "com.android.launcher3.allapps.AllAppsGridAdapter"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo.getColumnSpan",
+    "sources": [
+     "com.android.launcher3.allapps.AllAppsGridAdapter"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo.getRowIndex",
+    "sources": [
+     "com.android.launcher3.allapps.AllAppsGridAdapter"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo.getRowSpan",
+    "sources": [
+     "com.android.launcher3.allapps.AllAppsGridAdapter"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo.isHeading",
+    "sources": [
+     "com.android.launcher3.allapps.AllAppsGridAdapter"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo.isSelected",
+    "sources": [
+     "com.android.launcher3.allapps.AllAppsGridAdapter"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo.obtain",
+    "sources": [
+     "O.d",
+     "com.android.quickstep.views.TaskView"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.addAction",
+    "sources": [
+     "M0.a",
+     "O.e",
+     "b2.q",
+     "com.android.launcher3.PagedView",
+     "com.android.launcher3.taskbar.TaskbarEduTooltipController"
+    ],
+    "sourceCount": 11
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.addChild",
+    "sources": [
+     "S.c",
+     "androidx.slidingpanelayout.widget.f"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.equals",
+    "sources": [
+     "O.e"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getActionList",
+    "sources": [
+     "O.e"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getActions",
+    "sources": [
+     "S.c",
+     "androidx.slidingpanelayout.widget.f"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getBoundsInParent",
+    "sources": [
+     "O.e",
+     "S.c",
+     "com.android.launcher3.keyboard.KeyboardDragAndDropView"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getBoundsInScreen",
+    "sources": [
+     "O.e"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getBoundsInWindow",
+    "sources": [
+     "O.e"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getChildCount",
+    "sources": [
+     "S.c"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getClassName",
+    "sources": [
+     "O.e",
+     "S.c",
+     "androidx.slidingpanelayout.widget.f"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getCollectionItemInfo",
+    "sources": [
+     "com.android.launcher3.allapps.AllAppsGridAdapter"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getContainerTitle",
+    "sources": [
+     "O.e"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getContentDescription",
+    "sources": [
+     "O.e",
+     "S.c",
+     "androidx.slidingpanelayout.widget.f",
+     "com.android.launcher3.keyboard.KeyboardDragAndDropView"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getError",
+    "sources": [
+     "O.e"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getExtras",
+    "sources": [
+     "O.e",
+     "androidx.recyclerview.widget.i0",
+     "com.google.android.systemui.smartspace.BcSmartspaceLegacyCard",
+     "com.google.android.systemui.smartspace.InterceptingViewPager",
+     "com.google.android.systemui.smartspace.uitemplate.BaseTemplateCard"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getMaxTextLength",
+    "sources": [
+     "O.e"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getMovementGranularities",
+    "sources": [
+     "androidx.slidingpanelayout.widget.f"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getPackageName",
+    "sources": [
+     "O.e",
+     "androidx.slidingpanelayout.widget.f"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getStateDescription",
+    "sources": [
+     "O.e"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getText",
+    "sources": [
+     "O.e",
+     "androidx.core.view.a",
+     "androidx.core.view.b",
+     "t2.d"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getTooltipText",
+    "sources": [
+     "O.e"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getUniqueId",
+    "sources": [
+     "O.e"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getViewIdResourceName",
+    "sources": [
+     "O.e"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.hashCode",
+    "sources": [
+     "O.e"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isAccessibilityDataSensitive",
+    "sources": [
+     "O.e"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isAccessibilityFocused",
+    "sources": [
+     "androidx.slidingpanelayout.widget.f"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isCheckable",
+    "sources": [
+     "O.e"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isChecked",
+    "sources": [
+     "O.e",
+     "S.c"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isClickable",
+    "sources": [
+     "O.e",
+     "androidx.slidingpanelayout.widget.f"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isContextClickable",
+    "sources": [
+     "O.e"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isEnabled",
+    "sources": [
+     "O.e",
+     "S.c",
+     "androidx.slidingpanelayout.widget.f"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isFocusable",
+    "sources": [
+     "O.e",
+     "S.c",
+     "androidx.slidingpanelayout.widget.f"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isFocused",
+    "sources": [
+     "O.e",
+     "androidx.slidingpanelayout.widget.f"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isImportantForAccessibility",
+    "sources": [
+     "O.e"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isLongClickable",
+    "sources": [
+     "O.e",
+     "androidx.slidingpanelayout.widget.f"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isPassword",
+    "sources": [
+     "O.e",
+     "S.c"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isScrollable",
+    "sources": [
+     "O.e",
+     "S.c"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isSelected",
+    "sources": [
+     "O.e",
+     "androidx.slidingpanelayout.widget.f"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isShowingHintText",
+    "sources": [
+     "I2.r"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isTextSelectable",
+    "sources": [
+     "O.e"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isVisibleToUser",
+    "sources": [
+     "O.e",
+     "androidx.slidingpanelayout.widget.f"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.obtain",
+    "sources": [
+     "S.b",
+     "S.c",
+     "androidx.slidingpanelayout.widget.f",
+     "com.android.launcher3.Workspace",
+     "com.android.launcher3.keyboard.KeyboardDragAndDropView"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.performAction",
+    "sources": [
+     "O.a"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.removeAction",
+    "sources": [
+     "com.android.launcher3.PagedView",
+     "com.android.launcher3.accessibility.BaseAccessibilityDelegate",
+     "com.android.launcher3.widget.WidgetCell",
+     "com.android.launcher3.widget.picker.WidgetsListHeader"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setAccessibilityFocused",
+    "sources": [
+     "S.c",
+     "androidx.slidingpanelayout.widget.f"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setBoundsInParent",
+    "sources": [
+     "O.e"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setBoundsInScreen",
+    "sources": [
+     "O.e"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setCheckable",
+    "sources": [
+     "A2.a",
+     "A2.g",
+     "com.google.android.material.button.MaterialButton",
+     "com.google.android.material.chip.Chip",
+     "u2.d"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setChecked",
+    "sources": [
+     "A2.a",
+     "com.google.android.material.button.MaterialButton"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setClassName",
+    "sources": [
+     "O.e",
+     "androidx.appcompat.widget.SwitchCompat",
+     "com.google.android.material.button.MaterialButton",
+     "l.u",
+     "l.u0"
+    ],
+    "sourceCount": 8
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setClickable",
+    "sources": [
+     "androidx.slidingpanelayout.widget.f",
+     "com.android.quickstep.interaction.AllSetActivity",
+     "com.google.android.material.button.MaterialButton",
+     "com.google.android.material.chip.Chip",
+     "com.google.android.material.timepicker.d"
+    ],
+    "sourceCount": 7
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setCollectionInfo",
+    "sources": [
+     "androidx.recyclerview.widget.i0",
+     "com.android.quickstep.views.RecentsView",
+     "com.google.android.material.button.MaterialButtonToggleGroup",
+     "com.google.android.material.datepicker.l",
+     "com.google.android.material.datepicker.s"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setCollectionItemInfo",
+    "sources": [
+     "O.e",
+     "com.android.quickstep.views.TaskView"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setContentDescription",
+    "sources": [
+     "O.e"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setDismissable",
+    "sources": [
+     "com.google.android.material.bottomsheet.n"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setEnabled",
+    "sources": [
+     "S.c",
+     "androidx.slidingpanelayout.widget.f",
+     "u2.d"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setError",
+    "sources": [
+     "I2.O"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setFocusable",
+    "sources": [
+     "S.c",
+     "androidx.slidingpanelayout.widget.f",
+     "com.android.launcher3.accessibility.DragAndDropAccessibilityDelegate"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setFocused",
+    "sources": [
+     "S.c",
+     "androidx.slidingpanelayout.widget.f"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setHeading",
+    "sources": [
+     "androidx.core.view.a"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setHintText",
+    "sources": [
+     "I2.O",
+     "I2.r",
+     "com.google.android.material.datepicker.p"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setLabelFor",
+    "sources": [
+     "I2.O"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setLabeledBy",
+    "sources": [
+     "I2.B"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setLongClickable",
+    "sources": [
+     "androidx.slidingpanelayout.widget.f",
+     "com.android.launcher3.PagedView",
+     "com.android.launcher3.accessibility.BaseAccessibilityDelegate"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setMaxTextLength",
+    "sources": [
+     "I2.O"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setMovementGranularities",
+    "sources": [
+     "androidx.slidingpanelayout.widget.f"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setPackageName",
+    "sources": [
+     "S.c",
+     "androidx.slidingpanelayout.widget.f"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setPaneTitle",
+    "sources": [
+     "androidx.core.view.a"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setParent",
+    "sources": [
+     "S.c",
+     "androidx.slidingpanelayout.widget.f"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setScreenReaderFocusable",
+    "sources": [
+     "androidx.core.view.a"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setScrollable",
+    "sources": [
+     "O.e",
+     "com.android.launcher3.FastScrollRecyclerView",
+     "com.android.launcher3.PagedView"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setSelected",
+    "sources": [
+     "androidx.slidingpanelayout.widget.f"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setShowingHintText",
+    "sources": [
+     "I2.O"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setSource",
+    "sources": [
+     "S.c",
+     "androidx.slidingpanelayout.widget.f"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setStateDescription",
+    "sources": [
+     "androidx.core.view.a"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setText",
+    "sources": [
+     "O.e",
+     "t2.d"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setTraversalAfter",
+    "sources": [
+     "I2.O",
+     "com.google.android.material.timepicker.d"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setVisibleToUser",
+    "sources": [
+     "S.c",
+     "androidx.slidingpanelayout.widget.f"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeProvider.<init>",
+    "sources": [
+     "O.f"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityRecord.getFromIndex",
+    "sources": [
+     "com.android.launcher3.allapps.AllAppsGridAdapter"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityRecord.getToIndex",
+    "sources": [
+     "com.android.launcher3.allapps.AllAppsGridAdapter"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityRecord.setFromIndex",
+    "sources": [
+     "com.android.launcher3.allapps.AllAppsGridAdapter"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityRecord.setItemCount",
+    "sources": [
+     "com.android.launcher3.allapps.AllAppsGridAdapter"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityRecord.setMaxScrollX",
+    "sources": [
+     "P.e"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityRecord.setMaxScrollY",
+    "sources": [
+     "P.e"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityRecord.setSource",
+    "sources": [
+     "S.c"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityRecord.setToIndex",
+    "sources": [
+     "com.android.launcher3.allapps.AllAppsGridAdapter"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.MimeTypeMap.getMimeTypeFromExtension",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.MimeTypeMap.getSingleton",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.URLUtil.isValidUrl",
+    "sources": [
+     "com.google.android.apps.nexuslauncher.allapps.H0",
+     "com.google.android.apps.nexuslauncher.allapps.a0"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "androidx.core.content.FileProvider.a",
+    "sources": [
+     "E.b"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.FileProvider.b",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.FileProvider.c",
+    "sources": [
+     "androidx.core.content.FileProvider",
+     "com.android.quickstep.util.ImageActionUtils"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "androidx.core.content.FileProvider.d",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "dalvik.system.PathClassLoader.<init>",
+    "sources": [
+     "com.android.systemui.shared.plugins.PluginInstance"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.<init>",
+    "sources": [
+     "C0.c",
+     "C0.d",
+     "E.b",
+     "androidx.core.content.FileProvider",
+     "androidx.profileinstaller.ProfileInstallReceiver"
+    ],
+    "sourceCount": 17
+   },
+   {
+    "value": "java.io.File.delete",
+    "sources": [
+     "C0.c",
+     "androidx.core.content.FileProvider",
+     "androidx.profileinstaller.ProfileInstallReceiver",
+     "b1.b",
+     "c0.a"
+    ],
+    "sourceCount": 10
+   },
+   {
+    "value": "java.io.File.exists",
+    "sources": [
+     "C0.c",
+     "b1.e",
+     "c0.h",
+     "com.android.launcher3.logging.FileLog",
+     "d2.b"
+    ],
+    "sourceCount": 7
+   },
+   {
+    "value": "java.io.File.getAbsolutePath",
+    "sources": [
+     "C0.d",
+     "d2.b",
+     "t0.m",
+     "t0.r"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "java.io.File.getCanonicalFile",
+    "sources": [
+     "E.b",
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.io.File.getCanonicalPath",
+    "sources": [
+     "com.android.quickstep.util.ImageActionUtils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.getName",
+    "sources": [
+     "androidx.core.content.FileProvider",
+     "androidx.profileinstaller.ProfileInstallReceiver",
+     "d2.b"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.io.File.getPath",
+    "sources": [
+     "E.b",
+     "com.android.quickstep.util.ImageActionUtils"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.io.File.isDirectory",
+    "sources": [
+     "c0.a"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.isFile",
+    "sources": [
+     "C0.c",
+     "d2.b"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.io.File.lastModified",
+    "sources": [
+     "com.android.launcher3.logging.FileLog",
+     "com.android.quickstep.util.ImageActionUtils"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.io.File.length",
+    "sources": [
+     "androidx.core.content.FileProvider",
+     "c0.h",
+     "com.android.launcher3.logging.FileLog"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.io.File.listFiles",
+    "sources": [
+     "c0.a",
+     "com.android.quickstep.util.ImageActionUtils",
+     "d2.b"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.io.File.mkdir",
+    "sources": [
+     "com.android.quickstep.util.ImageActionUtils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.mkdirs",
+    "sources": [
+     "C0.c",
+     "com.google.android.apps.nexuslauncher.w"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.io.File.renameTo",
+    "sources": [
+     "C0.d"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.Runtime.availableProcessors",
+    "sources": [
+     "L3.m",
+     "com.android.launcher3.util.Executors",
+     "kotlinx.coroutines.internal.B"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.lang.Runtime.gc",
+    "sources": [
+     "com.android.launcher3.testing.TestInformationHandler"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.Runtime.getRuntime",
+    "sources": [
+     "L3.m",
+     "com.android.launcher3.testing.TestInformationHandler",
+     "com.android.launcher3.util.Executors",
+     "kotlinx.coroutines.internal.B"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "java.lang.Runtime.runFinalization",
+    "sources": [
+     "com.android.launcher3.testing.TestInformationHandler"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.RuntimeException.<init>",
+    "sources": [
+     "A.f",
+     "A.k",
+     "G.f",
+     "G.h",
+     "N2.a"
+    ],
+    "sourceCount": 107
+   },
+   {
+    "value": "java.lang.RuntimeException.fillInStackTrace",
+    "sources": [
+     "io.grpc.StatusRuntimeException"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.RuntimeException.getCause",
+    "sources": [
+     "j3.b",
+     "kotlinx.coroutines.internal.t"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.lang.RuntimeException.getMessage",
+    "sources": [
+     "N3.c",
+     "androidx.fragment.app.q0",
+     "com.android.systemui.shared.plugins.PluginActionManager",
+     "com.google.protobuf.B",
+     "j3.b"
+    ],
+    "sourceCount": 9
+   },
+   {
+    "value": "java.lang.RuntimeException.setStackTrace",
+    "sources": [
+     "com.android.launcher3.model.ModelWriter",
+     "i3.h1",
+     "kotlinx.coroutines.internal.DiagnosticCoroutineContextException"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.lang.System.arraycopy",
+    "sources": [
+     "D0.d",
+     "F.c",
+     "G.f",
+     "I2.z",
+     "S.i"
+    ],
+    "sourceCount": 35
+   },
+   {
+    "value": "java.lang.System.currentTimeMillis",
+    "sources": [
+     "I2.k",
+     "I2.l",
+     "K0.C",
+     "M2.e",
+     "Q1.Q"
+    ],
+    "sourceCount": 32
+   },
+   {
+    "value": "java.lang.System.getProperty",
+    "sources": [
+     "com.google.common.util.concurrent.c",
+     "f3.x0",
+     "i3.h1",
+     "kotlinx.coroutines.internal.A",
+     "t.i"
+    ],
+    "sourceCount": 8
+   },
+   {
+    "value": "java.lang.System.getSecurityManager",
+    "sources": [
+     "F0.d"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.System.getenv",
+    "sources": [
+     "i3.v1",
+     "i3.y1",
+     "k3.f"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.lang.System.identityHashCode",
+    "sources": [
+     "P.h",
+     "Q2.n",
+     "androidx.fragment.app.R0",
+     "androidx.fragment.app.q0",
+     "androidx.recyclerview.widget.a"
+    ],
+    "sourceCount": 21
+   },
+   {
+    "value": "java.lang.System.nanoTime",
+    "sources": [
+     "J3.a",
+     "J3.b",
+     "Q2.m",
+     "f3.w",
+     "i3.A1"
+    ],
+    "sourceCount": 15
+   },
+   {
+    "value": "java.lang.reflect.Method.getAnnotation",
+    "sources": [
+     "androidx.lifecycle.d",
+     "androidx.lifecycle.s"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.lang.reflect.Method.getGenericReturnType",
+    "sources": [
+     "androidx.window.layout.SafeWindowLayoutComponentProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.reflect.Method.getModifiers",
+    "sources": [
+     "androidx.window.SafeWindowExtensionsProvider",
+     "androidx.window.layout.SafeWindowLayoutComponentProvider",
+     "com.google.protobuf.c0",
+     "o0.b"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "java.lang.reflect.Method.getName",
+    "sources": [
+     "W2.d",
+     "androidx.lifecycle.c",
+     "androidx.lifecycle.d",
+     "androidx.window.core.c",
+     "com.google.protobuf.c0"
+    ],
+    "sourceCount": 7
+   },
+   {
+    "value": "java.lang.reflect.Method.getParameterTypes",
+    "sources": [
+     "androidx.lifecycle.d",
+     "com.google.protobuf.c0",
+     "t3.a"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.lang.reflect.Method.getReturnType",
+    "sources": [
+     "androidx.window.core.c",
+     "com.google.protobuf.c0",
+     "j.h",
+     "r0.f",
+     "s0.a"
+    ],
+    "sourceCount": 9
+   },
+   {
+    "value": "java.lang.reflect.Method.invoke",
+    "sources": [
+     "C.h",
+     "H3.d",
+     "Q2.p",
+     "W2.d",
+     "androidx.constraintlayout.widget.q"
+    ],
+    "sourceCount": 29
+   },
+   {
+    "value": "java.lang.reflect.Method.isAccessible",
+    "sources": [
+     "f.D"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.reflect.Method.isAnnotationPresent",
+    "sources": [
+     "com.google.protobuf.c0"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.reflect.Method.setAccessible",
+    "sources": [
+     "C.i",
+     "androidx.lifecycle.c",
+     "f.D",
+     "l.n0"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "java.net.Authenticator.requestPasswordAuthentication",
+    "sources": [
+     "i3.y1"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.connect",
+    "sources": [
+     "C0.b"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.disconnect",
+    "sources": [
+     "C0.a"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.getContentType",
+    "sources": [
+     "t0.m"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.getErrorStream",
+    "sources": [
+     "C0.a"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.getInputStream",
+    "sources": [
+     "t0.m"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.getResponseCode",
+    "sources": [
+     "C0.a",
+     "t0.m"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.HttpURLConnection.getURL",
+    "sources": [
+     "C0.a"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.setRequestMethod",
+    "sources": [
+     "C0.b"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.InetAddress.getAllByName",
+    "sources": [
+     "io.grpc.internal.d"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.InetAddress.getByName",
+    "sources": [
+     "i3.y1"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.InetAddress.getHostName",
+    "sources": [
+     "io.grpc.internal.d"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.InetAddress.getLocalHost",
+    "sources": [
+     "io.grpc.internal.d"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.InetSocketAddress.<init>",
+    "sources": [
+     "i3.y1",
+     "io.grpc.internal.d"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.net.InetSocketAddress.createUnresolved",
+    "sources": [
+     "i3.X"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.InetSocketAddress.getAddress",
+    "sources": [
+     "i3.y1"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.InetSocketAddress.getHostName",
+    "sources": [
+     "i3.k0",
+     "i3.y1"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.InetSocketAddress.getPort",
+    "sources": [
+     "i3.y1"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.InetSocketAddress.isUnresolved",
+    "sources": [
+     "i3.y1",
+     "io.grpc.HttpConnectProxiedSocketAddress"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.PasswordAuthentication.getPassword",
+    "sources": [
+     "i3.y1"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.PasswordAuthentication.getUserName",
+    "sources": [
+     "i3.y1"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.Proxy.address",
+    "sources": [
+     "i3.y1"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.Proxy.type",
+    "sources": [
+     "i3.y1"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.ProxySelector.getDefault",
+    "sources": [
+     "i3.x1"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.ProxySelector.select",
+    "sources": [
+     "i3.y1"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.SocketAddress.<init>",
+    "sources": [
+     "io.grpc.ProxiedSocketAddress",
+     "io.grpc.binder.AndroidComponentAddress"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.URI.<init>",
+    "sources": [
+     "i3.g1",
+     "i3.y1",
+     "io.grpc.internal.f"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "java.net.URI.create",
+    "sources": [
+     "io.grpc.internal.d"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URI.getAuthority",
+    "sources": [
+     "i3.Z",
+     "io.grpc.internal.d"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.URI.getHost",
+    "sources": [
+     "io.grpc.internal.d"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URI.getPath",
+    "sources": [
+     "i3.Z"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URI.getPort",
+    "sources": [
+     "io.grpc.internal.d"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URI.getScheme",
+    "sources": [
+     "f3.p0",
+     "i3.Z"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.URISyntaxException.getMessage",
+    "sources": [
+     "io.grpc.internal.f"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URL.<init>",
+    "sources": [
+     "C0.b",
+     "i3.y1"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.URL.openConnection",
+    "sources": [
+     "C0.b"
+    ],
+    "sourceCount": 1
+   }
+  ],
+  "appMethods": [
+   "J3.b.execute",
+   "J3.c.execute",
+   "K0.a.execute",
+   "L.o.execute",
+   "M2.m.onPostExecute",
+   "O0.a.execute",
+   "O2.g.onPostExecute",
+   "Z1.e.execute",
+   "Z1.i.execute",
+   "Z1.m.execute",
+   "Z1.s.execute",
+   "c0.d.execute",
+   "com.android.launcher3.BubbleTextView.setDownloadStateContentDescription",
+   "com.android.launcher3.Launcher.bindIncrementalDownloadProgressUpdated",
+   "com.android.launcher3.LauncherModel$CallbackTask.execute",
+   "com.android.launcher3.LauncherModel$ModelUpdateTask.execute",
+   "com.android.launcher3.LauncherProvider.executeControllerTask",
+   "com.android.launcher3.ModelCallbacks.bindIncrementalDownloadProgressUpdated",
+   "com.android.launcher3.ModelCallbacks.getPendingExecutor",
+   "com.android.launcher3.ModelCallbacks.setPendingExecutor",
+   "com.android.launcher3.SecondaryDropTarget.getUninstallTarget",
+   "com.android.launcher3.SecondaryDropTarget.performUninstall",
+   "com.android.launcher3.allapps.PrivateProfileManager.addPrivateSpaceInstallAppButton",
+   "com.android.launcher3.dragndrop.AddItemActivity$2.onPostExecute",
+   "com.android.launcher3.folder.FolderNameProvider$FolderNameWorker.execute",
+   "com.android.launcher3.icons.cache.BaseIconCache.cachePackageInstallInfo",
+   "com.android.launcher3.model.AddWorkspaceItemsTask$1.execute",
+   "com.android.launcher3.model.AddWorkspaceItemsTask.execute",
+   "com.android.launcher3.model.AllAppsList.updatePromiseInstallInfo",
+   "com.android.launcher3.model.BaseLauncherBinder$UnifiedWorkspaceBinder.executeCallbacksTask",
+   "com.android.launcher3.model.BaseLauncherBinder.executeCallbacksTask",
+   "com.android.launcher3.model.BgDataModel$Callbacks.bindIncrementalDownloadProgressUpdated",
+   "com.android.launcher3.model.CacheDataUpdatedTask.execute",
+   "com.android.launcher3.model.DatabaseHelper.onUpgrade",
+   "com.android.launcher3.model.FirstScreenBroadcastModel.getFirstScreenInstalledWidgets",
+   "com.android.launcher3.model.FirstScreenBroadcastModel.getInstalledHotseatItems",
+   "com.android.launcher3.model.FirstScreenBroadcastModel.getInstalledWorkspaceItems",
+   "com.android.launcher3.model.FirstScreenBroadcastModel.getInstallerPackage",
+   "com.android.launcher3.model.FirstScreenBroadcastModel.getSecondaryScreenInstalledWidgets",
+   "com.android.launcher3.model.ItemInstallQueue.removeFromInstallQueue",
+   "com.android.launcher3.model.LoaderTask.sendFirstScreenActiveInstallsBroadcast",
+   "com.android.launcher3.model.ModelDbController.getAutoInstallsLayoutFromIS",
+   "com.android.launcher3.model.ModelTaskController$bindApplicationsIfNeeded$1.execute",
+   "com.android.launcher3.model.ModelTaskController$bindDeepShortcuts$1.execute",
+   "com.android.launcher3.model.O0.execute",
+   "com.android.launcher3.model.PackageIncrementalDownloadUpdatedTask.execute",
+   "com.android.launcher3.model.PackageInstallStateChangedTask.execute",
+   "com.android.launcher3.model.PackageUpdatedTask.execute",
+   "com.android.launcher3.model.PredictionUpdateTask.execute",
+   "com.android.launcher3.model.ReloadStringCacheTask.execute",
+   "com.android.launcher3.model.ShortcutsChangedTask.execute",
+   "com.android.launcher3.model.UserLockStateChangedTask.execute",
+   "com.android.launcher3.model.WidgetsPredictionUpdateTask.execute",
+   "com.android.launcher3.model.e.execute",
+   "com.android.launcher3.model.h.execute",
+   "com.android.launcher3.model.k.execute",
+   "com.android.launcher3.model.k0.execute",
+   "com.android.launcher3.model.l.execute",
+   "com.android.launcher3.model.l0.execute",
+   "com.android.launcher3.model.m.execute",
+   "com.android.launcher3.model.n.execute",
+   "com.android.launcher3.model.p.execute",
+   "com.android.launcher3.model.r.execute",
+   "com.android.launcher3.model.r0.execute",
+   "com.android.launcher3.model.s.execute",
+   "com.android.launcher3.model.t0.execute",
+   "com.android.launcher3.model.u.execute",
+   "com.android.launcher3.model.v.execute",
+   "com.android.launcher3.model.x0.execute",
+   "com.android.launcher3.o0.execute",
+   "com.android.launcher3.pm.InstallSessionHelper.registerInstallTracker",
+   "com.android.launcher3.pm.PackageInstallInfo.fromInstallingState",
+   "com.android.launcher3.pm.UserCache.getPreInstallApps",
+   "com.android.launcher3.q0.execute",
+   "com.android.launcher3.r0.execute",
+   "com.android.launcher3.secondarydisplay.SecondaryDisplayLauncher.bindIncrementalDownloadProgressUpdated",
+   "com.android.launcher3.statemanager.StatefulActivity.getRootView",
+   "com.android.launcher3.statemanager.StatefulActivity.inflateRootView",
+   "com.android.launcher3.taskbar.TaskbarManager.addTaskbarRootViewToWindow",
+   "com.android.launcher3.taskbar.TaskbarManager.removeTaskbarRootViewFromWindow",
+   "com.android.launcher3.taskbar.TaskbarUIController.getRootView",
+   "com.android.launcher3.testing.TestInformationHandler.getFromExecutorSync",
+   "com.android.launcher3.uioverrides.SystemApiWrapper.getPreInstalledSystemPackages",
+   "com.android.launcher3.uioverrides.flags.DevOptionsUiHelper$addLayoutSharePref$1$1$1.execute",
+   "com.android.launcher3.util.ApiWrapper.getPreInstalledSystemPackages",
+   "com.android.launcher3.util.Executors.getPackageExecutor",
+   "com.android.launcher3.util.LooperExecutor.execute",
+   "com.android.launcher3.util.MainThreadInitializedObject.executeIfCreated",
+   "com.android.launcher3.util.PackageManagerHelper.getAppInstallerPackage",
+   "com.android.launcher3.util.RunnableList.executeAllAndClear",
+   "com.android.launcher3.util.RunnableList.executeAllAndDestroy",
+   "com.android.launcher3.util.SQLiteCacheHelper$MySQLiteOpenHelper.onUpgrade",
+   "com.android.launcher3.widget.DatabaseWidgetPreviewLoader.getLoaderExecutor",
+   "com.android.quickstep.OverviewCommandHelper.executeCommand",
+   "com.android.quickstep.OverviewCommandHelper.executeNext",
+   "com.android.quickstep.OverviewCommandHelper.lambda$executeCommand$2",
+   "com.android.quickstep.RemoteRunnable.executeSafely",
+   "com.android.quickstep.TopTaskTracker$CachedTaskInfo.isRootChooseActivity",
+   "com.android.quickstep.TouchInteractionService$TISBinder.executeForTaskbarManager",
+   "com.android.quickstep.TouchInteractionService$TISBinder.executeForTouchInteractionService",
+   "com.android.quickstep.TouchInteractionService$TISBinder.injectFakeTrackpadForTesting",
+   "com.android.quickstep.TouchInteractionService$TISBinder.lambda$executeForTaskbarManager$24",
+   "com.android.quickstep.TouchInteractionService$TISBinder.lambda$executeForTaskbarManager$25",
+   "com.android.quickstep.interaction.TutorialFragment.getRootView",
+   "com.android.quickstep.logging.j.execute",
+   "com.android.quickstep.util.AssistContentRequester.executeOnMainExecutor",
+   "com.android.quickstep.views.RecentsView.executeSideTaskLaunchCallback",
+   "com.android.quickstep.views.RecentsViewContainer.getRootView",
+   "com.android.quickstep.views.TaskView.access$getRootViewDisplayId",
+   "com.android.quickstep.views.TaskView.getRootViewDisplayId",
+   "com.android.systemui.plugins.ActivityStarter.dismissKeyguardThenExecute",
+   "com.android.systemui.plugins.ActivityStarter.executeRunnableDismissingKeyguard",
+   "com.android.systemui.shared.regionsampling.RegionSampler.getBgExecutor",
+   "com.android.systemui.shared.regionsampling.RegionSampler.getMainExecutor",
+   "com.android.systemui.shared.rotation.RotationButtonController.setBgExecutor",
+   "com.android.systemui.shared.system.TaskStackChangeListener.onBackPressedOnTaskRoot",
+   "com.android.systemui.shared.system.TaskStackChangeListeners$Impl.onBackPressedOnTaskRoot",
+   "com.google.common.util.concurrent.DirectExecutor.execute",
+   "f.q.execute",
+   "f.r.execute",
+   "f3.C0.execute",
+   "i3.P0.execute",
+   "i3.Z0.execute",
+   "i3.i2.execute",
+   "i3.m2.execute",
+   "l0.n.getRootAlpha",
+   "l0.n.setRootAlpha"
+  ],
+  "urls": [
+   {
+    "value": "https://policies.google.com/privacy/embedded?hl=",
+    "sources": [
+     "com.android.launcher3.taskbar.TaskbarEduTooltipController"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://policies.google.com/terms?hl=",
+    "sources": [
+     "com.android.launcher3.taskbar.TaskbarEduTooltipController"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://support.google.com/android?p=change_search_engine",
+    "sources": [
+     "resources.arsc"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://support.google.com/pixelphone?p=search_your_phone&hl=",
+    "sources": [
+     "com.google.android.apps.nexuslauncher.allapps.i"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://www.gstatic.com/android_search/search_providers/v1/search_providers.pb",
+    "sources": [
+     "com.google.android.apps.nexuslauncher.w",
+     "f2.f"
+    ],
+    "sourceCount": 2
+   }
+  ],
+  "notableStrings": [
+   {
+    "value": "EditText needs to be an AutoCompleteTextView if an Exposed Dropdown Menu is being used.",
+    "sources": [
+     "I2.r"
+    ],
+    "sourceCount": 1
+   }
+  ],
+  "shortNamedClasses": 4703
+ }
+}

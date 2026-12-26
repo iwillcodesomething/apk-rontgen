@@ -1,0 +1,8064 @@
+{
+ "schemaVersion": 3,
+ "source": {
+  "fileName": "CalendarGooglePrebuilt.apk",
+  "sizeBytes": 38119265,
+  "sha256": "52a62ec9b6ebbc347001012de692cb845a2e9360a249981af131a483b285247a"
+ },
+ "manifest": {
+  "packageName": "com.google.android.calendar",
+  "versionCode": 2017394391,
+  "versionName": "2024.13.0-620698557-release",
+  "minSdk": 26,
+  "targetSdk": 34,
+  "label": "Calendar",
+  "usesPermissions": [
+   {
+    "name": "android.permission.INTERNET"
+   },
+   {
+    "name": "android.permission.VIBRATE"
+   },
+   {
+    "name": "android.permission.READ_CONTACTS"
+   },
+   {
+    "name": "android.permission.READ_CALENDAR"
+   },
+   {
+    "name": "android.permission.WRITE_CALENDAR"
+   },
+   {
+    "name": "android.permission.WAKE_LOCK"
+   },
+   {
+    "name": "android.permission.USE_CREDENTIALS"
+   },
+   {
+    "name": "android.permission.READ_SYNC_SETTINGS"
+   },
+   {
+    "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+   },
+   {
+    "name": "android.permission.ACCESS_COARSE_LOCATION"
+   },
+   {
+    "name": "android.permission.READ_SYNC_STATS"
+   },
+   {
+    "name": "android.permission.WRITE_SYNC_SETTINGS"
+   },
+   {
+    "name": "com.google.android.googleapps.permission.GOOGLE_AUTH",
+    "maxSdk": 34
+   },
+   {
+    "name": "android.permission.SUBSCRIBED_FEEDS_READ"
+   },
+   {
+    "name": "android.permission.SUBSCRIBED_FEEDS_WRITE"
+   },
+   {
+    "name": "com.google.android.providers.gsf.permission.READ_GSERVICES"
+   },
+   {
+    "name": "com.google.android.c2dm.permission.RECEIVE"
+   },
+   {
+    "name": "com.google.android.calendar.permission.C2D_MESSAGE"
+   },
+   {
+    "name": "android.permission.ACCESS_NETWORK_STATE"
+   },
+   {
+    "name": "com.google.android.gm.permission.READ_GMAIL"
+   },
+   {
+    "name": "com.google.android.gm.exchange.BIND"
+   },
+   {
+    "name": "com.google.android.hangouts.START_HANGOUT"
+   },
+   {
+    "name": "android.permission.GET_PACKAGE_SIZE"
+   },
+   {
+    "name": "android.permission.FOREGROUND_SERVICE",
+    "maxSdk": 30
+   },
+   {
+    "name": "android.permission.INTERACT_ACROSS_PROFILES"
+   },
+   {
+    "name": "android.permission.SCHEDULE_EXACT_ALARM",
+    "maxSdk": 32
+   },
+   {
+    "name": "android.permission.USE_EXACT_ALARM"
+   },
+   {
+    "name": "android.permission.POST_NOTIFICATIONS"
+   },
+   {
+    "name": "android.permission.CALL_PHONE"
+   }
+  ],
+  "declaredPermissions": [
+   {
+    "name": "com.google.android.calendar.permission.C2D_MESSAGE",
+    "protectionLevel": 2
+   },
+   {
+    "name": "com.google.android.calendar.permission.READ_OOBE",
+    "protectionLevel": 2
+   },
+   {
+    "name": "com.google.android.calendar.permission.SEND_REMOTE_METRICS",
+    "protectionLevel": 2
+   },
+   {
+    "name": "com.google.android.calendar.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+    "protectionLevel": 2
+   }
+  ],
+  "application": {
+   "allowBackup": true,
+   "usesCleartextTraffic": false,
+   "applicationClass": "com.google.android.calendar.CalendarApplication"
+  },
+  "components": [
+   {
+    "kind": "ACTIVITY",
+    "name": "com.google.android.calendar.AllInOneCalendarActivity",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.google.android.calendar.event.EventInfoActivity",
+    "exportedAttr": false,
+    "exported": false,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.provider.calendar.action.VIEW_MANAGED_PROFILE_CALENDAR_EVENT"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.google.android.calendar.event.CrossProfileEventInfoActivity",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.calendar.event.LaunchInfoActivity",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.EDIT",
+       "android.intent.action.INSERT",
+       "android.intent.action.VIEW"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT"
+      ],
+      "mimeTypes": [
+       "vnd.android.cursor.item/event"
+      ]
+     },
+     {
+      "actions": [
+       "android.intent.action.EDIT",
+       "android.intent.action.INSERT"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT"
+      ],
+      "mimeTypes": [
+       "vnd.android.cursor.dir/event"
+      ]
+     },
+     {
+      "actions": [
+       "android.intent.action.VIEW"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT",
+       "android.intent.category.BROWSABLE"
+      ],
+      "schemes": [
+       "http",
+       "https"
+      ],
+      "hosts": [
+       "www.google.com"
+      ]
+     },
+     {
+      "actions": [
+       "android.intent.action.VIEW"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT",
+       "android.intent.category.BROWSABLE"
+      ],
+      "schemes": [
+       "http",
+       "https"
+      ],
+      "hosts": [
+       "calendar.google.com"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "ACTIVITY_ALIAS",
+    "name": "com.android.calendar.AllInOneActivity",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.MAIN"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT",
+       "android.intent.category.LAUNCHER",
+       "android.intent.category.APP_CALENDAR"
+      ]
+     },
+     {
+      "actions": [
+       "android.intent.action.VIEW"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT",
+       "android.intent.category.BROWSABLE"
+      ],
+      "schemes": [
+       "content"
+      ],
+      "hosts": [
+       "com.android.calendar"
+      ],
+      "mimeTypes": [
+       "time/epoch"
+      ]
+     },
+     {
+      "actions": [
+       "com.google.android.calendar.EVENT_INSERT",
+       "com.google.android.calendar.EVENT_VIEW",
+       "com.google.android.calendar.widget.CHAT",
+       "com.google.android.calendar.widget.MEET"
+      ]
+     },
+     {
+      "actions": [
+       "com.google.android.calendar.FIND_TIME",
+       "com.google.android.calendar.AD_HOC_SCHEDULE_INSERT"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT"
+      ]
+     }
+    ],
+    "metaData": {
+     "android.app.shortcuts": "res/-Y.xml",
+     "com.google.android.calendar.dynamic_icons": "@0x7f030014",
+     "com.google.android.calendar.dynamic_icons_nexus_round": "@0x7f030015"
+    }
+   },
+   {
+    "kind": "ACTIVITY_ALIAS",
+    "name": "com.android.calendar.LaunchActivity",
+    "exportedAttr": true,
+    "exported": true
+   },
+   {
+    "kind": "ACTIVITY_ALIAS",
+    "name": "com.google.android.calendar.timely.settings.CalendarPublicPreferenceActivity",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.MANAGE_NETWORK_USAGE"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT"
+      ]
+     },
+     {
+      "actions": [
+       "android.intent.action.MAIN"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT",
+       "android.intent.category.NOTIFICATION_PREFERENCES"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "ACTIVITY_ALIAS",
+    "name": "com.google.android.calendar.ICalLauncher",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.VIEW"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT"
+      ],
+      "schemes": [
+       "http",
+       "https",
+       "content",
+       "file",
+       ""
+      ],
+      "hosts": [
+       "*"
+      ]
+     },
+     {
+      "actions": [
+       "android.intent.action.VIEW"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT"
+      ],
+      "schemes": [
+       "http",
+       "https",
+       "content",
+       "file",
+       ""
+      ],
+      "hosts": [
+       "*"
+      ],
+      "mimeTypes": [
+       "text/calendar"
+      ]
+     },
+     {
+      "actions": [
+       "android.intent.action.VIEW"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT"
+      ],
+      "schemes": [
+       "http",
+       "https",
+       "content",
+       "file",
+       ""
+      ],
+      "hosts": [
+       "*"
+      ],
+      "mimeTypes": [
+       "application/ics"
+      ]
+     },
+     {
+      "actions": [
+       "android.intent.action.VIEW"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT"
+      ],
+      "schemes": [
+       "http",
+       "https",
+       "content",
+       "file",
+       ""
+      ],
+      "hosts": [
+       "*"
+      ],
+      "mimeTypes": [
+       "application/octet-stream"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.google.android.calendar.AlternateSearchActivity",
+    "exportedAttr": false,
+    "exported": false,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.SEARCH",
+       "com.google.android.gms.actions.SEARCH_ACTION"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT"
+      ]
+     }
+    ],
+    "metaData": {
+     "android.app.searchable": "res/U5.xml"
+    }
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.google.android.calendar.quickresponse.QuickResponseActivity",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.google.android.calendar.launch.oobe.WhatsNewFullScreen",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.google.android.calendar.ical.ICalActivity",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.google.android.calendar.alerts.NotificationActionTrampoline",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.google.android.calendar.timely.CalendarOobeService",
+    "exportedAttr": true,
+    "exported": true,
+    "permission": "com.google.android.calendar.permission.READ_OOBE"
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.google.android.apps.calendar.sync.SyncOnUnlockReceiver",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.BOOT_COMPLETED"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.google.android.apps.calendar.removeaccountdata.AccountDataCleaner",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.accounts.LOGIN_ACCOUNTS_CHANGED"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.google.android.calendar.alerts.DismissAlarmsService",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.android.calendar.widget.CalendarAppWidgetProvider",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.TIMEZONE_CHANGED",
+       "android.intent.action.DATE_CHANGED",
+       "android.intent.action.TIME_SET",
+       "android.intent.action.LOCALE_CHANGED",
+       "com.google.android.calendar.widget.MIDNIGHT",
+       "android.accounts.action.ACCOUNT_REMOVED",
+       "android.accounts.LOGIN_ACCOUNTS_CHANGED"
+      ]
+     },
+     {
+      "actions": [
+       "android.intent.action.PROVIDER_CHANGED"
+      ],
+      "schemes": [
+       "content"
+      ],
+      "hosts": [
+       "com.android.calendar"
+      ]
+     },
+     {
+      "actions": [
+       "com.google.android.calendar.ACTION_CALENDAR_PROVIDER_CHANGED"
+      ]
+     },
+     {
+      "actions": [
+       "com.google.android.calendar.APPWIDGET_SCHEDULED_UPDATE"
+      ],
+      "schemes": [
+       "content"
+      ],
+      "hosts": [
+       "com.android.calendar"
+      ],
+      "mimeTypes": [
+       "vnd.android.data/update"
+      ]
+     },
+     {
+      "actions": [
+       "android.appwidget.action.APPWIDGET_UPDATE",
+       "com.google.android.calendar.APPWIDGET_CALLER_IS_SYNCADAPTER",
+       "com.google.android.calendar.APPWIDGET_NEXT_UPDATE",
+       "com.google.android.calendar.APPWIDGET_REMINDER_CHANGED",
+       "com.google.android.calendar.APPWIDGET_TASK_CHANGED",
+       "com.google.android.calendar.APPWIDGET_CROSS_PROFILE_CHANGED",
+       "com.google.android.timely.intent.action.REMINDER_SETTINGS_CHANGED",
+       "com.google.android.timely.intent.action.TASK_SETTINGS_CHANGED"
+      ]
+     }
+    ],
+    "metaData": {
+     "android.appwidget.provider": "res/W9.xml"
+    }
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.google.android.calendar.widgetschedule.ScheduleViewWidgetLifeboatReceiver",
+    "exportedAttr": false,
+    "exported": false,
+    "intentFilters": [
+     {
+      "actions": [
+       "com.google.android.calendar.APPWIDGET_LIFEBOAT"
+      ],
+      "schemes": [
+       "widget"
+      ],
+      "hosts": [
+       "com.android.calendar"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.google.android.calendar.widgetschedule.ScheduleViewWidgetDataReceiver",
+    "exportedAttr": false,
+    "exported": false,
+    "intentFilters": [
+     {
+      "actions": [
+       "com.google.android.calendar.APPWIDGET_REFRESH_MODEL"
+      ],
+      "schemes": [
+       "content"
+      ],
+      "hosts": [
+       "com.android.calendar"
+      ],
+      "mimeTypes": [
+       "vnd.android.data/update"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.google.android.calendar.widgetschedule.ScheduleViewWidgetService",
+    "exportedAttr": false,
+    "exported": false,
+    "permission": "android.permission.BIND_REMOTEVIEWS"
+   },
+   {
+    "kind": "PROVIDER",
+    "name": "androidx.core.content.FileProvider",
+    "exportedAttr": false,
+    "exported": false,
+    "authorities": "com.google.android.calendar.fileprovider",
+    "metaData": {
+     "android.support.FILE_PROVIDER_PATHS": "res/8K.xml"
+    }
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.google.android.calendar.event.FindTimeActivity",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.google.android.calendar.timely.rooms.controller.RoomBookingActivity",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.google.calendar.v2a.shared.sync.impl.android.PlatformSyncShell$SyncAdapterService",
+    "exportedAttr": false,
+    "exported": false,
+    "enabled": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.content.SyncAdapter"
+      ]
+     }
+    ],
+    "metaData": {
+     "android.content.SyncAdapter": "res/Dp.xml"
+    }
+   },
+   {
+    "kind": "PROVIDER",
+    "name": "com.google.calendar.v2a.shared.sync.impl.android.PlatformSyncShell$Provider",
+    "exportedAttr": false,
+    "exported": false,
+    "authorities": "com.google.android.calendar"
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.google.calendar.v2a.shared.sync.impl.android.accounts.AccountsBroadcastReceiver",
+    "exportedAttr": true,
+    "exported": true,
+    "enabled": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.accounts.LOGIN_ACCOUNTS_CHANGED"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.google.android.calendar.widgetmonth.MonthViewWidgetProvider",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.appwidget.action.APPWIDGET_UPDATE"
+      ]
+     },
+     {
+      "actions": [
+       "android.intent.action.DATE_CHANGED",
+       "android.intent.action.TIME_SET",
+       "android.intent.action.TIMEZONE_CHANGED"
+      ]
+     }
+    ],
+    "metaData": {
+     "android.appwidget.provider": "res/8F.xml"
+    }
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.google.android.calendar.widgetmonth.MonthViewWidgetModelRefresher",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.LOCALE_CHANGED"
+      ]
+     },
+     {
+      "actions": [
+       "android.intent.action.PROVIDER_CHANGED"
+      ],
+      "schemes": [
+       "content"
+      ],
+      "hosts": [
+       "com.android.calendar"
+      ]
+     },
+     {
+      "actions": [
+       "com.google.android.calendar.ACTION_CALENDAR_PROVIDER_CHANGED"
+      ]
+     },
+     {
+      "actions": [
+       "com.google.android.calendar.APPWIDGET_CALLER_IS_SYNCADAPTER",
+       "com.google.android.calendar.APPWIDGET_REMINDER_CHANGED",
+       "com.google.android.calendar.APPWIDGET_TASK_CHANGED",
+       "com.google.android.calendar.APPWIDGET_CROSS_PROFILE_CHANGED",
+       "com.google.android.timely.intent.action.REMINDER_SETTINGS_CHANGED",
+       "com.google.android.timely.intent.action.TASK_SETTINGS_CHANGED",
+       "android.accounts.action.ACCOUNT_REMOVED",
+       "android.accounts.LOGIN_ACCOUNTS_CHANGED"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.google.android.calendar.launch.RequestPermissionsActivity",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "PROVIDER",
+    "name": "com.google.android.apps.calendar.vagabond.tasks.impl.sync.PlatformSync$Provider",
+    "exportedAttr": false,
+    "exported": false,
+    "authorities": "com.google.android.calendar.tasks"
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.google.android.apps.calendar.vagabond.tasks.impl.sync.PlatformSync$SyncService",
+    "exportedAttr": false,
+    "exported": false,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.content.SyncAdapter"
+      ]
+     }
+    ],
+    "metaData": {
+     "android.content.SyncAdapter": "res/9z.xml"
+    }
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.google.android.libraries.phenotype.registration.PhenotypeMetadataHolderService",
+    "exportedAttr": false,
+    "exported": false,
+    "enabled": false,
+    "intentFilters": [
+     {
+      "actions": [
+       "com.google.android.libraries.phenotype.registration.PhenotypeMetadataHolderService"
+      ]
+     }
+    ],
+    "metaData": {
+     "com.google.android.gms.phenotype.registration.binarypb:com.google.android.calendar": "res/y4.binarypb",
+     "com.google.android.gms.phenotype.registration.binarypb:com.google.android.libraries.notifications": "res/DC.binarypb",
+     "com.google.android.gms.phenotype.heterodyne_info.binarypb:com.google.android.libraries.social.connections": "res/H4",
+     "com.google.android.gms.phenotype.registration.binarypb:com.google.android.libraries.social.connections": "res/A4.binarypb",
+     "com.google.android.gms.phenotype.heterodyne_info.binarypb:gmail_android.device": "res/ZT",
+     "com.google.android.gms.phenotype.registration.binarypb:gmail_android.device": "res/Pp.binarypb",
+     "com.google.android.gms.phenotype.heterodyne_info.binarypb:com.google.android.gms.auth_account": "res/pB",
+     "com.google.android.gms.phenotype.heterodyne_info.binarypb:com.google.android.libraries.consentverifier": "res/M8",
+     "com.google.android.gms.phenotype.registration.binarypb:com.google.android.libraries.consentverifier": "res/5b.binarypb",
+     "com.google.android.gms.phenotype.heterodyne_info.binarypb:com.google.android.gms.ulr": "res/xP",
+     "com.google.android.gms.phenotype.heterodyne_info.binarypb:com.google.android.gms.usagereporting": "res/Gy",
+     "com.google.android.gms.phenotype.registration.binarypb:com.google.android.libraries.notifications.platform": "res/b-.binarypb",
+     "com.google.android.gms.phenotype.registration.binarypb:com.google.android.libraries.internal.growth.growthkit": "res/4L.binarypb",
+     "com.google.android.gms.phenotype.registration.binarypb:hub_android.device": "res/xS.binarypb",
+     "com.google.android.gms.phenotype.heterodyne_info.binarypb:com.google.android.libraries.mdi.sync": "res/ND",
+     "com.google.android.gms.phenotype.registration.binarypb:com.google.android.libraries.mdi.sync": "res/Bv.binarypb",
+     "com.google.android.gms.phenotype.registration.binarypb:com.google.android.libraries.onegoogle": "res/8s.binarypb",
+     "com.google.android.gms.phenotype.heterodyne_info.binarypb:com.google.android.libraries.user.peoplesheet": "res/vD",
+     "com.google.android.gms.phenotype.registration.binarypb:com.google.android.libraries.user.peoplesheet": "res/zs.binarypb",
+     "com.google.android.gms.phenotype.heterodyne_info.binarypb:com.google.android.libraries.social.peopleintelligence": "res/dx",
+     "com.google.android.gms.phenotype.registration.binarypb:com.google.android.libraries.social.peopleintelligence": "res/bx.binarypb",
+     "com.google.android.gms.phenotype.heterodyne_info.binarypb:com.google.android.libraries.social.peoplekit": "res/cY",
+     "com.google.android.gms.phenotype.registration.binarypb:com.google.android.libraries.social.peoplekit": "res/6_.binarypb",
+     "com.google.android.gms.phenotype.heterodyne_info.binarypb:com.google.android.libraries.performance.primes": "res/HJ",
+     "com.google.android.gms.phenotype.registration.binarypb:com.google.android.libraries.performance.primes": "res/6Z.binarypb",
+     "com.google.android.gms.phenotype.registration.binarypb:com.google.android.libraries.surveys": "res/Aw.binarypb",
+     "com.google.android.gms.phenotype.registration.binarypb:com.google.apps.tasks.shared.android": "res/_h.binarypb"
+    }
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.google.android.apps.calendar.addnote.AddNoteActivity",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.google.android.apps.calendar.appsearch.impl.AppSearchBroadcastReceiver",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.BOOT_COMPLETED",
+       "android.intent.action.MY_PACKAGE_REPLACED",
+       "android.accounts.LOGIN_ACCOUNTS_CHANGED",
+       "android.intent.action.TIME_SET",
+       "android.intent.action.TIMEZONE_CHANGED"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.google.android.apps.calendar.appsearch.impl.metrics.RemoteMetricsBroadcastReceiver",
+    "exportedAttr": true,
+    "exported": true,
+    "permission": "com.google.android.calendar.permission.SEND_REMOTE_METRICS",
+    "enabled": false,
+    "intentFilters": [
+     {
+      "actions": [
+       "com.google.android.calendar.appsearch.metrics"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.google.android.syncadapters.calendar.CalendarSyncAdapterService",
+    "exportedAttr": false,
+    "exported": false,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.content.SyncAdapter"
+      ]
+     }
+    ],
+    "metaData": {
+     "android.content.SyncAdapter": "res/w9.xml"
+    }
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.google.apps.security.cse.xplat.identity.oidc.appauth.android.CseRedirectUriReceiverActivity",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.VIEW"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT",
+       "android.intent.category.BROWSABLE"
+      ],
+      "schemes": [
+       "https"
+      ],
+      "hosts": [
+       "client-side-encryption.google.com"
+      ]
+     },
+     {
+      "actions": [
+       "android.intent.action.VIEW"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT",
+       "android.intent.category.BROWSABLE"
+      ],
+      "schemes": [
+       "https"
+      ],
+      "hosts": [
+       "krahsc.google.com"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.google.android.apps.calendar.meetings.activity.ConferencePhoneNumbersActivity",
+    "exportedAttr": false,
+    "exported": false,
+    "intentFilters": [
+     {
+      "actions": [
+       "ConferencePhoneNumbersActivity.intent.action.Launch"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.google.android.apps.calendar.notificationpermission.RequestNotificationPermissionsActivity",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.google.android.apps.calendar.panlingual.impl.PanlingualBroadcastReceiver",
+    "exportedAttr": false,
+    "exported": false,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.MY_PACKAGE_REPLACED"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.google.android.apps.calendar.proposenewtime.ProposeNewTimeActivity",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.google.android.apps.calendar.tickles.impl.SyncForegroundService",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.google.android.apps.calendar.usernotifications.NotificationsRelevantUpdatesReceiver",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.PROVIDER_CHANGED"
+      ],
+      "schemes": [
+       "content"
+      ],
+      "hosts": [
+       "com.android.calendar"
+      ]
+     },
+     {
+      "actions": [
+       "com.google.android.calendar.ACTION_CALENDAR_PROVIDER_CHANGED_FOR_NOTIFICATIONS"
+      ]
+     },
+     {
+      "actions": [
+       "android.intent.action.TIME_SET",
+       "android.intent.action.DATE_CHANGED",
+       "android.intent.action.TIMEZONE_CHANGED",
+       "android.intent.action.LOCALE_CHANGED"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.google.android.apps.calendar.usernotificationsframework.common.UserNotificationBroadcastReceiver",
+    "exportedAttr": false,
+    "exported": false,
+    "intentFilters": [
+     {
+      "actions": [
+       "com.google.android.calendar.intent.action.CHECK_NOTIFICATIONS",
+       "com.google.android.calendar.intent.action.CHECK_NOTIFICATIONS_WHEN_AWAKE",
+       "com.google.android.calendar.intent.action.UPDATE_NOTIFICATION",
+       "com.google.android.calendar.intent.action.MIDNIGHT",
+       "android.intent.action.BOOT_COMPLETED",
+       "android.intent.action.MY_PACKAGE_REPLACED",
+       "android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.google.android.enterprise.connectedapps.CrossProfileConnector_Service",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.google.android.apps.calendar.vitals.notification.impl.AlarmBroadcastReceiver",
+    "exportedAttr": false,
+    "exported": false,
+    "intentFilters": [
+     {
+      "actions": [
+       "com.google.android.apps.calendar.vitals.notification.impl.MIDNIGHT_ALARM",
+       "android.intent.action.BOOT_COMPLETED",
+       "android.intent.action.MY_PACKAGE_REPLACED"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.google.android.play.core.common.PlayCoreDialogWrapperActivity",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.google.android.gms.gmscompliance.ui.UncertifiedDeviceActivity",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.google.android.gms.common.api.GoogleApiActivity",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.google.android.libraries.hats20.SurveyPromptActivity",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.google.android.libraries.hats20.ShowSurveyActivity",
+    "exportedAttr": false,
+    "exported": false,
+    "intentFilters": [
+     {
+      "categories": [
+       "android.intent.category.DEFAULT"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.google.android.libraries.internal.growth.growthkit.inject.GrowthKitBootCompletedBroadcastReceiver",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.BOOT_COMPLETED",
+       "android.intent.action.QUICKBOOT_POWERON",
+       "android.intent.action.MY_PACKAGE_REPLACED"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.google.android.libraries.internal.growth.growthkit.internal.debug.TestingToolsBroadcastReceiver",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "com.google.android.libraries.internal.growth.growthkit.ADD_PROMO",
+       "com.google.android.libraries.internal.growth.growthkit.ADD_PREVIEW_PROMO",
+       "com.google.android.libraries.internal.growth.growthkit.LOG_DEBUG_DATA",
+       "com.google.android.libraries.internal.growth.growthkit.SYNC",
+       "com.google.android.libraries.internal.growth.growthkit.CLEAR_COUNTERS",
+       "com.google.android.libraries.internal.growth.growthkit.FETCH_PROMOTIONS",
+       "com.google.android.libraries.internal.growth.growthkit.FETCH_EVAL_RESULTS",
+       "com.google.android.libraries.internal.growth.growthkit.GET_REGISTRATION_STATE"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.google.android.libraries.internal.growth.growthkit.internal.jobs.impl.GrowthKitJobService",
+    "exportedAttr": false,
+    "exported": false,
+    "permission": "android.permission.BIND_JOB_SERVICE"
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.google.android.libraries.internal.growth.growthkit.internal.jobs.impl.GrowthKitBelowLollipopJobService",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.google.android.libraries.notifications.entrypoints.blockstatechanged.BlockStateChangedReceiver",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.app.action.APP_BLOCK_STATE_CHANGED",
+       "android.app.action.NOTIFICATION_CHANNEL_BLOCK_STATE_CHANGED",
+       "android.app.action.NOTIFICATION_CHANNEL_GROUP_BLOCK_STATE_CHANGED"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.google.android.libraries.notifications.entrypoints.scheduled.ScheduledTaskService",
+    "exportedAttr": false,
+    "exported": false,
+    "permission": "android.permission.BIND_JOB_SERVICE"
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.google.android.libraries.notifications.entrypoints.systemtray.SystemTrayBroadcastReceiver",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.google.android.libraries.notifications.entrypoints.systemtray.SystemTrayActivity",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.google.android.libraries.notifications.platform.entrypoints.accountchanged.AccountChangedReceiver",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.accounts.LOGIN_ACCOUNTS_CHANGED"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.google.android.libraries.notifications.platform.entrypoints.push.PushReceiver",
+    "exportedAttr": true,
+    "exported": true,
+    "permission": "com.google.android.c2dm.permission.SEND",
+    "intentFilters": [
+     {
+      "actions": [
+       "com.google.android.c2dm.intent.RECEIVE"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.google.android.libraries.notifications.platform.entrypoints.restart.RestartReceiver",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.BOOT_COMPLETED"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.google.android.libraries.notifications.platform.entrypoints.update.UpdateReceiver",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.MY_PACKAGE_REPLACED"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.google.android.libraries.notifications.platform.executor.impl.GnpExecutorApiService",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.google.android.libraries.onegoogle.accountmanagement.AddAccountActivity",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.google.android.libraries.performance.primes.transmitter.LifeboatReceiver",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.google.android.libraries.phenotype.client.stable.AccountRemovedBroadcastReceiver",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.accounts.action.ACCOUNT_REMOVED"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.google.android.libraries.phenotype.client.stable.PhenotypeUpdateBackgroundBroadcastReceiver",
+    "exportedAttr": true,
+    "exported": true,
+    "permission": "com.google.android.gms.permission.PHENOTYPE_UPDATE_BROADCAST",
+    "intentFilters": [
+     {
+      "actions": [
+       "com.google.android.gms.phenotype.UPDATE"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.google.android.libraries.social.licenses.LicenseMenuActivity",
+    "exportedAttr": true,
+    "exported": true
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.google.android.libraries.social.licenses.LicenseActivity",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.google.android.libraries.surveys.internal.view.SurveyActivity",
+    "exportedAttr": false,
+    "exported": false,
+    "metaData": {
+     "distractionOptimized": "true"
+    }
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.google.android.libraries.user.peoplesheet.ui.view.PeopleSheetActivity",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.google.apps.security.cse.xplat.identity.oidc.appauth.android.AuthCompleteActivity",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.google.apps.security.cse.xplat.identity.oidc.appauth.android.CseAuthorizationManagementActivity",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.google.calendar.v2a.android.debug.SyncConsoleActivity",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.google.firebase.components.ComponentDiscoveryService",
+    "exportedAttr": false,
+    "exported": false,
+    "metaData": {
+     "com.google.firebase.components:com.google.firebase.iid.Registrar": "com.google.firebase.components.ComponentRegistrar",
+     "com.google.firebase.components:com.google.firebase.installations.FirebaseInstallationsRegistrar": "com.google.firebase.components.ComponentRegistrar"
+    }
+   },
+   {
+    "kind": "SERVICE",
+    "name": "android.net.http.MetaDataHolder",
+    "exportedAttr": false,
+    "exported": false,
+    "enabled": false,
+    "metaData": {
+     "android.net.http.EnableTelemetry": "true"
+    }
+   },
+   {
+    "kind": "PROVIDER",
+    "name": "androidx.lifecycle.ProcessLifecycleOwnerInitializer",
+    "exportedAttr": false,
+    "exported": false,
+    "authorities": "com.google.android.calendar.lifecycle-process"
+   },
+   {
+    "kind": "SERVICE",
+    "name": "androidx.room.MultiInstanceInvalidationService",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "SERVICE",
+    "name": "androidx.work.impl.background.systemalarm.SystemAlarmService",
+    "exportedAttr": false,
+    "exported": false,
+    "enabled": false
+   },
+   {
+    "kind": "SERVICE",
+    "name": "androidx.work.impl.background.systemjob.SystemJobService",
+    "exportedAttr": true,
+    "exported": true,
+    "permission": "android.permission.BIND_JOB_SERVICE",
+    "enabled": true
+   },
+   {
+    "kind": "SERVICE",
+    "name": "androidx.work.impl.foreground.SystemForegroundService",
+    "exportedAttr": false,
+    "exported": false,
+    "enabled": true
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "androidx.work.impl.utils.ForceStopRunnable$BroadcastReceiver",
+    "exportedAttr": false,
+    "exported": false,
+    "enabled": true
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy",
+    "exportedAttr": false,
+    "exported": false,
+    "enabled": false,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.ACTION_POWER_CONNECTED",
+       "android.intent.action.ACTION_POWER_DISCONNECTED"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy",
+    "exportedAttr": false,
+    "exported": false,
+    "enabled": false,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.BATTERY_OKAY",
+       "android.intent.action.BATTERY_LOW"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy",
+    "exportedAttr": false,
+    "exported": false,
+    "enabled": false,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.DEVICE_STORAGE_LOW",
+       "android.intent.action.DEVICE_STORAGE_OK"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy",
+    "exportedAttr": false,
+    "exported": false,
+    "enabled": false,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.net.conn.CONNECTIVITY_CHANGE"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "androidx.work.impl.background.systemalarm.RescheduleReceiver",
+    "exportedAttr": false,
+    "exported": false,
+    "enabled": false,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.BOOT_COMPLETED",
+       "android.intent.action.TIME_SET",
+       "android.intent.action.TIMEZONE_CHANGED"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver",
+    "exportedAttr": false,
+    "exported": false,
+    "enabled": false,
+    "intentFilters": [
+     {
+      "actions": [
+       "androidx.work.impl.background.systemalarm.UpdateProxies"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "androidx.work.impl.diagnostics.DiagnosticsReceiver",
+    "exportedAttr": true,
+    "exported": true,
+    "permission": "android.permission.DUMP",
+    "enabled": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "androidx.work.diagnostics.REQUEST_DIAGNOSTICS"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.google.android.calendar.feedback.privacypolicy.PrivacyPolicyActivity",
+    "exportedAttr": true,
+    "exported": true
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.google.android.calendar.jobservices.CalendarProviderObserverForNotificationsJobService",
+    "exportedAttr": false,
+    "exported": false,
+    "permission": "android.permission.BIND_JOB_SERVICE"
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.google.android.calendar.jobservices.CalendarProviderObserverJobService",
+    "exportedAttr": false,
+    "exported": false,
+    "permission": "android.permission.BIND_JOB_SERVICE"
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.google.android.calendar.launch.unsupportedos.UnsupportedOsActivity",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.google.android.calendar.recurrencepicker.RecurrencePickerActivity",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.google.android.calendar.settings.SettingsActivity",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.google.android.calendar.timely.rooms.infoactivity.RoomInfoActivity",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.google.android.calendar.upgradereceiver.SyncUpgradeReceiver",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.BOOT_COMPLETED"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT"
+      ]
+     },
+     {
+      "actions": [
+       "android.intent.action.MY_PACKAGE_REPLACED"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.google.android.calendar.upgradereceiver.AllPrefsUpgradeReceiver",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.BOOT_COMPLETED"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT"
+      ]
+     },
+     {
+      "actions": [
+       "android.intent.action.MY_PACKAGE_REPLACED"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.google.android.calendar.utils.notification.NotificationChannelLocaleChangeBroadcastReceiver",
+    "exportedAttr": false,
+    "exported": false,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.LOCALE_CHANGED"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.android.timezonepicker.fullscreen.TimeZonePickerActivity",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.google.assistant.appactions.widgets.pinappwidget.PinAppWidgetService",
+    "exportedAttr": true,
+    "exported": true,
+    "enabled": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "com.google.android.assistant.appactions.widgets.PIN_APP_WIDGET"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.google.assistant.appactions.widgets.pinappwidget.PinAppWidgetBroadcastReceiver",
+    "exportedAttr": false,
+    "exported": false,
+    "intentFilters": [
+     {
+      "actions": [
+       "com.google.android.assistant.appactions.widgets.COMPLETE_PIN_APP_WIDGET"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.google.android.build.data.PropertiesServiceHolder",
+    "exportedAttr": false,
+    "exported": false,
+    "enabled": false,
+    "intentFilters": [
+     {
+      "actions": [
+       "com.google.android.build.data.Properties"
+      ]
+     }
+    ],
+    "metaData": {
+     "com.google.android.build.data.properties": "res/YA.pb"
+    }
+   }
+  ]
+ },
+ "signing": {
+  "verified": true,
+  "schemes": [
+   2,
+   3,
+   31
+  ],
+  "certificates": [
+   {
+    "subject": "CN=Android,OU=Android,O=Google Inc.,L=Mountain View,ST=California,C=US",
+    "issuer": "CN=Android,OU=Android,O=Google Inc.,L=Mountain View,ST=California,C=US",
+    "sha256": "7ce83c1b71f3d572fed04c8d40c5cb10ff75e6d87d9df6fbd53f0468c2905053",
+    "notBefore": "2020-03-09",
+    "notAfter": "2050-03-09",
+    "signatureAlgorithm": "SHA256withRSA",
+    "publicKeyAlgorithm": "RSA",
+    "publicKeyBits": 4096
+   }
+  ]
+ },
+ "archive": {
+  "entryCount": 3361,
+  "dexFiles": [
+   "classes.dex",
+   "classes2.dex",
+   "classes3.dex"
+  ]
+ },
+ "code": {
+  "dexFiles": 3,
+  "classCount": 32986,
+  "packages": {
+   "android.icumessageformat.util": 3,
+   "android.support.annotation": 1,
+   "android.support.v4.app": 5,
+   "android.support.v4.graphics.drawable": 1,
+   "android.support.v7.app": 3,
+   "android.support.v7.view.menu": 3,
+   "android.support.v7.widget": 22,
+   "androidx.annotation": 1,
+   "androidx.appsearch.app": 3,
+   "androidx.appsearch.exceptions": 2,
+   "androidx.browser.browseractions": 1,
+   "androidx.cardview.widget": 1,
+   "androidx.concurrent.futures": 2,
+   "androidx.constraintlayout.helper.widget": 1,
+   "androidx.constraintlayout.widget": 3,
+   "androidx.coordinatorlayout.widget": 1,
+   "androidx.core.app": 3,
+   "androidx.core.content": 1,
+   "androidx.core.graphics.drawable": 2,
+   "androidx.core.os": 1,
+   "androidx.core.widget": 2,
+   "androidx.fragment.app.strictmode": 13,
+   "androidx.lifecycle": 3,
+   "androidx.media": 9,
+   "androidx.preference": 15,
+   "androidx.preference.internal": 1,
+   "androidx.room": 1,
+   "androidx.slidingpanelayout.widget": 1,
+   "androidx.sqlite.db.framework": 1,
+   "androidx.startup": 1,
+   "androidx.swiperefreshlayout.widget": 1,
+   "androidx.transition": 1,
+   "androidx.versionedparcelable": 2,
+   "androidx.window.area.reflectionguard": 5,
+   "androidx.window.core": 1,
+   "androidx.window.extensions.core.util.function": 3,
+   "androidx.window.layout.adapter.sidecar": 2,
+   "androidx.work": 6,
+   "androidx.work.impl": 2,
+   "androidx.work.impl.background.systemalarm": 7,
+   "androidx.work.impl.background.systemjob": 1,
+   "androidx.work.impl.diagnostics": 1,
+   "androidx.work.impl.foreground": 1,
+   "androidx.work.impl.utils": 1,
+   "androidx.work.impl.utils.futures": 1,
+   "androidx.work.impl.workers": 4,
+   "cal": 30142,
+   "com.airbnb.lottie": 1,
+   "com.airbnb.lottie.parser.moshi": 2,
+   "com.android.bitmap.view": 1,
+   "com.android.calendar.event": 1,
+   "com.android.calendar.widget": 1,
+   "com.android.calendarcommon2": 3,
+   "com.android.emailcommon.provider": 1,
+   "com.android.timezonepicker.fullscreen": 1,
+   "com.android.volley": 8,
+   "com.bumptech.glide": 7,
+   "com.bumptech.glide.load": 2,
+   "com.bumptech.glide.load.data": 1,
+   "com.bumptech.glide.load.engine": 2,
+   "com.bumptech.glide.load.resource.bitmap": 3,
+   "com.bumptech.glide.manager": 1,
+   "com.google.android.apiary": 3,
+   "com.google.android.apps.calendar.addnote": 1,
+   "com.google.android.apps.calendar.appsearch.impl": 2,
+   "com.google.android.apps.calendar.appsearch.impl.metrics": 1,
+   "com.google.android.apps.calendar.backnavigation": 1,
+   "com.google.android.apps.calendar.glide": 1,
+   "com.google.android.apps.calendar.meetings.activity": 1,
+   "com.google.android.apps.calendar.notificationpermission": 1,
+   "com.google.android.apps.calendar.panlingual.impl": 1,
+   "com.google.android.apps.calendar.proposenewtime": 1,
+   "com.google.android.apps.calendar.proposenewtime.grid.views": 2,
+   "com.google.android.apps.calendar.proposenewtime.slab.views": 2,
+   "com.google.android.apps.calendar.removeaccountdata": 1,
+   "com.google.android.apps.calendar.subscribe.utils": 1,
+   "com.google.android.apps.calendar.supportingpanel.impl": 1,
+   "com.google.android.apps.calendar.sync": 1,
+   "com.google.android.apps.calendar.tickles.impl": 1,
+   "com.google.android.apps.calendar.timeline.alternate.view.impl.layout": 1,
+   "com.google.android.apps.calendar.usernotifications": 1,
+   "com.google.android.apps.calendar.usernotificationsframework.common": 1,
+   "com.google.android.apps.calendar.usernotificationsframework.contracts": 2,
+   "com.google.android.apps.calendar.util": 2,
+   "com.google.android.apps.calendar.util.concurrent": 1,
+   "com.google.android.apps.calendar.util.conscrypt": 1,
+   "com.google.android.apps.calendar.vagabond.tasks": 1,
+   "com.google.android.apps.calendar.vagabond.tasks.impl.sync": 2,
+   "com.google.android.apps.calendar.vagabond.viewfactory": 1,
+   "com.google.android.apps.calendar.vagabond.viewfactory.view": 1,
+   "com.google.android.apps.calendar.vagabond.yearoptionaldatepicker": 1,
+   "com.google.android.apps.calendar.vitals.editevent.impl": 1,
+   "com.google.android.apps.calendar.vitals.notification.impl": 1,
+   "com.google.android.apps.common.proguard": 6,
+   "com.google.android.build.data": 1,
+   "com.google.android.calendar": 3,
+   "com.google.android.calendar.alerts": 2,
+   "com.google.android.calendar.api.calendarlist": 4,
+   "com.google.android.calendar.backup": 1,
+   "com.google.android.calendar.bottomsheet": 1,
+   "com.google.android.calendar.common.view": 8,
+   "com.google.android.calendar.common.view.fab": 1,
+   "com.google.android.calendar.drawer": 1,
+   "com.google.android.calendar.event": 4,
+   "com.google.android.calendar.feedback.privacypolicy": 1,
+   "com.google.android.calendar.ical": 1,
+   "com.google.android.calendar.illustration": 2,
+   "com.google.android.calendar.jobservices": 2,
+   "com.google.android.calendar.launch": 1,
+   "com.google.android.calendar.launch.oobe": 1,
+   "com.google.android.calendar.launch.unsupportedos": 1,
+   "com.google.android.calendar.newapi.commandbar": 4,
+   "com.google.android.calendar.newapi.overflow": 1,
+   "com.google.android.calendar.newapi.segment.conference.thirdpartyconferencing": 1,
+   "com.google.android.calendar.newapi.segment.share": 1,
+   "com.google.android.calendar.quickresponse": 1,
+   "com.google.android.calendar.recurrencepicker": 2,
+   "com.google.android.calendar.settings": 1,
+   "com.google.android.calendar.settings.accountmanagement": 1,
+   "com.google.android.calendar.settings.calendar": 1,
+   "com.google.android.calendar.settings.common": 3,
+   "com.google.android.calendar.swipeclosing": 1,
+   "com.google.android.calendar.tiles.view": 2,
+   "com.google.android.calendar.timely": 3,
+   "com.google.android.calendar.timely.animations": 1,
+   "com.google.android.calendar.timely.fullscreenerror": 1,
+   "com.google.android.calendar.timely.gridviews": 3,
+   "com.google.android.calendar.timely.gridviews.allday": 2,
+   "com.google.android.calendar.timely.gridviews.attendees": 1,
+   "com.google.android.calendar.timely.gridviews.scroll": 1,
+   "com.google.android.calendar.timely.net.grpc": 2,
+   "com.google.android.calendar.timely.rooms.controller": 1,
+   "com.google.android.calendar.timely.rooms.infoactivity": 1,
+   "com.google.android.calendar.timely.rooms.ui.roomtile.meetings": 2,
+   "com.google.android.calendar.timely.spinner": 1,
+   "com.google.android.calendar.upgradereceiver": 2,
+   "com.google.android.calendar.utils.notification": 1,
+   "com.google.android.calendar.utils.viewpager": 1,
+   "com.google.android.calendar.viewedit.segment.attachment": 1,
+   "com.google.android.calendar.viewedit.segment.edit": 1,
+   "com.google.android.calendar.viewedit.tabs": 1,
+   "com.google.android.calendar.widgetmonth": 2,
+   "com.google.android.calendar.widgetschedule": 3,
+   "com.google.android.common.http": 1,
+   "com.google.android.enterprise.connectedapps": 1,
+   "com.google.android.enterprise.connectedapps.exceptions": 3,
+   "com.google.android.enterprise.connectedapps.internal": 2,
+   "com.google.android.flexbox": 2,
+   "com.google.android.gms.auth": 6,
+   "com.google.android.gms.auth.api.signin": 1,
+   "com.google.android.gms.auth.firstparty.dataservice": 1,
+   "com.google.android.gms.clearcut": 1,
+   "com.google.android.gms.clearcut.internal": 5,
+   "com.google.android.gms.cloudmessaging": 2,
+   "com.google.android.gms.common": 11,
+   "com.google.android.gms.common.annotation": 1,
+   "com.google.android.gms.common.api": 7,
+   "com.google.android.gms.common.api.internal": 2,
+   "com.google.android.gms.common.data": 2,
+   "com.google.android.gms.common.internal": 9,
+   "com.google.android.gms.common.internal.safeparcel": 3,
+   "com.google.android.gms.common.util": 1,
+   "com.google.android.gms.drive": 2,
+   "com.google.android.gms.drive.metadata": 1,
+   "com.google.android.gms.drive.metadata.internal": 2,
+   "com.google.android.gms.dynamite": 2,
+   "com.google.android.gms.dynamite.descriptors.com.google.android.gms.cronet.dynamite": 1,
+   "com.google.android.gms.feedback": 8,
+   "com.google.android.gms.gmscompliance": 1,
+   "com.google.android.gms.gmscompliance.ui": 1,
+   "com.google.android.gms.googlehelp": 5,
+   "com.google.android.gms.googlehelp.internal.common": 2,
+   "com.google.android.gms.googlehelp.trails": 1,
+   "com.google.android.gms.identity.accounts.api": 1,
+   "com.google.android.gms.languageprofile": 1,
+   "com.google.android.gms.libs.identity": 1,
+   "com.google.android.gms.location": 1,
+   "com.google.android.gms.location.internal": 1,
+   "com.google.android.gms.mdisync": 2,
+   "com.google.android.gms.mdisync.internal": 2,
+   "com.google.android.gms.mobstore": 4,
+   "com.google.android.gms.net": 2,
+   "com.google.android.gms.people.account.categories": 1,
+   "com.google.android.gms.people.accountswitcherview": 3,
+   "com.google.android.gms.people.consentprimitive": 4,
+   "com.google.android.gms.people.contactssync": 3,
+   "com.google.android.gms.people.contactssync.model": 7,
+   "com.google.android.gms.people.internal": 2,
+   "com.google.android.gms.people.protomodel": 22,
+   "com.google.android.gms.phenotype": 9,
+   "com.google.android.gms.pseudonymous": 2,
+   "com.google.android.gms.signin.internal": 4,
+   "com.google.android.gms.tasks": 2,
+   "com.google.android.gms.usagereporting": 5,
+   "com.google.android.gms.wearable": 7,
+   "com.google.android.gms.wearable.internal": 50,
+   "com.google.android.gsf": 1,
+   "com.google.android.libraries.appintegration.jam.data.source.appsearch.model.schema": 24,
+   "com.google.android.libraries.consentverifier.logging": 1,
+   "com.google.android.libraries.hats20": 2,
+   "com.google.android.libraries.hats20.model": 1,
+   "com.google.android.libraries.hats20.ui": 1,
+   "com.google.android.libraries.hats20.view": 5,
+   "com.google.android.libraries.imageurl": 1,
+   "com.google.android.libraries.internal.growth.growthkit.inject": 1,
+   "com.google.android.libraries.internal.growth.growthkit.internal.debug": 1,
+   "com.google.android.libraries.internal.growth.growthkit.internal.jobs.impl": 2,
+   "com.google.android.libraries.internal.growth.growthkit.internal.storage": 2,
+   "com.google.android.libraries.internal.growth.growthkit.internal.ui.impl.base": 1,
+   "com.google.android.libraries.internal.growth.growthkit.internal.ui.impl.gm.dialogs": 2,
+   "com.google.android.libraries.locale.manager": 1,
+   "com.google.android.libraries.material.featurehighlight": 1,
+   "com.google.android.libraries.material.productlockup": 1,
+   "com.google.android.libraries.mdi.sync.profile.exceptions": 1,
+   "com.google.android.libraries.notifications.entrypoints.blockstatechanged": 1,
+   "com.google.android.libraries.notifications.entrypoints.scheduled": 1,
+   "com.google.android.libraries.notifications.entrypoints.systemtray": 2,
+   "com.google.android.libraries.notifications.internal.rpc.impl": 1,
+   "com.google.android.libraries.notifications.internal.storage.impl": 1,
+   "com.google.android.libraries.notifications.internal.storage.impl.room": 2,
+   "com.google.android.libraries.notifications.platform.data": 1,
+   "com.google.android.libraries.notifications.platform.data.impl": 2,
+   "com.google.android.libraries.notifications.platform.data.storages": 1,
+   "com.google.android.libraries.notifications.platform.entrypoints.accountchanged": 1,
+   "com.google.android.libraries.notifications.platform.entrypoints.job": 1,
+   "com.google.android.libraries.notifications.platform.entrypoints.push": 1,
+   "com.google.android.libraries.notifications.platform.entrypoints.restart": 1,
+   "com.google.android.libraries.notifications.platform.entrypoints.update": 1,
+   "com.google.android.libraries.notifications.platform.executor.impl": 1,
+   "com.google.android.libraries.notifications.platform.http": 1,
+   "com.google.android.libraries.notifications.platform.internal.pushtoken": 1,
+   "com.google.android.libraries.notifications.platform.internal.rpc": 1,
+   "com.google.android.libraries.notifications.platform.internal.util.deviceaccounts": 1,
+   "com.google.android.libraries.notifications.scheduled": 1,
+   "com.google.android.libraries.onegoogle.account.disc": 5,
+   "com.google.android.libraries.onegoogle.account.particle": 1,
+   "com.google.android.libraries.onegoogle.accountmanagement": 2,
+   "com.google.android.libraries.onegoogle.accountmenu": 1,
+   "com.google.android.libraries.onegoogle.accountmenu.cards": 2,
+   "com.google.android.libraries.onegoogle.accountmenu.cards.db": 2,
+   "com.google.android.libraries.onegoogle.accountmenu.viewproviders": 1,
+   "com.google.android.libraries.onegoogle.actions": 1,
+   "com.google.android.libraries.onegoogle.common": 3,
+   "com.google.android.libraries.onegoogle.expresssignin": 1,
+   "com.google.android.libraries.onegoogle.owners": 1,
+   "com.google.android.libraries.onegoogle.owners.mdi": 4,
+   "com.google.android.libraries.onegoogle.owners.menagerie": 2,
+   "com.google.android.libraries.onegoogle.popovercontainer": 1,
+   "com.google.android.libraries.performance.primes.metrics.storage": 1,
+   "com.google.android.libraries.performance.primes.transmitter": 1,
+   "com.google.android.libraries.performance.primes.transmitter.clearcut": 1,
+   "com.google.android.libraries.phenotype.client": 1,
+   "com.google.android.libraries.phenotype.client.api": 1,
+   "com.google.android.libraries.phenotype.client.stable": 2,
+   "com.google.android.libraries.phenotype.registration": 1,
+   "com.google.android.libraries.privacy.policy": 1,
+   "com.google.android.libraries.social.connections.schema": 3,
+   "com.google.android.libraries.social.licenses": 2,
+   "com.google.android.libraries.social.peoplekit.avatars.viewcontrollers": 2,
+   "com.google.android.libraries.social.populous": 2,
+   "com.google.android.libraries.social.populous.core": 1,
+   "com.google.android.libraries.social.populous.dependencies.phenotype": 1,
+   "com.google.android.libraries.social.populous.dependencies.rpc": 1,
+   "com.google.android.libraries.social.populous.storage": 2,
+   "com.google.android.libraries.stitch.util": 1,
+   "com.google.android.libraries.storage.file.common": 3,
+   "com.google.android.libraries.storage.sqlite": 5,
+   "com.google.android.libraries.streamz": 1,
+   "com.google.android.libraries.surveys.internal.view": 10,
+   "com.google.android.libraries.user.peoplesheet.ui.view": 1,
+   "com.google.android.libraries.view.horizontalcarousel": 2,
+   "com.google.android.material.appbar": 4,
+   "com.google.android.material.behavior": 2,
+   "com.google.android.material.bottomsheet": 1,
+   "com.google.android.material.button": 2,
+   "com.google.android.material.card": 1,
+   "com.google.android.material.chip": 1,
+   "com.google.android.material.datepicker": 1,
+   "com.google.android.material.divider": 1,
+   "com.google.android.material.floatingactionbutton": 4,
+   "com.google.android.material.internal": 7,
+   "com.google.android.material.materialswitch": 1,
+   "com.google.android.material.navigation": 1,
+   "com.google.android.material.progressindicator": 2,
+   "com.google.android.material.search": 2,
+   "com.google.android.material.snackbar": 3,
+   "com.google.android.material.textfield": 2,
+   "com.google.android.material.textview": 1,
+   "com.google.android.material.theme": 1,
+   "com.google.android.material.timepicker": 4,
+   "com.google.android.play.core.common": 1,
+   "com.google.android.play.core.install": 2,
+   "com.google.android.play.core.review": 1,
+   "com.google.android.play.core.serviceconnection": 1,
+   "com.google.android.setupcompat.internal": 1,
+   "com.google.android.setupcompat.logging": 2,
+   "com.google.android.setupcompat.template": 1,
+   "com.google.android.setupcompat.view": 2,
+   "com.google.android.setupdesign": 1,
+   "com.google.android.setupdesign.items": 10,
+   "com.google.android.setupdesign.view": 13,
+   "com.google.android.syncadapters.calendar": 1,
+   "com.google.api.client.googleapis.extensions.android.gms.auth": 3,
+   "com.google.api.client.googleapis.json": 1,
+   "com.google.api.client.http": 2,
+   "com.google.api.services.calendar.model": 1,
+   "com.google.apps.security.cse.xplat.api": 3,
+   "com.google.apps.security.cse.xplat.common": 1,
+   "com.google.apps.security.cse.xplat.identity.oidc.appauth.android": 4,
+   "com.google.apps.security.cse.xplat.identity.oidc.impl": 2,
+   "com.google.apps.tasks.shared.client.android.grpc.impl": 2,
+   "com.google.apps.tasks.shared.data.chats": 1,
+   "com.google.apps.tasks.shared.data.impl.datastore": 1,
+   "com.google.apps.tasks.shared.id": 1,
+   "com.google.apps.tasks.shared.operation": 2,
+   "com.google.apps.tiktok.tracing": 2,
+   "com.google.apps.xplat.dataoverhttp": 1,
+   "com.google.apps.xplat.http": 2,
+   "com.google.apps.xplat.net.http": 1,
+   "com.google.apps.xplat.sql": 1,
+   "com.google.apps.xplat.sql.sqlite": 1,
+   "com.google.apps.xplat.util.concurrent": 2,
+   "com.google.assistant.appactions.widgets.pinappwidget": 2,
+   "com.google.calendar.v2a.android.debug": 1,
+   "com.google.calendar.v2a.shared.android": 9,
+   "com.google.calendar.v2a.shared.appointmentschedule": 1,
+   "com.google.calendar.v2a.shared.appointmentschedule.impl": 8,
+   "com.google.calendar.v2a.shared.appointmentschedule.proto": 6,
+   "com.google.calendar.v2a.shared.async": 7,
+   "com.google.calendar.v2a.shared.broadcast": 5,
+   "com.google.calendar.v2a.shared.broadcast.impl": 4,
+   "com.google.calendar.v2a.shared.changes": 29,
+   "com.google.calendar.v2a.shared.changes.proto": 3,
+   "com.google.calendar.v2a.shared.experiments": 1,
+   "com.google.calendar.v2a.shared.experiments.android": 1,
+   "com.google.calendar.v2a.shared.initialization": 1,
+   "com.google.calendar.v2a.shared.initialization.impl": 1,
+   "com.google.calendar.v2a.shared.keys": 1,
+   "com.google.calendar.v2a.shared.keys.android": 1,
+   "com.google.calendar.v2a.shared.net": 3,
+   "com.google.calendar.v2a.shared.net.impl.android": 8,
+   "com.google.calendar.v2a.shared.series": 22,
+   "com.google.calendar.v2a.shared.series.recur": 19,
+   "com.google.calendar.v2a.shared.storage": 77,
+   "com.google.calendar.v2a.shared.storage.database": 37,
+   "com.google.calendar.v2a.shared.storage.database.blocking": 5,
+   "com.google.calendar.v2a.shared.storage.database.dao": 42,
+   "com.google.calendar.v2a.shared.storage.database.impl": 48,
+   "com.google.calendar.v2a.shared.storage.database.modules": 1,
+   "com.google.calendar.v2a.shared.storage.database.sql.blocking": 1,
+   "com.google.calendar.v2a.shared.storage.database.sql.blocking.impl": 3,
+   "com.google.calendar.v2a.shared.storage.database.sql.impl": 32,
+   "com.google.calendar.v2a.shared.storage.database.sql.impl.android": 3,
+   "com.google.calendar.v2a.shared.storage.database.sql.migration": 1,
+   "com.google.calendar.v2a.shared.storage.database.sql.schema": 12,
+   "com.google.calendar.v2a.shared.storage.database.xplat.impl": 29,
+   "com.google.calendar.v2a.shared.storage.database.xplat.impl.android": 2,
+   "com.google.calendar.v2a.shared.storage.database.xplat.schema": 203,
+   "com.google.calendar.v2a.shared.storage.impl": 146,
+   "com.google.calendar.v2a.shared.storage.proto": 68,
+   "com.google.calendar.v2a.shared.sync": 27,
+   "com.google.calendar.v2a.shared.sync.android": 2,
+   "com.google.calendar.v2a.shared.sync.impl": 116,
+   "com.google.calendar.v2a.shared.sync.impl.android": 122,
+   "com.google.calendar.v2a.shared.sync.impl.android.accounts": 6,
+   "com.google.calendar.v2a.shared.sync.proto": 4,
+   "com.google.calendar.v2a.shared.time": 8,
+   "com.google.calendar.v2a.shared.time.android": 1,
+   "com.google.calendar.v2a.shared.upnext.impl": 6,
+   "com.google.calendar.v2a.shared.util": 5,
+   "com.google.calendar.v2a.shared.util.log": 10,
+   "com.google.calendar.v2a.shared.util.log.android": 1,
+   "com.google.calendar.v2a.shared.workinglocation": 1,
+   "com.google.calendar.v2a.shared.workinglocation.impl": 3,
+   "com.google.calendar.v2a.shared.workinglocation.proto": 7,
+   "com.google.common.base": 2,
+   "com.google.common.base.internal": 1,
+   "com.google.common.cache": 1,
+   "com.google.common.collect": 1,
+   "com.google.common.flogger": 1,
+   "com.google.common.flogger.backend": 1,
+   "com.google.common.flogger.parser": 1,
+   "com.google.common.io": 1,
+   "com.google.common.sort": 1,
+   "com.google.common.util.concurrent": 4,
+   "com.google.crypto.tink.internal": 1,
+   "com.google.firebase": 3,
+   "com.google.firebase.components": 6,
+   "com.google.firebase.concurrent": 1,
+   "com.google.firebase.iid": 2,
+   "com.google.firebase.installations": 2,
+   "com.google.firebase.ktx": 1,
+   "com.google.frameworks.client.data.android.auth": 1,
+   "com.google.frameworks.client.logging.android.flogger.backend": 1,
+   "com.google.gson.stream": 1,
+   "com.google.photos.base": 1,
+   "com.google.protobuf": 5,
+   "com.google.protobuf.contrib.android": 1,
+   "com.squareup.okhttp.internal.http": 2,
+   "dagger.android": 1,
+   "io.grpc": 2,
+   "io.grpc.internal": 1,
+   "j$.adapter": 2,
+   "j$.com.android.tools.r8": 2,
+   "j$.desugar.sun.nio.fs": 17,
+   "j$.io": 3,
+   "j$.lang": 3,
+   "j$.net": 2,
+   "j$.nio.channels": 8,
+   "j$.nio.file": 52,
+   "j$.nio.file.attribute": 52,
+   "j$.nio.file.spi": 3,
+   "j$.sun.misc": 1,
+   "j$.sun.security.action": 1,
+   "j$.time": 35,
+   "j$.time.chrono": 38,
+   "j$.time.format": 36,
+   "j$.time.temporal": 27,
+   "j$.time.zone": 9,
+   "j$.util": 105,
+   "j$.util.concurrent": 34,
+   "j$.util.function": 16,
+   "j$.util.stream": 274,
+   "java.io": 1,
+   "java.nio.channels": 1,
+   "java.nio.file": 7,
+   "java.util.function": 36,
+   "kotlin": 2,
+   "kotlin.jvm": 1,
+   "kotlinx.coroutines": 5,
+   "kotlinx.coroutines.android": 1,
+   "kotlinx.coroutines.channels": 2,
+   "kotlinx.coroutines.flow.internal": 2,
+   "kotlinx.coroutines.internal": 2,
+   "net.fortuna.ical4j.data": 1,
+   "net.fortuna.ical4j.model": 2,
+   "net.openid.appauth": 3,
+   "org.chromium.net": 54,
+   "org.chromium.net.impl": 4,
+   "org.joda.time": 2
+  },
+  "apiCalls": [
+   {
+    "value": "android.accessibilityservice.AccessibilityServiceInfo.getId",
+    "sources": [
+     "cal.pvw",
+     "com.google.android.calendar.CalendarApplication"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.accessibilityservice.AccessibilityServiceInfo.getSettingsActivityName",
+    "sources": [
+     "cal.aday"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.app.ActivityManager$MemoryInfo.<init>",
+    "sources": [
+     "cal.zua"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.app.ActivityManager$RunningAppProcessInfo.<init>",
+    "sources": [
+     "cal.aaet",
+     "cal.udq"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.app.ActivityManager.getHistoricalProcessExitReasons",
+    "sources": [
+     "cal.cdg",
+     "cal.zru"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.app.ActivityManager.getMemoryClass",
+    "sources": [
+     "cal.cys"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.app.ActivityManager.getMemoryInfo",
+    "sources": [
+     "cal.zua"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.app.ActivityManager.getMyMemoryState",
+    "sources": [
+     "cal.aaet",
+     "cal.udq"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.app.ActivityManager.getProcessMemoryInfo",
+    "sources": [
+     "cal.zua"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.app.ActivityManager.getRunningAppProcesses",
+    "sources": [
+     "cal.aaha",
+     "cal.cdt",
+     "cal.zoa",
+     "cal.zob"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.app.ActivityManager.isBackgroundRestricted",
+    "sources": [
+     "cal.tgz"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.app.ActivityManager.isLowMemoryKillReportSupported",
+    "sources": [
+     "cal.zru"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.app.ActivityManager.isLowRamDevice",
+    "sources": [
+     "cal.abwg",
+     "cal.abwq",
+     "cal.bfa",
+     "cal.cyq",
+     "cal.cys"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "android.app.ActivityManager.isRunningInTestHarness",
+    "sources": [
+     "cal.cpo",
+     "cal.zzw"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.app.ActivityManager.isRunningInUserTestHarness",
+    "sources": [
+     "cal.cpo",
+     "cal.zzw"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.app.ActivityManager.isUserAMonkey",
+    "sources": [
+     "cal.vwn",
+     "cal.zzw"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.app.admin.DevicePolicyManager.getActiveAdmins",
+    "sources": [
+     "cal.yyd"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.app.admin.DevicePolicyManager.isProfileOwnerApp",
+    "sources": [
+     "cal.ttx",
+     "cal.yyd"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.app.usage.StorageStats.getAppBytes",
+    "sources": [
+     "cal.zwp"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.app.usage.StorageStats.getCacheBytes",
+    "sources": [
+     "cal.zwp"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.app.usage.StorageStats.getDataBytes",
+    "sources": [
+     "cal.zwp"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.app.usage.StorageStatsManager.queryStatsForPackage",
+    "sources": [
+     "cal.zwp"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.app.usage.UsageStatsManager.getAppStandbyBucket",
+    "sources": [
+     "cal.gve",
+     "cal.gzo",
+     "cal.tgz"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.ClipboardManager.getPrimaryClip",
+    "sources": [
+     "cal.mp"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.ClipboardManager.setPrimaryClip",
+    "sources": [
+     "cal.acju",
+     "cal.bcu",
+     "cal.rlu",
+     "cal.rnf"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.content.Intent.<init>",
+    "sources": [
+     "cal.abe",
+     "cal.agi",
+     "cal.aic",
+     "cal.asw",
+     "cal.bxv"
+    ],
+    "sourceCount": 243
+   },
+   {
+    "value": "android.content.Intent.addCategory",
+    "sources": [
+     "cal.lgn",
+     "cal.okp",
+     "cal.qqc",
+     "cal.tge",
+     "cal.tpu"
+    ],
+    "sourceCount": 10
+   },
+   {
+    "value": "android.content.Intent.addFlags",
+    "sources": [
+     "cal.cqo",
+     "cal.dom",
+     "cal.okp",
+     "cal.ole",
+     "cal.qgo"
+    ],
+    "sourceCount": 30
+   },
+   {
+    "value": "android.content.Intent.clone",
+    "sources": [
+     "cal.dkz",
+     "cal.kcc",
+     "cal.lfr",
+     "cal.ovw",
+     "cal.png"
+    ],
+    "sourceCount": 22
+   },
+   {
+    "value": "android.content.Intent.createChooser",
+    "sources": [
+     "cal.pzv",
+     "cal.rbi",
+     "cal.rlp",
+     "cal.rof",
+     "cal.rru"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "android.content.Intent.getAction",
+    "sources": [
+     "androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver",
+     "androidx.work.impl.utils.ForceStopRunnable",
+     "cal.asw",
+     "cal.bbv",
+     "cal.byd"
+    ],
+    "sourceCount": 54
+   },
+   {
+    "value": "android.content.Intent.getBooleanExtra",
+    "sources": [
+     "cal.bxy",
+     "cal.nnc",
+     "cal.npf",
+     "cal.oil",
+     "cal.spa"
+    ],
+    "sourceCount": 27
+   },
+   {
+    "value": "android.content.Intent.getBundleExtra",
+    "sources": [
+     "cal.abe",
+     "cal.dq",
+     "cal.spa",
+     "cal.vf",
+     "com.google.android.gms.gmscompliance.ui.UncertifiedDeviceActivity"
+    ],
+    "sourceCount": 8
+   },
+   {
+    "value": "android.content.Intent.getByteArrayExtra",
+    "sources": [
+     "cal.jzh",
+     "cal.umi",
+     "cal.una",
+     "cal.xsw",
+     "com.google.android.libraries.performance.primes.transmitter.LifeboatReceiver"
+    ],
+    "sourceCount": 9
+   },
+   {
+    "value": "android.content.Intent.getCategories",
+    "sources": [
+     "cal.aeca",
+     "cal.bbv"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.Intent.getComponent",
+    "sources": [
+     "cal.eqi",
+     "cal.ge",
+     "cal.qom",
+     "cal.uhs",
+     "cal.una"
+    ],
+    "sourceCount": 8
+   },
+   {
+    "value": "android.content.Intent.getData",
+    "sources": [
+     "cal.bbv",
+     "cal.ojy",
+     "cal.qph",
+     "cal.rdm",
+     "cal.spa"
+    ],
+    "sourceCount": 11
+   },
+   {
+    "value": "android.content.Intent.getExtras",
+    "sources": [
+     "cal.byd",
+     "cal.jzh",
+     "cal.nrf",
+     "cal.ole",
+     "com.google.android.gms.common.api.GoogleApiActivity"
+    ],
+    "sourceCount": 21
+   },
+   {
+    "value": "android.content.Intent.getFlags",
+    "sources": [
+     "cal.bbv",
+     "cal.qom",
+     "cal.vwg",
+     "cal.xsf",
+     "com.google.android.calendar.AllInOneCalendarActivity"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "android.content.Intent.getIntArrayExtra",
+    "sources": [
+     "cal.wv",
+     "cal.ww"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.Intent.getIntExtra",
+    "sources": [
+     "cal.byd",
+     "cal.gud",
+     "cal.nrf",
+     "cal.ole",
+     "cal.spa"
+    ],
+    "sourceCount": 34
+   },
+   {
+    "value": "android.content.Intent.getIntegerArrayListExtra",
+    "sources": [
+     "com.google.android.calendar.timely.rooms.controller.RoomBookingActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.getLongExtra",
+    "sources": [
+     "cal.now",
+     "cal.npf",
+     "cal.ojy",
+     "cal.ole",
+     "cal.spa"
+    ],
+    "sourceCount": 12
+   },
+   {
+    "value": "android.content.Intent.getPackage",
+    "sources": [
+     "cal.absk",
+     "cal.aeca",
+     "cal.lfn",
+     "cal.una",
+     "com.google.android.libraries.notifications.entrypoints.systemtray.SystemTrayActivity"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "android.content.Intent.getParcelableArrayListExtra",
+    "sources": [
+     "com.google.android.calendar.timely.rooms.controller.RoomBookingActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.getParcelableExtra",
+    "sources": [
+     "cal.cak",
+     "cal.fmk",
+     "cal.gud",
+     "cal.npf",
+     "cal.nqk"
+    ],
+    "sourceCount": 21
+   },
+   {
+    "value": "android.content.Intent.getScheme",
+    "sources": [
+     "cal.bbv"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.getSerializableExtra",
+    "sources": [
+     "cal.qyq",
+     "com.google.android.libraries.surveys.internal.view.SurveyActivity"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.Intent.getStringArrayExtra",
+    "sources": [
+     "cal.vf",
+     "cal.wv",
+     "com.google.android.libraries.performance.primes.transmitter.LifeboatReceiver"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.Intent.getStringArrayListExtra",
+    "sources": [
+     "cal.ihp",
+     "cal.sqi",
+     "com.android.timezonepicker.fullscreen.TimeZonePickerActivity",
+     "com.google.android.calendar.event.FindTimeActivity",
+     "com.google.android.calendar.timely.rooms.controller.RoomBookingActivity"
+    ],
+    "sourceCount": 7
+   },
+   {
+    "value": "android.content.Intent.getStringExtra",
+    "sources": [
+     "cal.byd",
+     "cal.kjt",
+     "cal.nmx",
+     "cal.oil",
+     "cal.ole"
+    ],
+    "sourceCount": 43
+   },
+   {
+    "value": "android.content.Intent.getType",
+    "sources": [
+     "com.google.android.calendar.AllInOneCalendarActivity"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.hasCategory",
+    "sources": [
+     "cal.qom",
+     "cal.yrc"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.Intent.hasExtra",
+    "sources": [
+     "cal.abe",
+     "cal.gud",
+     "cal.jzh",
+     "cal.spa",
+     "cal.una"
+    ],
+    "sourceCount": 21
+   },
+   {
+    "value": "android.content.Intent.makeMainActivity",
+    "sources": [
+     "cal.agi"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.parseIntent",
+    "sources": [
+     "cal.bdr"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.parseUri",
+    "sources": [
+     "cal.aclb",
+     "cal.acln"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.Intent.putExtra",
+    "sources": [
+     "cal.abe",
+     "cal.asw",
+     "cal.bxv",
+     "cal.bya",
+     "cal.byd"
+    ],
+    "sourceCount": 248
+   },
+   {
+    "value": "android.content.Intent.putExtras",
+    "sources": [
+     "cal.abe",
+     "cal.kjt",
+     "cal.ole",
+     "cal.omd",
+     "cal.uaa"
+    ],
+    "sourceCount": 8
+   },
+   {
+    "value": "android.content.Intent.putIntegerArrayListExtra",
+    "sources": [
+     "cal.ihn"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.putParcelableArrayListExtra",
+    "sources": [
+     "cal.acjr",
+     "cal.ihn",
+     "cal.pux"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.Intent.putStringArrayListExtra",
+    "sources": [
+     "cal.cqo",
+     "cal.dvl",
+     "cal.esh",
+     "cal.ihn",
+     "cal.swv"
+    ],
+    "sourceCount": 8
+   },
+   {
+    "value": "android.content.Intent.removeExtra",
+    "sources": [
+     "cal.dlv",
+     "cal.dq",
+     "cal.exv",
+     "cal.qom",
+     "cal.vf"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "android.content.Intent.resolveActivity",
+    "sources": [
+     "cal.aagz",
+     "cal.ge",
+     "cal.pzo"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.Intent.resolveActivityInfo",
+    "sources": [
+     "cal.ackr",
+     "cal.acle",
+     "cal.aclj",
+     "cal.dvl",
+     "cal.dvm"
+    ],
+    "sourceCount": 9
+   },
+   {
+    "value": "android.content.Intent.resolveTypeIfNeeded",
+    "sources": [
+     "cal.bbv"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.setAction",
+    "sources": [
+     "cal.aic",
+     "cal.asw",
+     "cal.bxv",
+     "cal.bxx",
+     "cal.bya"
+    ],
+    "sourceCount": 48
+   },
+   {
+    "value": "android.content.Intent.setClass",
+    "sources": [
+     "cal.okp",
+     "cal.okr",
+     "cal.ole",
+     "cal.qoc",
+     "cal.qpi"
+    ],
+    "sourceCount": 15
+   },
+   {
+    "value": "android.content.Intent.setClassName",
+    "sources": [
+     "cal.asw",
+     "cal.dlz",
+     "cal.dma",
+     "cal.ltv",
+     "cal.qqc"
+    ],
+    "sourceCount": 28
+   },
+   {
+    "value": "android.content.Intent.setClipData",
+    "sources": [
+     "cal.pzv"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.setComponent",
+    "sources": [
+     "cal.agi",
+     "cal.aic",
+     "cal.byd",
+     "cal.cdg",
+     "cal.dom"
+    ],
+    "sourceCount": 23
+   },
+   {
+    "value": "android.content.Intent.setData",
+    "sources": [
+     "cal.lfn",
+     "cal.pzo",
+     "cal.qoo",
+     "cal.qqc",
+     "cal.scj"
+    ],
+    "sourceCount": 37
+   },
+   {
+    "value": "android.content.Intent.setDataAndType",
+    "sources": [
+     "cal.ole",
+     "cal.qqc",
+     "cal.rvn",
+     "cal.rvp",
+     "cal.rvx"
+    ],
+    "sourceCount": 14
+   },
+   {
+    "value": "android.content.Intent.setExtrasClassLoader",
+    "sources": [
+     "cal.tzz",
+     "cal.vf"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.Intent.setFlags",
+    "sources": [
+     "cal.dsu",
+     "cal.jxj",
+     "cal.lfn",
+     "cal.lgn",
+     "cal.lqs"
+    ],
+    "sourceCount": 18
+   },
+   {
+    "value": "android.content.Intent.setIdentifier",
+    "sources": [
+     "com.google.android.apps.calendar.usernotificationsframework.common.UserNotificationBroadcastReceiver"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.setPackage",
+    "sources": [
+     "cal.abe",
+     "cal.dkz",
+     "cal.dsu",
+     "cal.kcc",
+     "cal.lfn"
+    ],
+    "sourceCount": 75
+   },
+   {
+    "value": "android.content.Intent.setType",
+    "sources": [
+     "cal.asw",
+     "cal.pux",
+     "cal.pzv",
+     "cal.rlp",
+     "cal.rof"
+    ],
+    "sourceCount": 9
+   },
+   {
+    "value": "android.content.Intent.toUri",
+    "sources": [
+     "cal.tsf",
+     "cal.tth"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.Intent.writeToParcel",
+    "sources": [
+     "cal.wh"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.IntentFilter.<init>",
+    "sources": [
+     "cal.hba",
+     "cal.nod",
+     "cal.sdq",
+     "cal.tup",
+     "cal.ucu"
+    ],
+    "sourceCount": 26
+   },
+   {
+    "value": "android.content.IntentFilter.addAction",
+    "sources": [
+     "cal.haw",
+     "cal.hba",
+     "cal.hbb",
+     "cal.sdq",
+     "cal.tup"
+    ],
+    "sourceCount": 11
+   },
+   {
+    "value": "android.content.IntentFilter.addDataAuthority",
+    "sources": [
+     "cal.abse"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.IntentFilter.addDataPath",
+    "sources": [
+     "cal.abse"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.IntentFilter.addDataScheme",
+    "sources": [
+     "cal.abse",
+     "cal.ucu"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.IntentFilter.authoritiesIterator",
+    "sources": [
+     "cal.aedx"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.IntentFilter.countActions",
+    "sources": [
+     "cal.bbv",
+     "cal.hf"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.IntentFilter.countDataAuthorities",
+    "sources": [
+     "cal.ardh"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.IntentFilter.countDataPaths",
+    "sources": [
+     "cal.ardh"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.IntentFilter.getAction",
+    "sources": [
+     "cal.bbv"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.IntentFilter.hasAction",
+    "sources": [
+     "cal.aedx"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.IntentFilter.hasCategory",
+    "sources": [
+     "cal.aedx"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.IntentFilter.match",
+    "sources": [
+     "cal.bbv"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.IntentFilter.schemesIterator",
+    "sources": [
+     "cal.aedx"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ApplicationInfo.loadLabel",
+    "sources": [
+     "cal.dqy",
+     "cal.drk"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.CrossProfileApps.canInteractAcrossProfiles",
+    "sources": [
+     "cal.jpu",
+     "cal.kag",
+     "cal.tua"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.pm.CrossProfileApps.canRequestInteractAcrossProfiles",
+    "sources": [
+     "cal.kag"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.CrossProfileApps.createRequestInteractAcrossProfilesIntent",
+    "sources": [
+     "cal.kag"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.CrossProfileApps.getProfileSwitchingIconDrawable",
+    "sources": [
+     "cal.yrd"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.CrossProfileApps.getProfileSwitchingLabel",
+    "sources": [
+     "cal.yrd"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.CrossProfileApps.getTargetUserProfiles",
+    "sources": [
+     "cal.jzh",
+     "cal.kag",
+     "cal.tup",
+     "cal.yrc",
+     "cal.yrd"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "android.content.pm.CrossProfileApps.startActivity",
+    "sources": [
+     "cal.jzh"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.CrossProfileApps.startMainActivity",
+    "sources": [
+     "cal.yrc"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.IPackageStatsObserver$Stub.<init>",
+    "sources": [
+     "com.google.android.libraries.performance.primes.metrics.storage.PackageStatsCapture"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.LabeledIntent.<init>",
+    "sources": [
+     "cal.rru"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ModuleInfo.getPackageName",
+    "sources": [
+     "cal.zq"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageInfo.getLongVersionCode",
+    "sources": [
+     "cal.zq"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageInstaller$SessionInfo.getAppPackageName",
+    "sources": [
+     "cal.ubb"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageInstaller.getAllSessions",
+    "sources": [
+     "cal.ubb"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager$NameNotFoundException.<init>",
+    "sources": [
+     "cal.alq",
+     "cal.ubc"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.PackageManager.checkPermission",
+    "sources": [
+     "cal.tzs",
+     "cal.ulj"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.PackageManager.getActivityInfo",
+    "sources": [
+     "android.support.v7.app.AppCompatDelegateImpl",
+     "cal.agi"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.PackageManager.getApplicationInfo",
+    "sources": [
+     "cal.cse",
+     "cal.lfn",
+     "cal.qgo",
+     "cal.tgm",
+     "cal.thj"
+    ],
+    "sourceCount": 18
+   },
+   {
+    "value": "android.content.pm.PackageManager.getApplicationLabel",
+    "sources": [
+     "cal.acbf",
+     "cal.acbj",
+     "cal.ufu"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.pm.PackageManager.getComponentEnabledSetting",
+    "sources": [
+     "cal.cdr",
+     "cal.gm",
+     "cal.qnu",
+     "cal.tew",
+     "cal.tpa"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "android.content.pm.PackageManager.getInstalledPackages",
+    "sources": [
+     "cal.adju",
+     "cal.ttx"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.PackageManager.getInstallerPackageName",
+    "sources": [
+     "cal.ajoi"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.getLaunchIntentForPackage",
+    "sources": [
+     "cal.vsz",
+     "cal.wpm",
+     "cal.yrc"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.pm.PackageManager.getModuleInfo",
+    "sources": [
+     "cal.zq"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.getPackageInfo",
+    "sources": [
+     "cal.alq",
+     "cal.dje",
+     "cal.flm",
+     "cal.hbt",
+     "cal.jpu"
+    ],
+    "sourceCount": 59
+   },
+   {
+    "value": "android.content.pm.PackageManager.getPackageInstaller",
+    "sources": [
+     "cal.ubb"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.getPackagesForUid",
+    "sources": [
+     "cal.aix",
+     "cal.tln",
+     "cal.ubc"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.pm.PackageManager.getProviderInfo",
+    "sources": [
+     "cal.bin"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.getReceiverInfo",
+    "sources": [
+     "cal.vox"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.getResourcesForApplication",
+    "sources": [
+     "cal.aagt",
+     "cal.aagu",
+     "cal.adhj",
+     "cal.adhk",
+     "cal.ufu"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "android.content.pm.PackageManager.getServiceInfo",
+    "sources": [
+     "cal.ajoa",
+     "cal.aree",
+     "cal.gm"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.pm.PackageManager.hasSystemFeature",
+    "sources": [
+     "android.support.v7.widget.RecyclerView",
+     "cal.luj",
+     "cal.pzo",
+     "cal.thl",
+     "cal.ubb"
+    ],
+    "sourceCount": 11
+   },
+   {
+    "value": "android.content.pm.PackageManager.isInstantApp",
+    "sources": [
+     "cal.uid"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.queryBroadcastReceivers",
+    "sources": [
+     "cal.tzs"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.queryIntentActivities",
+    "sources": [
+     "cal.asw",
+     "cal.lfn",
+     "cal.qgn",
+     "cal.rru",
+     "cal.tpu"
+    ],
+    "sourceCount": 7
+   },
+   {
+    "value": "android.content.pm.PackageManager.queryIntentActivityOptions",
+    "sources": [
+     "cal.kk"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.queryIntentServices",
+    "sources": [
+     "cal.aagt",
+     "cal.aic",
+     "cal.uxd"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.pm.PackageManager.resolveActivity",
+    "sources": [
+     "cal.ardh",
+     "cal.inp",
+     "cal.suj",
+     "cal.vev",
+     "cal.vpx"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "android.content.pm.PackageManager.resolveContentProvider",
+    "sources": [
+     "androidx.core.content.FileProvider",
+     "cal.aabs",
+     "cal.alq",
+     "cal.ujb",
+     "cal.yex"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "android.content.pm.PackageManager.resolveService",
+    "sources": [
+     "cal.aedx",
+     "cal.ardh",
+     "cal.qtv",
+     "cal.tha"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.content.pm.PackageManager.setComponentEnabledSetting",
+    "sources": [
+     "cal.cdr",
+     "cal.gm",
+     "cal.tew",
+     "cal.vsz",
+     "com.google.android.apps.calendar.appsearch.impl.metrics.RemoteMetricsBroadcastReceiver"
+    ],
+    "sourceCount": 7
+   },
+   {
+    "value": "android.content.pm.PackageStats.<init>",
+    "sources": [
+     "cal.zwp"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ProviderInfo.loadXmlMetaData",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ResolveInfo$DisplayNameComparator.<init>",
+    "sources": [
+     "cal.rru"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ResolveInfo.loadIcon",
+    "sources": [
+     "cal.kk"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ResolveInfo.loadLabel",
+    "sources": [
+     "cal.asw",
+     "cal.kk",
+     "cal.rru"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo$Builder.<init>",
+    "sources": [
+     "cal.ltv"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo$Builder.build",
+    "sources": [
+     "cal.ltv"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo$Builder.setIcon",
+    "sources": [
+     "cal.ltv"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo$Builder.setIntent",
+    "sources": [
+     "cal.ltv"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo$Builder.setLongLabel",
+    "sources": [
+     "cal.ltv"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutInfo$Builder.setShortLabel",
+    "sources": [
+     "cal.ltv"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutManager.addDynamicShortcuts",
+    "sources": [
+     "cal.ltv"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutManager.disableShortcuts",
+    "sources": [
+     "cal.ltv"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutManager.getManifestShortcuts",
+    "sources": [
+     "cal.ltv"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutManager.getMaxShortcutCountPerActivity",
+    "sources": [
+     "cal.ltv"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ShortcutManager.removeDynamicShortcuts",
+    "sources": [
+     "cal.ltv"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.Signature.<init>",
+    "sources": [
+     "cal.viw"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.Signature.equals",
+    "sources": [
+     "cal.ubb"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.Signature.toByteArray",
+    "sources": [
+     "cal.acbj",
+     "cal.adgi",
+     "cal.alq",
+     "cal.ubc",
+     "cal.vex"
+    ],
+    "sourceCount": 9
+   },
+   {
+    "value": "android.location.Location.getLatitude",
+    "sources": [
+     "cal.hg",
+     "cal.suj"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.location.Location.getLongitude",
+    "sources": [
+     "cal.hg",
+     "cal.suj"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.location.Location.getTime",
+    "sources": [
+     "cal.hg"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.LocationManager.getLastKnownLocation",
+    "sources": [
+     "cal.hg"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.LocationManager.isProviderEnabled",
+    "sources": [
+     "cal.hg"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.os.Debug$MemoryInfo.getMemoryStats",
+    "sources": [
+     "cal.zua"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.os.Debug$MemoryInfo.getTotalPrivateClean",
+    "sources": [
+     "cal.zua"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.os.Debug$MemoryInfo.getTotalPss",
+    "sources": [
+     "cal.zua"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.os.Debug$MemoryInfo.getTotalSharedDirty",
+    "sources": [
+     "cal.zua"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.os.Debug$MemoryInfo.getTotalSwappablePss",
+    "sources": [
+     "cal.zua"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.os.Debug.isDebuggerConnected",
+    "sources": [
+     "cal.cpo"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.CalendarContract$CalendarEntity.newEntityIterator",
+    "sources": [
+     "cal.adjf"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.CalendarContract$EventsEntity.newEntityIterator",
+    "sources": [
+     "cal.adks"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.ContactsContract$CommonDataKinds$Email.getTypeLabel",
+    "sources": [
+     "cal.abnj"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.ContactsContract$CommonDataKinds$Email.getTypeLabelResource",
+    "sources": [
+     "cal.acil"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.ContactsContract$CommonDataKinds$Phone.getTypeLabel",
+    "sources": [
+     "cal.abnj"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.ContactsContract$CommonDataKinds$Phone.getTypeLabelResource",
+    "sources": [
+     "cal.acil"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.ContactsContract$Contacts.getLookupUri",
+    "sources": [
+     "cal.acjr",
+     "cal.kvs"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.provider.ContactsContract$Contacts.lookupContact",
+    "sources": [
+     "cal.cve"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.ContactsContract$Contacts.openContactPhotoInputStream",
+    "sources": [
+     "cal.cve",
+     "cal.sub",
+     "cal.suc"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.provider.MediaStore.setRequireOriginal",
+    "sources": [
+     "cal.dcl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.Settings$Global.getFloat",
+    "sources": [
+     "cal.acvr",
+     "cal.acwb",
+     "cal.acwf",
+     "cal.acwk",
+     "com.airbnb.lottie.LottieAnimationView"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "android.provider.Settings$Secure.getInt",
+    "sources": [
+     "cal.dst",
+     "cal.qom"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.provider.Settings$Secure.getString",
+    "sources": [
+     "cal.aic",
+     "cal.cpf",
+     "cal.tgn",
+     "cal.ulk",
+     "cal.zqo"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "android.provider.SyncStateContract$Helpers.getWithUri",
+    "sources": [
+     "cal.adkj",
+     "cal.adkm"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.provider.SyncStateContract$Helpers.newUpdateOperation",
+    "sources": [
+     "cal.adjp"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.SyncStateContract$Helpers.update",
+    "sources": [
+     "cal.adjp",
+     "cal.adju",
+     "cal.adkj",
+     "cal.adkm"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.service.notification.StatusBarNotification.getId",
+    "sources": [
+     "cal.xoo",
+     "cal.xpa",
+     "cal.xpe",
+     "cal.xpi"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.service.notification.StatusBarNotification.getNotification",
+    "sources": [
+     "cal.xoo",
+     "cal.xot"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.service.notification.StatusBarNotification.getPostTime",
+    "sources": [
+     "cal.xpc"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.service.notification.StatusBarNotification.getTag",
+    "sources": [
+     "cal.xoo",
+     "cal.xot",
+     "cal.xpa",
+     "cal.xpe",
+     "cal.xpi"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "android.service.notification.StatusBarNotification.hashCode",
+    "sources": [
+     "cal.xoz"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.PhoneNumberUtils.createTtsSpan",
+    "sources": [
+     "cal.acjk"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.PhoneNumberUtils.createTtsSpannable",
+    "sources": [
+     "cal.aclb"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.PhoneNumberUtils.formatNumber",
+    "sources": [
+     "cal.abks",
+     "cal.esr",
+     "cal.rlk",
+     "cal.rln",
+     "cal.rls"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "android.telephony.PhoneNumberUtils.formatNumberToE164",
+    "sources": [
+     "cal.abks"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.PhoneNumberUtils.isGlobalPhoneNumber",
+    "sources": [
+     "cal.pzo"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.PhoneNumberUtils.normalizeNumber",
+    "sources": [
+     "cal.abks"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.TelephonyManager.getNetworkCountryIso",
+    "sources": [
+     "cal.esy"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.TelephonyManager.getSimCountryIso",
+    "sources": [
+     "cal.aars",
+     "cal.esy"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.MotionEvent.obtain",
+    "sources": [
+     "android.support.v7.widget.RecyclerView",
+     "android.support.v7.widget.SwitchCompat",
+     "androidx.slidingpanelayout.widget.SlidingPaneLayout",
+     "cal.asc",
+     "cal.aua"
+    ],
+    "sourceCount": 17
+   },
+   {
+    "value": "android.view.View.dispatchTouchEvent",
+    "sources": [
+     "cal.aua",
+     "com.google.android.setupdesign.view.StickyHeaderListView",
+     "com.google.android.setupdesign.view.StickyHeaderRecyclerView"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.view.ViewGroup.dispatchTouchEvent",
+    "sources": [
+     "cal.spr",
+     "cal.ssb"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.getContentChangeTypes",
+    "sources": [
+     "android.support.v7.widget.RecyclerView"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.getContentDescription",
+    "sources": [
+     "cal.atg",
+     "cal.fyo"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.getEventType",
+    "sources": [
+     "cal.atr",
+     "cal.bnd",
+     "cal.bnj",
+     "cal.kex",
+     "cal.raf"
+    ],
+    "sourceCount": 9
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.getFromIndex",
+    "sources": [
+     "com.google.android.setupdesign.view.HeaderRecyclerView",
+     "com.google.android.setupdesign.view.StickyHeaderListView"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.getItemCount",
+    "sources": [
+     "com.google.android.setupdesign.view.HeaderRecyclerView",
+     "com.google.android.setupdesign.view.StickyHeaderListView"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.getText",
+    "sources": [
+     "android.support.v7.widget.SwitchCompat",
+     "cal.apb",
+     "cal.atg",
+     "cal.atr",
+     "cal.kex"
+    ],
+    "sourceCount": 10
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.getToIndex",
+    "sources": [
+     "com.google.android.setupdesign.view.HeaderRecyclerView",
+     "com.google.android.setupdesign.view.StickyHeaderListView"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.obtain",
+    "sources": [
+     "android.support.v7.widget.RecyclerView",
+     "cal.apb",
+     "cal.atg",
+     "cal.fyo",
+     "cal.tjz"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setChecked",
+    "sources": [
+     "cal.acst",
+     "cal.atg",
+     "cal.fyo",
+     "com.google.android.material.button.MaterialButton",
+     "com.google.android.material.card.MaterialCardView"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setClassName",
+    "sources": [
+     "android.support.v7.widget.SwitchCompat",
+     "cal.asm",
+     "cal.atg",
+     "cal.mi",
+     "cal.py"
+    ],
+    "sourceCount": 14
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setContentChangeTypes",
+    "sources": [
+     "android.support.v7.widget.RecyclerView",
+     "cal.apb"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setContentDescription",
+    "sources": [
+     "cal.acbk",
+     "cal.atg",
+     "cal.fyo",
+     "cal.tjz",
+     "cal.xat"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setEnabled",
+    "sources": [
+     "cal.atg",
+     "cal.fyo",
+     "cal.tjz"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setEventType",
+    "sources": [
+     "android.support.v7.widget.RecyclerView",
+     "cal.apb",
+     "cal.rtf"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setFromIndex",
+    "sources": [
+     "android.support.v7.widget.LinearLayoutManager",
+     "android.support.v7.widget.StaggeredGridLayoutManager",
+     "cal.bnd",
+     "com.google.android.setupdesign.view.HeaderRecyclerView",
+     "com.google.android.setupdesign.view.StickyHeaderListView"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setItemCount",
+    "sources": [
+     "cal.bnd",
+     "cal.rv",
+     "com.google.android.setupdesign.view.HeaderRecyclerView",
+     "com.google.android.setupdesign.view.StickyHeaderListView"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setPackageName",
+    "sources": [
+     "cal.atg",
+     "cal.fyo",
+     "cal.ptg",
+     "cal.tjz"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setPassword",
+    "sources": [
+     "cal.atg",
+     "cal.fyo"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setScrollX",
+    "sources": [
+     "cal.asm"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setScrollY",
+    "sources": [
+     "cal.asm"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setScrollable",
+    "sources": [
+     "cal.asm",
+     "cal.atg",
+     "cal.bnd",
+     "cal.fyo",
+     "cal.rv"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setSource",
+    "sources": [
+     "cal.apb"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setToIndex",
+    "sources": [
+     "android.support.v7.widget.LinearLayoutManager",
+     "android.support.v7.widget.StaggeredGridLayoutManager",
+     "cal.bnd",
+     "com.google.android.setupdesign.view.HeaderRecyclerView",
+     "com.google.android.setupdesign.view.StickyHeaderListView"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityManager.addAccessibilityServicesStateChangeListener",
+    "sources": [
+     "cal.nvt"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityManager.addAccessibilityStateChangeListener",
+    "sources": [
+     "cal.nvt"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityManager.addTouchExplorationStateChangeListener",
+    "sources": [
+     "cal.adaq"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityManager.getEnabledAccessibilityServiceList",
+    "sources": [
+     "cal.aczh",
+     "cal.pvw",
+     "cal.tfa",
+     "cal.tfr",
+     "com.google.android.calendar.CalendarApplication"
+    ],
+    "sourceCount": 8
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityManager.getRecommendedTimeoutMillis",
+    "sources": [
+     "cal.aczl",
+     "cal.sjx"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityManager.isEnabled",
+    "sources": [
+     "android.support.v7.widget.RecyclerView",
+     "cal.apb",
+     "cal.lju",
+     "cal.nvo",
+     "cal.nvp"
+    ],
+    "sourceCount": 27
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityManager.isTouchExplorationEnabled",
+    "sources": [
+     "cal.acde",
+     "cal.atf",
+     "cal.atg",
+     "cal.fyo",
+     "cal.gaa"
+    ],
+    "sourceCount": 10
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityManager.removeTouchExplorationStateChangeListener",
+    "sources": [
+     "cal.adao",
+     "cal.adaq"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityManager.sendAccessibilityEvent",
+    "sources": [
+     "cal.apb",
+     "cal.rtf",
+     "cal.tjz"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$AccessibilityAction.<init>",
+    "sources": [
+     "cal.arb"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$AccessibilityAction.getId",
+    "sources": [
+     "cal.amz",
+     "cal.apb",
+     "cal.arg",
+     "cal.auc",
+     "cal.okh"
+    ],
+    "sourceCount": 9
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$AccessibilityAction.getLabel",
+    "sources": [
+     "cal.arb",
+     "cal.arg",
+     "com.google.android.material.bottomsheet.BottomSheetBehavior"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionInfo.obtain",
+    "sources": [
+     "cal.actl",
+     "cal.fyo",
+     "cal.fyt",
+     "cal.rv",
+     "com.google.android.material.button.MaterialButtonToggleGroup"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo$Builder.<init>",
+    "sources": [
+     "cal.ard"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo$Builder.build",
+    "sources": [
+     "cal.ard"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo$Builder.setColumnIndex",
+    "sources": [
+     "cal.ard"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo$Builder.setColumnSpan",
+    "sources": [
+     "cal.ard"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo$Builder.setColumnTitle",
+    "sources": [
+     "cal.ard"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo$Builder.setHeading",
+    "sources": [
+     "cal.ard"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo$Builder.setRowIndex",
+    "sources": [
+     "cal.ard"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo$Builder.setRowSpan",
+    "sources": [
+     "cal.ard"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo$Builder.setRowTitle",
+    "sources": [
+     "cal.ard"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo$Builder.setSelected",
+    "sources": [
+     "cal.ard"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo.getColumnTitle",
+    "sources": [
+     "cal.ard"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo.getRowTitle",
+    "sources": [
+     "cal.ard"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo.obtain",
+    "sources": [
+     "android.support.v7.widget.GridLayoutManager",
+     "android.support.v7.widget.StaggeredGridLayoutManager",
+     "cal.acob",
+     "cal.actf",
+     "cal.rv"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$RangeInfo.<init>",
+    "sources": [
+     "cal.arc"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.addAction",
+    "sources": [
+     "android.support.v7.widget.LinearLayoutManager",
+     "cal.amy",
+     "cal.asm",
+     "cal.atg",
+     "cal.rv"
+    ],
+    "sourceCount": 26
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.addChild",
+    "sources": [
+     "cal.atg",
+     "cal.bgx",
+     "cal.fyt"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.equals",
+    "sources": [
+     "cal.arg"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getActionList",
+    "sources": [
+     "cal.arg"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getActions",
+    "sources": [
+     "cal.atg",
+     "cal.bgx",
+     "cal.fyo"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getBoundsInParent",
+    "sources": [
+     "cal.arg",
+     "cal.atg",
+     "cal.fyo",
+     "cal.fyt"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getBoundsInScreen",
+    "sources": [
+     "cal.arg",
+     "cal.atg",
+     "cal.ath",
+     "cal.bgx",
+     "cal.fyo"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getBoundsInWindow",
+    "sources": [
+     "cal.are"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getChild",
+    "sources": [
+     "cal.ard"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getChildCount",
+    "sources": [
+     "cal.atg"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getClassName",
+    "sources": [
+     "cal.arg",
+     "cal.atg",
+     "cal.bgx",
+     "cal.fyo"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getContainerTitle",
+    "sources": [
+     "cal.are"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getContentDescription",
+    "sources": [
+     "cal.arg",
+     "cal.atg",
+     "cal.bgx",
+     "cal.fyo"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getError",
+    "sources": [
+     "cal.arg"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getExtraRenderingInfo",
+    "sources": [
+     "cal.ard"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getExtras",
+    "sources": [
+     "cal.amy",
+     "cal.arg",
+     "cal.wrd"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getMaxTextLength",
+    "sources": [
+     "cal.arg"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getMinDurationBetweenContentChanges",
+    "sources": [
+     "cal.are"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getMovementGranularities",
+    "sources": [
+     "cal.bgx"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getPackageName",
+    "sources": [
+     "cal.arg",
+     "cal.bgx"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getParent",
+    "sources": [
+     "cal.ard"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getStateDescription",
+    "sources": [
+     "cal.arc"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getText",
+    "sources": [
+     "android.support.v7.widget.SwitchCompat",
+     "cal.acoo",
+     "cal.amy",
+     "cal.amz",
+     "cal.arg"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getTooltipText",
+    "sources": [
+     "cal.arg",
+     "cal.wrd"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getUniqueId",
+    "sources": [
+     "cal.ard"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getViewIdResourceName",
+    "sources": [
+     "cal.arg"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.hasRequestInitialAccessibilityFocus",
+    "sources": [
+     "cal.are"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.hashCode",
+    "sources": [
+     "cal.arg"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isAccessibilityDataSensitive",
+    "sources": [
+     "cal.are"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isAccessibilityFocused",
+    "sources": [
+     "cal.bgx"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isCheckable",
+    "sources": [
+     "cal.arg"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isChecked",
+    "sources": [
+     "cal.arg",
+     "cal.atg",
+     "cal.fyo"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isClickable",
+    "sources": [
+     "cal.arg",
+     "cal.bgx"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isContextClickable",
+    "sources": [
+     "cal.arg"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isEnabled",
+    "sources": [
+     "cal.arg",
+     "cal.atg",
+     "cal.bgx",
+     "cal.fyo"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isFocusable",
+    "sources": [
+     "cal.arg",
+     "cal.atg",
+     "cal.bgx",
+     "cal.fyo"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isFocused",
+    "sources": [
+     "cal.arg",
+     "cal.bgx"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isImportantForAccessibility",
+    "sources": [
+     "cal.arg"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isLongClickable",
+    "sources": [
+     "cal.arg",
+     "cal.bgx"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isPassword",
+    "sources": [
+     "cal.arg",
+     "cal.atg",
+     "cal.fyo"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isScrollable",
+    "sources": [
+     "cal.arg",
+     "cal.atg",
+     "cal.fyo"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isSelected",
+    "sources": [
+     "cal.arg",
+     "cal.bgx"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isShowingHintText",
+    "sources": [
+     "cal.adal"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isTextSelectable",
+    "sources": [
+     "cal.ard"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isVisibleToUser",
+    "sources": [
+     "cal.arg",
+     "cal.bgx"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.obtain",
+    "sources": [
+     "cal.atf",
+     "cal.atg",
+     "cal.bgx",
+     "cal.fym",
+     "cal.fyo"
+    ],
+    "sourceCount": 7
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.performAction",
+    "sources": [
+     "cal.aqz"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.removeAction",
+    "sources": [
+     "cal.acbk",
+     "cal.ackj",
+     "cal.atr",
+     "cal.tfp"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setAccessibilityDataSensitive",
+    "sources": [
+     "cal.are"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setAccessibilityFocused",
+    "sources": [
+     "cal.atg",
+     "cal.bgx",
+     "cal.fyo"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setBoundsInParent",
+    "sources": [
+     "cal.acbk",
+     "cal.atg",
+     "cal.fty",
+     "cal.fyo",
+     "cal.fyt"
+    ],
+    "sourceCount": 7
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setBoundsInScreen",
+    "sources": [
+     "cal.atg",
+     "cal.bgx",
+     "cal.fyo"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setBoundsInWindow",
+    "sources": [
+     "cal.are"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setCheckable",
+    "sources": [
+     "cal.acst",
+     "cal.actc",
+     "cal.tcz",
+     "cal.tda",
+     "com.google.android.material.button.MaterialButton"
+    ],
+    "sourceCount": 8
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setChecked",
+    "sources": [
+     "cal.acst",
+     "cal.tcz",
+     "cal.tda",
+     "com.google.android.material.button.MaterialButton",
+     "com.google.android.material.card.MaterialCardView"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setClassName",
+    "sources": [
+     "android.support.v7.widget.StaggeredGridLayoutManager",
+     "android.support.v7.widget.SwitchCompat",
+     "cal.asm",
+     "cal.mi",
+     "cal.py"
+    ],
+    "sourceCount": 19
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setClickable",
+    "sources": [
+     "cal.ackj",
+     "cal.adbr",
+     "cal.bgx",
+     "cal.tfp",
+     "com.google.android.material.button.MaterialButton"
+    ],
+    "sourceCount": 10
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setCollectionInfo",
+    "sources": [
+     "cal.fyo",
+     "cal.fyt",
+     "cal.rv",
+     "com.google.android.calendar.common.view.NinjaLinearLayoutManager",
+     "com.google.android.material.button.MaterialButtonToggleGroup"
+    ],
+    "sourceCount": 9
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setCollectionItemInfo",
+    "sources": [
+     "android.support.v7.widget.GridLayoutManager",
+     "android.support.v7.widget.StaggeredGridLayoutManager",
+     "cal.acob",
+     "cal.actf",
+     "cal.rv"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setContainerTitle",
+    "sources": [
+     "cal.are"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setContentDescription",
+    "sources": [
+     "cal.acbk",
+     "cal.acot",
+     "cal.bgx",
+     "cal.fty",
+     "cal.fyt"
+    ],
+    "sourceCount": 10
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setDismissable",
+    "sources": [
+     "cal.acnp",
+     "cal.acyx",
+     "cal.zcb"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setEnabled",
+    "sources": [
+     "cal.acot",
+     "cal.atg",
+     "cal.bgx",
+     "cal.fyo",
+     "cal.pyi"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setError",
+    "sources": [
+     "cal.adbi"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setFocusable",
+    "sources": [
+     "cal.atg",
+     "cal.atr",
+     "cal.bgx",
+     "cal.fyo",
+     "cal.fyt"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setFocused",
+    "sources": [
+     "cal.atg",
+     "cal.atr",
+     "cal.bgx",
+     "cal.fyo"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setHeading",
+    "sources": [
+     "cal.amy",
+     "cal.yku"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setHintText",
+    "sources": [
+     "cal.acbd",
+     "cal.acqe",
+     "cal.adal",
+     "cal.adbi"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setLabelFor",
+    "sources": [
+     "cal.adbi"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setLabeledBy",
+    "sources": [
+     "cal.adau"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setLongClickable",
+    "sources": [
+     "cal.bgx"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setMaxTextLength",
+    "sources": [
+     "cal.adbi"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setMinDurationBetweenContentChanges",
+    "sources": [
+     "cal.are"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setMovementGranularities",
+    "sources": [
+     "cal.bgx"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setPackageName",
+    "sources": [
+     "cal.atg",
+     "cal.bgx",
+     "cal.fyo"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setPaneTitle",
+    "sources": [
+     "cal.amy"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setParent",
+    "sources": [
+     "cal.atg",
+     "cal.atu",
+     "cal.bgx",
+     "cal.fyo",
+     "cal.fyt"
+    ],
+    "sourceCount": 7
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setQueryFromAppProcessEnabled",
+    "sources": [
+     "cal.are"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setRequestInitialAccessibilityFocus",
+    "sources": [
+     "cal.are"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setScreenReaderFocusable",
+    "sources": [
+     "cal.amy"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setScrollable",
+    "sources": [
+     "cal.asm",
+     "cal.bnd",
+     "cal.fyo",
+     "cal.fyt",
+     "cal.rv"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setSelected",
+    "sources": [
+     "cal.bgx",
+     "cal.fty"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setShowingHintText",
+    "sources": [
+     "cal.acbd",
+     "cal.adbi"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setSource",
+    "sources": [
+     "cal.atg",
+     "cal.bgx",
+     "cal.fyo"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setStateDescription",
+    "sources": [
+     "cal.arc"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setText",
+    "sources": [
+     "android.support.v7.widget.SwitchCompat",
+     "cal.acbd",
+     "cal.acoo",
+     "cal.qbb",
+     "cal.qbc"
+    ],
+    "sourceCount": 8
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setTextSelectable",
+    "sources": [
+     "cal.ard"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setTooltipText",
+    "sources": [
+     "cal.arg"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setTraversalAfter",
+    "sources": [
+     "cal.adbi",
+     "cal.adbr"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setUniqueId",
+    "sources": [
+     "cal.ard"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setVisibleToUser",
+    "sources": [
+     "cal.atg",
+     "cal.bgx",
+     "cal.fyo"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeProvider.<init>",
+    "sources": [
+     "cal.arh"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeProvider.performAction",
+    "sources": [
+     "cal.ftl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityRecord.setMaxScrollX",
+    "sources": [
+     "cal.asm"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityRecord.setMaxScrollY",
+    "sources": [
+     "cal.asm"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityRecord.setSource",
+    "sources": [
+     "cal.atg",
+     "cal.fyo"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.webkit.MimeTypeMap.getMimeTypeFromExtension",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.MimeTypeMap.getSingleton",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.URLUtil.isHttpUrl",
+    "sources": [
+     "cal.acbj",
+     "com.google.android.libraries.hats20.SurveyPromptActivity"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.webkit.URLUtil.isHttpsUrl",
+    "sources": [
+     "cal.acbj",
+     "com.google.android.libraries.hats20.SurveyPromptActivity"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "androidx.core.content.FileProvider.a",
+    "sources": [
+     "cal.aiu"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.FileProvider.b",
+    "sources": [
+     "androidx.core.content.FileProvider",
+     "cal.pux",
+     "cal.pzs"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "androidx.core.content.FileProvider.c",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "androidx.core.content.FileProvider.getContext",
+    "sources": [
+     "androidx.core.content.FileProvider"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "dalvik.system.DelegateLastClassLoader.<init>",
+    "sources": [
+     "cal.ujb"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "dalvik.system.PathClassLoader.<init>",
+    "sources": [
+     "cal.uir"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "dalvik.system.PathClassLoader.loadClass",
+    "sources": [
+     "cal.uir"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "dalvik.system.VMStack.getStackClass2",
+    "sources": [
+     "cal.aihz",
+     "cal.aiib"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.io.File.<init>",
+    "sources": [
+     "androidx.core.content.FileProvider",
+     "cal.aiu",
+     "cal.akl",
+     "cal.ako",
+     "cal.bhr"
+    ],
+    "sourceCount": 68
+   },
+   {
+    "value": "java.io.File.canExecute",
+    "sources": [
+     "j"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.canRead",
+    "sources": [
+     "cal.abvk",
+     "cal.akd",
+     "cal.cpf",
+     "cal.flj",
+     "j"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "java.io.File.canWrite",
+    "sources": [
+     "cal.abvk",
+     "j"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.io.File.createNewFile",
+    "sources": [
+     "cal.ajsd",
+     "cal.akl"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.io.File.createTempFile",
+    "sources": [
+     "cal.ajta",
+     "cal.vcu",
+     "com.google.android.gms.feedback.FileTeleporter"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.io.File.delete",
+    "sources": [
+     "androidx.core.content.FileProvider",
+     "cal.akk",
+     "cal.cfz",
+     "cal.cky",
+     "cal.cpf"
+    ],
+    "sourceCount": 27
+   },
+   {
+    "value": "java.io.File.deleteOnExit",
+    "sources": [
+     "cal.zql"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.equals",
+    "sources": [
+     "j"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.io.File.exists",
+    "sources": [
+     "cal.cdg",
+     "cal.cft",
+     "cal.cky",
+     "cal.cpf",
+     "cal.cta"
+    ],
+    "sourceCount": 33
+   },
+   {
+    "value": "java.io.File.getAbsoluteFile",
+    "sources": [
+     "j"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.getAbsolutePath",
+    "sources": [
+     "cal.cft",
+     "cal.cfz",
+     "cal.cpf",
+     "cal.cru",
+     "cal.hky"
+    ],
+    "sourceCount": 9
+   },
+   {
+    "value": "java.io.File.getCanonicalFile",
+    "sources": [
+     "androidx.core.content.FileProvider",
+     "cal.ailn",
+     "cal.aiu",
+     "cal.yex",
+     "cal.zwt"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "java.io.File.getCanonicalPath",
+    "sources": [
+     "cal.abvk",
+     "cal.abwg",
+     "cal.aiu",
+     "cal.yex",
+     "j"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "java.io.File.getFreeSpace",
+    "sources": [
+     "cal.abvk",
+     "cal.zps"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.io.File.getName",
+    "sources": [
+     "androidx.core.content.FileProvider",
+     "cal.abgs",
+     "cal.abgu",
+     "cal.dww",
+     "cal.flj"
+    ],
+    "sourceCount": 7
+   },
+   {
+    "value": "java.io.File.getParent",
+    "sources": [
+     "j"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.getParentFile",
+    "sources": [
+     "cal.abvk",
+     "cal.abwq",
+     "cal.ageg",
+     "cal.ailn",
+     "cal.bif"
+    ],
+    "sourceCount": 9
+   },
+   {
+    "value": "java.io.File.getPath",
+    "sources": [
+     "cal.aiu",
+     "cal.akd",
+     "cal.akk",
+     "cal.cdg",
+     "cal.vet"
+    ],
+    "sourceCount": 14
+   },
+   {
+    "value": "java.io.File.getTotalSpace",
+    "sources": [
+     "cal.zpx"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.hashCode",
+    "sources": [
+     "j"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.isDirectory",
+    "sources": [
+     "cal.bif",
+     "cal.ctd",
+     "cal.cwm",
+     "cal.esd",
+     "cal.ukt"
+    ],
+    "sourceCount": 22
+   },
+   {
+    "value": "java.io.File.isFile",
+    "sources": [
+     "cal.abvk",
+     "cal.cky",
+     "cal.ukt",
+     "j"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "java.io.File.isHidden",
+    "sources": [
+     "j"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.lastModified",
+    "sources": [
+     "cal.aajj",
+     "cal.abgo",
+     "cal.afsz",
+     "cal.ahfl",
+     "j"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "java.io.File.length",
+    "sources": [
+     "androidx.core.content.FileProvider",
+     "cal.cru",
+     "cal.cta",
+     "cal.cvi",
+     "cal.ukt"
+    ],
+    "sourceCount": 12
+   },
+   {
+    "value": "java.io.File.list",
+    "sources": [
+     "cal.ddz"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.listFiles",
+    "sources": [
+     "cal.aaep",
+     "cal.aajk",
+     "cal.cru",
+     "cal.ctd",
+     "cal.vet"
+    ],
+    "sourceCount": 11
+   },
+   {
+    "value": "java.io.File.mkdir",
+    "sources": [
+     "cal.zql"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.mkdirs",
+    "sources": [
+     "cal.bif",
+     "cal.cky",
+     "cal.cwm",
+     "cal.gvh",
+     "cal.pva"
+    ],
+    "sourceCount": 19
+   },
+   {
+    "value": "java.io.File.renameTo",
+    "sources": [
+     "cal.cdg",
+     "cal.cft",
+     "cal.cta",
+     "cal.cyl",
+     "cal.dww"
+    ],
+    "sourceCount": 8
+   },
+   {
+    "value": "java.io.File.setLastModified",
+    "sources": [
+     "j"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.ProcessBuilder.<init>",
+    "sources": [
+     "cal.zqe",
+     "cal.zqf"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.lang.ProcessBuilder.start",
+    "sources": [
+     "cal.zqe",
+     "cal.zqf"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.lang.Runtime.availableProcessors",
+    "sources": [
+     "cal.bsv",
+     "cal.cns",
+     "cal.cpv",
+     "cal.cse",
+     "cal.hhq"
+    ],
+    "sourceCount": 10
+   },
+   {
+    "value": "java.lang.Runtime.exec",
+    "sources": [
+     "cal.sdz"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.Runtime.getRuntime",
+    "sources": [
+     "cal.bsv",
+     "cal.cpv",
+     "cal.cse",
+     "cal.hhq",
+     "cal.sdz"
+    ],
+    "sourceCount": 11
+   },
+   {
+    "value": "java.lang.RuntimeException.<init>",
+    "sources": [
+     "android.icumessageformat.util.ICUException",
+     "android.icumessageformat.util.ICUUncheckedIOException",
+     "android.support.v4.app.Fragment",
+     "androidx.fragment.app.strictmode.Violation",
+     "androidx.sqlite.db.framework.FrameworkSQLiteOpenHelper"
+    ],
+    "sourceCount": 330
+   },
+   {
+    "value": "java.lang.RuntimeException.addSuppressed",
+    "sources": [
+     "cal.zps"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.RuntimeException.fillInStackTrace",
+    "sources": [
+     "io.grpc.StatusRuntimeException"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.RuntimeException.getCause",
+    "sources": [
+     "cal.exv",
+     "cal.iux",
+     "cal.iwp",
+     "cal.ukv",
+     "cal.uqn"
+    ],
+    "sourceCount": 1758
+   },
+   {
+    "value": "java.lang.RuntimeException.getMessage",
+    "sources": [
+     "cal.agc",
+     "cal.aiim",
+     "cal.apmb",
+     "cal.dw",
+     "com.google.apps.xplat.dataoverhttp.DataOverHttpException"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "java.lang.RuntimeException.printStackTrace",
+    "sources": [
+     "cal.aifg"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.RuntimeException.setStackTrace",
+    "sources": [
+     "cal.apgs"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.RuntimeException.toString",
+    "sources": [
+     "cal.aigj",
+     "cal.aiij",
+     "cal.aiim",
+     "com.google.calendar.v2a.shared.sync.impl.android.LocalFileLoggerBackend"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "java.lang.RuntimePermission.<init>",
+    "sources": [
+     "j"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.System.arraycopy",
+    "sources": [
+     "androidx.core.content.FileProvider",
+     "cal.aah",
+     "cal.abw",
+     "cal.abz",
+     "cal.acc"
+    ],
+    "sourceCount": 169
+   },
+   {
+    "value": "java.lang.System.currentTimeMillis",
+    "sources": [
+     "cal.ahb",
+     "cal.ash",
+     "cal.bux",
+     "cal.bwd",
+     "cal.bxn"
+    ],
+    "sourceCount": 275
+   },
+   {
+    "value": "java.lang.System.exit",
+    "sources": [
+     "cal.aaet",
+     "cal.vsz"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.lang.System.getProperty",
+    "sources": [
+     "cal.b",
+     "cal.c",
+     "cal.dal",
+     "cal.okp",
+     "cal.qmn"
+    ],
+    "sourceCount": 47
+   },
+   {
+    "value": "java.lang.System.getSecurityManager",
+    "sources": [
+     "cal.c",
+     "j"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.lang.System.getenv",
+    "sources": [
+     "cal.apdv",
+     "cal.apif",
+     "cal.apoi"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.lang.System.identityHashCode",
+    "sources": [
+     "cal.asr",
+     "cal.bbn",
+     "cal.dw",
+     "cal.fk",
+     "cal.me"
+    ],
+    "sourceCount": 60
+   },
+   {
+    "value": "java.lang.System.lineSeparator",
+    "sources": [
+     "cal.ola"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.System.nanoTime",
+    "sources": [
+     "cal.acq",
+     "cal.cer",
+     "cal.doc",
+     "cal.pr",
+     "cal.sc"
+    ],
+    "sourceCount": 81
+   },
+   {
+    "value": "java.lang.System.setProperty",
+    "sources": [
+     "cal.niv",
+     "cal.nup",
+     "com.google.calendar.v2a.shared.sync.impl.android.AndroidSyncModule"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.lang.reflect.Method.getAnnotation",
+    "sources": [
+     "cal.axz",
+     "cal.ayw"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.lang.reflect.Method.getModifiers",
+    "sources": [
+     "cal.bnl",
+     "cal.bpg",
+     "cal.bph",
+     "cal.bpi",
+     "cal.bpj"
+    ],
+    "sourceCount": 35
+   },
+   {
+    "value": "java.lang.reflect.Method.getName",
+    "sources": [
+     "cal.adpe",
+     "cal.amhk",
+     "cal.axy",
+     "cal.axz",
+     "cal.bnq"
+    ],
+    "sourceCount": 9
+   },
+   {
+    "value": "java.lang.reflect.Method.getParameterTypes",
+    "sources": [
+     "cal.adpe",
+     "cal.amhk",
+     "cal.apuk",
+     "cal.axz"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "java.lang.reflect.Method.getReturnType",
+    "sources": [
+     "cal.bhz",
+     "cal.bnl",
+     "cal.bnq",
+     "cal.brc",
+     "cal.jl"
+    ],
+    "sourceCount": 26
+   },
+   {
+    "value": "java.lang.reflect.Method.invoke",
+    "sources": [
+     "androidx.lifecycle.ProcessLifecycleOwnerInitializer",
+     "cal.afa",
+     "cal.afu",
+     "cal.afw",
+     "cal.agc"
+    ],
+    "sourceCount": 79
+   },
+   {
+    "value": "java.lang.reflect.Method.isAccessible",
+    "sources": [
+     "android.support.v7.app.AppCompatDelegateImpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.reflect.Method.isAnnotationPresent",
+    "sources": [
+     "cal.amhk"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.reflect.Method.setAccessible",
+    "sources": [
+     "cal.age",
+     "cal.axy",
+     "cal.brp",
+     "cal.cdt",
+     "cal.of"
+    ],
+    "sourceCount": 12
+   },
+   {
+    "value": "java.net.Authenticator.requestPasswordAuthentication",
+    "sources": [
+     "cal.anrr",
+     "cal.apid"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.ConnectException.<init>",
+    "sources": [
+     "cal.ansp"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.CookieHandler.get",
+    "sources": [
+     "cal.afsa",
+     "cal.anoj"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.CookieHandler.getDefault",
+    "sources": [
+     "cal.anol"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.CookieHandler.put",
+    "sources": [
+     "cal.afvs",
+     "cal.anoj",
+     "cal.anrw"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.net.CookieManager.<init>",
+    "sources": [
+     "cal.afqy",
+     "cal.vus"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.CookieManager.get",
+    "sources": [
+     "cal.vus"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.CookieManager.getCookieStore",
+    "sources": [
+     "cal.afqy"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.CookieManager.put",
+    "sources": [
+     "cal.vus"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.CookieManager.setCookiePolicy",
+    "sources": [
+     "cal.afqy"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.CookieStore.add",
+    "sources": [
+     "cal.afqy"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.addRequestProperty",
+    "sources": [
+     "cal.adnw",
+     "cal.ajtg",
+     "cal.cux"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.net.HttpURLConnection.connect",
+    "sources": [
+     "cal.adnw",
+     "cal.aret",
+     "cal.arfl",
+     "cal.cft",
+     "cal.cux"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "java.net.HttpURLConnection.disconnect",
+    "sources": [
+     "cal.cft",
+     "cal.ckw",
+     "cal.crb",
+     "cal.crx",
+     "cal.qji"
+    ],
+    "sourceCount": 13
+   },
+   {
+    "value": "java.net.HttpURLConnection.getContentEncoding",
+    "sources": [
+     "cal.adny",
+     "cal.cux"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.HttpURLConnection.getContentLength",
+    "sources": [
+     "cal.crb",
+     "cal.cux"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.HttpURLConnection.getContentType",
+    "sources": [
+     "cal.cft"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.getErrorStream",
+    "sources": [
+     "cal.ajtg",
+     "cal.arae",
+     "cal.cft",
+     "cal.crx",
+     "cal.qjj"
+    ],
+    "sourceCount": 7
+   },
+   {
+    "value": "java.net.HttpURLConnection.getFollowRedirects",
+    "sources": [
+     "cal.crb",
+     "cal.qjk"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.HttpURLConnection.getHeaderField",
+    "sources": [
+     "cal.adnx",
+     "cal.adny",
+     "cal.areu",
+     "cal.cux"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "java.net.HttpURLConnection.getHeaderFieldKey",
+    "sources": [
+     "cal.areu"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.getHeaderFields",
+    "sources": [
+     "cal.adny",
+     "cal.crb",
+     "cal.qji",
+     "cal.vuq"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "java.net.HttpURLConnection.getInputStream",
+    "sources": [
+     "cal.ajtg",
+     "cal.cft",
+     "cal.crx",
+     "cal.cux",
+     "cal.qjj"
+    ],
+    "sourceCount": 9
+   },
+   {
+    "value": "java.net.HttpURLConnection.getOutputStream",
+    "sources": [
+     "cal.adnw",
+     "cal.arae",
+     "cal.arfl",
+     "cal.qji",
+     "cal.vuq"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "java.net.HttpURLConnection.getRequestMethod",
+    "sources": [
+     "cal.adnw"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.getResponseCode",
+    "sources": [
+     "cal.ajtg",
+     "cal.cft",
+     "cal.crb",
+     "cal.cux",
+     "cal.qji"
+    ],
+    "sourceCount": 10
+   },
+   {
+    "value": "java.net.HttpURLConnection.getResponseMessage",
+    "sources": [
+     "cal.adny",
+     "cal.ajtg",
+     "cal.areu",
+     "cal.cux"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "java.net.HttpURLConnection.getURL",
+    "sources": [
+     "cal.cft"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.setChunkedStreamingMode",
+    "sources": [
+     "cal.adnw",
+     "cal.areg"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.HttpURLConnection.setConnectTimeout",
+    "sources": [
+     "cal.ajtg",
+     "cal.arae",
+     "cal.crb",
+     "cal.cux",
+     "cal.qjk"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "java.net.HttpURLConnection.setDoInput",
+    "sources": [
+     "cal.crb",
+     "cal.cux",
+     "cal.qjk"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.net.HttpURLConnection.setDoOutput",
+    "sources": [
+     "cal.adnw",
+     "cal.ajtg",
+     "cal.arae",
+     "cal.qji",
+     "cal.vuq"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "java.net.HttpURLConnection.setFixedLengthStreamingMode",
+    "sources": [
+     "cal.adnw",
+     "cal.areg"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.net.HttpURLConnection.setInstanceFollowRedirects",
+    "sources": [
+     "cal.arae",
+     "cal.crb",
+     "cal.cux",
+     "cal.qjk",
+     "cal.vuq"
+    ],
+    "sourceCount": 7
+   },
+   {
+    "value": "java.net.HttpURLConnection.setReadTimeout",
+    "sources": [
+     "cal.ajtg",
+     "cal.arae",
+     "cal.crb",
+     "cal.cux",
+     "cal.qjk"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "java.net.HttpURLConnection.setRequestMethod",
+    "sources": [
+     "cal.ajtg",
+     "cal.arae",
+     "cal.cft",
+     "cal.crb",
+     "cal.qji"
+    ],
+    "sourceCount": 8
+   },
+   {
+    "value": "java.net.HttpURLConnection.setRequestProperty",
+    "sources": [
+     "cal.adnw",
+     "cal.arae",
+     "cal.crb",
+     "cal.qji",
+     "cal.vuq"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "java.net.HttpURLConnection.setUseCaches",
+    "sources": [
+     "cal.ajtg",
+     "cal.crb",
+     "cal.cux",
+     "cal.qjk",
+     "cal.vuq"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "java.net.IDN.toASCII",
+    "sources": [
+     "cal.anpb",
+     "cal.aplz",
+     "cal.ardu"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.net.InetAddress.getAddress",
+    "sources": [
+     "cal.anpb",
+     "cal.aplz"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.InetAddress.getAllByName",
+    "sources": [
+     "cal.ansm",
+     "cal.apcy"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.InetAddress.getByAddress",
+    "sources": [
+     "cal.anpb",
+     "cal.apnu"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.InetAddress.getByName",
+    "sources": [
+     "cal.anrr",
+     "cal.apif"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.InetAddress.getHostAddress",
+    "sources": [
+     "cal.ansm"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.InetAddress.getHostName",
+    "sources": [
+     "cal.apdb"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.InetAddress.getLocalHost",
+    "sources": [
+     "cal.apdb"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.InetAddress.isLoopbackAddress",
+    "sources": [
+     "cal.tgz"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.InetSocketAddress.<init>",
+    "sources": [
+     "cal.adnz",
+     "cal.ansm",
+     "cal.apcy",
+     "cal.apif"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "java.net.InetSocketAddress.createUnresolved",
+    "sources": [
+     "cal.ansm",
+     "cal.aoyu",
+     "cal.apcy"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.net.InetSocketAddress.equals",
+    "sources": [
+     "cal.anpq"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.InetSocketAddress.getAddress",
+    "sources": [
+     "cal.anrr",
+     "cal.ansm",
+     "cal.apif",
+     "cal.aplz"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "java.net.InetSocketAddress.getHostName",
+    "sources": [
+     "cal.anrr",
+     "cal.ansm",
+     "cal.apdv",
+     "cal.apif",
+     "cal.aplz"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "java.net.InetSocketAddress.getPort",
+    "sources": [
+     "cal.anrr",
+     "cal.ansm",
+     "cal.apif",
+     "cal.aplz"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "java.net.InetSocketAddress.hashCode",
+    "sources": [
+     "cal.anpq"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.InetSocketAddress.isUnresolved",
+    "sources": [
+     "cal.aovk",
+     "cal.apif"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.InetSocketAddress.toString",
+    "sources": [
+     "cal.aozc",
+     "cal.apmc"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.MalformedURLException.getMessage",
+    "sources": [
+     "cal.ajtg"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.PasswordAuthentication.getPassword",
+    "sources": [
+     "cal.anrr",
+     "cal.apif"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.PasswordAuthentication.getUserName",
+    "sources": [
+     "cal.anrr",
+     "cal.apif"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.ProtocolException.<init>",
+    "sources": [
+     "cal.anoj",
+     "cal.anrn",
+     "cal.anrx",
+     "cal.ansn",
+     "cal.aplz"
+    ],
+    "sourceCount": 8
+   },
+   {
+    "value": "java.net.Proxy.<init>",
+    "sources": [
+     "cal.adnz"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.Proxy.address",
+    "sources": [
+     "cal.anrr",
+     "cal.ansm",
+     "cal.anso",
+     "cal.apif"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "java.net.Proxy.equals",
+    "sources": [
+     "cal.anpq"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.Proxy.hashCode",
+    "sources": [
+     "cal.anpq"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.Proxy.type",
+    "sources": [
+     "cal.anoj",
+     "cal.anrr",
+     "cal.ansm",
+     "cal.anso",
+     "cal.ansp"
+    ],
+    "sourceCount": 7
+   },
+   {
+    "value": "java.net.ProxySelector.connectFailed",
+    "sources": [
+     "cal.anso"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.ProxySelector.getDefault",
+    "sources": [
+     "cal.anol",
+     "cal.apie",
+     "cal.apif"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.net.ProxySelector.select",
+    "sources": [
+     "cal.ansm",
+     "cal.apif"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.Socket.<init>",
+    "sources": [
+     "cal.anoj"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.Socket.close",
+    "sources": [
+     "cal.anqc",
+     "cal.anqt",
+     "cal.aplg",
+     "cal.aplj",
+     "cal.aplz"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "java.net.Socket.connect",
+    "sources": [
+     "cal.anpw",
+     "cal.anpz"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.Socket.getInputStream",
+    "sources": [
+     "cal.ansp",
+     "cal.aplz"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.Socket.getLocalSocketAddress",
+    "sources": [
+     "cal.aplz"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.Socket.getOutputStream",
+    "sources": [
+     "cal.ansp",
+     "cal.aplz"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.Socket.getRemoteSocketAddress",
+    "sources": [
+     "cal.aplz"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.Socket.getSoTimeout",
+    "sources": [
+     "cal.ansp"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.Socket.isClosed",
+    "sources": [
+     "cal.ansp"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.Socket.isInputShutdown",
+    "sources": [
+     "cal.ansp"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.Socket.isOutputShutdown",
+    "sources": [
+     "cal.ansp"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.Socket.setSoTimeout",
+    "sources": [
+     "cal.anoj",
+     "cal.ansp",
+     "cal.aplz"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.net.Socket.setTcpNoDelay",
+    "sources": [
+     "cal.aplz"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.Socket.shutdownOutput",
+    "sources": [
+     "cal.aplz"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.SocketAddress.<init>",
+    "sources": [
+     "cal.aoxs"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.SocketException.<init>",
+    "sources": [
+     "cal.ansm"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.SocketTimeoutException.<init>",
+    "sources": [
+     "cal.anqu",
+     "cal.anqv",
+     "cal.anqx",
+     "cal.arbl",
+     "cal.arbm"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "java.net.SocketTimeoutException.initCause",
+    "sources": [
+     "cal.arbl",
+     "cal.arbm"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.URI.<init>",
+    "sources": [
+     "cal.acbj",
+     "cal.afqy",
+     "cal.anpc",
+     "cal.apdv",
+     "cal.aqoz"
+    ],
+    "sourceCount": 20
+   },
+   {
+    "value": "java.net.URI.create",
+    "sources": [
+     "cal.afsa",
+     "cal.arez",
+     "cal.pzs",
+     "cal.pzy",
+     "cal.rlk"
+    ],
+    "sourceCount": 9
+   },
+   {
+    "value": "java.net.URI.equals",
+    "sources": [
+     "cal.ajud",
+     "cal.ajvt",
+     "cal.cux"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.net.URI.getAuthority",
+    "sources": [
+     "cal.ajwp",
+     "cal.ajwr",
+     "cal.apdb",
+     "cal.apdv",
+     "cal.apmf"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "java.net.URI.getFragment",
+    "sources": [
+     "cal.ajwr",
+     "cal.aoym"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.URI.getHost",
+    "sources": [
+     "cal.ajus",
+     "cal.ajwr",
+     "cal.aoym",
+     "cal.aplz",
+     "cal.rlk"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "java.net.URI.getPath",
+    "sources": [
+     "cal.ajwr",
+     "cal.aoym",
+     "cal.apdc",
+     "cal.rlk",
+     "j"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "java.net.URI.getPort",
+    "sources": [
+     "cal.ajus",
+     "cal.ajwr",
+     "cal.aoym",
+     "cal.apdb",
+     "cal.aplz"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "java.net.URI.getQuery",
+    "sources": [
+     "cal.ajwr",
+     "cal.aoym"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.URI.getRawAuthority",
+    "sources": [
+     "j"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.URI.getRawFragment",
+    "sources": [
+     "j"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.URI.getRawPath",
+    "sources": [
+     "j"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URI.getRawQuery",
+    "sources": [
+     "j"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.URI.getScheme",
+    "sources": [
+     "cal.ajwr",
+     "cal.aoym",
+     "cal.apdc",
+     "cal.apgl",
+     "j"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "java.net.URI.getUserInfo",
+    "sources": [
+     "cal.ajwr",
+     "cal.aoym"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.URI.hashCode",
+    "sources": [
+     "cal.ajud",
+     "cal.ajvt"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.URI.isAbsolute",
+    "sources": [
+     "j"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URI.isOpaque",
+    "sources": [
+     "j"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URI.resolve",
+    "sources": [
+     "cal.arez"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URI.toString",
+    "sources": [
+     "cal.acbj",
+     "cal.apgr",
+     "cal.arez",
+     "com.google.android.libraries.hats20.SurveyPromptActivity"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "java.net.URI.toURL",
+    "sources": [
+     "cal.aqtq"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URISyntaxException.getMessage",
+    "sources": [
+     "cal.apgl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URL.<init>",
+    "sources": [
+     "cal.cft",
+     "cal.crb",
+     "cal.qjk",
+     "cal.qua",
+     "cal.tll"
+    ],
+    "sourceCount": 26
+   },
+   {
+    "value": "java.net.URL.equals",
+    "sources": [
+     "cal.xuf"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URL.getHost",
+    "sources": [
+     "cal.adjm",
+     "cal.adlw",
+     "cal.adnf",
+     "cal.dkp",
+     "cal.lvv"
+    ],
+    "sourceCount": 9
+   },
+   {
+    "value": "java.net.URL.getPath",
+    "sources": [
+     "cal.adjm",
+     "cal.adlw",
+     "cal.adnf",
+     "cal.dkp",
+     "cal.lvv"
+    ],
+    "sourceCount": 8
+   },
+   {
+    "value": "java.net.URL.getPort",
+    "sources": [
+     "cal.adjm",
+     "cal.adlw",
+     "cal.adnf",
+     "cal.dkp",
+     "cal.lvv"
+    ],
+    "sourceCount": 7
+   },
+   {
+    "value": "java.net.URL.getProtocol",
+    "sources": [
+     "cal.adjm",
+     "cal.crb",
+     "cal.dkp",
+     "cal.lvv",
+     "cal.qjk"
+    ],
+    "sourceCount": 9
+   },
+   {
+    "value": "java.net.URL.getQuery",
+    "sources": [
+     "cal.adjm",
+     "cal.adlw",
+     "cal.adnf",
+     "cal.dkp",
+     "cal.lvv"
+    ],
+    "sourceCount": 7
+   },
+   {
+    "value": "java.net.URL.getRef",
+    "sources": [
+     "cal.adjm",
+     "cal.adlw",
+     "cal.adnf",
+     "cal.dkp",
+     "cal.lvv"
+    ],
+    "sourceCount": 7
+   },
+   {
+    "value": "java.net.URL.getUserInfo",
+    "sources": [
+     "cal.adjm",
+     "cal.adlw",
+     "cal.adnf",
+     "cal.dkp",
+     "cal.lvv"
+    ],
+    "sourceCount": 7
+   },
+   {
+    "value": "java.net.URL.hashCode",
+    "sources": [
+     "cal.xuf"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URL.openConnection",
+    "sources": [
+     "cal.ajtg",
+     "cal.cft",
+     "cal.crb",
+     "cal.cux",
+     "cal.qjk"
+    ],
+    "sourceCount": 14
+   },
+   {
+    "value": "java.net.URL.openStream",
+    "sources": [
+     "cal.aqtq",
+     "cal.qua",
+     "cal.tll"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.net.URL.toString",
+    "sources": [
+     "cal.ahkv",
+     "cal.ardd",
+     "cal.cux",
+     "cal.dai",
+     "cal.xva"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "java.net.URL.toURI",
+    "sources": [
+     "cal.cux"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URLClassLoader.<init>",
+    "sources": [
+     "cal.ahkv"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URLConnection.getInputStream",
+    "sources": [
+     "cal.ardd"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URLConnection.getOutputStream",
+    "sources": [
+     "cal.ajtg"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URLConnection.getRequestProperty",
+    "sources": [
+     "cal.arae"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URLConnection.setRequestProperty",
+    "sources": [
+     "cal.arae"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.UnknownHostException.<init>",
+    "sources": [
+     "cal.ansm"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.UnknownServiceException.<init>",
+    "sources": [
+     "cal.anoj",
+     "cal.ansp"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.crypto.AEADBadTagException.<init>",
+    "sources": [
+     "cal.ajdj",
+     "cal.ajls",
+     "cal.ajlu"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "javax.crypto.Cipher.doFinal",
+    "sources": [
+     "cal.ajcx",
+     "cal.ajdo",
+     "cal.ajdv",
+     "cal.ajev",
+     "cal.ajlp"
+    ],
+    "sourceCount": 17
+   },
+   {
+    "value": "javax.crypto.Cipher.getBlockSize",
+    "sources": [
+     "cal.ajlp"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.crypto.Cipher.getIV",
+    "sources": [
+     "cal.ajev"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.crypto.Cipher.getInstance",
+    "sources": [
+     "cal.ajam",
+     "cal.ajev",
+     "cal.ajmg"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "javax.crypto.Cipher.getOutputSize",
+    "sources": [
+     "cal.ajcx",
+     "cal.ajdo",
+     "cal.ajlt"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "javax.crypto.Cipher.init",
+    "sources": [
+     "cal.ajcx",
+     "cal.ajdo",
+     "cal.ajdv",
+     "cal.ajev",
+     "cal.ajlp"
+    ],
+    "sourceCount": 11
+   },
+   {
+    "value": "javax.crypto.Cipher.updateAAD",
+    "sources": [
+     "cal.ajcx",
+     "cal.ajdo",
+     "cal.ajdv",
+     "cal.ajev",
+     "cal.ajlt"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "javax.crypto.KeyAgreement.getInstance",
+    "sources": [
+     "cal.ajmh"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.crypto.KeyGenerator.generateKey",
+    "sources": [
+     "cal.ajet",
+     "cal.bgt"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.crypto.KeyGenerator.getInstance",
+    "sources": [
+     "cal.ajet",
+     "cal.bgt"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.crypto.KeyGenerator.init",
+    "sources": [
+     "cal.ajet",
+     "cal.bgt"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.crypto.Mac.doFinal",
+    "sources": [
+     "cal.ajms",
+     "cal.uqo"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.crypto.Mac.getInstance",
+    "sources": [
+     "cal.ajmk",
+     "cal.uqo"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "javax.crypto.Mac.init",
+    "sources": [
+     "cal.ajmr",
+     "cal.uqo"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.crypto.Mac.update",
+    "sources": [
+     "cal.ajms"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.crypto.spec.GCMParameterSpec.<init>",
+    "sources": [
+     "cal.ajdv",
+     "cal.ajev",
+     "cal.ajlt"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "javax.crypto.spec.IvParameterSpec.<init>",
+    "sources": [
+     "cal.ajcx",
+     "cal.ajdo",
+     "cal.ajlp",
+     "cal.ajls",
+     "cal.ajlu"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "javax.crypto.spec.SecretKeySpec.<init>",
+    "sources": [
+     "cal.aizi",
+     "cal.ajcx",
+     "cal.ajdo",
+     "cal.ajdv",
+     "cal.uqo"
+    ],
+    "sourceCount": 11
+   },
+   {
+    "value": "javax.net.ssl.HostnameVerifier.verify",
+    "sources": [
+     "cal.ansp",
+     "cal.aplz"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.HttpsURLConnection.setSSLSocketFactory",
+    "sources": [
+     "cal.qjk"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLContext.createSSLEngine",
+    "sources": [
+     "cal.apnc"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLContext.getDefault",
+    "sources": [
+     "cal.apnc"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLContext.getInstance",
+    "sources": [
+     "cal.ahgr",
+     "cal.anph",
+     "cal.apnc",
+     "cal.qjk",
+     "cal.svk"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "javax.net.ssl.SSLContext.getProvider",
+    "sources": [
+     "cal.apnc"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLContext.getSocketFactory",
+    "sources": [
+     "cal.ahgr",
+     "cal.anph",
+     "cal.aplt",
+     "cal.qjk",
+     "cal.svk"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "javax.net.ssl.SSLContext.init",
+    "sources": [
+     "cal.ahgr",
+     "cal.anph",
+     "cal.apnc",
+     "cal.qjk",
+     "cal.svk"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "javax.net.ssl.SSLPeerUnverifiedException.<init>",
+    "sources": [
+     "cal.ansp",
+     "cal.aplz"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.SSLSession.getCipherSuite",
+    "sources": [
+     "cal.anoy",
+     "cal.aplz"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.SSLSession.getLocalCertificates",
+    "sources": [
+     "cal.anoy",
+     "cal.aplz"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.SSLSession.getPeerCertificates",
+    "sources": [
+     "cal.anoy",
+     "cal.ansr",
+     "cal.aplz",
+     "cal.apmw"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "javax.net.ssl.SSLSession.getPeerHost",
+    "sources": [
+     "cal.aplz"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLSocket.getEnabledCipherSuites",
+    "sources": [
+     "cal.anot",
+     "cal.ansp",
+     "cal.aplz"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "javax.net.ssl.SSLSocket.getEnabledProtocols",
+    "sources": [
+     "cal.anot",
+     "cal.ansp",
+     "cal.aplz"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "javax.net.ssl.SSLSocket.getSSLParameters",
+    "sources": [
+     "cal.apmf",
+     "cal.apmz"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.SSLSocket.getSession",
+    "sources": [
+     "cal.ansp",
+     "cal.aplz"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.SSLSocket.getSupportedCipherSuites",
+    "sources": [
+     "cal.ansp"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLSocket.setEnabledCipherSuites",
+    "sources": [
+     "cal.ansp",
+     "cal.aplz"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.SSLSocket.setEnabledProtocols",
+    "sources": [
+     "cal.ansp",
+     "cal.aplz"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.SSLSocket.setSSLParameters",
+    "sources": [
+     "cal.apmf",
+     "cal.apmz"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.SSLSocket.startHandshake",
+    "sources": [
+     "cal.ansp",
+     "cal.apmg"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.SSLSocketFactory.createSocket",
+    "sources": [
+     "cal.ansp",
+     "cal.aplz"
+    ],
+    "sourceCount": 2
+   }
+  ],
+  "appMethods": [
+   "cal.aak.execute",
+   "cal.aara.execute",
+   "cal.aawb.afterExecute",
+   "cal.aeom.execute",
+   "cal.aglj.execute",
+   "cal.aglx.execute",
+   "cal.agnj.execute",
+   "cal.aiuk.execute",
+   "cal.aiuq.execute",
+   "cal.aiuv.execute",
+   "cal.aiwg.execute",
+   "cal.aiwh.execute",
+   "cal.aiwi.execute",
+   "cal.aiwr.execute",
+   "cal.ajqh.execute",
+   "cal.ajqt.execute",
+   "cal.ajrl.execute",
+   "cal.ajro.execute",
+   "cal.ajxa.execute",
+   "cal.ajxr.execute",
+   "cal.ald.execute",
+   "cal.ansy.androidInjector",
+   "cal.anta.androidInjector",
+   "cal.antb.androidInjector",
+   "cal.aoyg.execute",
+   "cal.apfn.execute",
+   "cal.apgg.execute",
+   "cal.apkh.execute",
+   "cal.apkl.execute",
+   "cal.apog.execute",
+   "cal.aqbg.execute",
+   "cal.aqif.execute",
+   "cal.aqig.execute",
+   "cal.arae.onPostExecute",
+   "cal.arel.execute",
+   "cal.ares.execute",
+   "cal.arfn.execute",
+   "cal.arfr.execute",
+   "cal.arfu.allowDirectExecutor",
+   "cal.ava.execute",
+   "cal.bfn.execute",
+   "cal.bfr.execute",
+   "cal.bif.onUpgrade",
+   "cal.bmn.getRootAlpha",
+   "cal.bmn.setRootAlpha",
+   "cal.bop.execute",
+   "cal.bpc.execute",
+   "cal.brf.execute",
+   "cal.brj.execute",
+   "cal.btk.execute",
+   "cal.cdv.execute",
+   "cal.ces.execute",
+   "cal.ceu.execute",
+   "cal.cnk.onPostExecute",
+   "cal.cqx.execute",
+   "cal.cza.execute",
+   "cal.djn.execute",
+   "cal.djo.execute",
+   "cal.frt.execute",
+   "cal.fyr.execute",
+   "cal.gl.execute",
+   "cal.gm.asyncExecuteSyncRequestedAndStoredLocales",
+   "cal.gm.installViewFactory",
+   "cal.gm.lambda$asyncExecuteSyncRequestedAndStoredLocales$0",
+   "cal.gvl.onUpgrade",
+   "cal.hfb.execute",
+   "cal.hfc.execute",
+   "cal.hho.execute",
+   "cal.hhs.execute",
+   "cal.hij.execute",
+   "cal.hin.execute",
+   "cal.hiu.execute",
+   "cal.hjc.execute",
+   "cal.im.execute",
+   "cal.qeo.execute",
+   "cal.rch.androidInjector",
+   "cal.rfa.androidInjector",
+   "cal.rtf.androidInjector",
+   "cal.svn.execute",
+   "cal.tzu.execute",
+   "cal.udg.execute",
+   "cal.uhz.execute",
+   "cal.vad.execute",
+   "cal.vae.execute",
+   "cal.vc.execute",
+   "cal.vpe.execute",
+   "cal.xmh.onUpgrade",
+   "cal.xmk.onUpgrade",
+   "cal.xxo.execute",
+   "cal.ypp.onPostExecute",
+   "cal.zlz.execute",
+   "cal.zml.rejectedExecution",
+   "cal.zo.onUpgrade",
+   "com.google.android.calendar.AllInOneCalendarActivity.androidInjector",
+   "com.google.android.calendar.AlternateSearchActivity.androidInjector",
+   "com.google.android.calendar.CalendarApplication.androidInjector",
+   "com.google.android.calendar.alerts.DismissAlarmsService.androidInjector",
+   "com.google.android.calendar.alerts.NotificationActionTrampoline.androidInjector",
+   "com.google.android.calendar.event.EventInfoActivity.androidInjector",
+   "com.google.android.calendar.ical.ICalActivity.androidInjector",
+   "com.google.android.calendar.settings.SettingsActivity.androidInjector",
+   "com.google.android.gms.net.PlayServicesCronetProvider.tryToInstallCronetProvider",
+   "com.google.android.libraries.user.peoplesheet.ui.view.PeopleSheetActivity.androidInjector",
+   "j$.desugar.sun.nio.fs.o.getRoot",
+   "j$.nio.file.Path.getRoot",
+   "j$.nio.file.j.getRootDirectories",
+   "j$.nio.file.s.getRoot",
+   "j$.nio.file.t.getRoot",
+   "org.chromium.net.ExperimentalUrlRequest$Builder.allowDirectExecutor",
+   "org.chromium.net.NetworkQualityRttListener.getExecutor",
+   "org.chromium.net.NetworkQualityThroughputListener.getExecutor",
+   "org.chromium.net.RequestFinishedInfo$Listener.getExecutor",
+   "org.chromium.net.UrlRequest$Builder.allowDirectExecutor"
+  ],
+  "urls": [
+   {
+    "value": "http://google.com/",
+    "sources": [
+     "cal.lvv"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "http://play.google.com/store/apps/details?id=com.google.android.apps.docs",
+    "sources": [
+     "cal.inp"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "http://trace-depot/",
+    "sources": [
+     "cal.agjk"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "http://www.ccil.org/~cowan/tagsoup/features/bogons-empty",
+    "sources": [
+     "cal.ardd"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "http://www.ccil.org/~cowan/tagsoup/features/cdata-elements",
+    "sources": [
+     "cal.ardd"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "http://www.ccil.org/~cowan/tagsoup/features/default-attributes",
+    "sources": [
+     "cal.ardd"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "http://www.ccil.org/~cowan/tagsoup/features/ignorable-whitespace",
+    "sources": [
+     "cal.ardd"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "http://www.ccil.org/~cowan/tagsoup/features/ignore-bogons",
+    "sources": [
+     "cal.ardd"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "http://www.ccil.org/~cowan/tagsoup/features/restart-elements",
+    "sources": [
+     "cal.ardd"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "http://www.ccil.org/~cowan/tagsoup/features/root-bogons",
+    "sources": [
+     "cal.ardd"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "http://www.ccil.org/~cowan/tagsoup/features/translate-colons",
+    "sources": [
+     "cal.ardd"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "http://www.ccil.org/~cowan/tagsoup/properties/auto-detector",
+    "sources": [
+     "cal.ardd"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "http://www.ccil.org/~cowan/tagsoup/properties/scanner",
+    "sources": [
+     "cal.ardd"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "http://www.ccil.org/~cowan/tagsoup/properties/schema",
+    "sources": [
+     "cal.ardd",
+     "cal.nkg",
+     "cal.tjf"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "http://www.example.com",
+    "sources": [
+     "cal.ardh"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "http://www.google.com/calendar/feeds/",
+    "sources": [
+     "cal.adkk"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "http://www.google.com/calendar/feeds/%/events/%",
+    "sources": [
+     "cal.adkm"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "http://www.google.com/intl/%s/policies/terms",
+    "sources": [
+     "resources.arsc"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "http://www.gstatic.com/meet/phone/public_regional_config.bin",
+    "sources": [
+     "cal.ess",
+     "cal.qsv"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "https://%s/%s/%s",
+    "sources": [
+     "cal.ajtg"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://accounts.google.com/AccountChooser",
+    "sources": [
+     "cal.acji",
+     "cal.ackr"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "https://accounts.google.com/AccountChooser?continue=%s&faa=1&Email=%s",
+    "sources": [
+     "cal.rlk"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://autopush-notifications-pa.sandbox.googleapis.com:443",
+    "sources": [
+     "cal.xxz"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://autopush-qual-playground-notifications-pa.sandbox.googleapis.com:443",
+    "sources": [
+     "cal.xxz"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://calendar.google.com/",
+    "sources": [
+     "cal.rax",
+     "cal.ray",
+     "cal.raz",
+     "cal.rbe",
+     "cal.rbg"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "https://calendar.google.com/calendar/event?eid=%s",
+    "sources": [
+     "cal.dot"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://calendar.google.com/calendar/r",
+    "sources": [
+     "resources.arsc"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://chat.google.com/",
+    "sources": [
+     "cal.lfn"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://chat.google.com/add/dm",
+    "sources": [
+     "cal.dvm"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://chat.google.com/startdm",
+    "sources": [
+     "cal.acln",
+     "cal.dvm",
+     "cal.vwg"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "https://client-side-encryption.google.com/.well-known/cse-configuration",
+    "sources": [
+     "cal.aecf"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://client-side-encryption.google.com/oidc/",
+    "sources": [
+     "cal.aedq"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://crbug.com/581399",
+    "sources": [
+     "cal.arfu"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://cse",
+    "sources": [
+     "cal.aecf"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://dev-notifications-pa.corp.googleapis.com:443",
+    "sources": [
+     "cal.xxz"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://developer.android.com/reference/com/google/android/play/core/install/model/InstallErrorCode#",
+    "sources": [
+     "com.google.android.play.core.install.InstallException"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://developer.android.com/reference/com/google/android/play/core/review/model/ReviewErrorCode.html#",
+    "sources": [
+     "com.google.android.play.core.review.ReviewException"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://developer.android.com/training/articles/direct-boot",
+    "sources": [
+     "cal.cdg"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://developers.google.com/tink/faq/registration_errors",
+    "sources": [
+     "cal.aiyn"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://docs.google.com/",
+    "sources": [
+     "cal.lgv"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://drive-thirdparty.googleusercontent.com/64/type/",
+    "sources": [
+     "cal.ino",
+     "cal.tpp"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "https://feedback-pa.googleapis.com",
+    "sources": [
+     "cal.acaf"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://firebase.google.com/support/privacy/init-options",
+    "sources": [
+     "cal.ajsn",
+     "com.google.firebase.iid.FirebaseInstanceId"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "https://g.co/AndroidCertifiedDevice",
+    "sources": [
+     "resources.arsc"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://github.com/google/gson/blob/main/Troubleshooting.md#",
+    "sources": [
+     "cal.akau"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://github.com/google/gson/blob/main/Troubleshooting.md#malformed-json",
+    "sources": [
+     "cal.akau",
+     "cal.akav",
+     "cal.apev"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "https://github.com/googleapis/google-api-java-client#batching",
+    "sources": [
+     "cal.lvv"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://images",
+    "sources": [
+     "cal.aajz"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://lh3.googleusercontent.com",
+    "sources": [
+     "cal.aajy"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://maps.googleapis.com/maps/api/place/autocomplete/json",
+    "sources": [
+     "cal.suj"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://maps.googleapis.com/maps/api/place/details/json",
+    "sources": [
+     "cal.sul"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://maps.googleapis.com/maps/api/place/details/json?place_id=[PLACE_ID]&sensor=true&key=AIzaSyDwzOp5nlDuTO2MtXeMek6aD5e6rQs49Mk",
+    "sources": [
+     "cal.qdh"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://maps.googleapis.com/maps/api/place/details/json?reference=[REFERENCE_ID]&sensor=true&key=AIzaSyDwzOp5nlDuTO2MtXeMek6aD5e6rQs49Mk",
+    "sources": [
+     "cal.qdh"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://maps.googleapis.com/maps/api/place/photo?photoreference=[PHOTO_REFERENCE]&[DIMENSION_RESTRICTIONS]&sensor=true&key=AIzaSyDwzOp5nlDuTO2MtXeMek6aD5e6rQs49Mk",
+    "sources": [
+     "cal.qdg"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://maps.googleapis.com/maps/api/staticmap?size=[WIDTH]x[HEIGHT]&maptype=roadmap&sensor=true&key=AIzaSyDwzOp5nlDuTO2MtXeMek6aD5e6rQs49Mk&visual_refresh=true&markers=color:red%7Clabel:dot%7C[LATITUDE],[LONGITUDE]&visible=[VISIBLE]",
+    "sources": [
+     "cal.tll"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://myaccount.google.com/profile/name/edit",
+    "sources": [
+     "cal.ackr"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://myaccount.google.com/termsofservice",
+    "sources": [
+     "cal.yzf"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://notifications-pa.googleapis.com:443",
+    "sources": [
+     "cal.xxz"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://play.google.com/store/apps/details",
+    "sources": [
+     "cal.aixf"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://play.google.com/store/apps/details?id=",
+    "sources": [
+     "cal.dsu",
+     "cal.lfn",
+     "cal.lgf",
+     "cal.lgh"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "https://play.google.com/store/apps/details?id=com.google.android.apps.dynamite",
+    "sources": [
+     "cal.dvm",
+     "cal.vwg"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "https://play.google.com/store/apps/details?id=com.google.android.apps.tasks",
+    "sources": [
+     "cal.lfs"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://play.google.com/store/apps/details?id=com.google.android.gm",
+    "sources": [
+     "cal.lfn"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://play.google.com/store/apps/details?id=com.google.android.talk",
+    "sources": [
+     "cal.acle"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://plus.google.com/",
+    "sources": [
+     "cal.ugk"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://ssl.gstatic.com/tmly/f8944938hffheth4ew890ht4i8/flairs/",
+    "sources": [
+     "cal.emy",
+     "cal.qcn",
+     "cal.qcv"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "https://staging-notifications-pa.sandbox.googleapis.com:443",
+    "sources": [
+     "cal.xxz"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://staging-qual-qa-notifications-pa.sandbox.googleapis.com:443",
+    "sources": [
+     "cal.xxz"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://support.google.com/android/answer/9084191?ref_topic=7651007",
+    "sources": [
+     "resources.arsc"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://support.google.com/calendar/",
+    "sources": [
+     "cal.qgo"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://support.google.com/calendar/?p=add_attachments_android",
+    "sources": [
+     "resources.arsc"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://support.google.com/calendar/answer/10733297",
+    "sources": [
+     "cal.rba"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://support.google.com/calendar/answer/12928168",
+    "sources": [
+     "cal.jai",
+     "cal.qye"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "https://support.google.com/calendar/answer/6084018",
+    "sources": [
+     "cal.sbf"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://support.google.com/calendar/answer/9123539",
+    "sources": [
+     "resources.arsc"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://support.google.com/calendar?p=link_sharing_android",
+    "sources": [
+     "resources.arsc"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://support.google.com/calendar?p=manage_invitations",
+    "sources": [
+     "cal.rfp",
+     "cal.rut",
+     "cal.rxh"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "https://support.google.com/calendar?p=non_google_foreground_accounts",
+    "sources": [
+     "cal.exc",
+     "cal.ish",
+     "cal.nnb",
+     "cal.sar",
+     "com.google.android.calendar.settings.accountmanagement.AccountManagementPreferenceFragment"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "https://support.google.com/calendar?p=pending_tasks",
+    "sources": [
+     "cal.lsh"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://support.google.com/calendar?p=prevent_android_spam",
+    "sources": [
+     "cal.rut",
+     "cal.rxh"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "https://support.google.com/googleplay/answer/113412",
+    "sources": [
+     "cal.anuw",
+     "cal.efv"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "https://support.google.com/tasks/answer/11549608?p=delete_shared_tasks",
+    "sources": [
+     "cal.loi",
+     "cal.loj",
+     "cal.rfw",
+     "cal.rgd"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "https://support.google.com/tasks?p=report_assigned_tasks",
+    "sources": [
+     "cal.rgb"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://tracedepot-pa.googleapis.com/%s/%s",
+    "sources": [
+     "cal.agji"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://www.google.com/calendar/feeds/",
+    "sources": [
+     "cal.adkm"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://www.google.com/policies/privacy",
+    "sources": [
+     "cal.yze"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://www.google.com/policies/privacy/",
+    "sources": [
+     "cal.aagz",
+     "com.google.android.libraries.privacy.policy.BrowserNotFoundException"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "https://www.google.com/policies/terms/",
+    "sources": [
+     "cal.acba"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://www.googleapis.com/",
+    "sources": [
+     "cal.adqf",
+     "cal.advd"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "https://www.googleapis.com/auth/admin.directory.resource.calendar.readonly",
+    "sources": [
+     "cal.gti",
+     "cal.nds",
+     "cal.rej"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "https://www.googleapis.com/auth/calendar",
+    "sources": [
+     "cal.adjp",
+     "cal.adlk",
+     "cal.hde",
+     "cal.rpa",
+     "com.google.calendar.v2a.shared.net.impl.android.SyncServiceRequestExecutor"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "https://www.googleapis.com/auth/calendar.readonly",
+    "sources": [
+     "cal.dod",
+     "cal.dvs",
+     "cal.dxk",
+     "cal.ejh",
+     "cal.fhq"
+    ],
+    "sourceCount": 14
+   },
+   {
+    "value": "https://www.googleapis.com/auth/chat.spaces.readonly",
+    "sources": [
+     "cal.lvp"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://www.googleapis.com/auth/drive",
+    "sources": [
+     "cal.pyn",
+     "cal.pys"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "https://www.googleapis.com/auth/drive.metadata.readonly",
+    "sources": [
+     "cal.lvw"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://www.googleapis.com/auth/notifications",
+    "sources": [
+     "cal.xid",
+     "cal.xyp",
+     "cal.ycy",
+     "cal.yjx"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "https://www.googleapis.com/auth/peopleapi.readonly",
+    "sources": [
+     "cal.acgy",
+     "cal.amdk",
+     "cal.anmt",
+     "cal.aooe",
+     "cal.exn"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "https://www.googleapis.com/auth/peopleapi.readwrite",
+    "sources": [
+     "cal.amcz",
+     "cal.amda",
+     "cal.amdg",
+     "cal.amdj"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "https://www.googleapis.com/auth/photos.image.readonly",
+    "sources": [
+     "cal.yfc"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://www.googleapis.com/auth/supportcontent",
+    "sources": [
+     "cal.abyo"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://www.googleapis.com/auth/tasks",
+    "sources": [
+     "cal.aefe",
+     "cal.lvi"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "https://www.googleapis.com/auth/tracedepot",
+    "sources": [
+     "cal.afwe"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://www.googleapis.com/batch",
+    "sources": [
+     "cal.adlw",
+     "cal.lvv"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "https://www.gstatic.com/gnp_",
+    "sources": [
+     "cal.yfc"
+    ],
+    "sourceCount": 1
+   }
+  ],
+  "notableStrings": [
+   {
+    "value": "347835753abee7989f767d3ba5a5a2dd",
+    "sources": [
+     "androidx.work.impl.WorkDatabase_Impl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "EditText needs to be an AutoCompleteTextView if an Exposed Dropdown Menu is being used.",
+    "sources": [
+     "cal.adal"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "FRIDAY",
+    "sources": [
+     "cal.annd",
+     "cal.hrt",
+     "j"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "ThirdPartyDeviceManagementRequired",
+    "sources": [
+     "cal.txp"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "test-keys",
+    "sources": [
+     "cal.aaav",
+     "cal.adgi",
+     "cal.occ"
+    ],
+    "sourceCount": 3
+   }
+  ],
+  "shortNamedClasses": 1348
+ }
+}

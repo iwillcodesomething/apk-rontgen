@@ -1,0 +1,5369 @@
+{
+ "schemaVersion": 3,
+ "source": {
+  "fileName": "GoogleTTS.apk",
+  "sizeBytes": 74021021,
+  "sha256": "21a70876b80d82e11164060a71a9c8fe560d4a7237268bd878ae2035a5f7f4aa"
+ },
+ "manifest": {
+  "packageName": "com.google.android.tts",
+  "versionCode": 210476567,
+  "versionName": "googletts.google-speech-apk_20240319.00_p0.617183227",
+  "minSdk": 26,
+  "targetSdk": 34,
+  "label": "Speech Recognition and Synthesis from Google",
+  "usesPermissions": [
+   {
+    "name": "android.permission.INTERNET"
+   },
+   {
+    "name": "android.permission.DOWNLOAD_WITHOUT_NOTIFICATION"
+   },
+   {
+    "name": "android.permission.FOREGROUND_SERVICE"
+   },
+   {
+    "name": "android.permission.FOREGROUND_SERVICE_DATA_SYNC"
+   },
+   {
+    "name": "com.google.android.providers.gsf.permission.READ_GSERVICES"
+   },
+   {
+    "name": "android.permission.ACCESS_NETWORK_STATE"
+   },
+   {
+    "name": "android.permission.GET_PACKAGE_SIZE"
+   },
+   {
+    "name": "android.permission.WAKE_LOCK"
+   },
+   {
+    "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+   },
+   {
+    "name": "android.permission.QUERY_ALL_PACKAGES"
+   },
+   {
+    "name": "android.permission.RECORD_AUDIO"
+   },
+   {
+    "name": "android.permission.UPDATE_APP_OPS_STATS"
+   },
+   {
+    "name": "android.permission.START_ACTIVITIES_FROM_BACKGROUND"
+   },
+   {
+    "name": "android.permission.SYSTEM_ALERT_WINDOW"
+   }
+  ],
+  "declaredPermissions": [
+   {
+    "name": "com.google.android.tts.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+    "protectionLevel": 2
+   }
+  ],
+  "application": {
+   "usesCleartextTraffic": false,
+   "applicationClass": "com.google.android.apps.speech.tts.googletts.GoogleTTSRoot_Application"
+  },
+  "components": [
+   {
+    "kind": "SERVICE",
+    "name": "com.google.android.libraries.phenotype.registration.PhenotypeMetadataHolderService",
+    "exportedAttr": false,
+    "exported": false,
+    "enabled": false,
+    "intentFilters": [
+     {
+      "actions": [
+       "com.google.android.libraries.phenotype.registration.PhenotypeMetadataHolderService"
+      ]
+     }
+    ],
+    "metaData": {
+     "com.google.android.gms.phenotype.heterodyne_info.binarypb:com.google.android.libraries.search.audio.device": "res/FD",
+     "com.google.android.gms.phenotype.heterodyne_info.binarypb:com.google.android.gms.auth_account": "res/pB",
+     "com.google.android.gms.phenotype.heterodyne_info.binarypb:com.google.android.libraries.consentverifier": "res/M8",
+     "com.google.android.gms.phenotype.registration.binarypb:com.google.android.libraries.consentverifier": "res/5b.binarypb",
+     "com.google.android.gms.phenotype.registration.binarypb:com.google.android.gms.icing.mdd": "res/3m.binarypb",
+     "com.google.android.gms.phenotype.heterodyne_info.binarypb:com.google.android.gms.usagereporting": "res/Gy",
+     "com.google.android.gms.phenotype.heterodyne_info.binarypb:com.google.android.libraries.performance.primes": "res/HJ",
+     "com.google.android.gms.phenotype.registration.binarypb:com.google.android.libraries.performance.primes": "res/6Z.binarypb",
+     "com.google.android.gms.phenotype.heterodyne_info.binarypb:com.google.android.libraries.search.device": "res/fj",
+     "com.google.android.gms.phenotype.heterodyne_info.binarypb:com.google.android.apps.search.transcription.device": "res/S6",
+     "com.google.android.gms.phenotype.registration.binarypb:com.google.android.apps.search.transcription.device": "res/Hp.binarypb",
+     "com.google.android.gms.phenotype.heterodyne_info.binarypb:com.google.android.apps.search.transcription.uidevice": "res/mi",
+     "com.google.android.gms.phenotype.registration.binarypb:com.google.android.apps.search.transcription.uidevice": "res/Th.binarypb",
+     "com.google.android.gms.phenotype.registration.binarypb:com.google.android.tts": "res/6o.binarypb"
+    }
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.google.android.apps.search.transcription.ui.TranscriptionActivity",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "ACTIVITY_ALIAS",
+    "name": "com.google.android.apps.speech.tts.googletts.service.GoogleTTSActivity",
+    "exportedAttr": true,
+    "exported": true,
+    "enabled": false,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.speech.action.RECOGNIZE_SPEECH"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.google.android.apps.search.transcription.voiceime.permissions.PermissionsActivity",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.google.android.apps.speech.tts.googletts.service.GoogleTTSRecognitionService",
+    "exportedAttr": true,
+    "exported": true,
+    "enabled": false,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.speech.RecognitionService"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT"
+      ]
+     }
+    ],
+    "metaData": {
+     "android.speech": "res/b8.xml"
+    }
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.google.android.libraries.speech.transcription.recognition.grpc.GoogleAsrService",
+    "exportedAttr": true,
+    "exported": true
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.google.android.libraries.mdi.download.foreground.sting.ForegroundDownloadService",
+    "exportedAttr": false,
+    "exported": false,
+    "enabled": false
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.google.android.apps.speech.tts.googletts.settings.asr.SettingsActivity",
+    "exportedAttr": false,
+    "exported": false,
+    "enabled": false,
+    "intentFilters": [
+     {
+      "actions": [
+       ".settings.asr.SettingsActivity"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.google.android.apps.speech.tts.googletts.settings.asr.AddLanguagesActivity",
+    "exportedAttr": false,
+    "exported": false,
+    "enabled": false,
+    "intentFilters": [
+     {
+      "actions": [
+       ".settings.asr.AddLanguagesActivity"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.google.android.apps.speech.tts.googletts.settings.asr.ForceEnableTntComponentsActivity",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.speech.tts.FORCE_ENABLE_TNT"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT"
+      ]
+     }
+    ],
+    "metaData": {
+     "distractionOptimized": "true"
+    }
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.google.android.apps.speech.tts.googletts.settings.privacydashboard.PrivacyDashboardActivity",
+    "exportedAttr": true,
+    "exported": true,
+    "permission": "android.permission.START_VIEW_PERMISSION_USAGE",
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.VIEW_PERMISSION_USAGE_FOR_PERIOD",
+       "android.intent.action.VIEW_PERMISSION_USAGE"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.google.android.apps.speech.tts.googletts.local.voicepack.VoicepackUpdater_Receiver",
+    "exportedAttr": false,
+    "exported": false,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.MY_PACKAGE_REPLACED",
+       "android.intent.action.LOCALE_CHANGED",
+       "android.intent.action.PACKAGE_CHANGED"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.google.android.apps.speech.tts.googletts.service.GoogleTtsService",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.TTS_SERVICE"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT"
+      ]
+     }
+    ],
+    "metaData": {
+     "android.speech.tts": "res/4m.xml"
+    }
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.google.android.apps.speech.tts.googletts.settings.CheckVoiceData",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.speech.tts.engine.CHECK_TTS_DATA"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.google.android.apps.speech.tts.googletts.settings.GetSampleText",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.speech.tts.engine.GET_SAMPLE_TEXT"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.google.android.apps.speech.tts.googletts.settings.EngineSettings",
+    "exportedAttr": false,
+    "exported": false,
+    "intentFilters": [
+     {
+      "actions": [
+       ".settings.EngineSettings"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.google.android.apps.speech.tts.googletts.local.voicepack.ui.VoiceDataInstallActivity",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.speech.tts.engine.INSTALL_TTS_DATA"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.google.android.apps.speech.tts.googletts.local.voicepack.ui.MultipleVoicesActivity",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.google.android.apps.speech.tts.googletts.settings.AnalyticsActivity",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.google.android.libraries.micore.superpacks.scheduling.DownloadJobService",
+    "exportedAttr": false,
+    "exported": false,
+    "permission": "android.permission.BIND_JOB_SERVICE"
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService",
+    "exportedAttr": true,
+    "exported": true,
+    "permission": "android.permission.BIND_INPUT_METHOD",
+    "enabled": false,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.view.InputMethod"
+      ]
+     }
+    ],
+    "metaData": {
+     "android.view.im": "res/04.xml"
+    }
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.ui.VoiceImeSettingsActivity",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.google.android.gms.common.api.GoogleApiActivity",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.google.android.libraries.directboot.DirectBootHelperService",
+    "exportedAttr": false,
+    "exported": false,
+    "enabled": false
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.google.android.libraries.performance.primes.transmitter.LifeboatReceiver",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.google.android.libraries.phenotype.client.stable.AccountRemovedBroadcastReceiver",
+    "exportedAttr": true,
+    "exported": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.accounts.action.ACCOUNT_REMOVED"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.google.android.libraries.phenotype.client.stable.PhenotypeUpdateBackgroundBroadcastReceiver",
+    "exportedAttr": true,
+    "exported": true,
+    "permission": "com.google.android.gms.permission.PHENOTYPE_UPDATE_BROADCAST",
+    "intentFilters": [
+     {
+      "actions": [
+       "com.google.android.gms.phenotype.UPDATE"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.google.android.libraries.social.licenses.LicenseMenuActivity",
+    "exportedAttr": true,
+    "exported": true
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.google.android.libraries.social.licenses.LicenseActivity",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.google.android.libraries.speech.modelmanager.languagepack.legacy.LanguagePackDetailsReceiver_Receiver",
+    "exportedAttr": true,
+    "exported": true,
+    "enabled": false,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.speech.action.GET_LANGUAGE_DETAILS"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.google.android.libraries.speech.modelmanager.languagepack.legacy.DownloadActivity",
+    "exportedAttr": true,
+    "exported": true,
+    "enabled": false,
+    "intentFilters": [
+     {
+      "actions": [
+       "com.google.recognition.action.DOWNLOAD_LANGUAGE"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.google.android.libraries.speech.modelmanager.languagepack.ui.grpc.DownloadActivityStarterService",
+    "exported": false
+   },
+   {
+    "kind": "ACTIVITY",
+    "name": "com.google.android.libraries.speech.modelmanager.languagepack.ui.DownloadActivity",
+    "exported": false
+   },
+   {
+    "kind": "PROVIDER",
+    "name": "com.google.android.libraries.speech.transcription.recording.AudioRecordingProvider$AudioRecordingFileProvider",
+    "exportedAttr": false,
+    "exported": false,
+    "authorities": "com.google.android.tts.AudioRecordingProvider",
+    "metaData": {
+     "android.support.FILE_PROVIDER_PATHS": "res/kG.xml"
+    }
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.google.apps.tiktok.concurrent.AndroidFuturesService",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.google.apps.tiktok.concurrent.InternalForegroundService",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "com.google.apps.tiktok.experiments.phenotype.ConfigurationUpdatedReceiver_Receiver",
+    "exportedAttr": true,
+    "exported": true,
+    "permission": "com.google.android.gms.permission.PHENOTYPE_UPDATE_BROADCAST",
+    "intentFilters": [
+     {
+      "actions": [
+       "com.google.android.gms.phenotype.UPDATE"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.google.frameworks.client.data.android.server.tiktok.MainProcessEndpointService",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "SERVICE",
+    "name": "android.net.http.MetaDataHolder",
+    "exportedAttr": false,
+    "exported": false,
+    "enabled": false,
+    "metaData": {
+     "android.net.http.EnableTelemetry": "true"
+    }
+   },
+   {
+    "kind": "SERVICE",
+    "name": "androidx.room.MultiInstanceInvalidationService",
+    "exportedAttr": false,
+    "exported": false
+   },
+   {
+    "kind": "SERVICE",
+    "name": "androidx.work.impl.background.systemalarm.SystemAlarmService",
+    "exportedAttr": false,
+    "exported": false,
+    "enabled": false
+   },
+   {
+    "kind": "SERVICE",
+    "name": "androidx.work.impl.background.systemjob.SystemJobService",
+    "exportedAttr": true,
+    "exported": true,
+    "permission": "android.permission.BIND_JOB_SERVICE",
+    "enabled": true
+   },
+   {
+    "kind": "SERVICE",
+    "name": "androidx.work.impl.foreground.SystemForegroundService",
+    "exportedAttr": false,
+    "exported": false,
+    "enabled": true
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "androidx.work.impl.utils.ForceStopRunnable$BroadcastReceiver",
+    "exportedAttr": false,
+    "exported": false,
+    "enabled": true
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy",
+    "exportedAttr": false,
+    "exported": false,
+    "enabled": false,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.ACTION_POWER_CONNECTED",
+       "android.intent.action.ACTION_POWER_DISCONNECTED"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy",
+    "exportedAttr": false,
+    "exported": false,
+    "enabled": false,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.BATTERY_OKAY",
+       "android.intent.action.BATTERY_LOW"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy",
+    "exportedAttr": false,
+    "exported": false,
+    "enabled": false,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.DEVICE_STORAGE_LOW",
+       "android.intent.action.DEVICE_STORAGE_OK"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy",
+    "exportedAttr": false,
+    "exported": false,
+    "enabled": false,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.net.conn.CONNECTIVITY_CHANGE"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "androidx.work.impl.background.systemalarm.RescheduleReceiver",
+    "exportedAttr": false,
+    "exported": false,
+    "enabled": false,
+    "intentFilters": [
+     {
+      "actions": [
+       "android.intent.action.BOOT_COMPLETED",
+       "android.intent.action.TIME_SET",
+       "android.intent.action.TIMEZONE_CHANGED"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver",
+    "exportedAttr": false,
+    "exported": false,
+    "enabled": false,
+    "intentFilters": [
+     {
+      "actions": [
+       "androidx.work.impl.background.systemalarm.UpdateProxies"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "RECEIVER",
+    "name": "androidx.work.impl.diagnostics.DiagnosticsReceiver",
+    "exportedAttr": true,
+    "exported": true,
+    "permission": "android.permission.DUMP",
+    "enabled": true,
+    "intentFilters": [
+     {
+      "actions": [
+       "androidx.work.diagnostics.REQUEST_DIAGNOSTICS"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "PROVIDER",
+    "name": "com.android.car.ui.core.CarUiInstaller",
+    "exportedAttr": false,
+    "exported": false,
+    "authorities": "com.google.android.tts.CarUiInstaller"
+   },
+   {
+    "kind": "PROVIDER",
+    "name": "com.android.car.ui.core.SearchResultsProvider",
+    "exportedAttr": true,
+    "exported": true,
+    "authorities": "com.google.android.tts.SearchResultsProvider"
+   },
+   {
+    "kind": "SERVICE",
+    "name": "com.google.android.build.data.PropertiesServiceHolder",
+    "exportedAttr": false,
+    "exported": false,
+    "enabled": false,
+    "intentFilters": [
+     {
+      "actions": [
+       "com.google.android.build.data.Properties"
+      ]
+     }
+    ],
+    "metaData": {
+     "com.google.android.build.data.properties": "res/YA.pb"
+    }
+   }
+  ]
+ },
+ "signing": {
+  "verified": true,
+  "schemes": [
+   2,
+   3
+  ],
+  "certificates": [
+   {
+    "subject": "CN=Android,OU=Android,O=Google Inc.,L=Mountain View,ST=California,C=US",
+    "issuer": "CN=Android,OU=Android,O=Google Inc.,L=Mountain View,ST=California,C=US",
+    "sha256": "f0fd6c5b410f25cb25c3b53346c8972fae30f8ee7411df910480ad6b2d60db83",
+    "notBefore": "2008-08-21",
+    "notAfter": "2036-01-07",
+    "signatureAlgorithm": "MD5withRSA",
+    "publicKeyAlgorithm": "RSA",
+    "publicKeyBits": 2048
+   }
+  ]
+ },
+ "archive": {
+  "entryCount": 898,
+  "dexFiles": [
+   "classes.dex",
+   "classes2.dex"
+  ],
+  "nativeLibraries": [
+   "lib/x86_64/libcronet.122.0.6238.4.so",
+   "lib/x86_64/libgoogle_speech_jni.so",
+   "lib/x86_64/libmappedcountercacheversionjni.so",
+   "lib/x86_64/libogg_opus_encoder.so",
+   "lib/x86_64/libopusV2JNI.so",
+   "lib/x86_64/libtts_android.so"
+  ]
+ },
+ "code": {
+  "dexFiles": 2,
+  "classCount": 8622,
+  "packages": {
+   "": 7693,
+   "J": 1,
+   "android.support.annotation": 1,
+   "android.support.constraint": 1,
+   "android.support.v4.graphics.drawable": 1,
+   "android.support.v7.app": 2,
+   "android.support.v7.view.menu": 3,
+   "android.support.v7.widget": 21,
+   "androidx.annotation": 1,
+   "androidx.constraintlayout.widget": 2,
+   "androidx.coordinatorlayout.widget": 1,
+   "androidx.core.app": 3,
+   "androidx.core.graphics.drawable": 2,
+   "androidx.core.widget": 1,
+   "androidx.lifecycle": 1,
+   "androidx.media": 9,
+   "androidx.media3.decoder": 1,
+   "androidx.preference": 15,
+   "androidx.preference.internal": 1,
+   "androidx.room": 1,
+   "androidx.transition": 1,
+   "androidx.versionedparcelable": 2,
+   "androidx.viewpager.widget": 1,
+   "androidx.wear.ambient": 25,
+   "androidx.wear.widget": 4,
+   "androidx.wear.widget.drawer": 1,
+   "androidx.window.area.reflectionguard": 5,
+   "androidx.window.extensions.core.util.function": 3,
+   "androidx.work": 6,
+   "androidx.work.impl": 2,
+   "androidx.work.impl.background.systemalarm": 7,
+   "androidx.work.impl.background.systemjob": 1,
+   "androidx.work.impl.diagnostics": 1,
+   "androidx.work.impl.foreground": 1,
+   "androidx.work.impl.utils": 1,
+   "androidx.work.impl.workers": 3,
+   "com.android.car.ui": 6,
+   "com.android.car.ui.appstyledview": 3,
+   "com.android.car.ui.baselayout": 2,
+   "com.android.car.ui.core": 3,
+   "com.android.car.ui.pluginsupport": 101,
+   "com.android.car.ui.preference": 16,
+   "com.android.car.ui.recyclerview": 22,
+   "com.android.car.ui.shortcutspopup": 1,
+   "com.android.car.ui.toolbar": 77,
+   "com.android.car.ui.uxr": 8,
+   "com.google.android.apps.common.proguard": 6,
+   "com.google.android.apps.search.transcription.ui": 2,
+   "com.google.android.apps.search.transcription.voiceime": 1,
+   "com.google.android.apps.search.transcription.voiceime.permissions": 1,
+   "com.google.android.apps.speech.tts.googletts": 1,
+   "com.google.android.apps.speech.tts.googletts.audio": 1,
+   "com.google.android.apps.speech.tts.googletts.common": 1,
+   "com.google.android.apps.speech.tts.googletts.dispatch": 2,
+   "com.google.android.apps.speech.tts.googletts.local.greco3": 2,
+   "com.google.android.apps.speech.tts.googletts.local.langid": 1,
+   "com.google.android.apps.speech.tts.googletts.local.voicepack": 1,
+   "com.google.android.apps.speech.tts.googletts.local.voicepack.ui": 2,
+   "com.google.android.apps.speech.tts.googletts.service": 2,
+   "com.google.android.apps.speech.tts.googletts.settings": 7,
+   "com.google.android.apps.speech.tts.googletts.settings.asr": 6,
+   "com.google.android.apps.speech.tts.googletts.settings.asr.voiceime": 1,
+   "com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.ui": 1,
+   "com.google.android.apps.speech.tts.googletts.settings.privacydashboard": 1,
+   "com.google.android.apps.speech.tts.googletts.util": 2,
+   "com.google.android.build.data": 1,
+   "com.google.android.gms.auth.api.signin": 1,
+   "com.google.android.gms.common": 3,
+   "com.google.android.gms.common.annotation": 1,
+   "com.google.android.gms.common.api": 3,
+   "com.google.android.gms.common.api.internal": 2,
+   "com.google.android.gms.common.data": 2,
+   "com.google.android.gms.common.internal": 1,
+   "com.google.android.gms.common.util": 1,
+   "com.google.android.gms.dynamite": 1,
+   "com.google.android.gms.feedback": 1,
+   "com.google.android.gms.people.contactssync": 3,
+   "com.google.android.gms.people.contactssync.model": 1,
+   "com.google.android.gms.people.protomodel": 1,
+   "com.google.android.libraries.assistant.soda": 2,
+   "com.google.android.libraries.assistant.soda.data": 1,
+   "com.google.android.libraries.assistant.soda.s3client": 2,
+   "com.google.android.libraries.directboot": 1,
+   "com.google.android.libraries.mdi.download.foreground.sting": 1,
+   "com.google.android.libraries.mdi.download.workmanager.workers": 1,
+   "com.google.android.libraries.micore.superpacks.scheduling": 1,
+   "com.google.android.libraries.performance.primes.metrics.storage": 1,
+   "com.google.android.libraries.performance.primes.transmitter": 1,
+   "com.google.android.libraries.performance.primes.transmitter.clearcut": 1,
+   "com.google.android.libraries.phenotype.client.stable": 2,
+   "com.google.android.libraries.phenotype.registration": 1,
+   "com.google.android.libraries.social.licenses": 2,
+   "com.google.android.libraries.speech.modelmanager.languagepack.legacy": 2,
+   "com.google.android.libraries.speech.modelmanager.languagepack.ui": 1,
+   "com.google.android.libraries.speech.modelmanager.languagepack.ui.grpc": 1,
+   "com.google.android.libraries.speech.transcription.recognition.grpc": 1,
+   "com.google.android.libraries.speech.transcription.recording": 1,
+   "com.google.android.material.appbar": 6,
+   "com.google.android.material.behavior": 2,
+   "com.google.android.material.bottomsheet": 1,
+   "com.google.android.material.floatingactionbutton": 4,
+   "com.google.android.material.internal": 6,
+   "com.google.android.material.search": 2,
+   "com.google.android.material.snackbar": 3,
+   "com.google.android.material.theme": 1,
+   "com.google.apps.tiktok.concurrent": 2,
+   "com.google.apps.tiktok.contrib.work": 1,
+   "com.google.apps.tiktok.experiments.phenotype": 1,
+   "com.google.audio.hearing.common": 1,
+   "com.google.frameworks.client.data.android.server.tiktok": 1,
+   "com.google.protobuf.contrib.android": 1,
+   "j$.adapter": 1,
+   "j$.com.android.tools.r8": 2,
+   "j$.desugar.sun.nio.fs": 3,
+   "j$.io": 2,
+   "j$.lang": 1,
+   "j$.net": 2,
+   "j$.nio.channels": 1,
+   "j$.nio.file.attribute": 1,
+   "j$.sun.misc": 1,
+   "j$.sun.security.action": 1,
+   "j$.time": 31,
+   "j$.time.chrono": 38,
+   "j$.time.format": 29,
+   "j$.time.temporal": 24,
+   "j$.time.zone": 9,
+   "j$.util": 60,
+   "j$.util.concurrent": 33,
+   "j$.util.concurrent.atomic": 2,
+   "j$.util.function": 17,
+   "j$.util.stream": 103,
+   "java.io": 1,
+   "java.nio.channels": 1,
+   "java.util.function": 21,
+   "kotlinx.coroutines": 1,
+   "kotlinx.coroutines.android": 1,
+   "org.chromium.base": 24,
+   "org.chromium.base.memory": 2,
+   "org.chromium.base.task": 1,
+   "org.chromium.build.annotations": 3,
+   "org.chromium.net": 12,
+   "org.chromium.net.impl": 8,
+   "org.chromium.url": 1,
+   "org.jni_zero": 3
+  },
+  "apiCalls": [
+   {
+    "value": "android.accessibilityservice.AccessibilityServiceInfo.getSettingsActivityName",
+    "sources": [
+     "fta"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.app.ActivityManager$MemoryInfo.<init>",
+    "sources": [
+     "drm",
+     "dvn"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.app.ActivityManager$RunningAppProcessInfo.<init>",
+    "sources": [
+     "brs",
+     "cgf"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.app.ActivityManager.getHistoricalProcessExitReasons",
+    "sources": [
+     "bjq",
+     "dpy",
+     "fww"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.app.ActivityManager.getMemoryInfo",
+    "sources": [
+     "drm",
+     "dvn"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.app.ActivityManager.getMyMemoryState",
+    "sources": [
+     "brs",
+     "cgf"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.app.ActivityManager.getProcessMemoryInfo",
+    "sources": [
+     "org.chromium.base.memory.MemoryInfoBridge"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.app.ActivityManager.getRunningAppProcesses",
+    "sources": [
+     "bjy",
+     "dnr",
+     "dra",
+     "dyf"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.app.ActivityManager.isLowMemoryKillReportSupported",
+    "sources": [
+     "dpy"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.app.ActivityManager.isLowRamDevice",
+    "sources": [
+     "bfa",
+     "cbx",
+     "fne"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.app.ActivityManager.isRunningInTestHarness",
+    "sources": [
+     "brs"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.app.ActivityManager.isRunningInUserTestHarness",
+    "sources": [
+     "brs"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.app.ActivityManager.isUserAMonkey",
+    "sources": [
+     "brs"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.app.admin.DevicePolicyManager.bindDeviceAdminServiceAsUser",
+    "sources": [
+     "iqr"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.app.usage.StorageStats.getAppBytes",
+    "sources": [
+     "dsp"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.app.usage.StorageStats.getCacheBytes",
+    "sources": [
+     "dsp"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.app.usage.StorageStats.getDataBytes",
+    "sources": [
+     "dsp"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.app.usage.StorageStatsManager.queryStatsForPackage",
+    "sources": [
+     "dsp"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.bluetooth.BluetoothAdapter.getDefaultAdapter",
+    "sources": [
+     "ehs"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.bluetooth.BluetoothAdapter.getProfileProxy",
+    "sources": [
+     "ehs"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.bluetooth.BluetoothAdapter.getRemoteDevice",
+    "sources": [
+     "eht"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.bluetooth.BluetoothDevice.getAddress",
+    "sources": [
+     "nw"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.bluetooth.BluetoothDevice.hashCode",
+    "sources": [
+     "ehh",
+     "ehp"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.bluetooth.BluetoothHeadset.getConnectedDevices",
+    "sources": [
+     "eia"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.bluetooth.BluetoothManager.getAdapter",
+    "sources": [
+     "ehs"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.ClipboardManager.getPrimaryClip",
+    "sources": [
+     "hu"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.ClipboardManager.setPrimaryClip",
+    "sources": [
+     "avf"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.<init>",
+    "sources": [
+     "abs",
+     "apz",
+     "bfr",
+     "bjq",
+     "brk"
+    ],
+    "sourceCount": 54
+   },
+   {
+    "value": "android.content.Intent.addCategory",
+    "sources": [
+     "cwb"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.addFlags",
+    "sources": [
+     "bsj",
+     "cds",
+     "dmp",
+     "ds"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.content.Intent.cloneFilter",
+    "sources": [
+     "gdv",
+     "iou",
+     "ipj"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.Intent.filterEquals",
+    "sources": [
+     "iou"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.filterHashCode",
+    "sources": [
+     "iou"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.getAction",
+    "sources": [
+     "abs",
+     "akw",
+     "androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver",
+     "androidx.work.impl.utils.ForceStopRunnable",
+     "bfr"
+    ],
+    "sourceCount": 22
+   },
+   {
+    "value": "android.content.Intent.getBooleanExtra",
+    "sources": [
+     "ak",
+     "com.google.android.gms.common.api.GoogleApiActivity",
+     "fcj",
+     "fgt",
+     "kfu"
+    ],
+    "sourceCount": 8
+   },
+   {
+    "value": "android.content.Intent.getBundleExtra",
+    "sources": [
+     "brk",
+     "bt",
+     "or"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.Intent.getByteArrayExtra",
+    "sources": [
+     "brg",
+     "com.google.android.libraries.performance.primes.transmitter.LifeboatReceiver",
+     "fgt"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.Intent.getCategories",
+    "sources": [
+     "cwb",
+     "gdv"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.Intent.getClipData",
+    "sources": [
+     "cwb"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.getComponent",
+    "sources": [
+     "cht",
+     "cwb",
+     "ds",
+     "iou"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.content.Intent.getData",
+    "sources": [
+     "cgg",
+     "cwb",
+     "gdv"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.Intent.getExtras",
+    "sources": [
+     "bfr",
+     "com.google.android.apps.speech.tts.googletts.settings.GetSampleText",
+     "com.google.android.gms.common.api.GoogleApiActivity",
+     "com.google.android.libraries.phenotype.client.stable.AccountRemovedBroadcastReceiver",
+     "or"
+    ],
+    "sourceCount": 11
+   },
+   {
+    "value": "android.content.Intent.getFlags",
+    "sources": [
+     "gdv"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.getIntArrayExtra",
+    "sources": [
+     "ow"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.getIntExtra",
+    "sources": [
+     "bfr",
+     "com.google.android.gms.common.api.GoogleApiActivity",
+     "ehv",
+     "fcj",
+     "fgt"
+    ],
+    "sourceCount": 13
+   },
+   {
+    "value": "android.content.Intent.getLongExtra",
+    "sources": [
+     "com.google.android.libraries.speech.modelmanager.languagepack.ui.DownloadActivity",
+     "fvs",
+     "gkl"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.Intent.getPackage",
+    "sources": [
+     "cwb",
+     "fpy",
+     "iou"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.Intent.getParcelableExtra",
+    "sources": [
+     "brk",
+     "ehv",
+     "fcj",
+     "fvq",
+     "or"
+    ],
+    "sourceCount": 8
+   },
+   {
+    "value": "android.content.Intent.getScheme",
+    "sources": [
+     "gdv"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.getStringArrayExtra",
+    "sources": [
+     "com.google.android.libraries.performance.primes.transmitter.LifeboatReceiver",
+     "fgt",
+     "or",
+     "ow"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.content.Intent.getStringArrayListExtra",
+    "sources": [
+     "brg",
+     "fcj",
+     "fgt"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.Intent.getStringExtra",
+    "sources": [
+     "com.google.android.libraries.phenotype.client.stable.AccountRemovedBroadcastReceiver",
+     "com.google.android.libraries.phenotype.client.stable.PhenotypeUpdateBackgroundBroadcastReceiver",
+     "dxn",
+     "fcj",
+     "fgt"
+    ],
+    "sourceCount": 12
+   },
+   {
+    "value": "android.content.Intent.getType",
+    "sources": [
+     "gdv"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.hasExtra",
+    "sources": [
+     "com.google.android.libraries.performance.primes.transmitter.LifeboatReceiver",
+     "fcj",
+     "fgt",
+     "fvs",
+     "gkl"
+    ],
+    "sourceCount": 12
+   },
+   {
+    "value": "android.content.Intent.makeMainActivity",
+    "sources": [
+     "jr"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.parseIntent",
+    "sources": [
+     "avw"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.putExtra",
+    "sources": [
+     "abs",
+     "bfr",
+     "brk",
+     "bsi",
+     "com.google.android.apps.speech.tts.googletts.settings.GetSampleText"
+    ],
+    "sourceCount": 41
+   },
+   {
+    "value": "android.content.Intent.putExtras",
+    "sources": [
+     "brk",
+     "cky"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.Intent.putStringArrayListExtra",
+    "sources": [
+     "brk",
+     "com.google.android.apps.speech.tts.googletts.settings.CheckVoiceData"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.Intent.removeExtra",
+    "sources": [
+     "bt",
+     "or"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.Intent.resolveActivity",
+    "sources": [
+     "ds"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.resolveType",
+    "sources": [
+     "gdv"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.setAction",
+    "sources": [
+     "abs",
+     "apz",
+     "bjq",
+     "nv",
+     "uc"
+    ],
+    "sourceCount": 11
+   },
+   {
+    "value": "android.content.Intent.setClassName",
+    "sources": [
+     "abs",
+     "cjv",
+     "ctq"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.Intent.setClipData",
+    "sources": [
+     "cwb"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.setComponent",
+    "sources": [
+     "bfr",
+     "bjq",
+     "bsi",
+     "ezc",
+     "iou"
+    ],
+    "sourceCount": 11
+   },
+   {
+    "value": "android.content.Intent.setData",
+    "sources": [
+     "brk",
+     "cds"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.Intent.setDataAndType",
+    "sources": [
+     "cwb"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.setExtrasClassLoader",
+    "sources": [
+     "or"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.setFlags",
+    "sources": [
+     "brk",
+     "bsi",
+     "com.google.android.apps.search.transcription.ui.TranscriptionActivity",
+     "ezc",
+     "fal"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "android.content.Intent.setPackage",
+    "sources": [
+     "bvm",
+     "cds",
+     "cht",
+     "dmp",
+     "iou"
+    ],
+    "sourceCount": 10
+   },
+   {
+    "value": "android.content.Intent.setSelector",
+    "sources": [
+     "gdv"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.setType",
+    "sources": [
+     "abs"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.Intent.writeToParcel",
+    "sources": [
+     "ol"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.IntentFilter.<init>",
+    "sources": [
+     "bpd",
+     "cfs",
+     "dav",
+     "dls",
+     "jbs"
+    ],
+    "sourceCount": 22
+   },
+   {
+    "value": "android.content.IntentFilter.addAction",
+    "sources": [
+     "eh",
+     "jbs",
+     "kfv",
+     "org.chromium.base.PowerMonitor",
+     "org.chromium.net.ProxyChangeListener"
+    ],
+    "sourceCount": 9
+   },
+   {
+    "value": "android.content.IntentFilter.addDataScheme",
+    "sources": [
+     "cfs"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.IntentFilter.countActions",
+    "sources": [
+     "ej"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.IntentFilter.matchAction",
+    "sources": [
+     "gdv"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.IntentFilter.matchCategories",
+    "sources": [
+     "gdv"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.IntentFilter.matchData",
+    "sources": [
+     "gdv"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.IPackageStatsObserver$Stub.<init>",
+    "sources": [
+     "com.google.android.libraries.performance.primes.metrics.storage.PackageStatsCapture"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageInfo.getLongVersionCode",
+    "sources": [
+     "bmd",
+     "org.chromium.base.BuildInfo"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.PackageInstaller$SessionInfo.getAppPackageName",
+    "sources": [
+     "cej"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageInstaller.getAllSessions",
+    "sources": [
+     "cej"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager$NameNotFoundException.<init>",
+    "sources": [
+     "cek",
+     "wr"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.PackageManager.checkPermission",
+    "sources": [
+     "brl",
+     "dyf"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.PackageManager.getActivityInfo",
+    "sources": [
+     "eo",
+     "jr"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.PackageManager.getApplicationInfo",
+    "sources": [
+     "btx",
+     "cbt",
+     "cds",
+     "cej",
+     "chj"
+    ],
+    "sourceCount": 9
+   },
+   {
+    "value": "android.content.pm.PackageManager.getApplicationLabel",
+    "sources": [
+     "chj",
+     "org.chromium.base.BuildInfo"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.PackageManager.getComponentEnabledSetting",
+    "sources": [
+     "am",
+     "bjx",
+     "bmd"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.pm.PackageManager.getInstallerPackageName",
+    "sources": [
+     "org.chromium.base.BuildInfo"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.getNameForUid",
+    "sources": [
+     "bsq",
+     "cbx",
+     "fgt"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.pm.PackageManager.getPackageInfo",
+    "sources": [
+     "bmd",
+     "bne",
+     "cbt",
+     "cds",
+     "cek"
+    ],
+    "sourceCount": 17
+   },
+   {
+    "value": "android.content.pm.PackageManager.getPackageInstaller",
+    "sources": [
+     "cej"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.getPackagesForUid",
+    "sources": [
+     "fgt",
+     "hkr",
+     "kp",
+     "org.chromium.base.BuildInfo"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.content.pm.PackageManager.getResourcesForApplication",
+    "sources": [
+     "ake",
+     "chj",
+     "dql",
+     "dyc"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.content.pm.PackageManager.getServiceInfo",
+    "sources": [
+     "dx",
+     "izz"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.PackageManager.getSystemAvailableFeatures",
+    "sources": [
+     "org.chromium.base.BuildInfo"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.hasSystemFeature",
+    "sources": [
+     "bmd",
+     "byx",
+     "cds",
+     "cgf",
+     "ciw"
+    ],
+    "sourceCount": 19
+   },
+   {
+    "value": "android.content.pm.PackageManager.isInstantApp",
+    "sources": [
+     "ciz"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.queryBroadcastReceivers",
+    "sources": [
+     "gdv"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.queryIntentActivities",
+    "sources": [
+     "abs",
+     "fas"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.PackageManager.queryIntentActivityOptions",
+    "sources": [
+     "gd"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.queryIntentServices",
+    "sources": [
+     "ctq",
+     "dql",
+     "fwv",
+     "uc"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.content.pm.PackageManager.resolveContentProvider",
+    "sources": [
+     "bmd",
+     "cjo",
+     "dvz",
+     "un",
+     "wr"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "android.content.pm.PackageManager.resolveService",
+    "sources": [
+     "org.chromium.net.impl.CronetLibraryLoader"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.PackageManager.setComponentEnabledSetting",
+    "sources": [
+     "am",
+     "bjx",
+     "com.google.android.apps.speech.tts.googletts.settings.asr.ForceEnableTntComponentsActivity"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.content.pm.PackageStats.<init>",
+    "sources": [
+     "dsp"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ProviderInfo.loadXmlMetaData",
+    "sources": [
+     "un"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ResolveInfo.loadIcon",
+    "sources": [
+     "gd"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.ResolveInfo.loadLabel",
+    "sources": [
+     "abs",
+     "gd"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.content.pm.Signature.equals",
+    "sources": [
+     "cds"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.content.pm.Signature.toByteArray",
+    "sources": [
+     "cek",
+     "wr"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.location.Location.getLatitude",
+    "sources": [
+     "eo"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.getLongitude",
+    "sources": [
+     "eo"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.Location.getTime",
+    "sources": [
+     "eo"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.LocationManager.getLastKnownLocation",
+    "sources": [
+     "bos"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.location.LocationManager.isProviderEnabled",
+    "sources": [
+     "bos"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.media.AudioRecord$Builder.<init>",
+    "sources": [
+     "com.google.android.libraries.assistant.soda.AudioInput",
+     "egh"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.media.AudioRecord$Builder.build",
+    "sources": [
+     "com.google.android.libraries.assistant.soda.AudioInput",
+     "egh"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.media.AudioRecord$Builder.setAudioFormat",
+    "sources": [
+     "com.google.android.libraries.assistant.soda.AudioInput",
+     "egh"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.media.AudioRecord$Builder.setAudioSource",
+    "sources": [
+     "com.google.android.libraries.assistant.soda.AudioInput",
+     "egh"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.media.AudioRecord$Builder.setBufferSizeInBytes",
+    "sources": [
+     "com.google.android.libraries.assistant.soda.AudioInput",
+     "egh"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.media.AudioRecord$Builder.setContext",
+    "sources": [
+     "egh"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.media.AudioRecord.<init>",
+    "sources": [
+     "egh",
+     "ego"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.media.AudioRecord.getAudioSessionId",
+    "sources": [
+     "com.google.android.libraries.assistant.soda.AudioInput",
+     "egn",
+     "ego",
+     "egr"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.media.AudioRecord.getMinBufferSize",
+    "sources": [
+     "com.google.android.libraries.assistant.soda.AudioInput",
+     "eks"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.media.AudioRecord.getRecordingState",
+    "sources": [
+     "ego",
+     "egr"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.media.AudioRecord.getState",
+    "sources": [
+     "com.google.android.libraries.assistant.soda.AudioInput",
+     "egh"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.media.AudioRecord.getTimestamp",
+    "sources": [
+     "ely"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.media.AudioRecord.read",
+    "sources": [
+     "com.google.android.libraries.assistant.soda.AudioInput",
+     "ehb"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.media.AudioRecord.release",
+    "sources": [
+     "com.google.android.libraries.assistant.soda.AudioInput",
+     "egh",
+     "ego",
+     "egr"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.media.AudioRecord.startRecording",
+    "sources": [
+     "com.google.android.libraries.assistant.soda.AudioInput",
+     "ego",
+     "egr"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.media.AudioRecord.stop",
+    "sources": [
+     "com.google.android.libraries.assistant.soda.AudioInput",
+     "ego",
+     "egr"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.media.AudioRecordingConfiguration.getClientAudioSessionId",
+    "sources": [
+     "erm"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.media.AudioRecordingConfiguration.getClientAudioSource",
+    "sources": [
+     "ers"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.net.wifi.WifiInfo.getRssi",
+    "sources": [
+     "org.chromium.net.AndroidNetworkLibrary"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.net.wifi.WifiInfo.getSSID",
+    "sources": [
+     "org.chromium.net.AndroidNetworkLibrary"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.net.wifi.WifiManager.calculateSignalLevel",
+    "sources": [
+     "org.chromium.net.AndroidNetworkLibrary"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.net.wifi.WifiManager.getConnectionInfo",
+    "sources": [
+     "org.chromium.net.AndroidNetworkLibrary"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.os.Debug.dumpHprofData",
+    "sources": [
+     "org.chromium.base.memory.JavaHeapDumpGenerator"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.os.Debug.isDebuggerConnected",
+    "sources": [
+     "crr"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.DocumentsContract.isDocumentUri",
+    "sources": [
+     "org.chromium.base.ContentUriUtils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.MediaStore$Files.getContentUri",
+    "sources": [
+     "org.chromium.base.PathUtils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.MediaStore.getExternalVolumeNames",
+    "sources": [
+     "org.chromium.base.PathUtils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.Settings$Global.getInt",
+    "sources": [
+     "bzm",
+     "cap",
+     "ekt"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.provider.Settings$Secure.getInt",
+    "sources": [
+     "bne"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.provider.Settings$Secure.getString",
+    "sources": [
+     "boz",
+     "cby",
+     "dpb",
+     "uc"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "android.telephony.SignalStrength.getLevel",
+    "sources": [
+     "org.chromium.base.RadioUtils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.TelephonyCallback.<init>",
+    "sources": [
+     "aiu"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.TelephonyDisplayInfo.getOverrideNetworkType",
+    "sources": [
+     "aiu"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.TelephonyManager.getDataActivity",
+    "sources": [
+     "org.chromium.base.RadioUtils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.TelephonyManager.getNetworkCountryIso",
+    "sources": [
+     "ars"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.TelephonyManager.getNetworkOperator",
+    "sources": [
+     "org.chromium.net.AndroidNetworkLibrary"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.TelephonyManager.getSignalStrength",
+    "sources": [
+     "org.chromium.base.RadioUtils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.TelephonyManager.registerTelephonyCallback",
+    "sources": [
+     "aiv"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.telephony.TelephonyManager.unregisterTelephonyCallback",
+    "sources": [
+     "aiv"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.MotionEvent.obtain",
+    "sources": [
+     "am",
+     "android.support.v7.widget.SwitchCompat",
+     "bnk",
+     "fpu",
+     "ka"
+    ],
+    "sourceCount": 12
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.getContentChangeTypes",
+    "sources": [
+     "android.support.v7.widget.RecyclerView"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.getEventType",
+    "sources": [
+     "androidx.viewpager.widget.ViewPager",
+     "bbt"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.getText",
+    "sources": [
+     "android.support.v7.widget.SwitchCompat",
+     "za"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.obtain",
+    "sources": [
+     "android.support.v7.widget.RecyclerView",
+     "za"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setChecked",
+    "sources": [
+     "fpl",
+     "fqw"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setClassName",
+    "sources": [
+     "abk",
+     "android.support.v7.widget.AppCompatButton",
+     "android.support.v7.widget.SwitchCompat",
+     "bbt",
+     "kk"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setContentChangeTypes",
+    "sources": [
+     "android.support.v7.widget.RecyclerView",
+     "za"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setEventType",
+    "sources": [
+     "android.support.v7.widget.RecyclerView",
+     "za"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setFromIndex",
+    "sources": [
+     "android.support.v7.widget.LinearLayoutManager",
+     "android.support.v7.widget.StaggeredGridLayoutManager"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setItemCount",
+    "sources": [
+     "ll"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setScrollX",
+    "sources": [
+     "abk"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setScrollY",
+    "sources": [
+     "abk"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setScrollable",
+    "sources": [
+     "abk",
+     "bbt",
+     "ll"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setSource",
+    "sources": [
+     "za"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityEvent.setToIndex",
+    "sources": [
+     "android.support.v7.widget.LinearLayoutManager",
+     "android.support.v7.widget.StaggeredGridLayoutManager"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityManager.getEnabledAccessibilityServiceList",
+    "sources": [
+     "bxa",
+     "fta"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityManager.isEnabled",
+    "sources": [
+     "android.support.v7.widget.RecyclerView",
+     "androidx.preference.CheckBoxPreference",
+     "androidx.preference.SwitchPreference",
+     "fta",
+     "za"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityManager.isTouchExplorationEnabled",
+    "sources": [
+     "fta"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityManager.sendAccessibilityEvent",
+    "sources": [
+     "za"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$AccessibilityAction.<init>",
+    "sources": [
+     "aak"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$AccessibilityAction.getId",
+    "sources": [
+     "aak"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$AccessibilityAction.getLabel",
+    "sources": [
+     "aak"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionInfo.obtain",
+    "sources": [
+     "ll"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo$Builder.<init>",
+    "sources": [
+     "aam"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo$Builder.build",
+    "sources": [
+     "aam"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo$Builder.setColumnIndex",
+    "sources": [
+     "aam"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo$Builder.setColumnSpan",
+    "sources": [
+     "aam"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo$Builder.setColumnTitle",
+    "sources": [
+     "aam"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo$Builder.setHeading",
+    "sources": [
+     "aam"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo$Builder.setRowIndex",
+    "sources": [
+     "aam"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo$Builder.setRowSpan",
+    "sources": [
+     "aam"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo$Builder.setRowTitle",
+    "sources": [
+     "aam"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo$Builder.setSelected",
+    "sources": [
+     "aam"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo.getColumnTitle",
+    "sources": [
+     "aam"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo.getRowTitle",
+    "sources": [
+     "aam"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$CollectionItemInfo.obtain",
+    "sources": [
+     "aao"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo$RangeInfo.<init>",
+    "sources": [
+     "aal"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.addAction",
+    "sources": [
+     "aap"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.equals",
+    "sources": [
+     "aap"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getActionList",
+    "sources": [
+     "aap"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getBoundsInParent",
+    "sources": [
+     "aap"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getBoundsInScreen",
+    "sources": [
+     "aap"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getBoundsInWindow",
+    "sources": [
+     "aan"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getChild",
+    "sources": [
+     "aam"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getClassName",
+    "sources": [
+     "aap"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getContainerTitle",
+    "sources": [
+     "aan"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getContentDescription",
+    "sources": [
+     "aap"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getError",
+    "sources": [
+     "aap"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getExtraRenderingInfo",
+    "sources": [
+     "aam"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getExtras",
+    "sources": [
+     "aap",
+     "com.android.car.ui.FocusArea",
+     "xc"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getMaxTextLength",
+    "sources": [
+     "aap"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getMinDurationBetweenContentChanges",
+    "sources": [
+     "aan"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getPackageName",
+    "sources": [
+     "aap"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getParent",
+    "sources": [
+     "aam"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getStateDescription",
+    "sources": [
+     "aal"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getText",
+    "sources": [
+     "aap",
+     "android.support.v7.widget.SwitchCompat",
+     "fps",
+     "xc",
+     "xd"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getTooltipText",
+    "sources": [
+     "aap"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getUniqueId",
+    "sources": [
+     "aam"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.getViewIdResourceName",
+    "sources": [
+     "aap"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.hasRequestInitialAccessibilityFocus",
+    "sources": [
+     "aan"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.hashCode",
+    "sources": [
+     "aap"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isAccessibilityDataSensitive",
+    "sources": [
+     "aan"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isCheckable",
+    "sources": [
+     "aap"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isChecked",
+    "sources": [
+     "aap"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isClickable",
+    "sources": [
+     "aap"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isContextClickable",
+    "sources": [
+     "aap"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isEnabled",
+    "sources": [
+     "aap"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isFocusable",
+    "sources": [
+     "aap"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isFocused",
+    "sources": [
+     "aap"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isImportantForAccessibility",
+    "sources": [
+     "aap"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isLongClickable",
+    "sources": [
+     "aap"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isPassword",
+    "sources": [
+     "aap"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isScrollable",
+    "sources": [
+     "aap"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isSelected",
+    "sources": [
+     "aap"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isTextSelectable",
+    "sources": [
+     "aam"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.isVisibleToUser",
+    "sources": [
+     "aap"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.performAction",
+    "sources": [
+     "aaj"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setAccessibilityDataSensitive",
+    "sources": [
+     "aan"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setBoundsInWindow",
+    "sources": [
+     "aan"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setCheckable",
+    "sources": [
+     "aap",
+     "fpl"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setChecked",
+    "sources": [
+     "fpl",
+     "fqw"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setClassName",
+    "sources": [
+     "aap",
+     "android.support.v7.widget.AppCompatButton",
+     "android.support.v7.widget.SwitchCompat",
+     "fpl",
+     "kk"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setClickable",
+    "sources": [
+     "fpl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setCollectionInfo",
+    "sources": [
+     "ll"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setCollectionItemInfo",
+    "sources": [
+     "aap"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setContainerTitle",
+    "sources": [
+     "aan"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setHeading",
+    "sources": [
+     "xc"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setMinDurationBetweenContentChanges",
+    "sources": [
+     "aan"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setPaneTitle",
+    "sources": [
+     "xc"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setQueryFromAppProcessEnabled",
+    "sources": [
+     "aan"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setRequestInitialAccessibilityFocus",
+    "sources": [
+     "aan"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setScreenReaderFocusable",
+    "sources": [
+     "xc"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setScrollable",
+    "sources": [
+     "aap"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setStateDescription",
+    "sources": [
+     "aal"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setText",
+    "sources": [
+     "android.support.v7.widget.SwitchCompat",
+     "fps"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setTextSelectable",
+    "sources": [
+     "aam"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityNodeInfo.setUniqueId",
+    "sources": [
+     "aam"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityRecord.setMaxScrollX",
+    "sources": [
+     "abk"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.AccessibilityRecord.setMaxScrollY",
+    "sources": [
+     "abk"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.CaptioningManager.getLocale",
+    "sources": [
+     "arf"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.view.accessibility.CaptioningManager.isEnabled",
+    "sources": [
+     "arf"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.MimeTypeMap.getExtensionFromMimeType",
+    "sources": [
+     "org.chromium.base.ContentUriUtils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.MimeTypeMap.getMimeTypeFromExtension",
+    "sources": [
+     "un"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "android.webkit.MimeTypeMap.getSingleton",
+    "sources": [
+     "org.chromium.base.ContentUriUtils",
+     "un"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "dalvik.system.BaseDexClassLoader.findLibrary",
+    "sources": [
+     "org.chromium.base.BundleUtils"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "dalvik.system.DelegateLastClassLoader.<init>",
+    "sources": [
+     "cjo"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "dalvik.system.PathClassLoader.<init>",
+    "sources": [
+     "blz",
+     "cjh"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "dalvik.system.PathClassLoader.loadClass",
+    "sources": [
+     "cjh"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "dalvik.system.VMStack.getStackClass2",
+    "sources": [
+     "hbe",
+     "hbg"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.io.File.<init>",
+    "sources": [
+     "axx",
+     "ayp",
+     "big",
+     "bjq",
+     "bos"
+    ],
+    "sourceCount": 68
+   },
+   {
+    "value": "java.io.File.canRead",
+    "sources": [
+     "bvq",
+     "feo",
+     "t",
+     "vj"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "java.io.File.canWrite",
+    "sources": [
+     "feo",
+     "fvm",
+     "t"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.io.File.createNewFile",
+    "sources": [
+     "chw",
+     "fdw",
+     "gbt",
+     "lq"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "java.io.File.createTempFile",
+    "sources": [
+     "cjz",
+     "w"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.io.File.delete",
+    "sources": [
+     "chw",
+     "dfd",
+     "dxj",
+     "gay",
+     "t"
+    ],
+    "sourceCount": 17
+   },
+   {
+    "value": "java.io.File.deleteOnExit",
+    "sources": [
+     "dql"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.equals",
+    "sources": [
+     "dio",
+     "gay"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.io.File.exists",
+    "sources": [
+     "bjq",
+     "bos",
+     "chw",
+     "cop",
+     "daa"
+    ],
+    "sourceCount": 32
+   },
+   {
+    "value": "java.io.File.getAbsolutePath",
+    "sources": [
+     "chw",
+     "dbt",
+     "dls",
+     "exo",
+     "eyk"
+    ],
+    "sourceCount": 22
+   },
+   {
+    "value": "java.io.File.getCanonicalFile",
+    "sources": [
+     "big",
+     "hdr",
+     "un"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.io.File.getCanonicalPath",
+    "sources": [
+     "egx",
+     "evw",
+     "fdw",
+     "feo",
+     "fug"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "java.io.File.getFreeSpace",
+    "sources": [
+     "doq",
+     "feo"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.io.File.getName",
+    "sources": [
+     "cop",
+     "csq",
+     "czu",
+     "dbi",
+     "dgl"
+    ],
+    "sourceCount": 20
+   },
+   {
+    "value": "java.io.File.getParent",
+    "sources": [
+     "exo"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.getParentFile",
+    "sources": [
+     "ayk",
+     "ayp",
+     "czu",
+     "dgl",
+     "did"
+    ],
+    "sourceCount": 17
+   },
+   {
+    "value": "java.io.File.getPath",
+    "sources": [
+     "big",
+     "bjq",
+     "daa",
+     "did",
+     "fdw"
+    ],
+    "sourceCount": 16
+   },
+   {
+    "value": "java.io.File.getTotalSpace",
+    "sources": [
+     "alf"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.isDirectory",
+    "sources": [
+     "ayk",
+     "bvu",
+     "csq",
+     "dbi",
+     "dfd"
+    ],
+    "sourceCount": 18
+   },
+   {
+    "value": "java.io.File.isFile",
+    "sources": [
+     "feo",
+     "gbt",
+     "t"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.io.File.lastModified",
+    "sources": [
+     "aqx",
+     "bos",
+     "dbi",
+     "dee",
+     "w"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "java.io.File.length",
+    "sources": [
+     "chw",
+     "dfd",
+     "dla",
+     "dlo",
+     "fgz"
+    ],
+    "sourceCount": 14
+   },
+   {
+    "value": "java.io.File.list",
+    "sources": [
+     "cow",
+     "gay"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.io.File.listFiles",
+    "sources": [
+     "chw",
+     "dfd",
+     "dxj",
+     "exo",
+     "hbn"
+    ],
+    "sourceCount": 11
+   },
+   {
+    "value": "java.io.File.mkdir",
+    "sources": [
+     "dql",
+     "fdw",
+     "t"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.io.File.mkdirs",
+    "sources": [
+     "ayk",
+     "ayp",
+     "did",
+     "fne",
+     "hdr"
+    ],
+    "sourceCount": 12
+   },
+   {
+    "value": "java.io.File.renameTo",
+    "sources": [
+     "bjq",
+     "djj",
+     "fkr",
+     "w"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "java.io.File.setExecutable",
+    "sources": [
+     "chw"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.setReadOnly",
+    "sources": [
+     "w"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.setReadable",
+    "sources": [
+     "chw"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.io.File.setWritable",
+    "sources": [
+     "chw",
+     "gay"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.lang.ProcessBuilder.<init>",
+    "sources": [
+     "dax"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.ProcessBuilder.start",
+    "sources": [
+     "dax"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.Runtime.availableProcessors",
+    "sources": [
+     "bai",
+     "cxf",
+     "jsg",
+     "kcd",
+     "kdo"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "java.lang.Runtime.getRuntime",
+    "sources": [
+     "bai",
+     "cxf",
+     "jsg",
+     "kcd",
+     "kdo"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "java.lang.RuntimeException.<init>",
+    "sources": [
+     "a",
+     "aam",
+     "adf",
+     "adm",
+     "aef"
+    ],
+    "sourceCount": 174
+   },
+   {
+    "value": "java.lang.RuntimeException.addSuppressed",
+    "sources": [
+     "doq",
+     "gkc"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.lang.RuntimeException.fillInStackTrace",
+    "sources": [
+     "ioo"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.RuntimeException.getCause",
+    "sources": [
+     "dpf",
+     "dwp",
+     "dxh",
+     "exo",
+     "gfj"
+    ],
+    "sourceCount": 11
+   },
+   {
+    "value": "java.lang.RuntimeException.getMessage",
+    "sources": [
+     "al",
+     "by",
+     "com.google.android.libraries.assistant.soda.AudioInput",
+     "gmm",
+     "jbg"
+    ],
+    "sourceCount": 7
+   },
+   {
+    "value": "java.lang.RuntimeException.getStackTrace",
+    "sources": [
+     "bxx",
+     "crr"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.lang.RuntimeException.printStackTrace",
+    "sources": [
+     "gyr"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.RuntimeException.setStackTrace",
+    "sources": [
+     "iws"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.RuntimeException.toString",
+    "sources": [
+     "hab"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.System.arraycopy",
+    "sources": [
+     "aao",
+     "abz",
+     "aec",
+     "ahh",
+     "aif"
+    ],
+    "sourceCount": 82
+   },
+   {
+    "value": "java.lang.System.currentTimeMillis",
+    "sources": [
+     "bds",
+     "bem",
+     "bfe",
+     "bfr",
+     "bjp"
+    ],
+    "sourceCount": 86
+   },
+   {
+    "value": "java.lang.System.exit",
+    "sources": [
+     "dxk"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.System.getProperty",
+    "sources": [
+     "iqu",
+     "iuu",
+     "iws",
+     "jsg",
+     "kac"
+    ],
+    "sourceCount": 20
+   },
+   {
+    "value": "java.lang.System.getSecurityManager",
+    "sources": [
+     "j"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.System.getenv",
+    "sources": [
+     "iuu",
+     "ixx",
+     "jdl",
+     "kfv"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "java.lang.System.identityHashCode",
+    "sources": [
+     "abn",
+     "afp",
+     "afw",
+     "aqy",
+     "btr"
+    ],
+    "sourceCount": 41
+   },
+   {
+    "value": "java.lang.System.lineSeparator",
+    "sources": [
+     "kcv"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.System.load",
+    "sources": [
+     "chw"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.System.loadLibrary",
+    "sources": [
+     "chw",
+     "com.google.audio.hearing.common.OggOpusEncoder",
+     "ewj",
+     "org.chromium.net.impl.CronetLibraryLoader"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "java.lang.System.mapLibraryName",
+    "sources": [
+     "bne",
+     "org.chromium.base.BundleUtils"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.lang.System.nanoTime",
+    "sources": [
+     "bux",
+     "bza",
+     "cqz",
+     "ikx",
+     "izp"
+    ],
+    "sourceCount": 33
+   },
+   {
+    "value": "java.lang.reflect.Method.getAnnotation",
+    "sources": [
+     "ado",
+     "aef"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.lang.reflect.Method.getGenericReturnType",
+    "sources": [
+     "com.android.car.ui.pluginsupport.PluginFactoryAdapterV5"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.reflect.Method.getModifiers",
+    "sources": [
+     "gjr",
+     "hro",
+     "kotlinx.coroutines.android.AndroidExceptionPreHandler"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.lang.reflect.Method.getName",
+    "sources": [
+     "adn",
+     "ado",
+     "androidx.wear.ambient.AmbientDelegate",
+     "androidx.wear.ambient.WearableControllerProvider",
+     "hro"
+    ],
+    "sourceCount": 9
+   },
+   {
+    "value": "java.lang.reflect.Method.getParameterTypes",
+    "sources": [
+     "ado",
+     "hro",
+     "jhq"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.lang.reflect.Method.getReturnType",
+    "sources": [
+     "fi",
+     "gjr",
+     "hro",
+     "jcb",
+     "jzz"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "java.lang.reflect.Method.hashCode",
+    "sources": [
+     "jzx"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.reflect.Method.invoke",
+    "sources": [
+     "abs",
+     "adm",
+     "ajb",
+     "al",
+     "androidx.constraintlayout.widget.ConstraintLayout"
+    ],
+    "sourceCount": 74
+   },
+   {
+    "value": "java.lang.reflect.Method.isAccessible",
+    "sources": [
+     "dy",
+     "eo",
+     "t"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.lang.reflect.Method.isAnnotationPresent",
+    "sources": [
+     "hro"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.lang.reflect.Method.setAccessible",
+    "sources": [
+     "adn",
+     "bjy",
+     "bmd",
+     "com.android.car.ui.core.CarUiInstaller",
+     "crb"
+    ],
+    "sourceCount": 18
+   },
+   {
+    "value": "java.net.Authenticator.requestPasswordAuthentication",
+    "sources": [
+     "izz"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.ConnectException.<init>",
+    "sources": [
+     "jxo"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.ConnectException.initCause",
+    "sources": [
+     "jxo"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.DatagramPacket.<init>",
+    "sources": [
+     "aki"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.DatagramPacket.getLength",
+    "sources": [
+     "aki"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.DatagramSocket.<init>",
+    "sources": [
+     "aki"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.DatagramSocket.close",
+    "sources": [
+     "aki"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.DatagramSocket.receive",
+    "sources": [
+     "aki"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.DatagramSocket.setSoTimeout",
+    "sources": [
+     "aki"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpRetryException.<init>",
+    "sources": [
+     "kij",
+     "kil"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.HttpURLConnection.<init>",
+    "sources": [
+     "kax",
+     "kio"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.HttpURLConnection.addRequestProperty",
+    "sources": [
+     "kav"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.connect",
+    "sources": [
+     "ajs",
+     "dlo",
+     "kav",
+     "kha"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "java.net.HttpURLConnection.disconnect",
+    "sources": [
+     "ajs",
+     "dls",
+     "kav",
+     "kds",
+     "kha"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "java.net.HttpURLConnection.getAllowUserInteraction",
+    "sources": [
+     "kav"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.getConnectTimeout",
+    "sources": [
+     "kav"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.getContent",
+    "sources": [
+     "kav"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.HttpURLConnection.getContentEncoding",
+    "sources": [
+     "kav"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.getContentLength",
+    "sources": [
+     "kav"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.getContentLengthLong",
+    "sources": [
+     "kav"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.getContentType",
+    "sources": [
+     "ajs",
+     "kav"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.HttpURLConnection.getDate",
+    "sources": [
+     "kav"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.getDefaultUseCaches",
+    "sources": [
+     "kav"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.getDoInput",
+    "sources": [
+     "kav"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.getDoOutput",
+    "sources": [
+     "kav"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.getErrorStream",
+    "sources": [
+     "ajs",
+     "kav",
+     "kha"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.net.HttpURLConnection.getExpiration",
+    "sources": [
+     "kav"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.getHeaderField",
+    "sources": [
+     "ajs",
+     "dlo",
+     "kav",
+     "kha"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "java.net.HttpURLConnection.getHeaderFieldDate",
+    "sources": [
+     "kav"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.getHeaderFieldInt",
+    "sources": [
+     "kav"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.getHeaderFieldKey",
+    "sources": [
+     "kav",
+     "kha"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.HttpURLConnection.getHeaderFieldLong",
+    "sources": [
+     "kav"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.getHeaderFields",
+    "sources": [
+     "ajs",
+     "kav"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.HttpURLConnection.getIfModifiedSince",
+    "sources": [
+     "kav"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.getInputStream",
+    "sources": [
+     "ajs",
+     "dlo",
+     "kav",
+     "kha"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "java.net.HttpURLConnection.getInstanceFollowRedirects",
+    "sources": [
+     "kav"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.getLastModified",
+    "sources": [
+     "kav"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.getOutputStream",
+    "sources": [
+     "kav",
+     "kha"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.HttpURLConnection.getPermission",
+    "sources": [
+     "kav"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.getReadTimeout",
+    "sources": [
+     "kav"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.getRequestMethod",
+    "sources": [
+     "kav"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.getRequestProperties",
+    "sources": [
+     "kav"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.getRequestProperty",
+    "sources": [
+     "kav"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.getResponseCode",
+    "sources": [
+     "ajs",
+     "dlo",
+     "kav",
+     "kha"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "java.net.HttpURLConnection.getResponseMessage",
+    "sources": [
+     "ajs",
+     "kav",
+     "kha"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.net.HttpURLConnection.getURL",
+    "sources": [
+     "ajs",
+     "kav"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.HttpURLConnection.getUseCaches",
+    "sources": [
+     "kav"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.setAllowUserInteraction",
+    "sources": [
+     "kav"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.setChunkedStreamingMode",
+    "sources": [
+     "kav",
+     "khb"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.HttpURLConnection.setConnectTimeout",
+    "sources": [
+     "ajs",
+     "kav"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.HttpURLConnection.setDefaultUseCaches",
+    "sources": [
+     "kav"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.setDoInput",
+    "sources": [
+     "kav"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.setDoOutput",
+    "sources": [
+     "ajs",
+     "kav",
+     "kha"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.net.HttpURLConnection.setFixedLengthStreamingMode",
+    "sources": [
+     "kav",
+     "khb"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.net.HttpURLConnection.setIfModifiedSince",
+    "sources": [
+     "kav",
+     "kax"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.HttpURLConnection.setInstanceFollowRedirects",
+    "sources": [
+     "ajs",
+     "kav",
+     "kha"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.net.HttpURLConnection.setReadTimeout",
+    "sources": [
+     "ajs",
+     "kav"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.HttpURLConnection.setRequestMethod",
+    "sources": [
+     "ajs",
+     "kav",
+     "kha"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.net.HttpURLConnection.setRequestProperty",
+    "sources": [
+     "ajs",
+     "dlo",
+     "dls",
+     "kav",
+     "kha"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "java.net.HttpURLConnection.setUseCaches",
+    "sources": [
+     "kav"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.toString",
+    "sources": [
+     "kav"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.HttpURLConnection.usingProxy",
+    "sources": [
+     "kav"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.IDN.toASCII",
+    "sources": [
+     "iqu",
+     "jbf",
+     "kgm",
+     "org.chromium.url.IDNStringUtil"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "java.net.IDN.toUnicode",
+    "sources": [
+     "jxz"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.InetAddress.getAddress",
+    "sources": [
+     "iqu",
+     "jbf",
+     "org.chromium.net.DnsStatus"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.net.InetAddress.getAllByName",
+    "sources": [
+     "iud",
+     "jxi"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.InetAddress.getByAddress",
+    "sources": [
+     "iqu",
+     "jct"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.InetAddress.getByName",
+    "sources": [
+     "aki",
+     "ixx"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.InetAddress.getHostAddress",
+    "sources": [
+     "iqu",
+     "jxi"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.InetAddress.getHostName",
+    "sources": [
+     "iug"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.InetAddress.getLocalHost",
+    "sources": [
+     "iug"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.InetAddress.isMulticastAddress",
+    "sources": [
+     "aki"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.InetSocketAddress.<init>",
+    "sources": [
+     "aki",
+     "iud",
+     "ixx",
+     "jxi"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "java.net.InetSocketAddress.createUnresolved",
+    "sources": [
+     "iqy",
+     "iud",
+     "jxi"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.net.InetSocketAddress.getAddress",
+    "sources": [
+     "ixx",
+     "jbf",
+     "jxi"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.net.InetSocketAddress.getHostName",
+    "sources": [
+     "iuu",
+     "ixx",
+     "jbf",
+     "jxi",
+     "kax"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "java.net.InetSocketAddress.getPort",
+    "sources": [
+     "ixx",
+     "jbf",
+     "jxi",
+     "kax"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "java.net.InetSocketAddress.hashCode",
+    "sources": [
+     "jwu"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.InetSocketAddress.isUnresolved",
+    "sources": [
+     "ilj",
+     "ixx"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.InetSocketAddress.toString",
+    "sources": [
+     "irf",
+     "jbh"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.MalformedURLException.<init>",
+    "sources": [
+     "kax"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.MalformedURLException.initCause",
+    "sources": [
+     "kax"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.MulticastSocket.<init>",
+    "sources": [
+     "aki"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.MulticastSocket.joinGroup",
+    "sources": [
+     "aki"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.MulticastSocket.leaveGroup",
+    "sources": [
+     "aki"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.NetworkInterface.getNetworkInterfaces",
+    "sources": [
+     "org.chromium.net.AndroidNetworkLibrary"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.NetworkInterface.isLoopback",
+    "sources": [
+     "org.chromium.net.AndroidNetworkLibrary"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.NetworkInterface.isUp",
+    "sources": [
+     "org.chromium.net.AndroidNetworkLibrary"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.PasswordAuthentication.getPassword",
+    "sources": [
+     "ixx"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.PasswordAuthentication.getUserName",
+    "sources": [
+     "ixx"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.ProtocolException.<init>",
+    "sources": [
+     "iqu",
+     "jbf",
+     "jxi",
+     "kax",
+     "kay"
+    ],
+    "sourceCount": 15
+   },
+   {
+    "value": "java.net.Proxy$Type.ordinal",
+    "sources": [
+     "jxn",
+     "jxo"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.Proxy$Type.values",
+    "sources": [
+     "jxn"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.Proxy.address",
+    "sources": [
+     "ixx",
+     "jxi",
+     "jxo",
+     "kax"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "java.net.Proxy.hashCode",
+    "sources": [
+     "jwu"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.Proxy.type",
+    "sources": [
+     "ixx",
+     "jwu",
+     "jxi",
+     "jxo",
+     "kax"
+    ],
+    "sourceCount": 8
+   },
+   {
+    "value": "java.net.ProxySelector.<init>",
+    "sources": [
+     "kal"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.ProxySelector.connectFailed",
+    "sources": [
+     "jxo"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.ProxySelector.getDefault",
+    "sources": [
+     "ixw",
+     "ixx",
+     "jwl"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.net.ProxySelector.hashCode",
+    "sources": [
+     "jvo"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.ProxySelector.select",
+    "sources": [
+     "ixx",
+     "jxt"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.Socket.<init>",
+    "sources": [
+     "cgh",
+     "jxo",
+     "kdy"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.net.Socket.close",
+    "sources": [
+     "cgh",
+     "iwc",
+     "jbf",
+     "jwx",
+     "jzi"
+    ],
+    "sourceCount": 8
+   },
+   {
+    "value": "java.net.Socket.connect",
+    "sources": [
+     "jzy",
+     "kac"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.Socket.getInputStream",
+    "sources": [
+     "kbt"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.Socket.getLocalSocketAddress",
+    "sources": [
+     "jbf"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.Socket.getOutputStream",
+    "sources": [
+     "kbt"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.Socket.getRemoteSocketAddress",
+    "sources": [
+     "jbf"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.Socket.getSoTimeout",
+    "sources": [
+     "jwx"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.Socket.isClosed",
+    "sources": [
+     "jxi"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.Socket.isInputShutdown",
+    "sources": [
+     "jxi"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.Socket.isOutputShutdown",
+    "sources": [
+     "jxi"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.Socket.setSoTimeout",
+    "sources": [
+     "jbf",
+     "jwx",
+     "jxi",
+     "jxo"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "java.net.Socket.setTcpNoDelay",
+    "sources": [
+     "jbf"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.Socket.shutdownOutput",
+    "sources": [
+     "jbf"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.SocketAddress.<init>",
+    "sources": [
+     "inx",
+     "iou",
+     "ipq",
+     "irh"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "java.net.SocketException.<init>",
+    "sources": [
+     "jxi"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.SocketImpl.<init>",
+    "sources": [
+     "kdx"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.SocketPermission.<init>",
+    "sources": [
+     "kax"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.SocketTimeoutException.<init>",
+    "sources": [
+     "akn",
+     "jzo",
+     "kay",
+     "kcg",
+     "kir"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "java.net.SocketTimeoutException.initCause",
+    "sources": [
+     "kcg"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URI.<init>",
+    "sources": [
+     "hlv",
+     "iuu",
+     "iwr",
+     "ixx",
+     "jwi"
+    ],
+    "sourceCount": 9
+   },
+   {
+    "value": "java.net.URI.create",
+    "sources": [
+     "iug",
+     "jok",
+     "jwi"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.net.URI.equals",
+    "sources": [
+     "hkl",
+     "hlu"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.URI.getAuthority",
+    "sources": [
+     "hlt",
+     "hlv",
+     "iug",
+     "iuu",
+     "jbj"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "java.net.URI.getFragment",
+    "sources": [
+     "hlv"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URI.getHost",
+    "sources": [
+     "hlr",
+     "hlv",
+     "iug",
+     "jbf",
+     "jxt"
+    ],
+    "sourceCount": 5
+   },
+   {
+    "value": "java.net.URI.getPath",
+    "sources": [
+     "hlv",
+     "iuh"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.URI.getPort",
+    "sources": [
+     "hlr",
+     "hlv",
+     "iug",
+     "jbf"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "java.net.URI.getQuery",
+    "sources": [
+     "hlv"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URI.getScheme",
+    "sources": [
+     "hlv",
+     "hna",
+     "iuh",
+     "iwm"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "java.net.URI.getUserInfo",
+    "sources": [
+     "hlv"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URI.hashCode",
+    "sources": [
+     "hkl",
+     "hlu"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.URI.resolve",
+    "sources": [
+     "jok"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URI.toString",
+    "sources": [
+     "iwr",
+     "jok"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.URISyntaxException.getMessage",
+    "sources": [
+     "iwm"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URL.<init>",
+    "sources": [
+     "ddk",
+     "dlf",
+     "dlu",
+     "izz",
+     "jwi"
+    ],
+    "sourceCount": 9
+   },
+   {
+    "value": "java.net.URL.getHost",
+    "sources": [
+     "kax"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URL.getPort",
+    "sources": [
+     "kax"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URL.getProtocol",
+    "sources": [
+     "kax",
+     "kbd",
+     "kin",
+     "org.chromium.net.impl.CronetUrlRequestContext"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "java.net.URL.openConnection",
+    "sources": [
+     "ajs",
+     "kgy",
+     "kha"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "java.net.URL.toString",
+    "sources": [
+     "ajs",
+     "ddk",
+     "kax",
+     "kio"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "java.net.URLConnection.guessContentTypeFromName",
+    "sources": [
+     "org.chromium.net.AndroidNetworkLibrary"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.URLStreamHandler.<init>",
+    "sources": [
+     "kat"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.UnknownHostException.<init>",
+    "sources": [
+     "akm",
+     "jxi"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "java.net.UnknownHostException.initCause",
+    "sources": [
+     "jxi"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "java.net.UnknownServiceException.<init>",
+    "sources": [
+     "jxi"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.crypto.Cipher.doFinal",
+    "sources": [
+     "org.chromium.net.AndroidKeyStore"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.crypto.Cipher.getInstance",
+    "sources": [
+     "org.chromium.net.AndroidKeyStore"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.crypto.Cipher.init",
+    "sources": [
+     "org.chromium.net.AndroidKeyStore"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.HostnameVerifier.verify",
+    "sources": [
+     "jbf",
+     "jxi"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.HttpsURLConnection.<init>",
+    "sources": [
+     "kav"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.HttpsURLConnection.setDefaultSSLSocketFactory",
+    "sources": [
+     "fjx"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLContext.createSSLEngine",
+    "sources": [
+     "jcc"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLContext.getDefault",
+    "sources": [
+     "jcc"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLContext.getInstance",
+    "sources": [
+     "fjx",
+     "fkc",
+     "fkd",
+     "jcc",
+     "kac"
+    ],
+    "sourceCount": 6
+   },
+   {
+    "value": "javax.net.ssl.SSLContext.getProvider",
+    "sources": [
+     "jcc"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLContext.getServerSocketFactory",
+    "sources": [
+     "fjx",
+     "fkc"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.SSLContext.getSocketFactory",
+    "sources": [
+     "fjx",
+     "fkd",
+     "jaz",
+     "kac"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "javax.net.ssl.SSLContext.init",
+    "sources": [
+     "fjx",
+     "fkd",
+     "jcc",
+     "kac"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "javax.net.ssl.SSLContext.setDefault",
+    "sources": [
+     "fjx"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLContextSpi.<init>",
+    "sources": [
+     "fjy"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLParameters.setApplicationProtocols",
+    "sources": [
+     "kab",
+     "kad"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.SSLPeerUnverifiedException.<init>",
+    "sources": [
+     "jbf",
+     "jxi",
+     "kae",
+     "kan"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "javax.net.ssl.SSLPeerUnverifiedException.initCause",
+    "sources": [
+     "kae"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLServerSocketFactory.<init>",
+    "sources": [
+     "fkc"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLServerSocketFactory.createServerSocket",
+    "sources": [
+     "fkc"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "javax.net.ssl.SSLServerSocketFactory.getDefaultCipherSuites",
+    "sources": [
+     "fkc"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLServerSocketFactory.getSupportedCipherSuites",
+    "sources": [
+     "fkc"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLSession.getCipherSuite",
+    "sources": [
+     "iqu",
+     "jbf"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.SSLSession.getLocalCertificates",
+    "sources": [
+     "iqu",
+     "jbf"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.SSLSession.getPeerCertificates",
+    "sources": [
+     "iqu",
+     "jbf",
+     "jbx",
+     "kaq"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "javax.net.ssl.SSLSession.getPeerHost",
+    "sources": [
+     "jbf"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLSession.getProtocol",
+    "sources": [
+     "iqu"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLSocket.getApplicationProtocol",
+    "sources": [
+     "kab",
+     "kad"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.SSLSocket.getEnabledCipherSuites",
+    "sources": [
+     "jbf",
+     "jvw",
+     "jxi"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "javax.net.ssl.SSLSocket.getEnabledProtocols",
+    "sources": [
+     "jbf",
+     "jvw",
+     "jxi"
+    ],
+    "sourceCount": 3
+   },
+   {
+    "value": "javax.net.ssl.SSLSocket.getSSLParameters",
+    "sources": [
+     "jbj",
+     "jbz",
+     "kab",
+     "kad"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "javax.net.ssl.SSLSocket.getSession",
+    "sources": [
+     "jbf",
+     "jxi"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.SSLSocket.getSupportedCipherSuites",
+    "sources": [
+     "jxi"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLSocket.setEnabledCipherSuites",
+    "sources": [
+     "jbf",
+     "jxi"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.SSLSocket.setEnabledProtocols",
+    "sources": [
+     "jbf",
+     "jxi"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.SSLSocket.setSSLParameters",
+    "sources": [
+     "jbj",
+     "jbz",
+     "kab",
+     "kad"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "javax.net.ssl.SSLSocket.startHandshake",
+    "sources": [
+     "jbk",
+     "jxi"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.SSLSocketFactory.<init>",
+    "sources": [
+     "fkd"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLSocketFactory.createSocket",
+    "sources": [
+     "fkd",
+     "jbf",
+     "jxi"
+    ],
+    "sourceCount": 8
+   },
+   {
+    "value": "javax.net.ssl.SSLSocketFactory.getDefaultCipherSuites",
+    "sources": [
+     "fkd"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.SSLSocketFactory.getSupportedCipherSuites",
+    "sources": [
+     "fkd"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "javax.net.ssl.TrustManagerFactory.getDefaultAlgorithm",
+    "sources": [
+     "jwl",
+     "kfv"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.TrustManagerFactory.getInstance",
+    "sources": [
+     "jwl",
+     "kfv"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.TrustManagerFactory.getTrustManagers",
+    "sources": [
+     "jwl",
+     "kfv"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.TrustManagerFactory.init",
+    "sources": [
+     "jwl",
+     "kfv"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "javax.net.ssl.X509TrustManager.getAcceptedIssuers",
+    "sources": [
+     "kac"
+    ],
+    "sourceCount": 1
+   }
+  ],
+  "appMethods": [
+   "ayk.onUpgrade",
+   "bbi.getRootAlpha",
+   "bbi.setRootAlpha",
+   "bcs.execute",
+   "bjz.execute",
+   "bkw.execute",
+   "bkx.execute",
+   "bmc.installBaseLayoutAround",
+   "bmh.installBaseLayoutAround",
+   "cga.execute",
+   "cja.execute",
+   "cnc.execute",
+   "com.android.car.ui.core.BaseLayoutController.installBaseLayout",
+   "com.android.car.ui.pluginsupport.PluginFactoryAdapterV1.installBaseLayoutAround",
+   "com.android.car.ui.pluginsupport.PluginFactoryAdapterV1.lambda$installBaseLayoutAround$2$com-android-car-ui-pluginsupport-PluginFactoryAdapterV1",
+   "com.android.car.ui.pluginsupport.PluginFactoryAdapterV2.installBaseLayoutAround",
+   "com.android.car.ui.pluginsupport.PluginFactoryAdapterV2.lambda$installBaseLayoutAround$2$com-android-car-ui-pluginsupport-PluginFactoryAdapterV2",
+   "com.android.car.ui.pluginsupport.PluginFactoryAdapterV3.installBaseLayoutAround",
+   "com.android.car.ui.pluginsupport.PluginFactoryAdapterV3.lambda$installBaseLayoutAround$2$com-android-car-ui-pluginsupport-PluginFactoryAdapterV3",
+   "com.android.car.ui.pluginsupport.PluginFactoryAdapterV4.installBaseLayoutAround",
+   "com.android.car.ui.pluginsupport.PluginFactoryAdapterV5.installBaseLayoutAround",
+   "com.android.car.ui.pluginsupport.PluginFactoryAdapterV6.installBaseLayoutAround",
+   "com.android.car.ui.pluginsupport.PluginFactoryAdapterV7.installBaseLayoutAround",
+   "com.android.car.ui.pluginsupport.PluginFactoryAdapterV8.installBaseLayoutAround",
+   "com.google.android.apps.speech.tts.googletts.service.GoogleTTSRecognitionService.onTriggerModelDownload",
+   "cqd.afterExecute",
+   "cqo.execute",
+   "cqq.execute",
+   "cqv.execute",
+   "cra.execute",
+   "crf.execute",
+   "cro.execute",
+   "cxd.execute",
+   "dhy.onUpgrade",
+   "dma.execute",
+   "dmi.rejectedExecution",
+   "dw.execute",
+   "fvf.execute",
+   "fwo.execute",
+   "fyd.execute",
+   "hdy.execute",
+   "hhp.execute",
+   "hhv.execute",
+   "hhy.execute",
+   "hiu.execute",
+   "hiv.execute",
+   "hjc.execute",
+   "hmb.execute",
+   "ikr.execute",
+   "ior.execute",
+   "iwa.execute",
+   "iwk.execute",
+   "iyz.execute",
+   "izd.execute",
+   "jdj.execute",
+   "jmj.execute",
+   "jsn.execute",
+   "jso.execute",
+   "kdo.execute",
+   "khe.execute",
+   "khk.execute",
+   "kho.execute",
+   "kir.execute",
+   "md.addChangePayload",
+   "md.clearPayload",
+   "md.createPayloadsIfNeeded",
+   "md.getUnmodifiedPayloads",
+   "nu.execute",
+   "org.chromium.base.JavaExceptionReporter.installHandler",
+   "org.chromium.base.PathUtils.getAllPrivateDownloadsDirectories",
+   "org.chromium.base.PathUtils.getDownloadsDirectory",
+   "org.chromium.base.PathUtils.getExternalDownloadVolumesNames",
+   "org.chromium.net.AndroidCertVerifyResult.isIssuedByKnownRoot",
+   "org.chromium.net.AndroidNetworkLibrary.addTestRootCertificate",
+   "org.chromium.net.AndroidNetworkLibrary.clearTestRootCertificates",
+   "org.chromium.net.AndroidNetworkLibrary.getUserAddedRoots",
+   "oz.execute"
+  ],
+  "urls": [
+   {
+    "value": "HTTP://WEBADDRESS.ELIDED",
+    "sources": [
+     "org.chromium.base.JniAndroid"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "http://g.co/dev/packagevisibility",
+    "sources": [
+     "ake"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "http://go/tiktok-conformance-violations/FRAGMENT_SET_RETAIN_INSTANCE",
+    "sources": [
+     "a"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "http://go/tiktok-conformance-violations/TRACE_PROPAGATION_FOR_START_ACTIVITY",
+    "sources": [
+     "gkl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "http://go/tiktok-futures#limitations",
+    "sources": [
+     "fwq"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "http://go/tiktok-tracing",
+    "sources": [
+     "gkz"
+    ],
+    "sourceCount": 4
+   },
+   {
+    "value": "http://go/tiktok-tracing#fixing-duplicate-trace-issues",
+    "sources": [
+     "ghl"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "http://go/tiktok/dev/dagger/fragmentpeers.md#argument",
+    "sources": [
+     "brg",
+     "bsh"
+    ],
+    "sourceCount": 2
+   },
+   {
+    "value": "http://go/tiktok/dev/dataservice/subscriptionmixin#best-practices",
+    "sources": [
+     "fwq"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://crbug.com/581399",
+    "sources": [
+     "khw"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://developer.android.com/guide/topics/media/issues/cleartext-not-permitted",
+    "sources": [
+     "ajw"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://developer.android.com/guide/topics/media/issues/player-accessed-on-wrong-thread",
+    "sources": [
+     "alq"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://developer.android.com/training/articles/direct-boot",
+    "sources": [
+     "bjq"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://dl.google.com/android/tts/natcon/mmm-hmm-hol-v0.wav",
+    "sources": [
+     "com.google.android.apps.speech.tts.googletts.audio.AndroidDecoder"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://github.com/google/gson/blob/main/Troubleshooting.md#",
+    "sources": [
+     "fpx"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://github.com/grpc/grpc-java/issues/1767",
+    "sources": [
+     "hlq"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://plus.google.com/",
+    "sources": [
+     "chu"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://www.google.com/httpservice/retry/NotificationActionUploadService/NotificationActionUpload",
+    "sources": [
+     "ihs"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://www.googleapis.com/auth/assistant",
+    "sources": [
+     "hwq"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://www.googleapis.com/auth/assistant-sdk-prototype",
+    "sources": [
+     "hwq"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://www.googleapis.com/auth/googleit",
+    "sources": [
+     "hwq"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "https://www.googleapis.com/auth/googlenow",
+    "sources": [
+     "hwq"
+    ],
+    "sourceCount": 1
+   }
+  ],
+  "notableStrings": [
+   {
+    "value": "347835753abee7989f767d3ba5a5a2dd",
+    "sources": [
+     "axx"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "FRIDAY",
+    "sources": [
+     "j"
+    ],
+    "sourceCount": 1
+   },
+   {
+    "value": "test-keys",
+    "sources": [
+     "dvk"
+    ],
+    "sourceCount": 1
+   }
+  ],
+  "shortNamedClasses": 1008
+ }
+}
