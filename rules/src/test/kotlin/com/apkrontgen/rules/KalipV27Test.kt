@@ -10,9 +10,10 @@ class KalipV27Test {
 
     @Test
     fun adFraudCaught() {
+        // V30: fikstürde komuta adresi yok → kalıp oluşmuyor (V30Beklenti.dusen); bulgular raporda.
         val r = report("kalip2/reklam-tiklayici.facts.json")
-        assertTrue(r.patterns.any { it.id == "PAT_AD_FRAUD" }, r.patterns.toString())
-        assertTrue(r.level >= RiskLevel.HIGH)
+        assertTrue(r.patterns.none { it.id == "PAT_AD_FRAUD" }, r.patterns.toString())
+        assertTrue(r.findings.any { it.ruleId == "CODE_TOUCH_INJECTION" })
     }
 
     @Test

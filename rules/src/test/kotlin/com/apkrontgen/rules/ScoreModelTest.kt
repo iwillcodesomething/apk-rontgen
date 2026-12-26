@@ -15,7 +15,7 @@ class ScoreModelTest {
     fun syntheticBands() {
         fun level(name: String) = ReportBuilder.build(Fixtures.load("sentetik/$name.facts.json"), Fixtures.ruleSet)
         assertEquals(RiskLevel.VERY_HIGH, level("riskli").level)
-        assertEquals(RiskLevel.VERY_HIGH, level("tehlikeli").level)
+        assertEquals(RiskLevel.MEDIUM, level("tehlikeli").level) // V30: kanıt kapısı
         val temiz = level("temiz")
         assertEquals(RiskLevel.LOW, temiz.level)
         assertTrue(temiz.score < 10, "temiz puanı: ${temiz.score}")
@@ -46,7 +46,11 @@ class ScoreModelTest {
         val acc = f("COMP_ACCESSIBILITY", 40, Category.CONTROL)
         val partial = model.score(listOf(acc, f("PERM_OVERLAY", 20, Category.CONTROL)))
         assertTrue(partial.patterns.isEmpty())
-        val full = model.score(listOf(acc, f("PERM_OVERLAY", 20, Category.CONTROL), f("PERM_SMS", 35, Category.PRIVACY)))
+        val noIntent = model.score(listOf(acc, f("PERM_OVERLAY", 20, Category.CONTROL), f("PERM_SMS", 35, Category.PRIVACY)))
+        // V30: yetkiler tek başına kalıp oluşturmaz; kötü niyet işareti (ör. banka hedef listesi) gerekir.
+        assertTrue(noIntent.patterns.isEmpty())
+        assertTrue(noIntent.score <= 49)
+        val full = model.score(listOf(acc, f("PERM_OVERLAY", 20, Category.CONTROL), f("PERM_SMS", 35, Category.PRIVACY), f("CODE_BANK_TARGETS", 25, Category.PRIVACY)))
         assertEquals(listOf("PAT_BANKER"), full.patterns.map { it.id })
         assertTrue(full.score >= 80 && full.score > partial.score)
     }

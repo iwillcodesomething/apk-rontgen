@@ -15,7 +15,8 @@ class ExplanationTest {
     fun patternSamplesHaveCompleteChain() {
         val files = all("kalip")
         assertTrue(files.size >= 5)
-        files.forEach { f ->
+        // V30: kalıp yalnızca kötü niyet işareti olan fikstürlerde (V30Beklenti); diğerleri gösterge temelli açıklanır.
+        files.filter { "kalip/" + it.name.removeSuffix(".facts.json") in V30Beklenti.yuksek }.forEach { f ->
             val r = reportOf(f)
             val ex = r.explanation
             assertEquals(Explanation.Basis.PATTERN, ex.basis, f.name)

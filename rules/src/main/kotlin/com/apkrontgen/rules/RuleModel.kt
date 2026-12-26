@@ -108,7 +108,9 @@ sealed class Condition {
 
     /** Dikkat çekici string sabitlerinden biri (tam eşleşme) veya düzenli ifade. */
     @Serializable @SerialName("string_any")
-    data class StringAny(val values: List<String> = emptyList(), val regex: String? = null, val minCount: Int = 1) : Condition()
+    data class StringAny(val values: List<String> = emptyList(), val regex: String? = null, val minCount: Int = 1,
+        /** V30: yalnızca sağlaması doğrulanmış kripto adresleri (biçim tek başına yetmez). */
+        val cryptoAddress: Boolean = false) : Condition()
 
     /** Aynı sınıfta hem dikkat çekici string (values/regex) kullanılıyor hem de apis'teki bir API çağrılıyorsa.
      *  Ör. "/system/xbin/su" stringi + File.exists veya Runtime.exec: gerçek kullanım kanıtı. Yalnızca stringin varlığı yetmez. */

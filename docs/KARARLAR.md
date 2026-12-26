@@ -475,6 +475,14 @@ Karşılaştırma (S25+ / Tab S10+, One UI 7–8, root yok):
   herkesin atabileceği anlamına gelir. Değerlendirmede ayrı raporlanıyor.
 - Model 2.5, kurallar 0.12.0.
 
+## 2026-12-26 — V30 (2.9.0): kanıt kapısı ve kötü niyet işaretleri
+- İkinci ayrık temiz kümede (Google imzalı 20 uygulama) ilk ölçüm %75 yanlış alarm verdi. Nedeni: puan, izin ve yetkilerin
+  toplamından "Yüksek" üretiyordu. Model 3.0: kalıp yoksa puan en çok 49; kalıplar bir kötü niyet işareti ister
+  (ayrıntı ve önce/sonra tablosu docs/degerlendirme.md).
+- Bedel: yazar zararlı fikstürlerinde Yüksek+ 18/18 → 8/18. Düşenler V30Beklenti.kt'de nedeniyle; testler bunu doğrular.
+- Kripto adres doğrulaması (Base58Check, bech32); kod paylaşım kuralında geri döngü/yerel ağ hariç.
+- Uygulama/paket adı muafiyeti, kurulum kaynağı ve yayıncı imzası kullanılmadı.
+
 ## Lisans envanteri
 | Bileşen | Sürüm | Lisans | Nerede | Not |
 |---|---|---|---|---|
