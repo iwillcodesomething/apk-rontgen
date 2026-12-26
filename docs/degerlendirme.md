@@ -179,6 +179,22 @@ indi (17). Bu tür zararlılar gerçekte komuta adresini çoğu zaman şifreli y
 onları büyük meşru uygulamalardan güvenilir biçimde ayıramıyor. Tasarım bilinçli olarak yanlış alarmı azaltmayı seçti;
 bedeli bu tür zararlıların "Orta"da kalması. Liste ve nedenler `rules/src/test/.../V30Beklenti.kt` içinde test olarak tutuluyor.
 
+## Üçüncü ayrık temiz küme (ölçümden önce yazıldı, 2026-12-26; model 3.0, commit 6e88f68)
+Google dışı yayıncılar arandı. Bu ortamda izin verilen kaynaklar: Android SDK (Google), PyPI ve npm. F-Droid ve başka
+depoların GitHub sürüm sayfaları kapalı. PyPI ve npm paketlerinin içinde dağıtılan gerçek, imzalı APK'lar:
+
+| Uygulama | Paket adı | Yayıncı | Kaynak paket |
+|---|---|---|---|
+| ATX (uiautomator2 aracı) | com.github.uiautomator2 | openatx (Xiaocong He) | PyPI `uiautomator2` 3.15.4 |
+| Appium Settings | io.appium.settings | Appium (OpenJS Vakfı) | npm `io.appium.settings` 9.2.32 |
+| Appium UiAutomator2 Server | io.appium.uiautomator2.server | Appium | npm `appium-uiautomator2-server` 11.10.0 |
+| Yosemite (Airtest) | com.netease.nie.yosemite | NetEase | PyPI `airtest` 1.4.3 |
+
+Sayı: 4. Bu küme %5 eşiğini sınamak için çok küçük (tek yanlış alarm %25 eder); sonuç bilgi amaçlıdır, geçme/kalma
+kararı verilmez. Hepsi test otomasyon araçları (erişilebilirlik, giriş yöntemi, bildirim dinleyici, sahte konum gibi
+güçlü yetkiler kullanır); zor ama meşru örneklerdir. İkisi hata ayıklama veya genel test anahtarıyla imzalı; imza
+nötrlenmez. Kurallar değiştirilmeden bir kez ölçülür, ilk sonuç olduğu gibi yazılır.
+
 ## Yeniden çalıştırma
 - Ölçüt testi: `./gradlew :rules:test --tests '*AyrikDegerlendirmeTest*'` (imza nötr yanlış alarm ≤ %5).
 - İkinci küme: `./gradlew :rules:measure --args="fixtures/ayrik/temiz-google --labels fixtures/ayrik/temiz-google/etiketler.json"`.
